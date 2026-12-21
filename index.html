@@ -963,6 +963,73 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .qr-poster .qp-deal{width:100%; margin-top:4px}
 .qr-poster .qr-deal-lines{justify-content:center}
 .qr-poster .qp-foot{font-size:11px; color:var(--muted); font-weight:700; margin-top:4px; line-height:1.5}
+
+/* ---------- 간편로그인 · 업체 가입 기준 ---------- */
+.login-role-toggle{margin-bottom:12px}
+.login-lead{font-size:12.5px; color:var(--muted); line-height:1.55; margin-bottom:10px}
+.login-lead b{color:var(--ink-2)}
+.sso-list{display:grid; gap:8px}
+.sso-btn{display:flex; align-items:center; gap:10px; width:100%; min-height:50px; border-radius:13px; padding:0 14px; font-weight:800; font-size:14.5px; letter-spacing:-.01em; text-align:left; transition:transform .1s, filter .15s; border:1.5px solid transparent}
+.sso-btn:active{transform:scale(.99)}
+.sso-btn .sso-badge{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-weight:900; font-size:13px; flex:0 0 auto; line-height:1}
+.sso-btn .sso-txt{flex:1; min-width:0}
+.sso-btn .sso-tag{font-size:11px; font-weight:700; opacity:.72}
+.sso-btn.kakao{background:#FEE500; color:#191600}
+.sso-btn.kakao .sso-badge{background:#191600; color:#FEE500}
+.sso-btn.naver{background:#03C75A; color:#fff}
+.sso-btn.naver .sso-badge{background:#fff; color:#03C75A}
+.sso-btn.google{background:#fff; color:#1F1F1F; border-color:#DADCE0}
+.sso-btn.google .sso-badge{background:#fff; border:1.5px solid #DADCE0; color:#4285F4}
+.login-divider{display:flex; align-items:center; gap:8px; margin:14px 0 10px; color:var(--muted-2); font-size:11.5px; font-weight:700}
+.login-divider::before,.login-divider::after{content:''; flex:1; height:1px; background:var(--line)}
+.login-nick{display:flex; gap:6px; align-items:stretch}
+.login-nick .input{flex:1; min-width:0}
+.login-nick .btn{flex:0 0 auto; height:44px; padding:0 13px; border-radius:12px; font-size:13px}
+.criteria-box{background:var(--mint-soft); border:1px solid #BBF7D0; border-radius:13px; padding:10px 12px; font-size:12px; color:#065F46; line-height:1.55; margin-bottom:12px}
+.criteria-box.coral{background:var(--coral-soft); border-color:#FED7AA; color:#9A3412}
+.criteria-box>b{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:inherit}
+.criteria-box>b .ic{width:15px; height:15px}
+.criteria-box ol{margin:6px 0 0 16px; padding:0; list-style:decimal}
+.criteria-box li{margin-bottom:2px}
+.criteria-box .cb-foot{display:block; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(6,95,70,.25); font-weight:700}
+.criteria-box.coral .cb-foot{border-top-color:rgba(154,52,18,.25)}
+.sso-whoami{display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--line-2); border-radius:12px; padding:9px 11px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:10px}
+.sso-whoami .sso-badge{width:24px; height:24px; border-radius:7px; display:grid; place-items:center; font-weight:900; font-size:12px; flex:0 0 auto}
+.sso-whoami .sso-badge.kakao{background:#FEE500; color:#191600}
+.sso-whoami .sso-badge.naver{background:#03C75A; color:#fff}
+.sso-whoami .sso-badge.google{background:#fff; border:1.5px solid #DADCE0; color:#4285F4}
+.sso-whoami small{color:var(--muted); font-weight:600}
+.demo-login-box{margin-top:12px; border-top:1px dashed var(--line); padding-top:12px}
+.demo-login-box .field-label{margin-bottom:5px}
+.demo-login-row{display:flex; gap:6px; align-items:stretch}
+.demo-login-row select{flex:1; min-width:0; height:40px; font-size:12.5px; font-weight:700}
+.demo-login-row .btn{flex:0 0 auto; height:40px; padding:0 12px; border-radius:11px; font-size:12.5px}
+.gate-warn{background:var(--coral-soft); border:1px solid #FED7AA; color:var(--coral-dark); border-radius:13px; padding:10px 12px; font-size:12.5px; font-weight:800; line-height:1.5; margin-bottom:12px; display:flex; gap:7px; align-items:flex-start}
+.gate-warn .ic{width:16px; height:16px; flex:0 0 auto; margin-top:2px}
+.merchant-status-chip{display:inline-flex; align-items:center; gap:4px}
+.merchant-coupon-list{display:flex; flex-direction:column; gap:6px; margin-top:10px}
+.merchant-coupon-row{display:flex; align-items:center; gap:8px; background:var(--line-2); border-radius:11px; padding:8px 10px; font-size:12px; font-weight:700; color:var(--ink-2)}
+.merchant-coupon-row .mc-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.merchant-coupon-row small{color:var(--muted); font-weight:600}
+
+/* ---------- 호텔·리조트(숙박형) 적용 요일 ---------- */
+.day-picker{margin-top:10px; padding:10px 11px; border:1px solid #FED7AA; border-radius:12px; background:#FFFBF5}
+.day-picker .field-label{margin:0 0 5px 0}
+.day-quick{display:flex; flex-wrap:wrap; gap:5px; margin:2px 0 7px}
+.day-chip{height:28px; padding:0 9px; border-radius:9px; background:#fff; border:1.5px solid #FED7AA; font-size:11.5px; font-weight:800; color:#9A3412}
+.day-chip.active{background:#EA580C; border-color:#EA580C; color:#fff}
+.day-toggles{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.day-btn{height:34px; border-radius:9px; background:#fff; border:1.5px solid #E5EAF2; font-size:12.5px; font-weight:800; color:var(--muted)}
+.day-btn.on{background:#2563EB; border-color:#2563EB; color:#fff}
+.badge-days{display:inline-flex; align-items:center; gap:4px; background:#EEF2FF; color:#3730A3; border:1px solid #C7D2FE; border-radius:8px; padding:3px 7px; font-size:11px; font-weight:700}
+.badge-days .ic{width:12px; height:12px}
+.badge-days.off{background:#FEF2F2; color:#B91C1C; border-color:#FECACA}
+.day-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0 8px}
+.day-row select{height:36px; font-size:12px; font-weight:700; flex:1; min-width:120px}
+.day-warn{margin-top:8px; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; border-radius:11px; padding:8px 10px; font-size:12px; font-weight:800; line-height:1.45; display:flex; gap:6px; align-items:flex-start}
+.day-warn .ic{width:15px; height:15px; flex:0 0 auto; margin-top:1px}
+.card-day-badge{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px}
+.sc-day-note{font-size:11px; font-weight:800; color:#B91C1C; margin-top:3px}
 </style>
 </head>
 <body>
@@ -2681,6 +2748,16 @@ const REGIONS = ['전체','여수','순천','부산','제주'];
 const COVER_CLASSES = ['g-ocean','g-teal','g-sunset','g-berry','g-forest','g-rose','g-city','g-sand'];
 const CAT_ICONS = { '리조트':'umbrella', '호텔':'bed', '식당':'food', '카페':'coffee', '반려견동반':'paw' };
 
+/* ---------- 간편로그인(카카오·네이버·구글) · 시안용 데모 프로필 ---------- */
+const SOCIAL_PROVIDERS = {
+  kakao:  { key:'kakao',  label:'카카오', mark:'K', cta:'카카오로 3초 로그인',   merchantCta:'카카오로 사장님 시작하기', demoName:'김다까', demoMerchantName:'김다까 사장님', demoEmail:'kakao.demo@dakkaka.example' },
+  naver:  { key:'naver',  label:'네이버', mark:'N', cta:'네이버로 로그인',      merchantCta:'네이버로 사장님 시작하기', demoName:'이다까', demoMerchantName:'이다까 사장님', demoEmail:'naver.demo@dakkaka.example' },
+  google: { key:'google', label:'구글',   mark:'G', cta:'구글로 로그인',        merchantCta:'구글로 사장님 시작하기',   demoName:'박다까', demoMerchantName:'박다까 사장님', demoEmail:'google.demo@dakkaka.example' }
+};
+const SOCIAL_ORDER = ['kakao','naver','google'];
+const OAUTH_DEMO_NOTE = '실제 서비스 연동 시 카카오·네이버·구글 OAuth 인증이 연결됩니다(현재 시안 체험용).';
+const MERCHANT_PROFILE_GATE_MSG = '업체 상세정보를 먼저 입력·등록해야 쿠폰을 등록할 수 있어요';
+
 /* ---------- Local photo assets (실사 사진 · ./assets/*.webp) ---------- */
 const PHOTO_POOL = {
   '리조트': ['resort-infinity-pool','resort-ocean-terrace','resort-pool-villa','resort-eco-forest','hotel-beach-pool','hotel-ocean-room'],
@@ -2708,6 +2785,18 @@ const STORE_PHOTO_IDS = {
   'suncheon-bakery-cafe': ['bakery-coffee','cafe-seaside-interior','cafe-burger','cafe-ocean-brunch','pet-dog-cafe']
 };
 const assetSrc = name => './assets/' + name + '.webp';
+/* 이미 가입 완료된 데모 업체의 업체 상세정보(가입 기준 충족 상태) */
+function seedStoreProfile(st, i){
+  const lodging = st.category === '호텔' || st.category === '리조트';
+  return {
+    ownerName: st.region + ' 대표',
+    phone: '010-0000-' + String(1000 + (i || 0)),
+    bizNo: '',
+    address: st.region + ' ' + (st.location || ''),
+    hours: lodging ? '15:00 체크인 · 11:00 체크아웃' : '매일 10:00~22:00',
+    settle: '월 1회 · 사업자 계좌 입금'
+  };
+}
 function makeSeedPhotos(st, storeIdx){
   const ids = STORE_PHOTO_IDS[st.id];
   if(ids && ids.length) return ids.map(assetSrc);
@@ -2793,12 +2882,13 @@ function seedData(){
       ]
     },
     partner: { registered:false, name:'', phone:'', region:'여수', code:'', referred:[] },
-    user: { loggedIn:false, name:'' },
+    user: { loggedIn:false, name:'', provider:null, email:'', role:'customer' },
+    merchantAuth: { loggedIn:false, provider:null, name:'', email:'', registered:false, storeId:null, registeredAt:null },
     wishlist: [],
     recent: [],
     admin: { loggedIn:false }
   };
-  d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); const c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; st.lat = c.lat; st.lng = c.lng; });
+  d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); const c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } });
   return d;
 }
 
@@ -2844,6 +2934,8 @@ let ui = {
   merchantParty:2,
   qr:{ storeId:null, amount:0, party:2, pin:'', error:'', done:false, result:null, preview:false },
   loginError:'',
+  loginRole:'customer',
+  merchantIntent:null,
   adminError:'',
   lastFocus:null
 };
@@ -2861,13 +2953,21 @@ function loadData(){
     const seedCoupons = base.coupons.map(c=>Object.assign({}, c));
     const merged = Object.assign(base, parsed, { settings: Object.assign(base.settings, parsed.settings||{}) });
     if(!merged.settings.freeTrialMonths) merged.settings.freeTrialMonths = 3;
+    // 간편로그인 계정 필드 보강 (이전 버전 호환)
+    merged.user = Object.assign({ loggedIn:false, name:'', provider:null, email:'', role:'customer' }, merged.user || {});
+    merged.merchantAuth = Object.assign({ loggedIn:false, provider:null, name:'', email:'', registered:false, storeId:null, registeredAt:null }, merged.merchantAuth || {});
     // 이전 버전(SVG 데이터 URL) 사진 → 로컬 실사 사진으로 자동 교체
     (merged.stores||[]).forEach(st=>{
       if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT);
       if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st);
+      const fs = freshStores.find(x=>x.id===st.id);
+      if(fs){
+        if(!st.profileComplete) st.profileComplete = true;
+        if(!st.profile) st.profile = fs.profile;
+        if(!st.qrPin) st.qrPin = fs.qrPin;
+      } else if(st.profileComplete === undefined){ st.profileComplete = false; }
       const hasLocalPhotos = Array.isArray(st.photos) && st.photos.length && st.photos.every(x=>typeof x==='string' && x.startsWith('./assets/'));
       if(!hasLocalPhotos){
-        const fs = freshStores.find(x=>x.id===st.id);
         st.photos = fs ? fs.photos.slice() : makeSeedPhotos(st, 0);
         st.coverPhotoIdx = 0;
       }
@@ -2951,9 +3051,10 @@ function inTimeSlot(def, date){
   const h = (date||new Date()).getHours();
   return h >= def.startHour && h < def.endHour;
 }
-function discountFor(def, amount){
+function discountFor(def, amount, date, store){
   amount = Math.max(0, Number(amount)||0);
   if(!def) return 0;
+  if(!daysAllowDate(lodgingEffectiveDays(def, store), date)) return 0;
   if(def.type==='amount') return Math.min(def.amount||def.limit||0, amount);
   return Math.min(Math.round(amount * (Number(def.rate)||0) / 100), Number(def.limit)||0);
 }
@@ -3007,10 +3108,10 @@ function partyContextForDef(def){
   return null;
 }
 /* 식당·카페: 쿠폰 할인 대신 매장 할인 규칙(1인 제외 · 2인 이상 %)이 적용된다 */
-function couponDiscountFor(def, store, amount, party){
+function couponDiscountFor(def, store, amount, party, date){
   amount = Math.max(0, Number(amount)||0);
   if(isPartyStore(store)) return partyDiscountFor(store, party==null ? 2 : party, amount);
-  return discountFor(def, amount);
+  return discountFor(def, amount, date, store);
 }
 function partyChipsHTML(action, party, pd){
   const two = Number(party) >= 2;
@@ -3065,21 +3166,71 @@ function readPartyInputs(root, prefix){
 }
 /* ---------- 숙박(호텔·리조트·반려견동반) 할인 방식: 정률(%) 또는 정액(원) 선택 ---------- */
 const LODGING_CATS = ['리조트','호텔','반려견동반'];
+const ALL_DAYS = [0,1,2,3,4,5,6];
+const DAY_LABELS = ['일','월','화','수','목','금','토'];
 const LODGING_DEFAULT = { '리조트': { mode:'percent', rate:10, limit:30000, amount:0 }, '호텔': { mode:'percent', rate:15, limit:20000, amount:0 }, '반려견동반': { mode:'percent', rate:15, limit:10000, amount:0 } };
 function isLodgingStore(st){ return !!st && LODGING_CATS.includes(st.category); }
-function lodgingDiscountDefault(st){ return Object.assign({}, LODGING_DEFAULT[(st && st.category) || '호텔'] || LODGING_DEFAULT['호텔']); }
+function lodgingDiscountDefault(st){ return Object.assign({ days: ALL_DAYS.slice() }, LODGING_DEFAULT[(st && st.category) || '호텔'] || LODGING_DEFAULT['호텔']); }
+
+/* ---------- 호텔·리조트(숙박형) 적용 요일 (0=일 ~ 6=토) ---------- */
+function lodgingDaysNorm(days){
+  if(!Array.isArray(days)) return ALL_DAYS.slice();
+  const set = new Set(days.map(Number));
+  return ALL_DAYS.filter(d=>set.has(d));
+}
+function parseDaysCSV(v){
+  if(Array.isArray(v)) return lodgingDaysNorm(v);
+  return lodgingDaysNorm(String(v==null?'':v).split(',').filter(x=>x!=='').map(Number));
+}
+function lodgingDayLabel(days){
+  const ds = lodgingDaysNorm(days);
+  if(ds.length === 0) return '요일 미선택';
+  if(ds.length === 7) return '전체 요일';
+  const order = [1,2,3,4,5,6,0];
+  const on = d => ds.includes(d);
+  const parts = []; let i = 0;
+  while(i < order.length){
+    if(!on(order[i])){ i++; continue; }
+    let j = i; while(j+1 < order.length && on(order[j+1])) j++;
+    const run = order.slice(i, j+1);
+    parts.push(run.length >= 4 ? (DAY_LABELS[run[0]]+'~'+DAY_LABELS[run[run.length-1]]) : run.map(d=>DAY_LABELS[d]).join('·'));
+    i = j+1;
+  }
+  return parts.join(' ');
+}
+function activeDate(offset){
+  const d = new Date(); d.setHours(12,0,0,0);
+  if(ui && ui.dateOverride){ const p = String(ui.dateOverride).split('-').map(Number); return new Date(p[0], (p[1]||1)-1, p[2]||1, 12, 0, 0); }
+  if(offset) d.setDate(d.getDate() + Number(offset));
+  return d;
+}
+function dayNameOf(date){ return DAY_LABELS[(date || activeDate()).getDay()]; }
+function shortDateLabel(date){ return (date.getMonth()+1) + '/' + date.getDate() + '(' + DAY_LABELS[date.getDay()] + ')'; }
+/* 쿠폰(def) 요일과 업체(store.lodgingDiscount) 요일을 모두 만족해야 할인 적용 */
+function lodgingEffectiveDays(def, store){
+  const lists = [];
+  if(def && Array.isArray(def.days)) lists.push(lodgingDaysNorm(def.days));
+  if(store && isLodgingStore(store) && store.lodgingDiscount && Array.isArray(store.lodgingDiscount.days)) lists.push(lodgingDaysNorm(store.lodgingDiscount.days));
+  if(!lists.length) return ALL_DAYS.slice();
+  return lists.reduce((a,b)=>a.filter(d=>b.includes(d)));
+}
+function daysAllowDate(days, date){ return lodgingDaysNorm(days).includes((date || activeDate()).getDay()); }
+function dayBlockedText(date){ const d = date || activeDate(); return '선택한 날짜(' + DAY_LABELS[d.getDay()] + '요일)는 할인 적용 요일이 아닙니다'; }
+function storeLodgingDays(st){ return isLodgingStore(st) ? lodgingDaysNorm(lodgingDiscountOf(st).days) : ALL_DAYS.slice(); }
 function lodgingDiscountOf(st){
   const base = lodgingDiscountDefault(st);
   const d = (st && st.lodgingDiscount) || null;
   if(!d) return base;
   const num = (v, fb) => (v==null || v==='') ? fb : Math.max(0, Number(v)||0);
-  if(d.mode === 'amount') return { mode:'amount', amount: num(d.amount, 20000), rate:0, limit:0 };
-  return { mode:'percent', rate: num(d.rate, base.rate), limit: num(d.limit, base.limit), amount:0 };
+  const days = Array.isArray(d.days) ? lodgingDaysNorm(d.days) : ALL_DAYS.slice();
+  if(d.mode === 'amount') return { mode:'amount', amount: num(d.amount, 20000), rate:0, limit:0, days };
+  return { mode:'percent', rate: num(d.rate, base.rate), limit: num(d.limit, base.limit), amount:0, days };
 }
-function lodgingDiscountFor(st, amount){
+function lodgingDiscountFor(st, amount, date){
   amount = Math.max(0, Number(amount)||0);
   if(!st || amount <= 0) return 0;
   const d = lodgingDiscountOf(st);
+  if(!daysAllowDate(d.days, date)) return 0;
   if(d.mode === 'amount') return Math.min(d.amount, amount);
   let disc = Math.round(amount * d.rate / 100);
   if(d.limit > 0) disc = Math.min(disc, d.limit);
@@ -3094,15 +3245,51 @@ function lodgingDraft(st, f){
   const def = lodgingDiscountDefault(st);
   const g = (k, fb) => (f && f[k]!=null && f[k]!=='') ? f[k] : fb;
   const mode = (f && f.ldMode) ? f.ldMode : base.mode;
-  if(mode === 'amount') return { mode:'amount', amount: g('ldAmount', base.mode==='amount' ? base.amount : 20000), rate:0, limit:0 };
-  return { mode:'percent', rate: g('ldRate', base.mode==='percent' ? base.rate : def.rate), limit: g('ldLimit', base.mode==='percent' ? base.limit : def.limit), amount:0 };
+  const days = (f && f.ldDays !== undefined && f.ldDays !== null) ? parseDaysCSV(f.ldDays) : lodgingDaysNorm(base.days);
+  if(mode === 'amount') return { mode:'amount', amount: g('ldAmount', base.mode==='amount' ? base.amount : 20000), rate:0, limit:0, days };
+  return { mode:'percent', rate: g('ldRate', base.mode==='percent' ? base.rate : def.rate), limit: g('ldLimit', base.mode==='percent' ? base.limit : def.limit), amount:0, days };
+}
+function dayPickerHTML(prefix, days){
+  const sel = lodgingDaysNorm(days==null ? ALL_DAYS : days);
+  const csv = sel.join(',');
+  return `<div class="day-picker" id="${prefix}-ld-days">
+    <label class="field-label">적용 요일 * (호텔·리조트·숙박형)</label>
+    <div class="day-quick" role="group" aria-label="적용 요일 빠른 선택">
+      <button type="button" class="day-chip ${sel.length===7?'active':''}" data-action="ldDayQuick" data-prefix="${prefix}" data-val="all">전체 요일</button>
+      <button type="button" class="day-chip ${csv==='1,2,3,4'?'active':''}" data-action="ldDayQuick" data-prefix="${prefix}" data-val="weekday">평일(월~목)</button>
+      <button type="button" class="day-chip ${csv==='1,2,3,4,5'?'active':''}" data-action="ldDayQuick" data-prefix="${prefix}" data-val="weekday5">평일(월~금)</button>
+      <button type="button" class="day-chip ${csv==='0,6'?'active':''}" data-action="ldDayQuick" data-prefix="${prefix}" data-val="weekend">주말(토·일)</button>
+    </div>
+    <div class="day-toggles" role="group" aria-label="적용 요일 개별 선택">
+      ${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="day-btn ${sel.includes(d)?'on':''}" data-action="ldDayToggle" data-prefix="${prefix}" data-day="${d}" aria-pressed="${sel.includes(d)?'true':'false'}">${DAY_LABELS[d]}</button>`).join('')}
+    </div>
+    <input type="hidden" id="${prefix}-ld-days-input" value="${csv}">
+    <p class="hint" id="${prefix}-ld-days-label" style="margin-top:6px">적용 요일: <b>${esc(lodgingDayLabel(sel))}</b> · 선택한 요일만 할인이 적용돼요 (최소 1개)</p>
+  </div>`;
+}
+function refreshDayPickerUI(prefix, days){
+  const ds = lodgingDaysNorm(days);
+  const root = document.getElementById(prefix+'-ld-days'); if(!root) return;
+  root.querySelectorAll('.day-btn').forEach(b=>{ const on = ds.includes(Number(b.dataset.day)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+  const csv = ds.join(',');
+  const qs = { all: ds.length===7, weekday: csv==='1,2,3,4', weekday5: csv==='1,2,3,4,5', weekend: csv==='0,6' };
+  root.querySelectorAll('.day-chip').forEach(b=>b.classList.toggle('active', !!qs[b.dataset.val]));
+  const lbl = document.getElementById(prefix+'-ld-days-label');
+  if(lbl) lbl.innerHTML = '적용 요일: <b>' + esc(lodgingDayLabel(ds)) + '</b> · 선택한 요일만 할인이 적용돼요 (최소 1개)' + (ds.length===0 ? ' <b style="color:#B91C1C">— 최소 1개 요일을 선택해야 저장할 수 있어요</b>' : '');
 }
 function lodgingPreviewFromValues(ld){
   const sample = 100000;
-  if(ld.mode === 'amount'){ const a = Math.max(0, Number(ld.amount)||0); const disc = Math.min(a, sample); return `예: 100,000원 결제 시 ${won(disc)} 할인 → 최종 ${won(sample-disc)} (정액 ${won(a)})`; }
+  let dayNote = '';
+  if(ld.days){
+    const ds = lodgingDaysNorm(ld.days);
+    const today = activeDate();
+    if(ds.length === 0) dayNote = ' · 적용 요일: 미선택 (최소 1개 요일을 선택해야 저장할 수 있어요)';
+    else dayNote = ' · 적용 요일 ' + lodgingDayLabel(ds) + (ds.includes(today.getDay()) ? ' (오늘 ' + DAY_LABELS[today.getDay()] + '요일 적용)' : ' (오늘 ' + DAY_LABELS[today.getDay()] + '요일은 할인 미적용 · 0원)');
+  }
+  if(ld.mode === 'amount'){ const a = Math.max(0, Number(ld.amount)||0); const disc = Math.min(a, sample); return `예: 100,000원 결제 시 ${won(disc)} 할인 → 최종 ${won(sample-disc)} (정액 ${won(a)})` + dayNote; }
   const r = Math.max(0, Number(ld.rate)||0); const lim = Math.max(0, Number(ld.limit)||0);
   let disc = Math.round(sample * r / 100); if(lim > 0) disc = Math.min(disc, lim);
-  return `예: 100,000원 결제 시 ${won(disc)} 할인 → 최종 ${won(sample-disc)} (정률 ${r}%${lim>0?' · 최대 '+won(lim):''})`;
+  return `예: 100,000원 결제 시 ${won(disc)} 할인 → 최종 ${won(sample-disc)} (정률 ${r}%${lim>0?' · 최대 '+won(lim):''})` + dayNote;
 }
 function lodgingSettingsHTML(prefix, ld, showHead){
   ld = ld || { mode:'percent', rate:15, limit:20000, amount:20000 };
@@ -3121,25 +3308,67 @@ function lodgingSettingsHTML(prefix, ld, showHead){
       <div class="party-set-row ld-percent" ${mode==='amount'?'style="display:none"':''}><label for="${prefix}-ld-limit">최대 할인 한도</label><div class="inp-wrap"><input class="input num" id="${prefix}-ld-limit" data-input="ldCalc" data-prefix="${prefix}" type="number" inputmode="numeric" min="0" step="1000" value="${esc(limit)}"><span class="won-u">원</span></div></div>
       <div class="party-set-row wide ld-amount" ${mode==='percent'?'style="display:none"':''}><label for="${prefix}-ld-amount">할인 금액 (원)</label><div class="inp-wrap"><input class="input num" id="${prefix}-ld-amount" data-input="ldCalc" data-prefix="${prefix}" type="number" inputmode="numeric" min="0" step="1000" value="${esc(amount)}"><span class="won-u">원</span></div></div>
     </div>
-    <p class="party-hint" id="${prefix}-ld-preview" style="color:#9A3412;font-weight:700">${esc(lodgingPreviewFromValues({mode, rate, limit, amount}))}</p>
-    <p class="party-set-note">정률(%)은 결제 금액 × 할인율(최대 한도 내), 정액(원)은 결제 금액에서 정해진 금액을 뺍니다. 업체 상세·쿠폰·QR 현장 결제 계산에 적용됩니다.</p>`;
+    ${dayPickerHTML(prefix, (ld.days==null ? ALL_DAYS : ld.days))}
+    <p class="party-hint" id="${prefix}-ld-preview" style="color:#9A3412;font-weight:700">${esc(lodgingPreviewFromValues({mode, rate, limit, amount, days: (ld.days==null ? ALL_DAYS : ld.days)}))}</p>
+    <p class="party-set-note">정률(%)은 결제 금액 × 할인율(최대 한도 내), 정액(원)은 결제 금액에서 정해진 금액을 뺍니다. 업체 상세·쿠폰·QR 현장 결제 계산에 적용되며, 선택한 요일이 아니면 할인 0원으로 계산됩니다.</p>`;
 }
 function lodgingPreviewFromDom(prefix){
   const q = id => document.getElementById(prefix+'-'+id);
   const mode = (q('ld-mode') && q('ld-mode').value) === 'amount' ? 'amount' : 'percent';
-  if(mode === 'amount') return lodgingPreviewFromValues({ mode:'amount', amount: Math.max(0, Number(q('ld-amount') && q('ld-amount').value)||0) });
-  return lodgingPreviewFromValues({ mode:'percent', rate: Math.max(0, Number(q('ld-rate') && q('ld-rate').value)||0), limit: Math.max(0, Number(q('ld-limit') && q('ld-limit').value)||0) });
+  const dEl = q('ld-days-input'); const days = dEl ? parseDaysCSV(dEl.value) : ALL_DAYS.slice();
+  if(mode === 'amount') return lodgingPreviewFromValues({ mode:'amount', amount: Math.max(0, Number(q('ld-amount') && q('ld-amount').value)||0), days });
+  return lodgingPreviewFromValues({ mode:'percent', rate: Math.max(0, Number(q('ld-rate') && q('ld-rate').value)||0), limit: Math.max(0, Number(q('ld-limit') && q('ld-limit').value)||0), days });
 }
 function updateLodgingPreview(prefix){ const el = document.getElementById(prefix+'-ld-preview'); if(el) el.textContent = lodgingPreviewFromDom(prefix); }
 function readLodgingInputs(root, prefix){
   const g = id => (root||document).querySelector('#'+prefix+'-'+id) || (root||document).getElementById(prefix+'-'+id);
   const mode = (g('ld-mode') && g('ld-mode').value) === 'amount' ? 'amount' : 'percent';
-  if(mode === 'amount') return { mode:'amount', amount: Math.max(0, Number(g('ld-amount') && g('ld-amount').value)||0) };
-  return { mode:'percent', rate: Math.min(90, Math.max(1, Number(g('ld-rate') && g('ld-rate').value)||1)), limit: Math.max(0, Number(g('ld-limit') && g('ld-limit').value)||0) };
+  const dEl = g('ld-days-input');
+  const days = dEl ? parseDaysCSV(dEl.value) : ALL_DAYS.slice();
+  if(mode === 'amount') return { mode:'amount', amount: Math.max(0, Number(g('ld-amount') && g('ld-amount').value)||0), days };
+  return { mode:'percent', rate: Math.min(90, Math.max(1, Number(g('ld-rate') && g('ld-rate').value)||1)), limit: Math.max(0, Number(g('ld-limit') && g('ld-limit').value)||0), days };
 }
 /* ---------- 매장 전용 QR 스티커 · 손님 QR 진입 현장 할인 ---------- */
 function merchantStore(){ return storeById(data.merchant.storeId) || data.stores[0]; }
 function storeQrPin(st){ return String((st && st.qrPin) || (data.settings && data.settings.qrPin) || '1234'); }
+
+/* ---------- 간편로그인 · 업체 가입 기준 게이트 ---------- */
+function merchantAuthObj(){ if(!data.merchantAuth) data.merchantAuth = { loggedIn:false, provider:null, name:'', email:'', registered:false, storeId:null, registeredAt:null }; return data.merchantAuth; }
+function merchantRegisteredStore(){ const a = merchantAuthObj(); return (a.loggedIn && a.registered && a.storeId) ? storeById(a.storeId) : null; }
+function merchantAccessOk(){ return !!merchantRegisteredStore(); }
+function merchantStatusLabel(){
+  const a = merchantAuthObj();
+  if(!a.loggedIn) return '간편로그인 후 업체 상세정보 입력·등록 → 쿠폰·타임특가 등록 가능';
+  if(!a.registered || !storeById(a.storeId)) return '업체 상세정보 입력·등록(가입 기준) 후 쿠폰·타임특가 등록 가능';
+  const st = storeById(a.storeId);
+  return (st ? st.name : '우리 업체') + ' · 쿠폰·타임특가 등록 가능 (가입 완료)';
+}
+function ensureMerchantAccess(intent){
+  const a = merchantAuthObj();
+  if(!a.loggedIn){
+    ui.loginRole = 'merchant'; ui.merchantIntent = intent || 'view';
+    openModal('login');
+    return false;
+  }
+  if(!a.registered || !a.storeId || !storeById(a.storeId)){
+    ui.merchantIntent = intent || 'view';
+    openModal('merchantProfile', { gate:true });
+    return false;
+  }
+  data.merchant.storeId = a.storeId;
+  return true;
+}
+function resumeMerchantIntent(){
+  const intent = ui.merchantIntent || 'view';
+  ui.merchantIntent = null;
+  if(!merchantAccessOk()){
+    if(merchantAuthObj().loggedIn) openModal('merchantProfile', { gate:true });
+    else { ui.loginRole = 'merchant'; openModal('login'); }
+    return;
+  }
+  go('merchant');
+  if(intent === 'coupon') openModal('couponEdit', { defId:null, merchant:true });
+}
 function qrUrlFor(storeId){
   try{
     const u = new URL(location.href);
@@ -3156,9 +3385,10 @@ function qrDealLinesHTML(st){
   }
   if(isLodgingStore(st)){
     const d = lodgingDiscountOf(st);
+    const dayLine = `<span class="qr-line">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(d.days))}</span>`;
     return d.mode === 'amount'
-      ? `<div class="qr-deal-lines"><span class="qr-line">${icon('coupon')} 정액 ${won(d.amount)} 할인</span><span class="qr-line">${icon('banknote')} 금액(원) 할인</span></div>`
-      : `<div class="qr-deal-lines"><span class="qr-line">${icon('coupon')} 정률 ${d.rate}% 할인</span>${d.limit>0?`<span class="qr-line">${icon('shield')} 최대 ${won(d.limit)}</span>`:''}</div>`;
+      ? `<div class="qr-deal-lines"><span class="qr-line">${icon('coupon')} 정액 ${won(d.amount)} 할인</span><span class="qr-line">${icon('banknote')} 금액(원) 할인</span>${dayLine}</div>`
+      : `<div class="qr-deal-lines"><span class="qr-line">${icon('coupon')} 정률 ${d.rate}% 할인</span>${d.limit>0?`<span class="qr-line">${icon('shield')} 최대 ${won(d.limit)}</span>`:''}${dayLine}</div>`;
   }
   return `<div class="qr-deal-lines"><span class="qr-line excl">적용 가능한 할인 없음</span></div>`;
 }
@@ -3168,7 +3398,7 @@ function qrDiscount(st, amount, party){
     const pp = Number(party)||1;
     return { discount: partyDiscountFor(st, pp, amount), kind:'party', party:pp };
   }
-  return { discount: lodgingDiscountFor(st, amount), kind:'lodging' };
+  return { discount: lodgingDiscountFor(st, amount, activeDate()), kind:'lodging' };
 }
 function drawQrToCanvas(canvas, text, opts){
   if(!canvas || typeof qrcode !== 'function') return null;
@@ -3209,8 +3439,9 @@ function updateQrCalc(){
   const finalPrice = Math.max(0, amount - calc.discount); const point = adPointFor(calc.discount);
   const set = (id, v)=>{ const e = $(id); if(e) e.textContent = v; };
   set('#qr-amount-out', won(amount)); set('#qr-discount', calc.discount>0 ? '-'+won(calc.discount) : '0원'); set('#qr-final', won(finalPrice)); set('#qr-point', fmt(point)+'P');
+  const ldBlocked = isLodgingStore(st) && !isPartyStore(st) && !daysAllowDate(lodgingDaysNorm(lodgingDiscountOf(st).days), activeDate());
   const btn = $('#qr-confirm-btn');
-  if(btn){ btn.disabled = !(calc.discount>0); btn.innerHTML = icon('check-circle') + ' ' + (calc.discount>0 ? '카운터 직원 확인 승인' : (isPartyStore(st) && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요')); }
+  if(btn){ btn.disabled = !(calc.discount>0); btn.innerHTML = icon('check-circle') + ' ' + (calc.discount>0 ? '카운터 직원 확인 승인' : (ldBlocked ? dayBlockedText(activeDate()) : (isPartyStore(st) && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'))); }
 }
 function modalQrPoster(){
   const st = qrPosterStore(); if(!st) return modalInfo();
@@ -3267,6 +3498,9 @@ function qrEntryHTML(){
   const party = isParty ? (Number(q.party) || 2) : 0;
   const pd = isParty ? partyDiscountOf(st) : null;
   const ld = isLodgingStore(st) ? lodgingDiscountOf(st) : null;
+  const qrToday = activeDate();
+  const ldDays = ld ? lodgingDaysNorm(ld.days) : null;
+  const ldBlocked = !!(ld && !daysAllowDate(ldDays, qrToday));
   const amount = Math.max(0, Number(q.amount) || 0);
   const calc = qrDiscount(st, amount, party);
   const discount = calc.discount;
@@ -3294,6 +3528,8 @@ function qrEntryHTML(){
         </div>` : `${ld ? (ld.mode==='amount'
             ? `<div class="qr-deal-line"><span class="badge-time">${icon('coupon')} 정액 ${won(ld.amount)} 할인</span><span class="badge-limit">${icon('banknote')} 금액(원) 할인</span></div>`
             : `<div class="qr-deal-line"><span class="badge-time">${icon('coupon')} 정률 ${ld.rate}% 할인</span>${ld.limit>0?`<span class="badge-limit">${icon('shield')} 최대 ${won(ld.limit)}</span>`:''}</div>`)
+            + `<div class="qr-deal-line" style="margin-top:4px"><span class="badge-days ${ldBlocked?'off':''}" id="qr-days-badge">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>`
+            + (ldBlocked ? `<div class="day-warn" id="qr-day-warn">${icon('info')}<span>${dayBlockedText(qrToday)} — 오늘은 할인가 0원 · 쿠폰 사용 불가</span></div>` : '')
           : `<span class="pill pill-grey">적용 가능한 할인 없음</span>`}
         <p class="party-hint">${ld ? '숙박 할인 방식: ' + (ld.mode==='amount' ? '정액(원) 할인' : '정률(%) 할인') + ' · 업체 설정 기준으로 결제 금액에서 할인됩니다.' : '이 매장은 지금 적용할 수 있는 할인이 없어요.'}</p>`}
       </div>
@@ -3317,7 +3553,7 @@ function qrEntryHTML(){
         <div class="note-box" style="margin-bottom:8px">${icon('info')} <span>손님 혼자 확정할 수 없어요. <b>카운터 직원</b>이 결제 금액을 확인한 뒤 4자리 PIN을 입력해 승인해 주세요. <span class="qr-demo-pin">(데모 PIN: ${esc(storeQrPin(st))})</span></span></div>
         <div class="qr-pin-row">
           <input class="input num" id="qr-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4자리 PIN" value="${esc(q.pin||'')}" data-input="qrPin" aria-label="직원 확인 4자리 PIN" autocomplete="off">
-          <button class="btn btn-coral" data-action="qrConfirm" id="qr-confirm-btn" ${discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '카운터 직원 확인 승인' : (isParty && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요')}</button>
+          <button class="btn btn-coral" data-action="qrConfirm" id="qr-confirm-btn" ${discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '카운터 직원 확인 승인' : (ldBlocked ? dayBlockedText(qrToday) : (isParty && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'))}</button>
         </div>
         <div class="qr-error" id="qr-error" ${q.error ? '' : 'style="display:none"'}>${esc(q.error||'')}</div>
       </div>
@@ -3336,7 +3572,7 @@ function applicableCouponsForStore(store, walletOnly){
   });
 }
 function bestWalletCouponFor(store, amount){
-  const cands = applicableCouponsForStore(store, true).map(x=>({...x, discount: discountFor(x.def, amount)}));
+  const cands = applicableCouponsForStore(store, true).map(x=>({...x, discount: couponDiscountFor(x.def, store, amount, 2)}));
   cands.sort((a,b)=>b.discount-a.discount);
   return cands[0] || null;
 }
@@ -3382,6 +3618,7 @@ function renderModal(){
   else if(ui.modal === 'store') inner = modalStore();
   else if(ui.modal === 'couponApply') inner = modalCouponApply();
   else if(ui.modal === 'login') inner = modalLogin();
+  else if(ui.modal === 'merchantProfile') inner = modalMerchantProfile();
   else if(ui.modal === 'couponEdit') inner = modalCouponEdit();
   else if(ui.modal === 'storeCreate') inner = modalStoreCreate();
   else if(ui.modal === 'storeEdit') inner = modalStoreEdit();
@@ -3427,14 +3664,19 @@ function modalStore(){
   const item = st.items[m.itemIdx] || st.items[0];
   const price = item.price;
   const isParty = isPartyStore(st);
+  const isLodgingSt = isLodgingStore(st);
+  const dayOffset = isLodgingSt ? Math.max(0, Math.min(6, Number(m.dayOffset)||0)) : 0;
+  const viewDate = activeDate(dayOffset);
   const party = isParty ? (Number(m.party)||2) : 0;
   const pd = partyDiscountOf(st);
-  const cands = applicableCouponsForStore(st, true).map(x=>({...x, discount: couponDiscountFor(x.def, st, price, party)}));
+  const cands = applicableCouponsForStore(st, true).map(x=>({...x, discount: couponDiscountFor(x.def, st, price, party, viewDate)}));
   let selected = null;
   if(m.csel === 'none') selected = null;
   else if(m.csel === 'auto'){ selected = cands.slice().sort((a,b)=>b.discount-a.discount)[0] || null; }
   else { selected = cands.find(c=>c.uid===m.csel) || null; }
-  const couponDisc = selected ? discountFor(selected.def, price) : 0;
+  const effDays = isLodgingSt ? lodgingEffectiveDays(selected ? selected.def : null, st) : ALL_DAYS.slice();
+  const dayBlocked = isLodgingSt && !!selected && !daysAllowDate(effDays, viewDate);
+  const couponDisc = selected ? couponDiscountFor(selected.def, st, price, party, viewDate) : 0;
   const partyWarn = isParty && partyWarnNeeded(st, party);
   const pRate = isParty ? partyRate(st) : 0;
   const pAmt = isParty ? partyDiscountFor(st, party, price) : 0;
@@ -3507,10 +3749,16 @@ function modalStore(){
   </div>` : ''}
   <div class="sd-sec">
     <h4>${icon('coupon')} 보유 쿠폰 적용</h4>
+    ${isLodgingSt ? `<div class="day-row" id="store-day-row">
+      <span class="badge-days ${dayBlocked?'off':''}" id="store-days-badge">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(effDays))}</span>
+      <label class="field-label" for="store-date-select" style="margin:0;flex:0 0 auto">적용 날짜</label>
+      <select class="input" id="store-date-select" data-change="storeDayDate" aria-label="할인 적용 날짜 선택">${[0,1,2,3,4,5,6].map(o=>{const dt=activeDate(o); const lab = o===0 ? '오늘('+DAY_LABELS[dt.getDay()]+')' : (o===1 ? '내일('+DAY_LABELS[dt.getDay()]+')' : shortDateLabel(dt)); return `<option value="${o}" ${o===dayOffset?'selected':''}>${lab}</option>`;}).join('')}</select>
+    </div>
+    ${dayBlocked ? `<div class="day-warn" id="store-day-warn">${icon('info')}<span>${dayBlockedText(viewDate)} — 할인가 0원 · 쿠폰 사용 불가</span></div>` : ''}` : ''}
     ${cselHtml}
     <div class="price-box" id="store-price-box">
       <div class="pb-row"><span>정상가</span><span>${won(price)}</span></div>
-      <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 ${partyWarn ? '· 1인 제외' : (selected ? `· ${pRate}%${pAmt>0?' = '+won(pAmt):''}` : '· 적용 쿠폰 없음')}` : `쿠폰 할인 ${selected?`· ${esc(selected.def.storeName)} (${esc(timeBadgeLabel(selected.def))}, 한도 ${won(selected.def.limit)})`:''}`}</span><span>${discount>0?'-'+won(discount):'0원'}</span></div>
+      <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 ${partyWarn ? '· 1인 제외' : (selected ? `· ${pRate}%${pAmt>0?' = '+won(pAmt):''}` : '· 적용 쿠폰 없음')}` : (dayBlocked ? '쿠폰 할인 · 선택한 날짜(요일) 미적용' : `쿠폰 할인 ${selected?`· ${esc(selected.def.storeName)} (${esc(timeBadgeLabel(selected.def))}, 한도 ${won(selected.def.limit)})`:''}`)}</span><span>${discount>0?'-'+won(discount):'0원'}</span></div>
       <div class="pb-row total"><span>쿠폰 적용가</span><span>${won(finalPrice)}</span></div>
       <div class="pb-point"><span>업체 광고 포인트 적립 예정 (할인액 30%)</span><span>${fmt(point)}P</span></div>
       <div class="sd-inline-note">광고 포인트는 현금 환급이 아닌 앱 내 광고 전용 포인트이며, 결제 금액에서 차감되지 않습니다. ${(isParty && pd.startHour!=null && !inTimeSlot(pd)) ? '<br><b style="color:#B45309">⏰ '+esc(partyTimeLabel(pd))+' 시간대 전용 할인입니다. (시안에서는 데모 계산을 위해 적용 가능)</b>' : (!isParty && selected && !inTimeSlot(selected.def) ? '<br><b style="color:#B45309">⏰ '+esc(rangeLabel(selected.def.startHour, selected.def.endHour))+' 시간대 전용 쿠폰입니다. (시안에서는 데모 계산을 위해 적용 가능)</b>' : '')}</div>
@@ -3518,7 +3766,7 @@ function modalStore(){
   </div>
   <div class="sd-actions">
     <button class="btn btn-line" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
-    <button class="btn btn-coral" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요')}</button>
+    <button class="btn btn-coral" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요'))}</button>
   </div>`;
 }
 
@@ -3558,12 +3806,15 @@ function modalCouponApply(){
   const party = isParty ? (Number(ui.apply.party)||2) : 0;
   const pd = isParty ? partyDiscountOf(pStore) : null;
   const partyWarn = isParty && partyWarnNeeded(pStore, party);
-  const discount = isParty ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount);
+  const st = def.storeId ? storeById(def.storeId) : null;
+  const effDays = lodgingEffectiveDays(def, st);
+  const isLodgingCoupon = Array.isArray(def.days) || !!(st && isLodgingStore(st)) || ['리조트','호텔'].includes(def.category);
+  const dayBlocked = !isParty && !daysAllowDate(effDays, activeDate());
+  const discount = isParty ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount, activeDate(), st);
   const finalPrice = Math.max(0, amount - discount);
   const point = adPointFor(discount);
   const usableNow = inTimeSlot(def);
   const timeNote = usableNow ? '지금 사용 가능한 시간대입니다.' : ('사용 가능 시간대: ' + rangeLabel(def.startHour, def.endHour) + ' · 현재는 시간대 외입니다. (시안에서는 데모 계산을 위해 할인 계산이 적용됩니다)');
-  const st = def.storeId ? storeById(def.storeId) : null;
   const defaultAmount = st ? (st.items[Math.min(...st.items.map(i=>i.price))]?.price || st.items[0].price) : 60000;
   return `${modalHead('쿠폰 사용 · 결제 금액 계산')}
   <div class="modal-body">
@@ -3572,7 +3823,7 @@ function modalCouponApply(){
       <div class="coupon-info">
         <div class="ci-store">${icon(def.storeId?'store':'coupon')} ${esc(def.storeName)}</div>
         <h3>${esc(def.name || (def.storeName + ' ' + couponLabel(def)))}</h3>
-        <div class="ci-badges"><span class="badge-time">${icon('clock')} ${esc(timeBadgeLabel(def))}</span><span class="badge-limit">${icon('shield')} 최대 ${won(def.limit)}</span></div>
+        <div class="ci-badges"><span class="badge-time">${icon('clock')} ${esc(timeBadgeLabel(def))}</span><span class="badge-limit">${icon('shield')} 최대 ${won(def.limit)}</span>${isLodgingCoupon ? `<span class="badge-days ${dayBlocked?'off':''}" id="apply-days-badge">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(effDays))}</span>` : ''}</div>
         <div class="ci-cond">${esc(def.desc||'')} · ${esc(ddayText(w.expiresAt))}</div>
       </div>
     </div>
@@ -3597,6 +3848,7 @@ function modalCouponApply(){
     <div class="${usableNow?'success-box':'note-box'}" style="margin-bottom:8px">
       ${icon(usableNow?'check-circle':'clock')} ${esc(timeNote)}
     </div>
+    ${dayBlocked ? `<div class="day-warn" id="apply-day-warn" style="margin-bottom:8px">${icon('info')}<span>${dayBlockedText(activeDate())} — 할인가 0원 · 쿠폰 사용 불가</span></div>` : ''}
     <div class="price-box">
       <div class="pb-row"><span>결제 금액</span><span id="ca-amount">${won(amount)}</span></div>
       <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 (${partyWarn ? '1인 제외' : partyRate(pStore)+'%'})` : `쿠폰 할인 (${def.type==='amount'?won(def.amount||def.limit):def.rate+'% · 한도 '+won(def.limit)})`}</span><span id="ca-discount">${discount>0?'-'+won(discount):'0원'}</span></div>
@@ -3604,21 +3856,114 @@ function modalCouponApply(){
       <div class="pb-point"><span>업체 광고 포인트 적립 예정 (할인액 30%)</span><span id="ca-point">${fmt(point)}P</span></div>
       <div class="sd-inline-note">광고 포인트는 현금 환급이 아닌 <b>앱 내 광고 전용 포인트</b>입니다. (운영자 현금 지출 0원)</div>
     </div>
-    <button class="btn btn-coral btn-block" style="margin-top:12px" data-action="couponApplyConfirm" data-uid="${walletUid}" ${isParty && discount<=0 ? 'disabled' : ''}>${icon('check-circle')} ${isParty && discount<=0 ? (partyWarn?'1인 방문은 할인 제외 대상입니다':'결제 금액을 입력해 주세요') : '이 쿠폰으로 결제 적용 (데모)'}</button>
+    <button class="btn btn-coral btn-block" style="margin-top:12px" data-action="couponApplyConfirm" data-uid="${walletUid}" ${(isParty && discount<=0) || dayBlocked ? 'disabled' : ''}>${icon('check-circle')} ${dayBlocked ? dayBlockedText(activeDate()) : (isParty && discount<=0 ? (partyWarn?'1인 방문은 할인 제외 대상입니다':'결제 금액을 입력해 주세요') : '이 쿠폰으로 결제 적용 (데모)')}</button>
   </div>`;
 }
 
+function ssoBtnHTML(p, role){
+  const prov = SOCIAL_PROVIDERS[p];
+  const label = role === 'merchant' ? prov.merchantCta : prov.cta;
+  return `<button type="button" class="sso-btn ${prov.key}" data-action="socialLogin" data-provider="${prov.key}" data-role="${role}">
+    <span class="sso-badge">${prov.mark}</span>
+    <span class="sso-txt">${label}</span>
+  </button>`;
+}
 function modalLogin(){
-  return `${modalHead('회원가입 / 로그인')}
-  <div class="modal-body">
-    <p class="hint" style="margin-bottom:12px">시안용 데모 로그인입니다. 실제 개인정보는 저장·전송되지 않아요.</p>
-    <form data-form="login">
-      <div class="form-row">
-        <div><label class="field-label" for="login-name">닉네임</label><input class="input" id="login-name" name="name" type="text" placeholder="예: 새로고침" value="${esc(data.user.loggedIn?data.user.name:'')}" data-autofocus required maxlength="12"></div>
-      </div>
-      <button class="btn btn-blue btn-block" type="submit">${icon('user')} 시작하기</button>
+  const role = ui.loginRole === 'merchant' ? 'merchant' : 'customer';
+  const u = data.user || {};
+  const a = merchantAuthObj();
+  const demoStores = data.stores.filter(s=>s.profileComplete);
+  const curDemo = (storeById(data.merchant.storeId) && demoStores.some(s=>s.id===data.merchant.storeId)) ? data.merchant.storeId : (demoStores[0] ? demoStores[0].id : '');
+  const customerPane = `
+    <p class="login-lead"><b>일반 회원 가입 기준</b> · 카카오·네이버·구글 간편로그인 <b>1단계</b>로 바로 가입·로그인 완료!</p>
+    <div class="sso-list">
+      ${SOCIAL_ORDER.map(p=>ssoBtnHTML(p,'customer')).join('')}
+    </div>
+    <div class="login-divider">또는 닉네임으로 시작하기</div>
+    <form data-form="login" class="login-nick">
+      <label class="sr" for="login-name">닉네임</label>
+      <input class="input" id="login-name" name="name" type="text" placeholder="닉네임 (예: 새로고침)" value="${esc(u.loggedIn?u.name:'')}" required maxlength="12">
+      <button class="btn btn-ghost" type="submit">${icon('user')} 시작</button>
     </form>
-    <div class="note-box" style="margin-top:12px">가입하면 <b>업체 자체 타임특가</b>를 쿠폰함에 담아 바로 사용할 수 있어요. 소셜 로그인(카카오·구글)은 정식 출시 시 연결합니다.</div>
+    <div class="note-box" style="margin-top:12px">시안용 데모 로그인입니다. 실제 개인정보는 저장·전송되지 않아요. ${OAUTH_DEMO_NOTE}</div>`;
+  const merchantPane = `
+    <p class="login-lead"><b>업체(사장님) 첫 가입도</b> 카카오·네이버·구글 간편로그인으로 먼저 인증해요.</p>
+    <div class="criteria-box" id="merchant-signup-criteria">
+      <b>${icon('check-circle')} 업체 회원 가입 기준 (3단계)</b>
+      <ol>
+        <li>카카오·네이버·구글 <b>간편로그인</b>으로 인증</li>
+        <li><b>업체 상세정보 입력·등록</b> (상호명·업종·주소·연락처·대표자명·직원 확인 4자리 PIN·정산/영업 정보)</li>
+        <li>상세정보 <b>등록 완료 = 업체 회원 가입 완료</b> → 쿠폰·타임특가·매장 QR 등록 권한 활성화</li>
+      </ol>
+      <span class="cb-foot">이미 가입 완료한 업체는 ① 간편로그인만으로 바로 업체 모드·쿠폰·타임특가·QR 관리가 열려요.</span>
+    </div>
+    <div class="sso-list">
+      ${SOCIAL_ORDER.map(p=>ssoBtnHTML(p,'merchant')).join('')}
+    </div>
+    ${a.loggedIn && !a.registered ? `<div class="gate-warn" style="margin-top:10px;margin-bottom:0">${icon('info')}<span>${MERCHANT_PROFILE_GATE_MSG} — 아직 업체 상세정보가 등록되지 않았어요.</span></div>` : ''}
+    ${demoStores.length ? `<div class="demo-login-box">
+      <label class="field-label" for="merchant-demo-store">이미 가입 완료된 데모 업체로 로그인</label>
+      <div class="demo-login-row">
+        <select class="input" id="merchant-demo-store">${demoStores.map(s=>`<option value="${s.id}" ${s.id===curDemo?'selected':''}>${esc(s.name)} (${esc(s.category)}·${esc(s.region)})</option>`).join('')}</select>
+        <button type="button" class="btn btn-mint" data-action="merchantDemoLogin">${icon('store')} 업체 로그인</button>
+      </div>
+      <p class="hint" style="margin-top:6px">업체 상세정보가 이미 등록된 데모 업체예요. 추가 입력 없이 바로 업체 모드가 열립니다.</p>
+    </div>` : ''}
+    <div class="note-box" style="margin-top:12px">시안용 데모 로그인입니다. 실제 개인정보는 저장·전송되지 않아요. ${OAUTH_DEMO_NOTE}</div>`;
+  return `${modalHead('회원가입 / 로그인')}
+  <div class="modal-body" id="login-modal" data-role="${role}">
+    <div class="seg-toggle login-role-toggle" role="tablist" aria-label="회원 유형 선택">
+      <button type="button" role="tab" data-action="loginRoleTab" data-val="customer" class="${role==='customer'?'active':''}" aria-selected="${role==='customer'?'true':'false'}">일반 회원</button>
+      <button type="button" role="tab" data-action="loginRoleTab" data-val="merchant" class="${role==='merchant'?'active':''}" aria-selected="${role==='merchant'?'true':'false'}">업체(사장님)</button>
+    </div>
+    ${role === 'merchant' ? merchantPane : customerPane}
+  </div>`;
+}
+
+function modalMerchantProfile(){
+  const a = merchantAuthObj();
+  const prov = a.provider ? SOCIAL_PROVIDERS[a.provider] : null;
+  const gateMsg = (ui.modalData && ui.modalData.gate)
+    ? `${MERCHANT_PROFILE_GATE_MSG}.`
+    : `${MERCHANT_PROFILE_GATE_MSG} — 업체 회원 가입은 이 상세정보 입력까지 마쳐야 완료돼요.`;
+  return `${modalHead('업체 상세정보 등록 · 가입 기준')}
+  <div class="modal-body" id="merchant-profile-modal">
+    <div class="gate-warn" id="merchant-profile-gate">${icon('lock')}<span>${gateMsg}</span></div>
+    ${prov ? `<div class="sso-whoami"><span class="sso-badge ${prov.key}">${prov.mark}</span><b>${prov.label} 간편인증 완료</b><span>· ${esc(a.name || prov.demoMerchantName)}</span><small>${esc(a.email || prov.demoEmail)}</small></div>` : ''}
+    <div class="criteria-box" id="merchant-profile-criteria">
+      <b>${icon('check-circle')} 업체 회원 가입 기준</b>
+      <ol>
+        <li>카카오·네이버·구글 간편로그인 인증 — <b>완료</b></li>
+        <li>업체 상세정보 입력·등록 — <b>이 단계를 마쳐야 가입 완료</b></li>
+        <li>가입 완료 후 쿠폰·타임특가·매장 QR 등록 권한 활성화</li>
+      </ol>
+    </div>
+    <form data-form="merchantProfile" id="merchant-profile-form" novalidate>
+      <div class="form-row"><div><label class="field-label" for="mpf-name">상호명 *</label><input class="input" id="mpf-name" name="name" type="text" placeholder="예: 여수 오션 키친" required maxlength="30" data-autofocus></div></div>
+      <div class="form-row two">
+        <div><label class="field-label" for="mpf-category">업종 카테고리 *</label><select class="input" id="mpf-category" name="category">${CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div><label class="field-label" for="mpf-region">지역 *</label><select class="input" id="mpf-region" name="region">${REGIONS.filter(r=>r!=='전체').map(r=>`<option value="${r}">${r}</option>`).join('')}</select></div>
+      </div>
+      <div class="form-row"><div><label class="field-label" for="mpf-address">상세 주소 *</label><input class="input" id="mpf-address" name="address" type="text" placeholder="예: 여수시 이순신광장로 100" required maxlength="80"></div></div>
+      <div class="form-row two">
+        <div><label class="field-label" for="mpf-owner">대표자명 *</label><input class="input" id="mpf-owner" name="ownerName" type="text" placeholder="예: 김다까" required maxlength="20"></div>
+        <div><label class="field-label" for="mpf-phone">연락처 *</label><input class="input" id="mpf-phone" name="phone" type="tel" inputmode="numeric" placeholder="010-1234-5678" required maxlength="13"></div>
+      </div>
+      <div class="form-row two">
+        <div><label class="field-label" for="mpf-bizno">사업자등록번호 (선택)</label><input class="input" id="mpf-bizno" name="bizNo" type="text" inputmode="numeric" placeholder="123-45-67890" maxlength="12"></div>
+        <div><label class="field-label" for="mpf-pin">직원 확인 4자리 PIN *</label><input class="input num" id="mpf-pin" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" required></div>
+      </div>
+      <div class="form-row two">
+        <div><label class="field-label" for="mpf-hours">영업시간 *</label><input class="input" id="mpf-hours" name="hours" type="text" placeholder="예: 매일 10:00~22:00" required maxlength="40"></div>
+        <div><label class="field-label" for="mpf-settle">정산 정보 *</label><input class="input" id="mpf-settle" name="settle" type="text" placeholder="예: 농협 123456-78-901234" required maxlength="40"></div>
+      </div>
+      <div class="form-row two">
+        <div><label class="field-label" for="mpf-item">대표 메뉴·상품명 (선택)</label><input class="input" id="mpf-item" name="itemName" type="text" placeholder="예: 오늘의 해산물 한상" maxlength="30"></div>
+        <div><label class="field-label" for="mpf-price">대표 가격 (원·선택)</label><input class="input num" id="mpf-price" name="price" type="number" inputmode="numeric" min="1000" step="1000" placeholder="예: 30000"></div>
+      </div>
+      <p class="hint" style="margin-bottom:10px">직원 확인 PIN은 매장 QR로 손님이 현장 할인을 받을 때 카운터 직원이 승인하는 4자리 번호예요. 사업자등록번호는 선택 입력이며 형식은 123-45-67890입니다.</p>
+      <button class="btn btn-mint btn-block" type="submit">${icon('check-circle')} 업체 상세정보 저장 · 업체 회원 가입 완료</button>
+    </form>
   </div>`;
 }
 
@@ -3626,21 +3971,30 @@ function modalCouponEdit(){
   const defId = ui.modalData && ui.modalData.defId;
   const def = defId ? defById(defId) : null;
   const isNew = !def;
-  const d = def || { name:'', storeName:'', category:'식당', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, desc:'', storeId:null, pack:false };
-  const title = isNew ? '쿠폰 등록' : '쿠폰 수정 · 할인율/한도/시간대';
+  const merchantMode = !!(ui.modalData && ui.modalData.merchant);
+  const mStore = merchantMode ? merchantRegisteredStore() : null;
+  const baseDef = { name:'', storeName:'', category:'식당', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, desc:'', storeId:null, pack:false };
+  const d = def || (mStore ? Object.assign({}, baseDef, { storeName: mStore.name, category: mStore.category, storeId: mStore.id }) : baseDef);
+  const title = merchantMode ? (isNew ? '업체 쿠폰·타임특가 등록' : '업체 쿠폰 수정') : (isNew ? '쿠폰 등록' : '쿠폰 수정 · 할인율/한도/시간대');
   const byStore = d.storeId ? 'store' : (d.category ? 'category' : 'all');
   const displayName = isNew ? '' : (d.name || ((d.storeName||'') + ' ' + couponLabel(d)).trim());
+  const ceCat = mStore ? mStore.category : (byStore === 'all' ? 'all' : (d.category || 'all'));
+  const ceLodging = (ceCat === '리조트' || ceCat === '호텔');
+  const ceDays = Array.isArray(d.days) ? lodgingDaysNorm(d.days) : ALL_DAYS.slice();
   return `${modalHead(title)}
-  <div class="modal-body">
+  <div class="modal-body" id="coupon-edit-modal" data-merchant="${merchantMode?'1':'0'}">
     <form data-form="couponSave" data-id="${def?def.id:''}">
       <input type="hidden" name="isNew" value="${isNew?1:0}">
+      ${merchantMode && mStore ? `<div class="criteria-box" style="margin-bottom:10px"><b>${icon('check-circle')} 업체 회원 가입 완료</b> — 업체 상세정보 등록을 마쳐 쿠폰·타임특가를 등록할 수 있어요.</div>` : ''}
       <div class="form-row">
         <div><label class="field-label" for="ce-name">쿠폰명</label><input class="input" id="ce-name" name="name" type="text" value="${esc(displayName)}" placeholder="예: 평일 점심 20% 쿠폰" required data-autofocus></div>
       </div>
-      <div class="form-row two">
+      ${merchantMode && mStore ? `<div class="form-row">
+        <div><label class="field-label" for="ce-owner">등록 업체 (업체 전용)</label><input class="input" id="ce-owner" type="text" value="${esc(mStore.name)} (${esc(mStore.category)}·${esc(mStore.region)})" readonly></div>
+      </div>` : `<div class="form-row two">
         <div><label class="field-label" for="ce-store">표시 업체명</label><input class="input" id="ce-store" name="storeName" type="text" value="${esc(d.storeName||'')}" placeholder="예: 여수 바다식당"></div>
         <div><label class="field-label" for="ce-cat">대상</label>
-          <select class="input" id="ce-cat" name="catTarget">
+          <select class="input" id="ce-cat" name="catTarget" data-change="ceCatChange">
             <option value="all" ${byStore==='all'?'selected':''}>전체 업체</option>
             <option value="리조트" ${byStore==='category'&&d.category==='리조트'?'selected':''}>리조트 전용</option>
             <option value="호텔" ${byStore==='category'&&d.category==='호텔'?'selected':''}>호텔 전용</option>
@@ -3648,7 +4002,7 @@ function modalCouponEdit(){
             <option value="카페" ${byStore==='category'&&d.category==='카페'?'selected':''}>카페 전용 (2인 이상 할인)</option>
           </select>
         </div>
-      </div>
+      </div>`}
       <div class="form-row">
         <div><label class="field-label">할인 방식</label>
           <div class="seg-toggle" id="ce-type-toggle">
@@ -3657,6 +4011,11 @@ function modalCouponEdit(){
           </div>
           <input type="hidden" name="couponType" id="ce-type" value="${d.type==='amount'?'amount':'percent'}">
           <p class="hint" style="margin-top:5px">호텔·리조트·숙박형 반려견동반은 <b>정률(%)</b> 또는 <b>정액(원)</b> 중 선택해 지정할 수 있어요.</p>
+        </div>
+      </div>
+      <div class="form-row" id="ce-days-wrap" style="${ceLodging ? '' : 'display:none'}">
+        <div>${dayPickerHTML('ce', ceDays)}
+          <p class="hint" style="margin-top:6px">호텔·리조트(숙박형) 대상 쿠폰은 선택한 요일에만 할인이 적용돼요. 최소 1개 요일을 선택해야 저장할 수 있어요.</p>
         </div>
       </div>
       <div class="form-row two">
@@ -3684,8 +4043,8 @@ function modalCouponEdit(){
       <div class="form-row">
         <div><label class="field-label" for="ce-desc">안내 문구</label><input class="input" id="ce-desc" name="desc" type="text" value="${esc(d.desc||'')}" placeholder="예: 오후 2~4시 시간대 한정 · 최대 10,000원"></div>
       </div>
-      ${isNew ? `<label class="ob-remember" style="color:var(--ink-2);justify-content:flex-start;margin:2px 0 12px"><input type="checkbox" name="addWallet" checked> 등록과 동시에 내 쿠폰함에 받기 (미리보기용)</label>` : ''}
-      <button class="btn btn-blue btn-block" type="submit">${isNew?'쿠폰 등록':'변경 저장'}</button>
+      ${isNew && !merchantMode ? `<label class="ob-remember" style="color:var(--ink-2);justify-content:flex-start;margin:2px 0 12px"><input type="checkbox" name="addWallet" checked> 등록과 동시에 내 쿠폰함에 받기 (미리보기용)</label>` : ''}
+      <button class="btn ${merchantMode ? 'btn-mint' : 'btn-blue'} btn-block" type="submit">${merchantMode ? (isNew ? '업체 쿠폰·타임특가 등록' : '변경 저장') : (isNew?'쿠폰 등록':'변경 저장')}</button>
     </form>
   </div>`;
 }
@@ -3726,7 +4085,7 @@ function captureStoreForm(prefix){
   const tmode = get(prefix+'-time-mode'); if(tmode !== undefined) o.timeMode = tmode;
   const sh = get(prefix+'-sh'); if(sh !== undefined) o.startHour = sh;
   const eh = get(prefix+'-eh'); if(eh !== undefined) o.endHour = eh;
-  const ldMode = get(prefix+'-ld-mode'); if(ldMode !== undefined){ o.ldMode = ldMode; o.ldRate = get(prefix+'-ld-rate'); o.ldLimit = get(prefix+'-ld-limit'); o.ldAmount = get(prefix+'-ld-amount'); }
+  const ldMode = get(prefix+'-ld-mode'); if(ldMode !== undefined){ o.ldMode = ldMode; o.ldRate = get(prefix+'-ld-rate'); o.ldLimit = get(prefix+'-ld-limit'); o.ldAmount = get(prefix+'-ld-amount'); o.ldDays = get(prefix+'-ld-days-input'); }
   return o;
 }
 function storeDiscountDraft(st, f){
@@ -4028,7 +4387,11 @@ function storeCardHTML(st){
   const c = applicableCouponsForStore(st, false).filter(d=>d.category===st.category || !d.category);
   const bestDef = c.map(x=>x.def).filter(d=>d.type==='percent').sort((a,b)=>b.rate-a.rate)[0] || null;
   const base = Math.min(...st.items.map(i=>i.price));
-  const couponPrice = bestDef ? Math.max(0, base - couponDiscountFor(bestDef, st, base, 2)) : base;
+  const isLodgingSt = isLodgingStore(st);
+  const scToday = activeDate();
+  const ldDays = storeLodgingDays(st);
+  const couponPrice = bestDef ? Math.max(0, base - couponDiscountFor(bestDef, st, base, 2, scToday)) : base;
+  const dayBlocked = isLodgingSt && !!bestDef && !daysAllowDate(lodgingEffectiveDays(bestDef, st), scToday);
   const hasPhoto = Array.isArray(st.photos) && st.photos.length > 0;
   const nearBadge = (ui.view==='nearby') ? `<span class="cv-dist">${icon('nav')} ${fmtDist(storeDistKm(st))}</span>` : '';
   return `<button class="store-card" data-action="openStore" data-id="${st.id}">
@@ -4043,9 +4406,10 @@ function storeCardHTML(st){
       <div class="sc-top"><span class="sc-region">${icon('pin')} ${esc(st.region)} · ${esc(st.location)}</span><span class="sc-rate">${icon('star')} ${st.rating}</span></div>
       <h3>${esc(st.name)}</h3>
       <div class="sc-tags">${(st.tags||[]).slice(0,3).join(' · ')}</div>
+      ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(scToday))} · 할인 0원</div>`:''}` : ''}
       <div class="sc-foot">
-        <div class="sc-price">${bestDef?`<s>${won(base)}</s>`:'<span>객실 · 메뉴</span>'}<b>${bestDef?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}<em>${won(couponPrice)}</em>~</b></div>
-        <span class="sc-cta">${bestDef?(party ? `2인 이상 ${partyRate(st)}%` : `${bestDef.rate}% 쿠폰`):'상세보기'}</span>
+        <div class="sc-price">${(bestDef && !dayBlocked)?`<s>${won(base)}</s>`:'<span>객실 · 메뉴</span>'}<b>${(bestDef && !dayBlocked)?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}<em>${won(couponPrice)}</em>~</b></div>
+        <span class="sc-cta">${bestDef?(dayBlocked?`오늘(${DAY_LABELS[scToday.getDay()]}) 미적용`:(party ? `2인 이상 ${partyRate(st)}%` : `${bestDef.rate}% 쿠폰`)):'상세보기'}</span>
       </div>
     </div>
   </button>`;
@@ -4066,7 +4430,7 @@ function viewHome(){
     const st = storeById(d.storeId); const def = defById(d.defId); if(!st||!def) return '';
     const price = st.items[d.itemIdx].price;
     const partyDeal = isPartyStore(st);
-    const disc = partyDeal ? couponDiscountFor(def, st, price, 2) : discountFor(def, price);
+    const disc = partyDeal ? couponDiscountFor(def, st, price, 2) : discountFor(def, price, activeDate(), st);
     const finalP = price - disc;
     const off = Math.round(disc/price*100);
     const hasPhoto = Array.isArray(st.photos) && st.photos.length > 0;
@@ -4337,7 +4701,11 @@ function prodCardHTML(st){
   const party = isPartyStore(st);
   const bestDef = bestPercentCoupon(st);
   const base = Math.min(...st.items.map(i=>i.price));
-  const couponPrice = bestDef ? Math.max(0, base - couponDiscountFor(bestDef, st, base, 2)) : base;
+  const isLodgingSt = isLodgingStore(st);
+  const pcToday = activeDate();
+  const ldDays = storeLodgingDays(st);
+  const couponPrice = bestDef ? Math.max(0, base - couponDiscountFor(bestDef, st, base, 2, pcToday)) : base;
+  const dayBlocked = isLodgingSt && !!bestDef && !daysAllowDate(lodgingEffectiveDays(bestDef, st), pcToday);
   const cover = storeCoverPhoto(st);
   const nearBadge = (ui.view==='nearby') ? `<span class="cv-dist">${icon('nav')} ${fmtDist(storeDistKm(st))}</span>` : '';
   return `<button class="prod-card" data-action="openStore" data-id="${st.id}">
@@ -4349,7 +4717,8 @@ function prodCardHTML(st){
     <div class="prod-body">
       <div class="p-name">${esc(st.name)}</div>
       <div class="p-meta">${icon('star')} ${st.rating} · ${esc(st.location)}</div>
-      <div class="p-price">${bestDef?`<s>${won(base)}</s>`:'객실 · 메뉴'}<b>${bestDef?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}${won(couponPrice)}~</b></div>
+      ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(pcToday))} · 할인 0원</div>`:''}` : ''}
+      <div class="p-price">${(bestDef && !dayBlocked)?`<s>${won(base)}</s>`:''}<b>${(bestDef && !dayBlocked)?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}${won(couponPrice)}~</b></div>
     </div>
   </button>`;
 }
@@ -4495,6 +4864,11 @@ function couponCardHTML(w){
   const dday = ddayText(w.expiresAt);
   const soon = !isUsed && !expired && (w.expiresAt - Date.now() < 3*86400000);
   const usableNow = inTimeSlot(def);
+  const dStore = def.storeId ? storeById(def.storeId) : null;
+  const effDays = lodgingEffectiveDays(def, dStore);
+  const isLodgingCoupon = Array.isArray(def.days) || !!(dStore && isLodgingStore(dStore)) || ['리조트','호텔'].includes(def.category);
+  const ccToday = activeDate();
+  const dayBlocked = !isUsed && isLodgingCoupon && !daysAllowDate(effDays, ccToday);
   return `<article class="coupon-card ${isUsed||expired?'used':''}">
     <div class="coupon-stub ${stubTheme(def)}"><b class="num">${stubLabel(def).big}<small>${stubLabel(def).small}</small></b><span>${def.type==='amount'?'정액권':'할인권'}</span></div>
     <div class="coupon-info">
@@ -4504,12 +4878,13 @@ function couponCardHTML(w){
         <span class="badge-time">${icon('clock')} ${esc(timeBadgeLabel(def))}</span>
         <span class="badge-limit">${icon('shield')} 최대 ${won(def.limit)}</span>
         ${PARTY_CATS.includes(def.category) ? `<span class="party-badge">${icon('users')} 2인 이상 할인 · 1인 제외</span>` : ''}
+        ${isLodgingCoupon ? `<span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(effDays))}</span>` : ''}
       </div>
-      <div class="ci-cond">${esc(def.desc||'')}${def.startHour!=null?` · <b style="color:${usableNow?'#047857':'#B45309'}">${usableNow?'지금 사용 가능':'사용 시간대 '+esc(rangeLabel(def.startHour,def.endHour))}</b>`:''}</div>
+      <div class="ci-cond">${esc(def.desc||'')}${def.startHour!=null?` · <b style="color:${usableNow?'#047857':'#B45309'}">${usableNow?'지금 사용 가능':'사용 시간대 '+esc(rangeLabel(def.startHour,def.endHour))}</b>`:''}${isLodgingCoupon?` · <b style="color:${dayBlocked?'#B91C1C':'#047857'}">${dayBlocked?esc(dayBlockedText(ccToday)):'오늘('+DAY_LABELS[ccToday.getDay()]+'요일) 할인 적용'}</b>`:''}</div>
       <div class="ci-foot">
         <span class="ci-dday ${soon?'soon':''}">${isUsed?'사용 완료':dday}</span>
         ${isUsed?`<span class="pill pill-grey">${w.usedAt? new Date(w.usedAt).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' 사용':''}</span>`
-          :`<button class="btn btn-coral btn-xs" data-action="useCoupon" data-uid="${w.uid}">${icon('check-circle')} 사용하기</button>`}
+          :(dayBlocked?`<button class="btn btn-ghost btn-xs" disabled title="${esc(dayBlockedText(ccToday))}">${icon('calendar')} 요일 아님 · 사용 불가</button>`:`<button class="btn btn-coral btn-xs" data-action="useCoupon" data-uid="${w.uid}">${icon('check-circle')} 사용하기</button>`)}
       </div>
     </div>
     ${isUsed?`<span class="used-stamp">사용 완료</span>`:''}
@@ -4524,7 +4899,7 @@ function viewCoupons(){
   <div class="wallet-summary">
     <div><b style="color:var(--coral-dark)">${total}</b><small>사용 가능</small></div>
     <div><b>${useds.length}</b><small>사용 완료</small></div>
-    <div><b style="color:var(--mint-dark)">${fmt(useds.reduce((a,w)=>{const d=walletDef(w); return a+(d?discountFor(d, 60000):0);},0))}원</b><small>누적 할인(예시)</small></div>
+    <div><b style="color:var(--mint-dark)">${fmt(useds.reduce((a,w)=>{const d=walletDef(w); return a+(d?discountFor(d, 60000, activeDate(), d.storeId ? storeById(d.storeId) : null):0);},0))}원</b><small>누적 할인(예시)</small></div>
   </div>
   <div class="note-box" style="margin-bottom:12px">${icon('info')} 쿠폰 카드의 <b>시간대·한도 배지</b>를 확인하세요. 결제 금액을 입력하면 할인액(한도 적용)과 <b>업체 광고 포인트 30%</b>가 자동 계산됩니다.</div>
   ${!data.pack.userClaimed?`
@@ -4555,9 +4930,9 @@ function viewMy(){
   <div class="profile-card">
     <div class="pc-row">
       <div class="profile-avatar">${icon('user')}</div>
-      <div><b>${user.loggedIn? esc(user.name)+'님' : '안녕하세요, 게스트님'}</b><small>${user.loggedIn? '다까까 회원 · 미리보기 계정' : '로그인하고 쿠폰함을 저장해 보세요'}</small></div>
+      <div><b>${user.loggedIn? esc(user.name)+'님' : '안녕하세요, 게스트님'}</b><small>${user.loggedIn? '일반 회원 · '+(SOCIAL_PROVIDERS[user.provider] ? SOCIAL_PROVIDERS[user.provider].label+' 간편로그인' : '닉네임 로그인') : '카카오·네이버·구글 간편로그인 1단계로 가입 완료'}</small></div>
     </div>
-    ${!user.loggedIn?`<button class="btn btn-block" data-action="openLogin">${icon('user')} 회원가입 / 로그인</button>`:''}
+    ${!user.loggedIn?`<button class="btn btn-block" data-action="openLogin">${icon('user')} 회원가입 / 로그인</button>`:`<button class="btn btn-ghost btn-sm btn-block" data-action="logoutCustomer">${icon('logout')} 일반 회원 로그아웃</button>`}
     <div class="profile-stats">
       <div><b>${activeWalletCount()}</b><small>사용 가능 쿠폰</small></div>
       <div><b>${wishCount()}</b><small>찜한 업체</small></div>
@@ -4572,7 +4947,8 @@ function viewMy(){
 
   <div class="sec-head" style="margin-top:20px"><h2 class="sec-title" style="font-size:16px">${icon('store')} 사장님·파트너·관리자</h2></div>
   <div class="card menu-list" style="margin-top:0">
-    <button class="menu-item" data-action="go" data-view="merchant"><span class="mi-ic mi-mint">${icon('store')}</span><span class="mi-txt"><b>업체 사장님 모드</b><small>광고 포인트 잔액 · 적립 내역 · 상단 노출/배너 광고 · 쿠폰 사용 처리</small></span>${icon('chev-r')}</button>
+    <button class="menu-item" data-action="go" data-view="merchant"><span class="mi-ic mi-mint">${icon('store')}</span><span class="mi-txt"><b>업체 사장님 모드</b><small>${esc(merchantStatusLabel())}</small></span>${icon('chev-r')}</button>
+    <button class="menu-item" data-action="merchantCouponCreate"><span class="mi-ic mi-coral">${icon('ticket')}</span><span class="mi-txt"><b>업체 쿠폰·타임특가 등록</b><small>${merchantAccessOk() ? '업체 상세정보 등록 완료 · 쿠폰·타임특가 등록 가능' : '업체 상세정보 입력·등록(가입 기준) 후 등록 가능'}</small></span>${icon('chev-r')}</button>
     <button class="menu-item" data-action="go" data-view="partner"><span class="mi-ic mi-purple">${icon('link')}</span><span class="mi-txt"><b>영업 파트너</b><small>업체 소개하고 월정액 일부를 매달 반복 수익으로</small></span>${icon('chev-r')}</button>
     <button class="menu-item" data-action="go" data-view="admin"><span class="mi-ic mi-gold">${icon('lock')}</span><span class="mi-txt"><b>관리자 전권 모드</b><small>월정액 설정 · 업체/쿠폰/배너 관리 · 수익 시뮬레이터 (데모 비밀번호 1234)</small></span>${icon('chev-r')}</button>
   </div>
@@ -4593,12 +4969,24 @@ function merchantCalc(couponDefId, amount, party, store){
   const def = defById(couponDefId);
   const st = store || storeById(data.merchant.storeId);
   const pp = party==null ? (Number(ui.merchantParty)||2) : Number(party);
-  const discount = def ? couponDiscountFor(def, st, amount, pp) : 0;
+  const discount = def ? couponDiscountFor(def, st, amount, pp, activeDate()) : 0;
   return { def, discount, finalPrice: Math.max(0, amount-discount), point: adPointFor(discount) };
 }
 function viewMerchant(){
+  const auth = merchantAuthObj();
+  if(!merchantAccessOk()){
+    const pending = auth.loggedIn && !auth.registered;
+    return `
+    <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>업체 사장님 모드</h1><span class="pill pill-gold">${icon('lock')} 잠김</span></div>
+    <div class="panel" id="merchant-locked">
+      <h3>${icon('lock')} ${pending ? '업체 상세정보 입력·등록이 필요해요' : '업체 간편로그인이 필요해요'}</h3>
+      <p class="p-sub">${pending ? MERCHANT_PROFILE_GATE_MSG + '. 업체 회원 가입 기준은 간편로그인 → 업체 상세정보 입력·등록까지예요.' : '카카오·네이버·구글 간편로그인으로 인증한 뒤 업체 상세정보를 등록하면 업체 모드·쿠폰·타임특가·QR 관리가 열립니다.'}</p>
+      <button class="btn ${pending ? 'btn-mint' : 'btn-blue'} btn-block" data-action="${pending ? 'openMerchantProfile' : 'go'}" ${pending ? '' : 'data-view="merchant"'}>${pending ? icon('edit') + ' 업체 상세정보 입력하러 가기' : icon('store') + ' 업체 간편로그인·가입'}</button>
+    </div>`;
+  }
   const m = data.merchant;
   const store = storeById(m.storeId) || data.stores[0];
+  const myCoupons = data.coupons.filter(c=>c.storeId === store.id);
   const fee = data.settings.monthlyFee;
   const partnerRefIncome = m.referredStores * Math.round(fee * data.settings.merchantReferralRate);
   const couponOptions = data.coupons.filter(c=>c.type==='percent');
@@ -4614,11 +5002,12 @@ function viewMerchant(){
   const bannerActive = m.adStatus.bannerUntil && new Date(m.adStatus.bannerUntil) > new Date();
   const fm = data.settings.freeTrialMonths || 3;
   return `
-  <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>업체 사장님 모드</h1><span class="pill pill-mint">수수료 0%</span></div>
+  <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>업체 사장님 모드</h1><button class="btn btn-ghost btn-xs" data-action="logoutMerchant" style="flex:0 0 auto">${icon('logout')} 로그아웃</button></div>
+  <div class="criteria-box" id="merchant-signup-done" style="margin-bottom:10px"><b>${icon('check-circle')} 업체 회원 가입 완료</b> — ${esc(auth.name || store.name)} (${esc((SOCIAL_PROVIDERS[auth.provider] ? SOCIAL_PROVIDERS[auth.provider].label : '데모'))} 인증${auth.provider ? '' : '·가입 완료 업체'})가 업체 상세정보 입력까지 마쳐 쿠폰·타임특가·매장 QR 등록 권한이 활성화됐어요.<span class="cb-foot">업체 상세정보: ${esc(store.profile && store.profile.address ? store.profile.address : store.location)} · 대표자 ${esc(store.profile && store.profile.ownerName ? store.profile.ownerName : '-')} · 직원 PIN ${esc(storeQrPin(store))}</span></div>
   <div class="merchant-switch" style="display:flex;align-items:center;gap:8px;margin:0 0 10px">
     <label class="field-label" for="merchant-store-select" style="margin:0;flex:0 0 auto">데모 매장 전환</label>
     <select class="input" id="merchant-store-select" data-change="merchantStoreSwitch" style="height:38px;font-size:12.5px;font-weight:700;flex:1;min-width:0">
-      ${data.stores.map(s=>`<option value="${s.id}" ${s.id===store.id?'selected':''}>${esc(s.name)} (${esc(s.category)})</option>`).join('')}
+      ${data.stores.filter(s=>s.profileComplete).map(s=>`<option value="${s.id}" ${s.id===store.id?'selected':''}>${esc(s.name)} (${esc(s.category)})</option>`).join('')}
     </select>
   </div>
   <div class="sub-hero mint">
@@ -4636,6 +5025,13 @@ function viewMerchant(){
     </div>
     <p class="hint">첫 가입 3개월은 월정액 <b>0원</b>(무료 체험) · ${fm+1}개월 차부터 월정액 <b>${won(fee)}</b>만 납부 · <b>수수료 0%</b></p>
   </div>
+
+  <section class="panel" id="merchant-coupon-register" style="margin-top:12px">
+    <h3>${icon('ticket')} 업체 쿠폰·타임특가 등록 <span class="pill pill-mint" style="margin-left:auto">가입 완료 · 등록 가능</span></h3>
+    <p class="p-sub">업체 상세정보 등록까지 마쳐 업체 회원 가입이 완료됐어요. 우리 매장 전용 쿠폰·타임특가를 바로 등록할 수 있습니다.</p>
+    <button class="btn btn-coral btn-block btn-sm" data-action="merchantCouponCreate">${icon('plus')} 업체 쿠폰·타임특가 등록</button>
+    ${myCoupons.length ? `<div class="merchant-coupon-list" id="merchant-my-coupons">${myCoupons.map(c=>`<div class="merchant-coupon-row"><span class="mc-ic">${icon('coupon')}</span><span class="mc-name">${esc(c.name || c.storeName)}</span><small>${esc(timeBadgeLabel(c))} · 최대 ${won(c.limit)}</small></div>`).join('')}</div>` : `<p class="hint" id="merchant-my-coupons-empty" style="margin-top:8px">아직 등록한 업체 전용 쿠폰·타임특가가 없어요.</p>`}
+  </section>
 
   <section class="panel" id="merchant-qr-panel" style="margin-top:12px">
     <h3>${icon('qr')} 매장 전용 QR 스티커 <span class="pill pill-blue" style="margin-left:auto">오프라인 유입</span></h3>
@@ -4757,7 +5153,7 @@ function viewMerchant(){
       </section>
     </div>
   </div>
-  <div class="note-box" style="margin-top:12px">사장님 모드도 고객 모드와 같은 앱 안에서 전환됩니다. <b>첫 가입 3개월 무료</b> 후 ${fm+1}개월 차부터 월정액이 적용되고, 쿠폰 발행은 관리자 모드의 <b>쿠폰 등록·수정</b>에서 할인율·한도·시간대를 정할 수 있어요.</div>`;
+  <div class="note-box" style="margin-top:12px">사장님 모드도 고객 모드와 같은 앱 안에서 전환됩니다. <b>첫 가입 3개월 무료</b> 후 ${fm+1}개월 차부터 월정액이 적용되고, 업체 쿠폰·타임특가는 위 <b>업체 쿠폰·타임특가 등록</b>에서 우리 매장 전용으로 등록할 수 있어요.</div>`;
 }
 
 /* ---------- Partner ---------- */
@@ -5036,6 +5432,7 @@ function enterMain(category){
 }
 function go(view){
   closeModal();
+  if(view === 'merchant' && !ensureMerchantAccess('view')) return;
   ui.view = view;
   if(view==='admin'){ ui.adminError=''; }
   if(view==='nearby'){ ui.nearbyCat = '전체'; ui.nearbyQuery=''; ui.filters.quick='전체'; }
@@ -5070,12 +5467,15 @@ function claimPack(){
   showToast(`오늘의 타임특가 ${defs.length}장이 쿠폰함에 담겼습니다!`);
   render();
 }
-function applyWalletCoupon(uid, amount, party){
+function applyWalletCoupon(uid, amount, party, date){
   const w = data.wallet.find(x=>x.uid===uid);
   const def = w ? walletDef(w) : null;
   if(!w || !def || w.status!=='active'){ showToast('이미 사용했거나 사용할 수 없는 쿠폰이에요.'); return; }
   amount = Math.max(0, Number(amount)||0);
   const pStore = partyContextForDef(def);
+  const dStore = def.storeId ? storeById(def.storeId) : null;
+  const useDate = date || activeDate();
+  if(!isPartyStore(pStore) && !daysAllowDate(lodgingEffectiveDays(def, dStore), useDate)){ showToast(dayBlockedText(useDate) + ' · 쿠폰을 사용할 수 없어요.'); return null; }
   let discount;
   if(pStore){
     const pp = party==null ? (Number(ui.apply.party)||2) : Number(party);
@@ -5083,7 +5483,7 @@ function applyWalletCoupon(uid, amount, party){
     discount = partyDiscountFor(pStore, pp, amount);
     if(discount <= 0){ showToast('설정된 할인율이 없어요.'); return null; }
   } else {
-    discount = discountFor(def, amount);
+    discount = discountFor(def, amount, useDate, dStore);
   }
   if(discount <= 0){ showToast('결제 금액을 입력해 주세요.'); return; }
   const finalPrice = amount - discount;
@@ -5150,7 +5550,7 @@ const actions = {
   bannerNext(){ scrollBanner(1); },
   bannerClick(el){ const b = data.banners.find(x=>x.id===el.dataset.id); if(!b) return; if(b.linkType==='category') applyFiltersForCategory(b.linkValue); else if(b.linkType==='view') go(b.linkValue); else if(b.linkType==='pack'){ claimPack(); } },
   claimPack(){ claimPack(); },
-  openStore(el){ const id = el.dataset.id; const itemIdx = Number(el.dataset.item)||0; const st = storeById(id); if(!st) return; data.recent = [id, ...data.recent.filter(x=>x!==id)].slice(0,6); saveData(); const pid = Math.min(Math.max(0, st.coverPhotoIdx||0), Math.max(0, storePhotos(st).length-1)); ui.storeModal = { storeId:id, itemIdx, csel:'auto', photoIdx:pid, party:2 }; openModal('store'); },
+  openStore(el){ const id = el.dataset.id; const itemIdx = Number(el.dataset.item)||0; const st = storeById(id); if(!st) return; data.recent = [id, ...data.recent.filter(x=>x!==id)].slice(0,6); saveData(); const pid = Math.min(Math.max(0, st.coverPhotoIdx||0), Math.max(0, storePhotos(st).length-1)); ui.storeModal = { storeId:id, itemIdx, csel:'auto', photoIdx:pid, party:2, dayOffset:0 }; openModal('store'); },
   storeParty(el){ ui.storeModal.party = Number(el.dataset.val)||1; renderModal(); },
   applyParty(el){ const inp = $('#apply-amount'); if(inp) ui.apply.amount = Math.max(0, Number(inp.value)||0); ui.apply.party = Number(el.dataset.val)||1; renderModal(); },
   merchantPartyChip(el){ ui.merchantParty = Number(el.dataset.val)||1; render(); },
@@ -5210,12 +5610,14 @@ const actions = {
     const m = ui.storeModal; const item = st.items[m.itemIdx];
     const party = isPartyStore(st) ? (Number(m.party)||2) : 0;
     if(isPartyStore(st) && partyWarnNeeded(st, party)){ showToast('1인 방문은 할인 제외 대상입니다.'); return; }
-    const cands = applicableCouponsForStore(st, true).map(x=>({...x, discount: couponDiscountFor(x.def, st, item.price, party)}));
+    const vDate = activeDate(isLodgingStore(st) ? (Number(m.dayOffset)||0) : 0);
+    const cands = applicableCouponsForStore(st, true).map(x=>({...x, discount: couponDiscountFor(x.def, st, item.price, party, vDate)}));
     let selected = null;
     if(m.csel==='auto') selected = cands.slice().sort((a,b)=>b.discount-a.discount)[0] || null;
     else if(m.csel!=='none') selected = cands.find(c=>c.uid===m.csel) || null;
+    if(selected && isLodgingStore(st) && !daysAllowDate(lodgingEffectiveDays(selected.def, st), vDate)){ showToast(dayBlockedText(vDate) + ' — 할인가 0원 · 쿠폰을 사용할 수 없어요.'); return; }
     if(!selected || selected.discount<=0){ showToast('적용 가능한 쿠폰이 없어요.'); return; }
-    const res = applyWalletCoupon(selected.uid, item.price, party);
+    const res = applyWalletCoupon(selected.uid, item.price, party, vDate);
     if(!res) return;
     closeModal();
     render();
@@ -5237,7 +5639,60 @@ const actions = {
     closeModal(); render();
     showToast(`쿠폰 사용 완료 · 할인 ${won(res.discount)} · 업체 광고 포인트 ${fmt(res.point)}P 적립`);
   },
-  openLogin(){ ui.loginError=''; openModal('login'); },
+  openLogin(el){ ui.loginError=''; ui.loginRole = (el && el.dataset && el.dataset.role === 'merchant') ? 'merchant' : 'customer'; ui.merchantIntent = null; openModal('login'); },
+  loginRoleTab(el){ ui.loginRole = el.dataset.val === 'merchant' ? 'merchant' : 'customer'; renderModal(); },
+  socialLogin(el){
+    const prov = SOCIAL_PROVIDERS[el.dataset.provider]; if(!prov) return;
+    const role = el.dataset.role === 'merchant' ? 'merchant' : 'customer';
+    if(role === 'merchant'){
+      const a = merchantAuthObj();
+      const wasRegistered = !!(a.registered && a.storeId && storeById(a.storeId));
+      a.loggedIn = true; a.provider = prov.key; a.name = prov.demoMerchantName; a.email = prov.demoEmail;
+      if(wasRegistered){
+        // 이미 가입 완료한 업체 → 간편로그인만으로 바로 업체 모드·쿠폰·타임특가·QR 관리 진입
+        data.merchant.storeId = a.storeId;
+        saveData(); closeModal(); render();
+        showToast(`${prov.label} 간편로그인 완료 · ${a.name}님, 가입 완료 업체라 상세정보 입력 없이 바로 업체 모드가 열려요.`);
+        resumeMerchantIntent();
+      } else {
+        a.registered = false;
+        saveData(); closeModal(); render();
+        ui.merchantIntent = ui.merchantIntent || 'view';
+        openModal('merchantProfile', { gate:false });
+        showToast(`${prov.label} 간편인증 완료 · 업체 상세정보를 입력·등록하면 업체 회원 가입이 완료돼요.`);
+      }
+      return;
+    }
+    // 일반 회원: 카카오·네이버·구글 간편로그인 1단계로 가입·로그인 완료
+    data.user = { loggedIn:true, name: prov.demoName, provider: prov.key, email: prov.demoEmail, role:'customer' };
+    saveData(); closeModal(); render();
+    showToast(`${prov.label} 간편로그인 완료 · ${prov.demoName}님, 환영합니다!`);
+  },
+  merchantDemoLogin(){
+    const sel = $('#merchant-demo-store');
+    const st = storeById(sel ? sel.value : data.merchant.storeId) || data.stores.find(s=>s.profileComplete);
+    if(!st) return;
+    const a = merchantAuthObj();
+    a.loggedIn = true; a.registered = true; a.storeId = st.id; a.name = st.name + ' 사장님'; a.email = a.email || 'demo@dakkaka.example'; a.registeredAt = a.registeredAt || Date.now();
+    data.merchant.storeId = st.id;
+    saveData(); closeModal();
+    showToast(`'${st.name}' 가입 완료 업체로 로그인했어요.`);
+    resumeMerchantIntent();
+  },
+  logoutCustomer(){
+    data.user = { loggedIn:false, name:'', provider:null, email:'', role:'customer' };
+    saveData(); render(); showToast('일반 회원 계정에서 로그아웃했어요.');
+  },
+  logoutMerchant(){
+    const a = merchantAuthObj(); a.loggedIn = false; saveData();
+    closeModal(); ui.view = 'my'; render(); window.scrollTo(0,0);
+    showToast('업체 계정에서 로그아웃했어요. 가입 정보는 유지돼 다음 간편로그인 시 바로 업체 모드가 열려요.');
+  },
+  merchantCouponCreate(){
+    if(!ensureMerchantAccess('coupon')) return;
+    openModal('couponEdit', { defId:null, merchant:true });
+  },
+  openMerchantProfile(){ if(!merchantAccessOk()) openModal('merchantProfile', { gate:true }); },
   exploreSearchBtn(){ ui.explore.query = $('#explore-q')?.value || ''; refreshExplore(); },
   exploreRegion(el){ ui.explore.region = el.dataset.val; render(); },
   exploreCategory(el){ ui.explore.category = el.dataset.val; render(); },
@@ -5322,7 +5777,10 @@ const actions = {
     q.amount = amount;
     const party = isPartyStore(st) ? (Number(q.party)||2) : 0;
     const calc = qrDiscount(st, amount, party);
-    if(calc.discount <= 0){ showToast(isPartyStore(st) && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다.' : '결제 금액을 입력해 주세요.'); return; }
+    if(calc.discount <= 0){
+      const ldBlockedNow = isLodgingStore(st) && !isPartyStore(st) && !daysAllowDate(lodgingDaysNorm(lodgingDiscountOf(st).days), activeDate());
+      showToast(ldBlockedNow ? dayBlockedText(activeDate()) + ' — 할인가 0원 · 쿠폰을 사용할 수 없어요.' : (isPartyStore(st) && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다.' : '결제 금액을 입력해 주세요.')); return;
+    }
     const pin = String(($('#qr-pin') && $('#qr-pin').value) || '').trim();
     if(pin.length !== 4 || pin !== storeQrPin(st)){
       q.error = '직원 확인 PIN이 올바르지 않아요. 카운터 직원에게 확인받으세요. (데모 PIN: ' + storeQrPin(st) + ')';
@@ -5357,6 +5815,25 @@ const actions = {
       root.querySelectorAll('.ld-percent').forEach(x=>{ x.style.display = val==='percent' ? '' : 'none'; });
       root.querySelectorAll('.ld-amount').forEach(x=>{ x.style.display = val==='amount' ? '' : 'none'; });
     }
+    updateLodgingPreview(prefix);
+  },
+  ldDayToggle(el){
+    const prefix = el.dataset.prefix; const day = Number(el.dataset.day);
+    const input = document.getElementById(prefix+'-ld-days-input'); if(!input) return;
+    let days = parseDaysCSV(input.value);
+    if(days.includes(day)) days = days.filter(d=>d!==day); else days.push(day);
+    days = lodgingDaysNorm(days);
+    input.value = days.join(',');
+    refreshDayPickerUI(prefix, days);
+    updateLodgingPreview(prefix);
+  },
+  ldDayQuick(el){
+    const prefix = el.dataset.prefix; const val = el.dataset.val;
+    const input = document.getElementById(prefix+'-ld-days-input'); if(!input) return;
+    const map = { all: ALL_DAYS, weekday: [1,2,3,4], weekday5: [1,2,3,4,5], weekend: [0,6] };
+    const days = lodgingDaysNorm(map[val] || ALL_DAYS);
+    input.value = days.join(',');
+    refreshDayPickerUI(prefix, days);
     updateLodgingPreview(prefix);
   },
   couponTypeMode(el){
@@ -5395,13 +5872,16 @@ function updateCouponApplyCalc(){
   ui.apply.amount = amount;
   const w = data.wallet.find(x=>x.uid===ui.apply.walletUid); const def = w ? walletDef(w) : null; if(!def) return;
   const pStore = partyContextForDef(def);
+  const dStore = def.storeId ? storeById(def.storeId) : null;
+  const dayBlocked = !isPartyStore(pStore) && !daysAllowDate(lodgingEffectiveDays(def, dStore), activeDate());
   const party = pStore ? (Number(ui.apply.party)||2) : 0;
-  const discount = pStore ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount);
+  const discount = pStore ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount, activeDate(), dStore);
   const finalPrice = Math.max(0, amount-discount); const point = adPointFor(discount);
   const set = (id,v)=>{ const e = $(id); if(e) e.textContent = v; };
   set('#ca-amount', won(amount)); set('#ca-discount', discount>0?'-'+won(discount):'0원'); set('#ca-final', won(finalPrice)); set('#ca-point', fmt(point)+'P');
   const btn = document.querySelector('[data-action="couponApplyConfirm"]');
-  if(btn && pStore && (discount<=0)){ btn.disabled = true; btn.innerHTML = icon('check-circle') + ' ' + (partyWarnNeeded(pStore, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'); }
+  if(btn && dayBlocked){ btn.disabled = true; btn.innerHTML = icon('check-circle') + ' ' + dayBlockedText(activeDate()); }
+  else if(btn && pStore && (discount<=0)){ btn.disabled = true; btn.innerHTML = icon('check-circle') + ' ' + (partyWarnNeeded(pStore, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'); }
   else if(btn){ btn.disabled = false; btn.innerHTML = icon('check-circle') + ' 이 쿠폰으로 결제 적용 (데모)'; }
 }
 function updateMerchantCalc(){
@@ -5437,9 +5917,48 @@ function updateSimInputsAndResults(){
 const forms = {
   login(form){
     const name = (form.name.value||'').trim() || '회원';
-    data.user = { loggedIn:true, name };
+    data.user = Object.assign({}, data.user || {}, { loggedIn:true, name, provider: (data.user && data.user.provider) || null, role:'customer' });
     saveData(); closeModal(); render();
     showToast(`${name}님, 환영합니다! 오늘의 타임특가를 쿠폰함에 담아보세요.`);
+  },
+  merchantProfile(form){
+    const name = (form.name.value||'').trim();
+    const category = form.category.value; const region = form.region.value;
+    const address = (form.address.value||'').trim();
+    const ownerName = (form.ownerName.value||'').trim(); const phone = (form.phone.value||'').trim();
+    const bizNo = (form.bizNo.value||'').trim(); const pin = (form.pin.value||'').trim();
+    const hours = (form.hours.value||'').trim(); const settle = (form.settle.value||'').trim();
+    const itemName = (form.itemName.value||'').trim(); const priceVal = Number(form.price.value)||0;
+    const missing = [];
+    if(!name) missing.push('상호명'); if(!address) missing.push('상세 주소'); if(!ownerName) missing.push('대표자명');
+    if(!phone) missing.push('연락처'); if(!pin) missing.push('직원 확인 PIN'); if(!hours) missing.push('영업시간'); if(!settle) missing.push('정산 정보');
+    if(missing.length){ showToast(`필수 항목을 입력해 주세요: ${missing.join(', ')}`); return; }
+    if(!/^\d{4}$/.test(pin)){ showToast('직원 확인 PIN은 숫자 4자리로 입력해 주세요.'); return; }
+    const phoneDigits = phone.replace(/\D/g,'');
+    if(phoneDigits.length < 9 || phoneDigits.length > 11){ showToast('연락처를 확인해 주세요. (예: 010-1234-5678)'); return; }
+    if(bizNo && !/^\d{3}-\d{2}-\d{5}$/.test(bizNo)){ showToast('사업자등록번호는 123-45-67890 형식으로 입력해 주세요. (선택 항목)'); return; }
+    if(form.price.value !== '' && priceVal < 1000){ showToast('대표 가격은 1,000원 이상 입력해 주세요. (선택 항목)'); return; }
+    const a = merchantAuthObj();
+    const id = 'store-' + Date.now();
+    const rc = REGION_COORDS[region] || DEMO_BASE;
+    const cover = COVER_CLASSES[data.stores.length % COVER_CLASSES.length];
+    const store = {
+      id, name, region, category, rating: 4.5, reviews: 0, location: address, cover,
+      tags: [category, '신규 등록', '업체 상세등록 완료'],
+      partyDiscount: PARTY_CATS.includes(category) ? Object.assign({}, PARTY_DEFAULT) : null,
+      lodgingDiscount: lodgingDiscountDefault({ category }),
+      items: [{ name: itemName || '대표 메뉴·상품', price: priceVal || 10000, desc: '대표 상품' }],
+      photos: makeSeedPhotos({ id, category }, data.stores.length), coverPhotoIdx: 0,
+      lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02,
+      profileComplete: true, qrPin: pin,
+      profile: { ownerName, phone, bizNo, address, hours, settle }, registeredAt: Date.now()
+    };
+    data.stores.push(store);
+    a.loggedIn = true; a.registered = true; a.storeId = id; a.registeredAt = Date.now();
+    data.merchant = { storeId: id, name, balance: 0, adStatus: { topUntil:null, bannerUntil:null }, acquiredCustomers: 0, referredStores: 0, referralCode: 'DAK-' + String(1000 + Math.floor(Math.random()*9000)), history: [] };
+    saveData(); closeModal(); render();
+    showToast(`'${name}' 업체 상세정보 등록 완료 · 업체 회원 가입이 완료됐어요. 이제 쿠폰·타임특가를 등록할 수 있어요.`);
+    resumeMerchantIntent();
   },
   partnerRegister(form){
     const name = (form.name.value||'').trim(); const phone = (form.phone.value||'').trim(); const region = form.region.value;
@@ -5466,9 +5985,12 @@ const forms = {
   },
   couponSave(form){
     const isNew = form.isNew.value === '1';
+    const merchantMode = !!(ui.modalData && ui.modalData.merchant);
+    const mStore = merchantMode ? merchantRegisteredStore() : null;
+    if(merchantMode && !mStore){ showToast(MERCHANT_PROFILE_GATE_MSG + '.'); return; }
     const name = (form.name.value||'').trim();
-    const target = form.catTarget ? form.catTarget.value : 'all';
-    const storeName = (form.storeName.value||'').trim() || (target==='all' ? '전 업체' : target+' 전용');
+    const target = mStore ? mStore.category : (form.catTarget ? form.catTarget.value : 'all');
+    const storeName = mStore ? mStore.name : ((form.storeName.value||'').trim() || (target==='all' ? '전 업체' : target+' 전용'));
     const category = (target==='all') ? null : target;
     const rate = Number(form.rate.value)||0;
     const limit = Math.max(0, Number(form.limit.value)||0);
@@ -5479,6 +6001,14 @@ const forms = {
     if(isNew && !name){ showToast('쿠폰명을 입력해 주세요.'); return; }
     if(limit <= 0){ showToast('할인 한도를 1,000원 이상 입력해 주세요.'); return; }
     if(timeMode==='slot' && !(startHour >= 0 && endHour > startHour)){ showToast('시간대는 시작 시간보다 종료 시간이 늦어야 해요.'); return; }
+    const lodgingDef = (target === '리조트' || target === '호텔');
+    let defDays = null;
+    if(lodgingDef){
+      const dEl = document.getElementById('ce-ld-days-input');
+      const dd = dEl ? parseDaysCSV(dEl.value) : ALL_DAYS.slice();
+      if(dd.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
+      defDays = dd;
+    }
     const id = form.dataset.id;
     const old = id ? defById(id) : null;
     const ctype = (form.couponType && form.couponType.value === 'amount') ? 'amount' : 'percent';
@@ -5487,15 +6017,17 @@ const forms = {
     if(ctype === 'amount' && rate <= 0){ /* 정액은 할인율 없이 진행 */ }
     if(ctype === 'percent' && (rate < 1 || rate > 90)){ showToast('할인율은 1%~90% 사이로 입력해 주세요.'); return; }
     if(!isNew && old){
-      old.storeName = storeName; old.category = category; old.storeId = null; old.type = ctype; old.limit = limit;
+      old.storeName = storeName; old.category = category; old.storeId = mStore ? mStore.id : null; old.type = ctype; old.limit = limit;
       if(ctype === 'amount'){ old.amount = limit; old.rate = 0; } else { old.rate = Math.min(90, Math.max(1, rate)); old.amount = 0; }
       old.startHour = startHour; old.endHour = endHour; old.desc = desc || old.desc; old.pack = false;
+      if(lodgingDef) old.days = defDays; else delete old.days;
       old.name = (isAutoName || name === prevAuto) ? ((storeName + ' ' + couponLabel(old)).trim()) : name;
       saveData(); closeModal(); render(); showToast(`쿠폰을 수정했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+old.rate+'%'} · ${timeBadgeLabel(old)}`);
       return;
     }
     const newDef = {
-      id: 'c-'+Date.now(), name, storeName, category, storeId:null, type:ctype,
+      id: 'c-'+Date.now(), name, storeName, category, storeId: mStore ? mStore.id : null, type:ctype,
+      days: defDays,
       rate: ctype==='percent' ? Math.min(90, Math.max(1, rate)) : 0,
       amount: ctype==='amount' ? limit : 0,
       limit,
@@ -5503,12 +6035,12 @@ const forms = {
       validDays:14, pack:false, desc: desc || `${timeMode==='slot'?rangeLabel(startHour,endHour)+' ':''}${ctype==='amount'?won(limit)+' 할인':'정률 '+rate+'% 할인 · 최대 '+won(limit)}`
     };
     data.coupons.unshift(newDef);
-    if(form.addWallet && form.addWallet.checked){
+    if(!mStore && form.addWallet && form.addWallet.checked){
       const now = Date.now();
       data.wallet.unshift({ uid:'w-'+newDef.id, defId:newDef.id, status:'active', source:'admin', claimedAt:now, expiresAt: now + 14*86400000, usedAt:null });
     }
     saveData(); closeModal(); render();
-    showToast('쿠폰을 등록했어요. 고객 쿠폰함에서 확인할 수 있습니다.');
+    showToast(mStore ? `'${mStore.name}' 업체 쿠폰·타임특가를 등록했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+newDef.rate+'%'} · ${timeBadgeLabel(newDef)}` : '쿠폰을 등록했어요. 고객 쿠폰함에서 확인할 수 있습니다.');
   },
   storeCreate(form){
     const name = (form.name.value||'').trim(); const region = form.region.value; const category = form.category.value;
@@ -5521,7 +6053,8 @@ const forms = {
     const rc = REGION_COORDS[region] || DEMO_BASE;
     const partyDiscount = PARTY_CATS.includes(category) ? readPartyInputs(form, 'sc') : null;
     const lodgingDiscount = LODGING_CATS.includes(category) ? readLodgingInputs(form, 'sc') : null;
-    data.stores.push({ id, name, region, category, rating:4.6, reviews:0, location: location || (region+' 중심가'), cover, tags:[category,'신규 등록','쿠폰 사용 가능'], partyDiscount, lodgingDiscount: LODGING_CATS.includes(category) ? lodgingDiscount : lodgingDiscountDefault({category:category}), items:[{ name:itemName, price, desc:'대표 상품' }], photos, coverPhotoIdx: coverIdx, lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02 });
+    if(lodgingDiscount && (!lodgingDiscount.days || lodgingDiscount.days.length === 0)){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
+    data.stores.push({ id, name, region, category, rating:4.6, reviews:0, location: location || (region+' 중심가'), cover, tags:[category,'신규 등록','쿠폰 사용 가능'], partyDiscount, lodgingDiscount: LODGING_CATS.includes(category) ? lodgingDiscount : lodgingDiscountDefault({category:category}), items:[{ name:itemName, price, desc:'대표 상품' }], photos, coverPhotoIdx: coverIdx, lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02, profileComplete:true, qrPin: data.settings.qrPin || '1234', profile: seedStoreProfile({ region, location }, data.stores.length) });
     ui.photoDraft = []; ui.photoDraftCover = 0; ui.storeDraftFields = null;
     saveData(); closeModal(); render(); showToast(`'${name}' 업체를 등록했어요. 사진 ${photos.length}장 · 홈·지역/검색에 노출됩니다.`);
   },
@@ -5533,7 +6066,7 @@ const forms = {
     st.name = name; st.region = region; st.category = category; st.location = location || st.location;
     if(PARTY_CATS.includes(category)) st.partyDiscount = readPartyInputs(form, 'se');
     else delete st.partyDiscount;
-    if(LODGING_CATS.includes(category)) st.lodgingDiscount = readLodgingInputs(form, 'se');
+    if(LODGING_CATS.includes(category)){ const nld = readLodgingInputs(form, 'se'); if(!nld.days || nld.days.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; } st.lodgingDiscount = nld; }
     else delete st.lodgingDiscount;
     if(!st.items || !st.items.length) st.items = [{ name:itemName, price, desc:'대표 상품' }];
     else { st.items[0].name = itemName; st.items[0].price = price; }
@@ -5549,9 +6082,11 @@ const forms = {
   },
   merchantLodging(form){
     const st = storeById(form.dataset.store) || storeById(data.merchant.storeId); if(!st) return;
-    st.lodgingDiscount = readLodgingInputs(form, 'ml');
+    const ld = readLodgingInputs(form, 'ml');
+    if(!ld.days || ld.days.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
+    st.lodgingDiscount = ld;
     saveData(); render();
-    showToast(`숙박 할인 방식을 저장했어요 · ${lodgingModeLabel(st)}`);
+    showToast(`숙박 할인 방식을 저장했어요 · ${lodgingModeLabel(st)} · 적용 요일 ${lodgingDayLabel(ld.days)}`);
   }
 };
 
@@ -5655,7 +6190,9 @@ document.addEventListener('change', (e)=>{
   else if(t.dataset && t.dataset.change === 'photoUpload'){ handlePhotoUpload(t); }
   else if(t.dataset && t.dataset.change === 'scCatChange'){ ui.storeDraftFields = Object.assign({}, ui.storeDraftFields||{}, captureStoreForm('sc')); ui.storeDraftFields.category = t.value; renderModal(); }
   else if(t.dataset && t.dataset.change === 'seCatChange'){ const st = storeById(ui.modalData && ui.modalData.storeId); if(st){ ui.storeEditFields = Object.assign({}, ui.storeEditFields||{}, captureStoreForm('se'), {storeId:st.id}); ui.storeEditFields.category = t.value; renderModal(); } }
-  else if(t.dataset && t.dataset.change === 'merchantStoreSwitch'){ const st = storeById(t.value); if(st){ data.merchant.storeId = st.id; ui.merchantParty = 2; ui.merchantAmount = 25000; saveData(); render(); window.scrollTo(0,0); } }
+  else if(t.dataset && t.dataset.change === 'storeDayDate'){ if(ui.modal === 'store'){ ui.storeModal.dayOffset = Math.max(0, Math.min(6, Number(t.value)||0)); renderModal(); } }
+  else if(t.dataset && t.dataset.change === 'ceCatChange'){ const wrap = document.getElementById('ce-days-wrap'); if(wrap) wrap.style.display = ['리조트','호텔'].includes(t.value) ? '' : 'none'; }
+  else if(t.dataset && t.dataset.change === 'merchantStoreSwitch'){ const st = storeById(t.value); if(st){ data.merchant.storeId = st.id; const ma = merchantAuthObj(); if(ma.loggedIn){ ma.storeId = st.id; ma.name = st.name + ' 사장님'; } ui.merchantParty = 2; ui.merchantAmount = 25000; saveData(); render(); window.scrollTo(0,0); } }
 });
 
 document.addEventListener('submit', (e)=>{
