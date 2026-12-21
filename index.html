@@ -2756,7 +2756,6 @@ function seedData(){
         items:[ {name:'시그니처 소금빵 세트', price:12000, desc:'소금빵 4개 + 아메리카노 2잔'}, {name:'버터 크루아상', price:4500, desc:'겉바속촉 프랑스 버터'}, {name:'바닐라 라떼', price:6000, desc:'수제 바닐라 빈 시럽'} ] }
     ],
     coupons: [
-      { id:'welcome-5000', storeName:'다까까 웰컴', category:null, type:'amount', rate:0, amount:5000, limit:5000, startHour:null, endHour:null, validDays:14, pack:false, desc:'첫 방문 웰컴 쿠폰 · 모든 업체 사용 가능' },
       { id:'c-resort-10', storeName:'리조트 전용', category:'리조트', type:'percent', rate:10, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:false, desc:'리조트 객실 결제 시 사용' },
       { id:'c-hotel-15', storeName:'호텔 전용', category:'호텔', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:false, desc:'호텔 객실 결제 시 사용' },
       { id:'c-pet-15', storeName:'반려견동반 전용', category:'반려견동반', type:'percent', rate:15, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'반려견동반 업체 결제 시 사용 · 최대 10,000원' },
@@ -2764,18 +2763,16 @@ function seedData(){
       { id:'c-cafe-50', storeName:'카페 전용', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
       { id:'c-cafe-30', storeName:'제주 함덕 바다카페', storeId:'jeju-bada-cafe', category:'카페', type:'percent', rate:30, amount:0, limit:5000, startHour:10, endHour:12, validDays:14, pack:false, desc:'오전 10~12시 시간대 한정 · 최대 5,000원' },
       { id:'c-dinner-30', storeName:'여수 낭만포차', storeId:'yeosu-sunset', category:'식당', type:'percent', rate:30, amount:0, limit:8000, startHour:18, endHour:20, validDays:14, pack:false, desc:'저녁 6~8시 시간대 한정 · 최대 8,000원' },
-      { id:'pack-resort', storeName:'선착순 쿠폰팩 · 리조트', category:'리조트', type:'percent', rate:10, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:true, desc:'선착순 쿠폰팩 · 리조트 10%' },
-      { id:'pack-hotel', storeName:'선착순 쿠폰팩 · 호텔', category:'호텔', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:true, desc:'선착순 쿠폰팩 · 호텔 15%' },
-      { id:'pack-food', storeName:'선착순 쿠폰팩 · 식당', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'선착순 쿠폰팩 · 식당 오후 2~4시 50% · 인원별 할인(1인 제외)' },
-      { id:'pack-cafe', storeName:'선착순 쿠폰팩 · 카페', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'선착순 쿠폰팩 · 카페 오후 2~4시 50% · 인원별 할인(1인 제외)' }
+      { id:'pack-resort', storeName:'리조트 타임특가', category:'리조트', type:'percent', rate:10, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 리조트 타임특가 10%' },
+      { id:'pack-hotel', storeName:'호텔 타임특가', category:'호텔', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 호텔 타임특가 15%' },
+      { id:'pack-food', storeName:'식당 오후 2~4시 타임특가', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 식당 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' },
+      { id:'pack-cafe', storeName:'카페 오후 2~4시 타임특가', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 카페 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' }
     ],
-    wallet: [
-      { uid:'w-welcome', defId:'welcome-5000', status:'active', source:'signup', claimedAt: Date.now(), expiresAt: Date.now() + 14*86400000, usedAt:null }
-    ],
-    pack: { claimedCount: 63, stock: 100, userClaimed:false, claimedAt:null },
+    wallet: [],
+    pack: { userClaimed:false, claimedAt:null },
     banners: [
       { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔 특가 보기', active:true, linkType:'category', linkValue:'호텔' },
-      { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'선착순 100명', title:'쿠폰팩 한 번에 받기', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50%', cta:'쿠폰팩 받기', active:true, linkType:'pack', linkValue:'' },
+      { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가 모음', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50%', cta:'타임특가 담기', active:true, linkType:'pack', linkValue:'' },
       { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 50% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
       { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 쿠폰 쓰면 할인액 30% 광고포인트', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
     ],
@@ -2861,6 +2858,7 @@ function loadData(){
     const base = seedData();
     const freshStores = base.stores;
     const freshBanners = base.banners;
+    const seedCoupons = base.coupons.map(c=>Object.assign({}, c));
     const merged = Object.assign(base, parsed, { settings: Object.assign(base.settings, parsed.settings||{}) });
     if(!merged.settings.freeTrialMonths) merged.settings.freeTrialMonths = 3;
     // 이전 버전(SVG 데이터 URL) 사진 → 로컬 실사 사진으로 자동 교체
@@ -2875,6 +2873,14 @@ function loadData(){
       }
     });
     (merged.banners||[]).forEach(b=>{ if(!b.photo){ const baseB = freshBanners.find(x=>x.id===b.id); if(baseB) b.photo = baseB.photo; } });
+    // 이전 버전 호환: 운영자 부담 웰컴 쿠폰 제거 · 업체 자체 타임특가 모음 명칭으로 갱신
+    merged.coupons = (Array.isArray(merged.coupons) ? merged.coupons : []).filter(c=>c && c.id !== 'welcome-5000');
+    merged.coupons.forEach(c=>{
+      if(c.pack){ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC){ c.storeName = freshC.storeName; c.desc = freshC.desc; } }
+    });
+    if(!seedCoupons.every(bc=>merged.coupons.some(c=>c.id===bc.id))) merged.coupons = seedCoupons.map(c=>Object.assign({}, c));
+    merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
+    merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
     return merged;
   }catch(e){ return null; }
 }
@@ -3455,7 +3461,7 @@ function modalStore(){
         <span class="cs-txt"><b>쿠폰 사용 안 함</b><small>정상가로 계산</small></span>
         <span class="cs-val">0원</span>
       </button>
-    </div>` : `<div class="note-box">보유한 사용 가능 쿠폰이 없어요. <button class="link-more" data-action="claimPack" style="color:var(--blue);font-weight:800">선착순 쿠폰팩 받기 ${icon('chev-r')}</button> 에서 쿠폰을 받아보세요.</div>`;
+    </div>` : `<div class="note-box">보유한 사용 가능 쿠폰이 없어요. <button class="link-more" data-action="claimPack" style="color:var(--blue);font-weight:800">오늘의 타임특가 한 번에 담기 ${icon('chev-r')}</button> 에서 쿠폰을 담아보세요.</div>`;
   return `
   <div class="gallery">
     <div class="gallery-main" aria-label="${esc(st.name)} 사진 갤러리">
@@ -3612,7 +3618,7 @@ function modalLogin(){
       </div>
       <button class="btn btn-blue btn-block" type="submit">${icon('user')} 시작하기</button>
     </form>
-    <div class="note-box" style="margin-top:12px">가입하면 <b>웰컴 5,000원 할인권</b>이 기본 제공됩니다. 소셜 로그인(카카오·구글)은 정식 출시 시 연결합니다.</div>
+    <div class="note-box" style="margin-top:12px">가입하면 <b>업체 자체 타임특가</b>를 쿠폰함에 담아 바로 사용할 수 있어요. 소셜 로그인(카카오·구글)은 정식 출시 시 연결합니다.</div>
   </div>`;
 }
 
@@ -3824,12 +3830,12 @@ const OB_SLIDES = [
   },
   {
     kicker:'STEP 3 · 쿠폰함',
-    title:'선착순 쿠폰팩 받고\n쿠폰함에서 바로 사용',
-    desc:'한 번에 받은 쿠폰은 쿠폰함에 차곡차곡. 업체 상세에서 즉시 적용해 미리 결제 금액을 확인하세요.',
-    bullets:['원클릭으로 쿠폰팩 4장 받기','사용 가능·사용 완료를 한눈에','결제 취소 시 쿠폰함으로 반환'],
+    title:'사장님 타임특가 담고\n쿠폰함에서 바로 사용',
+    desc:'사장님이 업체 모드에서 직접 등록한 타임특가를 한 번에 담아 쿠폰함에 차곡차곡. 업체 상세에서 즉시 적용해 미리 결제 금액을 확인하세요.',
+    bullets:['원클릭으로 타임특가 4장 담기','사용 가능·사용 완료를 한눈에','결제 취소 시 쿠폰함으로 반환'],
     visual:`<div class="mini-stack">
-      <div class="ms-ticket">리조트 10% 쿠폰 <span>최대 30,000원</span></div>
-      <div class="ms-ticket">호텔 15% 쿠폰 <span>최대 20,000원</span></div>
+      <div class="ms-ticket">리조트 타임특가 10% <span>최대 30,000원</span></div>
+      <div class="ms-ticket">호텔 타임특가 15% <span>최대 20,000원</span></div>
       <div class="ms-ticket">식당 오후 2~4시 50% <span>최대 10,000원</span></div>
       <div class="ms-ticket">카페 오후 2~4시 50% <span>1인 제외</span></div>
     </div>`
@@ -3889,8 +3895,6 @@ function onboardingHTML(){
    Intro gateway
    ========================================================= */
 function introHTML(){
-  const pack = data.pack;
-  const remain = Math.max(0, pack.stock - pack.claimedCount);
   const resStore = storeById('yeosu-seaside');
   return `<div class="gate">
     <div class="gate-wrap">
@@ -3913,7 +3917,7 @@ function introHTML(){
             </div>
             <div class="gate-pack">
               <span class="gp-ic">${icon('gift')}</span>
-              <div><b>선착순 쿠폰팩 · 오늘 ${remain}명 남음</b><small>리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
+              <div><b>사장님 직접 등록 · 오늘의 타임특가 모음</b><small>수수료 0원 · 업체 자체 할인 · 리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
             </div>
           </div>
           <div class="gate-cats" aria-label="빠른 카테고리 진입">
@@ -4050,8 +4054,6 @@ function storeCardHTML(st){
 function viewHome(){
   const activeBanners = data.banners.filter(b=>b.active);
   const pack = data.pack;
-  const remain = Math.max(0, pack.stock - pack.claimedCount);
-  const packPct = Math.min(100, Math.round(pack.claimedCount / pack.stock * 100));
   const regionNames = ['여수','순천','부산','제주'];
   if(!regionNames.includes(ui.homeRegion)) ui.homeRegion = '여수';
   const regionStores = data.stores.filter(s=>s.region===ui.homeRegion);
@@ -4083,8 +4085,8 @@ function viewHome(){
 
   const bannerSlides = activeBanners.length ? activeBanners : data.banners.slice(0,1);
   const packBtn = pack.userClaimed
-    ? `<button class="btn done" data-action="go" data-view="coupons">${icon('check-circle')} 받기 완료 · 쿠폰함</button>`
-    : `<button class="btn btn-coral" data-action="claimPack">${icon('gift')} 쿠폰팩 받기</button>`;
+    ? `<button class="btn done" data-action="go" data-view="coupons">${icon('check-circle')} 담기 완료 · 쿠폰함</button>`
+    : `<button class="btn btn-coral" data-action="claimPack">${icon('gift')} 타임특가 한 번에 담기</button>`;
 
   return `
   <div class="searchbar" role="search">
@@ -4138,20 +4140,20 @@ function viewHome(){
         <div class="hscroll">${dealCards}</div>
       </section>
 
-      <section class="sec" aria-label="선착순 쿠폰팩">
+      <section class="sec" aria-label="업체 자체 타임특가 모음">
         <div class="pack-card">
           <div class="pack-top">
-            <div><b>${icon('gift')} 선착순 쿠폰팩</b><small>오늘 ${remain}명 남음 · 1인 1회 · 한 번에 4장 받기</small></div>
-            <span class="pill pill-coral">${pack.userClaimed?'받기 완료':'선착순'}</span>
+            <div><b>${icon('gift')} 업체 자체 타임특가 모음</b><small>사장님 직접 등록 · 오늘의 타임특가 · 업체 자체 할인</small></div>
+            <span class="pill pill-coral">${pack.userClaimed?'담기 완료':'업체 자체 할인'}</span>
           </div>
           <div class="pack-mini">
-            <span>${icon('coupon')} 리조트 10% · 최대 30,000원</span>
-            <span>${icon('coupon')} 호텔 15% · 최대 20,000원</span>
+            <span>${icon('coupon')} 리조트 타임특가 10% · 최대 30,000원</span>
+            <span>${icon('coupon')} 호텔 타임특가 15% · 최대 20,000원</span>
             <span>${icon('clock')} 식당 오후 2~4시 50% · 최대 10,000원</span>
             <span>${icon('coffee')} 카페 오후 2~4시 50% · 최대 10,000원</span>
           </div>
           <div class="pack-foot">
-            <div class="pack-prog"><div class="pp-bar"><div class="pp-fill" style="width:${packPct}%"></div></div><small>${pack.claimedCount}/${pack.stock}명 받음 · ${packPct}%</small></div>
+            <div class="pack-prog"><small>사장님 직접 등록 타임특가 4장</small></div>
             ${packBtn}
           </div>
         </div>
@@ -4171,7 +4173,7 @@ function viewHome(){
     <aside class="side-rail" aria-label="빠른 메뉴">
       <div class="pack-card" style="margin-top:0">
         <div class="pack-top"><div><b>${icon('coupon')} 내 쿠폰함</b><small>사용 가능한 쿠폰 ${activeWalletCount()}장</small></div><span class="pill pill-mint">무료</span></div>
-        <div class="pack-mini">${activeWallet().slice(0,3).map(w=>{const d=walletDef(w); return `<span>${icon('coupon')} ${esc(couponLabel(d))} · 최대 ${won(d.limit)}</span>`;}).join('') || '<span>받은 쿠폰이 없어요</span>'}</div>
+        <div class="pack-mini">${activeWallet().slice(0,3).map(w=>{const d=walletDef(w); return `<span>${icon('coupon')} ${esc(couponLabel(d))} · 최대 ${won(d.limit)}</span>`;}).join('') || '<span>담은 타임특가가 없어요</span>'}</div>
         <div class="pack-foot"><button class="btn btn-line btn-block" data-action="go" data-view="coupons">쿠폰함 열기 ${icon('chev-r')}</button></div>
       </div>
       <div class="panel" style="margin-top:0">
@@ -4272,7 +4274,7 @@ const PHOTO_CHIPS = [
   { label:'카페', plain:'카페', photo:'cafe-ocean-brunch', kind:'cat', val:'카페' }
 ];
 const PROMO_BANNERS = [
-  { tag:'다까까', title:'최대 70% 혜택 & 총 10만원 쿠폰팩 받기', sub:'겨울 국내여행 제철할인', cta:'쿠폰팩 받기', photo:'hotel-rooftop', action:'claimPack' },
+  { tag:'사장님 직접 등록', title:'오늘의 업체 자체 타임특가 모음', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% · 업체 자체 할인', cta:'타임특가 담기', photo:'hotel-rooftop', action:'claimPack' },
   { tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 사장님 모드', cta:'사장님 모드', photo:'cafe-seaside-interior', action:'merchant' },
   { tag:'타임세일', title:'오후 2~4시, 식당·카페 50% 할인', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', photo:'food-mulhoe', action:'food' }
 ];
@@ -4527,11 +4529,11 @@ function viewCoupons(){
   <div class="note-box" style="margin-bottom:12px">${icon('info')} 쿠폰 카드의 <b>시간대·한도 배지</b>를 확인하세요. 결제 금액을 입력하면 할인액(한도 적용)과 <b>업체 광고 포인트 30%</b>가 자동 계산됩니다.</div>
   ${!data.pack.userClaimed?`
   <div class="pack-card" style="margin-top:0;margin-bottom:12px">
-    <div class="pack-top"><div><b>${icon('gift')} 선착순 쿠폰팩</b><small>리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (오늘 ${Math.max(0,data.pack.stock-data.pack.claimedCount)}명 남음)</small></div><span class="pill pill-coral">선착순</span></div>
-    <div class="pack-foot" style="margin-top:10px"><div class="pack-prog"><div class="pp-bar"><div class="pp-fill" style="width:${Math.round(data.pack.claimedCount/data.pack.stock*100)}%"></div></div><small>${data.pack.claimedCount}/${data.pack.stock}명 받음</small></div><button class="btn btn-coral" data-action="claimPack">${icon('gift')} 쿠폰팩 받기</button></div>
+    <div class="pack-top"><div><b>${icon('gift')} 업체 자체 타임특가 모음</b><small>사장님 직접 등록 · 오늘의 타임특가 · 업체 자체 할인</small></div><span class="pill pill-coral">업체 자체 할인</span></div>
+    <div class="pack-foot" style="margin-top:10px"><div class="pack-prog"><small>오늘의 타임특가 4장</small></div><button class="btn btn-coral" data-action="claimPack">${icon('gift')} 오늘의 타임특가 한 번에 담기</button></div>
   </div>`:''}
   <div class="sec-head" style="margin-top:4px"><h2 class="sec-title" style="font-size:16px">${icon('coupon')} 사용 가능한 쿠폰</h2><span class="link-more">${actives.length}장</span></div>
-  <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>선착순 쿠폰팩을 받거나 업체 상세에서 혜택을 확인해보세요.</p><button class="btn btn-coral btn-sm" data-action="claimPack">${icon('gift')} 선착순 쿠폰팩 받기</button></div>`}</div>
+  <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>오늘의 타임특가를 한 번에 담거나 업체 상세에서 혜택을 확인해보세요.</p><button class="btn btn-coral btn-sm" data-action="claimPack">${icon('gift')} 오늘의 타임특가 한 번에 담기</button></div>`}</div>
   ${useds.length?`<div class="sec-head" style="margin-top:18px"><h2 class="sec-title" style="font-size:16px">${icon('check-circle')} 사용 완료</h2><span class="link-more">${useds.length}장</span></div><div class="coupon-list">${useds.map(couponCardHTML).join('')}</div>`:''}`;
 }
 
@@ -4962,7 +4964,7 @@ function viewAdmin(){
       <div class="admin-toolbar"><b>${icon('coupon')} 쿠폰 등록·수정 (${data.coupons.length}개)</b><button class="btn btn-blue btn-xs" data-action="adminNewCoupon">${icon('plus')} 쿠폰 등록</button></div>
       <p class="p-sub" style="margin-bottom:8px">할인율·할인 한도·시간대를 수정하면 고객 쿠폰 카드의 배지와 결제 계산에 바로 반영됩니다.</p>
       ${data.coupons.map(c=>`<div class="coupon-admin-row" data-coupon-id="${c.id}">
-        <div class="ca-main"><b>${esc(c.name || (c.storeName+' '+couponLabel(c)))}</b><small>${esc(c.storeName)} · ${esc(couponLabel(c))} · ${esc(timeBadgeLabel(c))} · 최대 ${won(c.limit)} ${c.pack?'· 선착순 쿠폰팩':''}</small></div>
+        <div class="ca-main"><b>${esc(c.name || (c.storeName+' '+couponLabel(c)))}</b><small>${esc(c.storeName)} · ${esc(couponLabel(c))} · ${esc(timeBadgeLabel(c))} · 최대 ${won(c.limit)} ${c.pack?'· 타임특가 모음':''}</small></div>
         <div class="ca-act"><button class="btn btn-ghost btn-xs" data-action="adminEditCoupon" data-id="${c.id}">${icon('edit')} 수정</button><button class="btn btn-ghost btn-xs" data-action="adminDeleteCoupon" data-id="${c.id}" aria-label="삭제">${icon('trash')}</button></div>
       </div>`).join('')}
     </div>`;
@@ -5057,16 +5059,16 @@ function applyFiltersForCategory(cat){
 }
 function claimPack(){
   const pack = data.pack;
-  if(pack.userClaimed){ showToast('이미 오늘의 쿠폰팩을 받았어요. 쿠폰함에서 확인하세요.'); go('coupons'); return; }
+  if(pack.userClaimed){ showToast('오늘의 타임특가를 이미 담았어요. 쿠폰함에서 확인하세요.'); go('coupons'); return; }
   const defs = packDefs();
   const now = Date.now();
   defs.forEach(d=>{
-    data.wallet.unshift({ uid:'w-'+d.id+'-'+now, defId:d.id, status:'active', source:'pack', claimedAt:now, expiresAt:now + (d.validDays||14)*86400000, usedAt:null });
+    data.wallet.unshift({ uid:'w-'+d.id+'-'+now, defId:d.id, status:'active', source:'timedeal', claimedAt:now, expiresAt:now + (d.validDays||14)*86400000, usedAt:null });
   });
-  pack.userClaimed = true; pack.claimedAt = now; pack.claimedCount = Math.min(pack.stock, pack.claimedCount + 1);
+  pack.userClaimed = true; pack.claimedAt = now;
   saveData();
-  showToast(`쿠폰팩 ${defs.length}장이 쿠폰함에 저장되었습니다!`);
-  if(ui.view==='home'){ render(); } else { render(); }
+  showToast(`오늘의 타임특가 ${defs.length}장이 쿠폰함에 담겼습니다!`);
+  render();
 }
 function applyWalletCoupon(uid, amount, party){
   const w = data.wallet.find(x=>x.uid===uid);
@@ -5291,7 +5293,7 @@ const actions = {
   resetData(){ try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_HIDE_ONBOARDING); sessionStorage.removeItem(SESSION_ONBOARDED); }catch(e){} data = seedData(); saveData(); ui.view='onboarding'; ui.obSlide=0; closeModal(); render(); showToast('데모 데이터를 처음 상태로 되돌렸어요.'); },
   adminNewCoupon(){ openModal('couponEdit', {defId:null}); },
   adminEditCoupon(el){ openModal('couponEdit', {defId: el.dataset.id}); },
-  adminDeleteCoupon(el){ const id = el.dataset.id; const d = defById(id); if(!d) return; if(d.pack){ showToast('선착순 쿠폰팩 쿠폰은 삭제할 수 없어요.'); return; } data.coupons = data.coupons.filter(c=>c.id!==id); saveData(); render(); showToast('쿠폰을 삭제했어요.'); },
+  adminDeleteCoupon(el){ const id = el.dataset.id; const d = defById(id); if(!d) return; if(d.pack){ showToast('업체 자체 타임특가 모음 쿠폰은 삭제할 수 없어요.'); return; } data.coupons = data.coupons.filter(c=>c.id!==id); saveData(); render(); showToast('쿠폰을 삭제했어요.'); },
   adminTab(el){ ui.adminTab = el.dataset.val; render(); window.scrollTo({top:0, behavior:'smooth'}); },
   adminLogout(){ data.admin.loggedIn=false; saveData(); render(); showToast('관리자 모드에서 로그아웃했어요.'); },
   adminNewStore(){ ui.photoDraft = []; ui.photoDraftCover = 0; ui.storeDraftFields = null; openModal('storeCreate'); },
@@ -5437,7 +5439,7 @@ const forms = {
     const name = (form.name.value||'').trim() || '회원';
     data.user = { loggedIn:true, name };
     saveData(); closeModal(); render();
-    showToast(`${name}님, 환영합니다! 웰컴 쿠폰이 쿠폰함에 있어요.`);
+    showToast(`${name}님, 환영합니다! 오늘의 타임특가를 쿠폰함에 담아보세요.`);
   },
   partnerRegister(form){
     const name = (form.name.value||'').trim(); const phone = (form.phone.value||'').trim(); const region = form.region.value;
