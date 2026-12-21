@@ -1,0 +1,15 @@
+{
+  "name": "다까까",
+  "short_name": "다까까",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1533",
+  "theme_color": "#0B1533",
+  "description": "리조트·호텔·식당·카페 할인쿠폰과 시간대 타임특가",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
