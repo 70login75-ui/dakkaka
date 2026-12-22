@@ -573,10 +573,14 @@ button.td-strip:hover{filter:brightness(1.06)}
 .rv-policy-sec h4 .ic{width:14px; height:14px; color:var(--coral)}
 .rv-policy-sec ul{margin:0; padding-left:15px; display:grid; gap:3px}
 .rv-policy-sec li{font-size:12px; line-height:1.55; color:var(--ink-2); font-weight:600}
-.td-chips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 1px; margin:-6px -1px 0; scroll-snap-type:x proximity}
+.td-chips{display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; padding:2px 1px 4px; margin:-6px -1px 0; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain}
 .td-chips::-webkit-scrollbar{display:none}
-.td-chip{flex:0 0 auto; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:12.5px; font-weight:700; white-space:nowrap; letter-spacing:-.02em; transition:all .15s}
+.td-chip{flex:0 0 auto; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:12.5px; font-weight:700; white-space:nowrap; letter-spacing:-.02em; transition:all .15s; scroll-snap-align:start}
 .td-chip.active{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:800}
+/* PC: 17개 시/도 칩을 한 화면에 모두 보이도록 두 줄로 정돈 (모바일은 가로 스와이프 한 줄) */
+@media(min-width:980px){
+  .td-chips{flex-wrap:wrap; overflow:visible; scroll-snap-type:none; padding:2px 0; row-gap:6px}
+}
 .td-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:24px 14px; border:1.5px dashed #CBD5E1; border-radius:16px; background:#F8FAFC; color:var(--muted); text-align:center}
 .td-empty .ic{width:22px; height:22px; color:var(--muted-2)}
 .td-empty b{font-size:13.5px; font-weight:800; color:var(--ink-2)}
@@ -1322,8 +1326,8 @@ button.td-strip:hover{filter:brightness(1.06)}
 .rg-close .ic{width:24px; height:24px}
 .rg-title{font-size:20px; font-weight:800; letter-spacing:-.03em; color:#111827}
 .rg-body{flex:1; min-height:0; display:flex}
-.rg-side{flex:0 0 94px; background:#F5F6F8; overflow-y:auto; padding:14px 8px 20px; display:flex; flex-direction:column; gap:4px}
-.rg-prov{flex:0 0 auto; height:44px; border-radius:999px; font-size:15.5px; font-weight:600; color:#6B7280; display:flex; align-items:center; justify-content:center; letter-spacing:-.02em; transition:background .15s, color .15s}
+.rg-side{flex:0 0 94px; background:#F5F6F8; overflow-y:auto; padding:10px 8px 12px; display:flex; flex-direction:column; gap:3px}
+.rg-prov{flex:0 0 auto; height:41px; border-radius:999px; font-size:15.5px; font-weight:600; color:#6B7280; display:flex; align-items:center; justify-content:center; letter-spacing:-.02em; transition:background .15s, color .15s}
 .rg-prov:hover{color:#111827}
 .rg-prov.on{background:#fff; color:#111827; font-weight:800; box-shadow:0 1px 4px rgba(15,27,51,.10)}
 .rg-main{flex:1; min-width:0; overflow-y:auto; padding:14px 14px 28px; background:#fff}
@@ -3176,31 +3180,74 @@ const PARTY_CATS = ['식당','카페'];
 const PARTY_DEFAULT = { excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null };
 const REGIONS = ['전체','여수','순천','부산','제주'];
 
-/* ---------- 지역 선택 트리 (시/도 → 세부 권역) · 데모 업체 매칭 ---------- */
+/* ---------- 지역 선택 트리 (시/도 17개 → 세부 권역) · 데모 업체 매칭 ---------- */
+/* 남도(전남·경남·충남)를 북도(전북·경북·충북)보다 앞에 두는 순서 */
+const TD_PROVINCES = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충남','충북','전남','전북','경남','경북','제주'];
+const TD_REGION_CHIPS = ['전체'].concat(TD_PROVINCES);
 const REGION_TREE = [
   { key:'서울', areas:['강남/역삼/삼성','신사/청담/압구정','서초/교대/사당','잠실/송파/강동','을지로/명동/중구/동대문','서울역/이태원/용산','종로/인사동','홍대/합정/마포/서대문','여의도','영등포역','구로/신도림/금천','김포공항/염창/강서','건대입구/성수/왕십리','성북/강북/노원/도봉'] },
   { key:'부산', areas:['해운대/센텀시티','광안리/수영','부산역/남포동/중구','서면/부전/범내골','송정/기장','영도/송도','동래/온천장/명륜','사상/하단'] },
-  { key:'제주', areas:['제주시/연동/공항','함덕/조천','중문/서귀포','성산/우도','애월/한림','표선/남원','대정/안덕/모슬포','구좌/김녕'] },
-  { key:'경기', areas:['수원/화성/오산','성남/분당/판교','용인/기흥','고양/일산/파주','부천/광명/시흥','안양/군포/의왕/과천','평택/안성/이천/여주','남양주/구리/하남','가평/청평/양평','포천/동두천/연천'] },
+  { key:'대구', areas:['대구/동성로','대구/수성/동대구','대구/달서/상인','대구/서구/달성','대구/동구/군위'] },
   { key:'인천', areas:['송도/연수','구월/남동/논현','부평/청라','월미도/차이나타운','검단/계양','영종도/운서'] },
-  { key:'강원', areas:['춘천/청평','강릉/주문진/정동진','속초/양양/고성','평창/휘닉스/용평','원주/치악','삼척/동해/태백','홍천/인제','철원/화천/양구'] },
-  { key:'경상', areas:['경주/보문/불국사','대구/동성로/수성','포항/영덕/울진','창원/마산/진해','울산/태화강','김해/양산','통영/거제/남해','진주/사천/하동','안동/영주/문경','구미/경산/영천'] },
-  { key:'전라', areas:['여수/돌산/오동도','순천/광양','목포/무안/신안','광주/담양/화순','전주/한옥마을','군산/익산/김제','남원/곡성/구례','보성/고흥/장흥','해남/진도/완도','나주/영암/함평','정읍/부안/고창'] },
-  { key:'충청', areas:['천안/아산','대전/유성/둔산','청주/오송','충주/제천/단양','공주/부여/보령','서산/태안/당진','논산/계룡/금산','영동/옥천/보은'] }
+  { key:'광주', areas:['광주/무등산/북구','광주/상무지구/서구','광주/동구/남구','광주/광산구'] },
+  { key:'대전', areas:['대전/유성/둔산','대전/중앙시장/동구','대전/서구/문화동','대전/대덕'] },
+  { key:'울산', areas:['울산/태화강','울산/남구/간절곶','울산/북구/강동','울산/울주'] },
+  { key:'세종', areas:['세종/정부청사/한솔동','세종/조치원','세종/나성동'] },
+  { key:'경기', areas:['수원/화성/오산','성남/분당/판교','용인/기흥','고양/일산/파주','부천/광명/시흥','안양/군포/의왕/과천','평택/안성/이천/여주','남양주/구리/하남','가평/청평/양평','포천/동두천/연천'] },
+  { key:'강원', areas:['춘천/남이섬','강릉/주문진/정동진','속초/양양/고성','평창/휘닉스/용평','원주/치악','삼척/동해/태백','홍천/인제','철원/화천/양구'] },
+  { key:'충남', areas:['천안/아산','공주/부여/보령','서산/태안/당진','논산/계룡/금산','홍성/예산/청양'] },
+  { key:'충북', areas:['청주/오송','충주/제천/단양','영동/옥천/보은','음성/진천/괴산'] },
+  { key:'전남', areas:['여수/돌산/오동도','순천/광양','목포/무안/신안','담양/화순','보성/고흥/장흥','해남/진도/완도','나주/영암/함평','곡성/구례','영광/장성'] },
+  { key:'전북', areas:['전주/한옥마을','군산/익산/김제','남원','정읍/부안/고창','무주/진안/장수','임실/순창/완주'] },
+  { key:'경남', areas:['창원/마산/진해','통영/거제/남해','김해/양산','진주/사천/하동','밀양/창녕','거창/함양/합천','의령/함안/산청'] },
+  { key:'경북', areas:['경주/보문/불국사','포항/영덕/울진','안동/영주/문경','구미/경산/영천','김천/상주','예천/청송/영양'] },
+  { key:'제주', areas:['제주시/연동/공항','함덕/조천','중문/서귀포','성산/우도','애월/한림','표선/남원','대정/안덕/모슬포','구좌/김녕'] }
 ];
-const STORE_PROVINCE = { '여수':'전라', '순천':'전라', '부산':'부산', '제주':'제주', '서울':'서울', '경기':'경기', '인천':'인천', '강원':'강원', '경상':'경상', '충청':'충청' };
-const TD_REGION_CHIPS = ['전체','서울','부산','제주','경기','인천','강원','경상','전라','충청'];
-function storeProvinceOf(st){ return st ? (STORE_PROVINCE[st.region] || st.region || '') : ''; }
-/* 타임특가 카드 지역 표시 — '전라 · 여수' · '서울 · 강남' · '제주 · 함덕' · '부산 · 해운대' */
+/* 시/도 정식 명칭 → 17개 시/도 줄임말 */
+const PROVINCE_ALIASES = { '서울특별시':'서울','부산광역시':'부산','대구광역시':'대구','인천광역시':'인천','광주광역시':'광주','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종','세종시':'세종','경기도':'경기','강원도':'강원','강원특별자치도':'강원','충청북도':'충북','충청남도':'충남','전라북도':'전북','전북특별자치도':'전북','전라남도':'전남','경상북도':'경북','경상남도':'경남','제주도':'제주','제주특별자치도':'제주' };
+/* 시·군 이름 → 17개 시/도 (예전 묶음 지역 '경상·전라·충청'을 남도·북도·광역시로 나누기 위한 표) */
+const PROVINCE_CITY = {
+  '수원':'경기','화성':'경기','오산':'경기','성남':'경기','분당':'경기','판교':'경기','용인':'경기','기흥':'경기','고양':'경기','일산':'경기','파주':'경기','부천':'경기','광명':'경기','시흥':'경기','안양':'경기','군포':'경기','의왕':'경기','과천':'경기','평택':'경기','안성':'경기','이천':'경기','여주':'경기','남양주':'경기','구리':'경기','하남':'경기','가평':'경기','청평':'경기','양평':'경기','포천':'경기','동두천':'경기','연천':'경기','김포':'경기',
+  '춘천':'강원','강릉':'강원','주문진':'강원','정동진':'강원','속초':'강원','양양':'강원','평창':'강원','휘닉스':'강원','용평':'강원','원주':'강원','치악':'강원','삼척':'강원','동해':'강원','태백':'강원','홍천':'강원','인제':'강원','철원':'강원','화천':'강원','양구':'강원',
+  '천안':'충남','아산':'충남','보령':'충남','서산':'충남','태안':'충남','당진':'충남','공주':'충남','부여':'충남','논산':'충남','계룡':'충남','금산':'충남','홍성':'충남','예산':'충남','청양':'충남','서천':'충남',
+  '청주':'충북','오송':'충북','충주':'충북','제천':'충북','단양':'충북','음성':'충북','진천':'충북','괴산':'충북','증평':'충북','보은':'충북','옥천':'충북','영동':'충북',
+  '여수':'전남','순천':'전남','목포':'전남','무안':'전남','신안':'전남','담양':'전남','화순':'전남','광양':'전남','보성':'전남','고흥':'전남','장흥':'전남','해남':'전남','진도':'전남','완도':'전남','나주':'전남','영암':'전남','함평':'전남','장성':'전남','곡성':'전남','구례':'전남','영광':'전남','강진':'전남',
+  '전주':'전북','군산':'전북','익산':'전북','김제':'전북','남원':'전북','정읍':'전북','부안':'전북','고창':'전북','무주':'전북','진안':'전북','장수':'전북','임실':'전북','순창':'전북','완주':'전북',
+  '창원':'경남','마산':'경남','진해':'경남','통영':'경남','거제':'경남','남해':'경남','진주':'경남','사천':'경남','하동':'경남','김해':'경남','양산':'경남','밀양':'경남','거창':'경남','함양':'경남','합천':'경남','의령':'경남','함안':'경남','창녕':'경남','산청':'경남',
+  '경주':'경북','보문':'경북','불국사':'경북','포항':'경북','영덕':'경북','울진':'경북','안동':'경북','영주':'경북','문경':'경북','구미':'경북','김천':'경북','상주':'경북','예천':'경북','청송':'경북','영양':'경북','봉화':'경북','울릉':'경북','경산':'경북','영천':'경북','성주':'경북','칠곡':'경북','의성':'경북','군위':'경북'
+};
+const BROAD_REGION_TEXT = ['경상','경상북도','경상남도','전라','전라북도','전라남도','충청','충청북도','충청남도'];
+/* 업체의 region(묶음 지역 포함)·location 을 17개 시/도 중 하나로 판별 */
+function resolveProvince(regionRaw, locRaw){
+  const raw = String(regionRaw||'').trim().replace(/\s+/g, '');
+  const region = PROVINCE_ALIASES[raw] || raw;
+  if(TD_PROVINCES.includes(region)) return region;
+  if(PROVINCE_CITY[region]) return PROVINCE_CITY[region];
+  const regionBase = region.replace(/(시|군|구)$/, '');
+  if(PROVINCE_CITY[regionBase]) return PROVINCE_CITY[regionBase];
+  const tokens = String(locRaw||'').trim().split(/\s+/).filter(Boolean);
+  for(const tkRaw of tokens){
+    const tk = PROVINCE_ALIASES[tkRaw] || tkRaw;
+    const base = tk.replace(/(시|군|구)$/, '');
+    if(tk === '고성' || base === '고성') return region === '강원' ? '강원' : (region === '경상' ? '경남' : '');
+    if(TD_PROVINCES.includes(tk)) return tk;
+    if(PROVINCE_CITY[tk]) return PROVINCE_CITY[tk];
+    if(TD_PROVINCES.includes(base)) return base;
+    if(PROVINCE_CITY[base]) return PROVINCE_CITY[base];
+  }
+  return region;
+}
+function storeProvinceOf(st){ return st ? resolveProvince(st.region, st.location) : ''; }
+/* 타임특가 카드 지역 표시 — '전남 · 여수' · '서울 · 강남' · '제주 · 함덕' · '부산 · 해운대' */
 function storeAreaOf(st){
   if(!st) return '';
-  const r = String(st.region||''); const prov = storeProvinceOf(st);
-  if(r && r !== prov) return r;
+  const r = String(st.region||'').trim(); const prov = storeProvinceOf(st);
+  if(r && r !== prov && !BROAD_REGION_TEXT.includes(r)) return r;
   const toks = String(st.location||'').trim().split(/\s+/).filter(Boolean);
   let t = toks[0] || '';
-  if(t === prov || t === r) t = toks[1] || '';
+  if(t === prov || t === r || BROAD_REGION_TEXT.includes(t)) t = toks[1] || '';
   if(t.length > 2 && t.endsWith('역')) t = t.slice(0, -1);
-  return t || r || prov;
+  return t || prov || r;
 }
 
 function storeMatchesArea(st, areaLabel){
@@ -3213,7 +3260,8 @@ function storeMatchesArea(st, areaLabel){
 function storeMatchesProvince(st, provinceKey){
   if(!st) return false;
   if(provinceKey === '전체') return true;
-  if(STORE_PROVINCE[st.region] === provinceKey) return true;
+  const resolved = storeProvinceOf(st);
+  if(TD_PROVINCES.includes(resolved)) return resolved === provinceKey;
   const p = REGION_TREE.find(x=>x.key === provinceKey);
   return !!(p && p.areas.some(a => storeMatchesArea(st, a)));
 }
@@ -4164,9 +4212,9 @@ function updateQrCalc(){
   const amount = Math.max(0, Number(q.amount) || 0);
   const party = isPartyStore(st) ? (Number(q.party) || 2) : 0;
   const calc = qrDiscount(st, amount, party);
-  const finalPrice = Math.max(0, amount - calc.discount); const point = adPointFor(calc.discount);
+  const finalPrice = Math.max(0, amount - calc.discount);
   const set = (id, v)=>{ const e = $(id); if(e) e.textContent = v; };
-  set('#qr-amount-out', won(amount)); set('#qr-discount', calc.discount>0 ? '-'+won(calc.discount) : '0원'); set('#qr-final', won(finalPrice)); set('#qr-point', fmt(point)+'P');
+  set('#qr-amount-out', won(amount)); set('#qr-discount', calc.discount>0 ? '-'+won(calc.discount) : '0원'); set('#qr-final', won(finalPrice));
   const ldBlocked = isLodgingStore(st) && !isPartyStore(st) && !daysAllowDate(lodgingDaysNorm(lodgingDiscountOf(st).days), activeDate());
   const btn = $('#qr-confirm-btn');
   if(btn){ btn.disabled = !(calc.discount>0); btn.innerHTML = icon('check-circle') + ' ' + (calc.discount>0 ? '카운터 직원 확인 승인' : (ldBlocked ? dayBlockedText(activeDate()) : (isPartyStore(st) && partyWarnNeeded(st, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'))); }
@@ -4212,9 +4260,7 @@ function qrEntryHTML(){
           <div class="pb-row"><span>결제 금액</span><span>${won(r.amount)}</span></div>
           <div class="pb-row disc"><span>현장 할인</span><span>-${won(r.discount)}</span></div>
           <div class="pb-row total"><span>최종 결제 금액</span><span>${won(r.finalPrice)}</span></div>
-          <div class="pb-point"><span>업체 광고 포인트 적립 (할인액 30%)</span><span id="qr-done-point">${fmt(r.point)}P</span></div>
         </div>
-        <div class="success-box" style="margin-top:10px">${icon('check-circle')} 업체 광고 포인트 ${fmt(r.point)}P가 적립되었습니다.</div>
         <div class="qr-done-actions" style="margin-top:12px">
           ${q.preview ? `<button class="btn btn-ghost" data-action="qrBackToMerchant">사장님 모드로</button>` : `<button class="btn btn-ghost" data-action="qrGoHome">홈으로</button>`}
           <button class="btn btn-blue" style="flex:1" data-action="qrAgain">다시 계산하기</button>
@@ -4233,7 +4279,6 @@ function qrEntryHTML(){
   const calc = qrDiscount(st, amount, party);
   const discount = calc.discount;
   const finalPrice = Math.max(0, amount - discount);
-  const point = adPointFor(discount);
   return `<div class="qr-screen"><div class="qr-wrap">${brandTop}
     ${q.preview ? `<button class="qr-preview-back" data-action="qrBackToMerchant">${icon('arrow-left')} 사장님 모드로 돌아가기 (미리보기)</button>` : ''}
     <div class="qr-card">
@@ -4252,7 +4297,7 @@ function qrEntryHTML(){
           <div class="party-chips" role="group" aria-label="방문 인원 선택">${partyChipsHTML('qrParty', party, pd)}</div>
           ${partyWarnNeeded(st, party)
             ? `<div class="party-warn" id="qr-party-warn">${icon('info')} 1인 방문은 할인 제외 대상입니다</div>`
-            : `<p class="party-hint">${esc(partySizeLabel(party))} 방문 할인 ${partyRate(st)}%${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))} 적용 · 할인액의 30%가 업체 광고 포인트로 적립됩니다.</p>`}
+            : `<p class="party-hint">${esc(partySizeLabel(party))} 방문 할인 ${partyRate(st)}%${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))} 적용</p>`}
         </div>` : `${ld ? (ld.mode==='amount'
             ? `<div class="qr-deal-line"><span class="badge-time">${icon('coupon')} 정액 ${won(ld.amount)} 할인</span><span class="badge-limit">${icon('banknote')} 금액(원) 할인</span></div>`
             : `<div class="qr-deal-line"><span class="badge-time">${icon('coupon')} 정률 ${ld.rate}% 할인</span>${ld.limit>0?`<span class="badge-limit">${icon('shield')} 최대 ${won(ld.limit)}</span>`:''}</div>`)
@@ -4272,8 +4317,6 @@ function qrEntryHTML(){
           <div class="pb-row"><span>결제 금액</span><span id="qr-amount-out">${won(amount)}</span></div>
           <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 (${partyWarnNeeded(st, party) ? '1인 제외' : partyRate(st)+'%'})` : (ld ? `할인 (${ld.mode==='amount' ? '정액 '+won(ld.amount) : '정률 '+ld.rate+'%'+(ld.limit>0?' · 한도 '+won(ld.limit):'')})` : '할인')}</span><span id="qr-discount">${discount>0 ? '-'+won(discount) : '0원'}</span></div>
           <div class="pb-row total"><span>최종 결제 금액</span><span id="qr-final">${won(finalPrice)}</span></div>
-          <div class="pb-point"><span>업체 광고 포인트 적립 예정 (할인액 30%)</span><span id="qr-point">${fmt(point)}P</span></div>
-          <div class="sd-inline-note">광고 포인트는 현금 환급이 아닌 앱 내 광고 전용 포인트이며, 결제 금액에서 차감되지 않습니다.</div>
         </div>
       </div>
       <div class="qr-sec qr-staff" id="qr-staff">
@@ -5096,7 +5139,6 @@ function modalCouponApply(){
   const dayBlocked = !isParty && !daysAllowDate(effDays, activeDate());
   const discount = isParty ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount, activeDate(), st);
   const finalPrice = Math.max(0, amount - discount);
-  const point = adPointFor(discount);
   const usableNow = inTimeSlot(def);
   const timeNote = usableNow ? '지금 사용 가능한 시간대입니다.' : ('사용 가능 시간대: ' + rangeLabel(def.startHour, def.endHour) + ' · 현재는 시간대 외입니다. (시안에서는 데모 계산을 위해 할인 계산이 적용됩니다)');
   const defaultAmount = st ? (st.items[Math.min(...st.items.map(i=>i.price))]?.price || st.items[0].price) : 60000;
@@ -5137,8 +5179,6 @@ function modalCouponApply(){
       <div class="pb-row"><span>결제 금액</span><span id="ca-amount">${won(amount)}</span></div>
       <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 (${partyWarn ? '1인 제외' : partyRate(pStore)+'%'})` : `쿠폰 할인 (${def.type==='amount'?won(def.amount||def.limit):def.rate+'% · 한도 '+won(def.limit)})`}</span><span id="ca-discount">${discount>0?'-'+won(discount):'0원'}</span></div>
       <div class="pb-row total"><span>최종 결제 금액</span><span id="ca-final">${won(finalPrice)}</span></div>
-      <div class="pb-point"><span>업체 광고 포인트 적립 예정 (할인액 30%)</span><span id="ca-point">${fmt(point)}P</span></div>
-      <div class="sd-inline-note">광고 포인트는 현금 환급이 아닌 <b>앱 내 광고 전용 포인트</b>입니다. (운영자 현금 지출 0원)</div>
     </div>
     <button class="btn btn-coral btn-block" style="margin-top:12px" data-action="couponApplyConfirm" data-uid="${walletUid}" ${(isParty && discount<=0) || dayBlocked ? 'disabled' : ''}>${icon('check-circle')} ${dayBlocked ? dayBlockedText(activeDate()) : (isParty && discount<=0 ? (partyWarn?'1인 방문은 할인 제외 대상입니다':'결제 금액을 입력해 주세요') : '이 쿠폰으로 결제 적용 (데모)')}</button>
   </div>`;
@@ -5865,7 +5905,8 @@ function timeDealEntries(){
     const prov = storeProvinceOf(st), area = storeAreaOf(st);
     const timeTxt = partyDeal ? partyTimeLabel(partyDiscountOf(st)) : ((def.startHour==null || def.endHour==null) ? '상시' : rangeLabel(def.startHour, def.endHour));
     const offLabel = disc > 0 ? (partyDeal ? (partyRate(st) + '% 할인') : (def.type === 'amount' ? (won(disc) + ' 할인') : (def.rate + '% 할인'))) : couponLabel(def);
-    return Object.assign({}, d, { st, def, price, partyDeal, disc, finalP, off, prov, area, regionTxt: prov + ' · ' + area, timeTxt, offLabel });
+    const regionTxt = (area && area !== prov) ? (prov + ' · ' + area) : prov;
+    return Object.assign({}, d, { st, def, price, partyDeal, disc, finalP, off, prov, area, regionTxt, timeTxt, offLabel });
   }).filter(Boolean);
 }
 
@@ -6341,7 +6382,7 @@ function viewCoupons(){
     <div><b>${useds.length}</b><small>사용 완료</small></div>
     <div><b style="color:var(--mint-dark)">${fmt(useds.reduce((a,w)=>{const d=walletDef(w); return a+(d?discountFor(d, 60000, activeDate(), d.storeId ? storeById(d.storeId) : null):0);},0))}원</b><small>누적 할인(예시)</small></div>
   </div>
-  <div class="note-box" style="margin-bottom:12px">${icon('info')} 쿠폰 카드의 <b>시간대·한도 배지</b>를 확인하세요. 결제 금액을 입력하면 할인액(한도 적용)과 <b>업체 광고 포인트 30%</b>가 자동 계산됩니다.</div>
+  <div class="note-box" style="margin-bottom:12px">${icon('info')} 쿠폰 카드의 <b>시간대·한도 배지</b>를 확인하세요. 결제 금액을 입력하면 할인액(한도 적용)이 자동 계산됩니다.</div>
   <div class="note-box" style="margin-bottom:12px">${icon('info')} <b>타임특가·일반 쿠폰</b>은 업체 상세 화면에서 하나씩 받을 수 있어요. <button class="link-more" data-action="openTimedealList" style="color:var(--blue);font-weight:800">오늘의 타임특가 보기 ${icon('chev-r')}</button></div>
   <div class="sec-head" style="margin-top:4px"><h2 class="sec-title" style="font-size:16px">${icon('coupon')} 사용 가능한 쿠폰</h2><span class="link-more">${actives.length}장</span></div>
   <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>오늘의 타임특가에서 업체를 골라 상세 화면에서 쿠폰을 하나씩 받아보세요.</p><button class="btn btn-coral btn-sm" data-action="openTimedealList">${icon('flame')} 오늘의 타임특가 보기</button></div>`}</div>
@@ -7061,7 +7102,7 @@ const actions = {
   promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack' || b.action==='timedeal') openTimedealList(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당'); } },
   catPromoToggle(){ ui.catPromo.paused = !ui.catPromo.paused; ui.catPromo.startedAt = Date.now(); render(); },
   setHomeRegion(el){ ui.homeRegion = el.dataset.val; render(); },
-  setTdRegion(el){ const y = window.scrollY; ui.tdRegion = el.dataset.val || '전체'; render(); window.scrollTo(0, y); },
+  setTdRegion(el){ const y = window.scrollY; const row = document.querySelector('.td-chips'); const sx = row ? row.scrollLeft : 0; ui.tdRegion = el.dataset.val || '전체'; render(); const row2 = document.querySelector('.td-chips'); if(row2) row2.scrollLeft = sx; window.scrollTo(0, y); },
   openTimedealList(){ ui.tdQuery = ''; ui.view = 'timedealList'; render(); window.scrollTo(0,0); navPush(); },
   timedealListBack(){ if(!navBack()){ ui.view = 'home'; render(); window.scrollTo(0,0); } },
   tdSearchClear(){ ui.tdQuery = ''; const inp = document.getElementById('td-search-input'); if(inp) inp.value = ''; updateTdListDom(); },
@@ -7500,9 +7541,9 @@ function updateCouponApplyCalc(){
   const dayBlocked = !isPartyStore(pStore) && !daysAllowDate(lodgingEffectiveDays(def, dStore), activeDate());
   const party = pStore ? (Number(ui.apply.party)||2) : 0;
   const discount = pStore ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount, activeDate(), dStore);
-  const finalPrice = Math.max(0, amount-discount); const point = adPointFor(discount);
+  const finalPrice = Math.max(0, amount-discount);
   const set = (id,v)=>{ const e = $(id); if(e) e.textContent = v; };
-  set('#ca-amount', won(amount)); set('#ca-discount', discount>0?'-'+won(discount):'0원'); set('#ca-final', won(finalPrice)); set('#ca-point', fmt(point)+'P');
+  set('#ca-amount', won(amount)); set('#ca-discount', discount>0?'-'+won(discount):'0원'); set('#ca-final', won(finalPrice));
   const btn = document.querySelector('[data-action="couponApplyConfirm"]');
   if(btn && dayBlocked){ btn.disabled = true; btn.innerHTML = icon('check-circle') + ' ' + dayBlockedText(activeDate()); }
   else if(btn && pStore && (discount<=0)){ btn.disabled = true; btn.innerHTML = icon('check-circle') + ' ' + (partyWarnNeeded(pStore, party) ? '1인 방문은 할인 제외 대상입니다' : '결제 금액을 입력해 주세요'); }
