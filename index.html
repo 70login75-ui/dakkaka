@@ -113,6 +113,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pill-grey{background:var(--line-2); color:var(--muted)}
 .badge-time{display:inline-flex; align-items:center; gap:4px; background:#FFF4E5; color:#C2410C; border:1px solid #FED7AA; border-radius:8px; padding:3px 7px; font-size:11px; font-weight:600}
 .badge-time .ic{width:12px; height:12px}
+.badge-kind{display:inline-flex; align-items:center; border-radius:8px; padding:3px 7px; font-size:11px; font-weight:800; line-height:1.25}
+.badge-kind.td{background:#FFF1EB; color:#C2410C; border:1px solid #FDBA74}
+.badge-kind.normal{background:#F1F5F9; color:#475569; border:1px solid #CBD5E1}
 .badge-limit{display:inline-flex; align-items:center; gap:4px; background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; border-radius:8px; padding:3px 7px; font-size:11px; font-weight:600}
 .badge-limit .ic{width:12px; height:12px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
@@ -138,15 +141,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .note-box b{color:var(--ink-2)}
 
 /* ---------- Onboarding ---------- */
-.ob{min-height:100dvh; background:radial-gradient(900px 500px at 85% -5%,rgba(45,212,191,.32),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(109,94,245,.45),transparent 65%),linear-gradient(160deg,#1B1338 0%,#241A52 55%,#121031 100%); color:#fff; display:flex; flex-direction:column; position:relative; overflow:hidden}
+.ob{height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; background:radial-gradient(900px 500px at 85% -5%,rgba(45,212,191,.32),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(109,94,245,.45),transparent 65%),linear-gradient(160deg,#1B1338 0%,#241A52 55%,#121031 100%); color:#fff; display:flex; flex-direction:column; position:relative; overflow:hidden}
 .ob::after{content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px); background-size:22px 22px; pointer-events:none; opacity:.6}
-.ob-top{position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:14px 18px; max-width:1120px; width:100%; margin:0 auto}
+.ob-top{flex:0 0 auto; position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:14px 18px; max-width:1120px; width:100%; margin:0 auto}
 .ob-brand{display:flex; align-items:center; gap:8px; font-weight:800; font-size:17px}
 .ob-brand .brand-mark{background:linear-gradient(140deg,#A78BFA,#2DD4BF)}
 .ob-skip{color:#E2E8F0; font-size:13px; font-weight:800; padding:8px 10px; border-radius:10px; display:inline-flex; align-items:center; gap:4px}
 .ob-skip:hover{background:rgba(255,255,255,.1)}
-.ob-body{position:relative; z-index:2; flex:1; width:100%; max-width:1120px; margin:0 auto; padding:6px 18px 12px; display:flex; flex-direction:column}
-.ob-slide{flex:1; display:flex; flex-direction:column; animation:obIn .32s ease-out}
+.ob-body{position:relative; z-index:2; flex:1 1 auto; min-height:0; width:100%; max-width:1120px; margin:0 auto; padding:6px 18px 4px; display:flex; flex-direction:column; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.ob-slide{flex:1 0 auto; display:flex; flex-direction:column; animation:obIn .32s ease-out}
 @keyframes obIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
 .ob-visual{height:236px; border-radius:24px; position:relative; overflow:hidden; background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.16); margin:4px 0 16px; display:flex; align-items:center; justify-content:center; padding:16px}
 .ob-visual::before{content:''; position:absolute; width:210px; height:210px; border-radius:50%; background:radial-gradient(circle,rgba(45,212,191,.5),transparent 68%); top:-70px; right:-40px}
@@ -158,18 +161,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .ob-list{margin-top:12px; display:grid; gap:7px}
 .ob-list li{display:flex; gap:8px; align-items:flex-start; font-size:13px; font-weight:600; color:#E2E8F0}
 .ob-list .ic{width:16px; height:16px; color:#5EEAD4; margin-top:2px}
-.ob-dots{display:flex; gap:6px; align-items:center; justify-content:center; margin:14px 0 10px}
+.ob-dots{display:flex; gap:6px; align-items:center; justify-content:center; margin:10px 0 8px}
 .ob-dots button{height:7px; width:7px; border-radius:99px; background:rgba(255,255,255,.28); transition:all .25s}
 .ob-dots button.active{width:22px; background:#2DD4BF}
-.ob-foot{position:relative; z-index:2; width:100%; max-width:1120px; margin:0 auto; padding:0 18px calc(18px + env(safe-area-inset-bottom))}
+.ob-foot{flex:0 0 auto; position:relative; z-index:2; width:100%; max-width:1120px; margin:0 auto; padding:0 18px calc(18px + env(safe-area-inset-bottom))}
 .ob-remember{display:flex; align-items:center; justify-content:center; gap:7px; font-size:12.5px; color:#CBD5E1; margin-bottom:10px; cursor:pointer; user-select:none}
 .ob-remember input{width:17px; height:17px; accent-color:#2DD4BF}
-.ob-actions{display:flex; gap:8px}
-.ob-actions .btn{flex:1; height:50px; border-radius:15px; font-size:15px}
-.ob-prev{background:rgba(255,255,255,.12); color:#fff; flex:0 0 92px !important}
-.ob-prev:hover{background:rgba(255,255,255,.18)}
-.ob-next{background:linear-gradient(135deg,#2DD4BF,#22B8A6); color:#062A28; box-shadow:0 10px 24px rgba(45,212,191,.3)}
-.ob-next:hover{filter:brightness(1.04)}
+.ob-foot .ob-remember:last-child{margin-bottom:2px}
+.ob-actions{display:flex}
+.ob-actions .btn{width:100%; height:50px; border-radius:15px; font-size:15px}
+.ob-start{background:linear-gradient(135deg,#2DD4BF,#22B8A6); color:#062A28; box-shadow:0 10px 24px rgba(45,212,191,.3)}
+.ob-start:hover{filter:brightness(1.04)}
 /* mini visuals */
 .mini-phone{width:188px; background:#fff; color:var(--ink); border-radius:22px; padding:12px; box-shadow:0 18px 40px rgba(0,0,0,.35); transform:rotate(-2deg)}
 .mini-phone .mp-bar{display:flex; align-items:center; gap:5px; background:var(--line-2); border-radius:9px; padding:6px 8px; font-size:9px; font-weight:700; color:var(--muted); margin-bottom:8px}
@@ -207,6 +209,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .mini-merchant .mm-point small{display:block; font-size:8px; opacity:.9}
 .mini-merchant .mm-point b{font-size:16px}
 .mini-merchant .mm-foot{font-size:8.5px; color:var(--muted); font-weight:700; text-align:center; margin-top:2px}
+@media(max-width:859px) and (max-height:760px){
+  .ob-top{padding:8px 16px}
+  .ob-brand{font-size:16px; gap:7px}
+  .ob-brand .brand-mark{width:30px; height:30px; border-radius:9px}
+  .ob-skip{padding:6px 8px; font-size:12.5px}
+  .ob-body{padding:2px 16px 4px}
+  .ob-visual{height:176px; margin:0 0 10px; border-radius:20px; padding:8px 12px}
+  .ob-visual::before{width:150px; height:150px; top:-55px; right:-30px}
+  .ob-visual::after{width:130px; height:130px; bottom:-48px; left:-24px}
+  .ob-visual>*{zoom:.74}
+  .ob-kicker{font-size:10.5px; padding:3px 8px}
+  .ob-title{font-size:22px; line-height:1.2; margin:8px 0 5px}
+  .ob-desc{font-size:12.5px; line-height:1.48}
+  .ob-list{margin-top:8px; gap:5px}
+  .ob-list li{font-size:12px; line-height:1.4; gap:6px}
+  .ob-list .ic{width:14px; height:14px; margin-top:2px}
+  .ob-dots{margin:6px 0}
+  .ob-foot{padding:0 16px calc(12px + env(safe-area-inset-bottom))}
+  .ob-remember{font-size:12px; margin-bottom:6px; gap:6px}
+  .ob-remember input{width:16px; height:16px}
+  .ob-actions .btn{height:46px; border-radius:14px; font-size:14.5px}
+}
 @media(min-width:860px){
   .ob-body{flex-direction:row; align-items:center; gap:44px; padding:20px 40px 8px}
   .ob-slide{flex-direction:row; align-items:center; gap:48px}
@@ -215,7 +239,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .ob-title{font-size:38px; margin:14px 0 12px}
   .ob-desc{font-size:16px}
   .ob-list li{font-size:15px}
-  .ob-dots{position:relative; z-index:2; margin:10px auto 14px}
+  .ob-dots{margin:8px auto 12px}
   .ob-foot{max-width:640px; padding-bottom:26px}
   .mini-phone{width:250px; padding:16px}
   .mini-phone .mp-bar{font-size:11px}
@@ -232,9 +256,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media(prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important; scroll-behavior:auto !important}}
 
 /* ---------- Intro gateway ---------- */
-.gate{min-height:100dvh; color:#fff; position:relative; overflow:hidden; background:radial-gradient(1000px 600px at 88% -10%,rgba(56,189,248,.38),transparent 62%),radial-gradient(800px 600px at -10% 100%,rgba(109,94,245,.42),transparent 62%),linear-gradient(160deg,#0B1533 0%,#10214F 55%,#0A1B3C 100%); display:flex; flex-direction:column}
+.gate{height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; color:#fff; position:relative; overflow:hidden; background:radial-gradient(1000px 600px at 88% -10%,rgba(56,189,248,.38),transparent 62%),radial-gradient(800px 600px at -10% 100%,rgba(109,94,245,.42),transparent 62%),linear-gradient(160deg,#0B1533 0%,#10214F 55%,#0A1B3C 100%); display:flex; flex-direction:column}
 .gate::after{content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px); background-size:26px 26px; pointer-events:none; opacity:.55}
-.gate-wrap{position:relative; z-index:2; width:100%; max-width:1120px; margin:0 auto; padding:16px 18px calc(22px + env(safe-area-inset-bottom)); flex:1; display:flex; flex-direction:column}
+.gate-wrap{position:relative; z-index:2; width:100%; max-width:1120px; margin:0 auto; padding:16px 18px calc(22px + env(safe-area-inset-bottom)); flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column}
 .gate-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
 .gate-brand{display:flex; align-items:center; gap:9px; font-weight:800; font-size:18px}
 .gate-brand .brand-mark{background:linear-gradient(140deg,#38BDF8,#2563EB 60%,#6D5EF5)}
@@ -279,6 +303,42 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gate-auto button .ic{width:12px; height:12px}
 .gate-foot{font-size:10.5px; color:#94A3B8; margin-top:12px; line-height:1.5}
 .gate-right{display:none}
+@media(max-width:899px) and (max-height:760px){
+  .gate-wrap{padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+  .gate-top{margin-bottom:6px}
+  .gate-brand{font-size:16px; gap:7px}
+  .gate-brand .brand-mark{width:30px; height:30px; border-radius:9px}
+  .gate-brand .brand-mark .ic{width:18px; height:18px}
+  .gate-chip{font-size:10px; padding:4px 7px}
+  .gate-main{gap:6px}
+  .gate-kicker{font-size:10px; padding:3px 8px; gap:4px}
+  .gate-title{font-size:21px; line-height:1.16; margin-top:0}
+  .gate-desc{font-size:11.5px; line-height:1.45; margin-top:3px}
+  .gate-cards{gap:4px}
+  .gate-deal{padding:9px 11px 8px; border-radius:16px}
+  .gate-deal .gd-tag{font-size:9.5px; padding:3px 6px}
+  .gate-deal h2{font-size:16px; margin:6px 0 1px}
+  .gate-deal p{font-size:10.5px}
+  .gate-deal .gd-price{margin-top:4px; gap:5px}
+  .gate-deal .gd-price s{font-size:10.5px}
+  .gate-deal .gd-price b{font-size:19px}
+  .gate-deal .gd-price i{font-size:10px; padding:1px 5px}
+  .gate-dots{margin-top:0}
+  .gate-pack{padding:6px 9px; gap:8px; border-radius:13px}
+  .gate-pack .gp-ic{width:28px; height:28px; border-radius:9px}
+  .gate-pack .gp-ic .ic{width:17px; height:17px}
+  .gate-pack b{font-size:11.5px}
+  .gate-pack small{font-size:9.5px; margin-top:0; line-height:1.35}
+  .gate-cats{gap:4px}
+  .gate-cat{padding:5px 1px 4px; gap:3px; font-size:10.5px; border-radius:11px}
+  .gate-cat .gc-ic{width:27px; height:27px; border-radius:9px}
+  .gate-cat .gc-ic svg{width:20px; height:20px}
+  .gate-cta{height:46px; border-radius:13px; font-size:14.5px}
+  .gate-auto{margin-top:5px; gap:7px}
+  .gate-auto span{font-size:10px}
+  .gate-auto button{font-size:10px; padding:4px 7px}
+  .gate-foot{margin-top:5px; font-size:9.5px; line-height:1.35}
+}
 @media(min-width:900px){
   .gate-wrap{padding:26px 40px 24px}
   .gate-top{margin-bottom:0}
@@ -377,6 +437,103 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .td-strip small{display:block; font-size:12px; color:#CBD5E1; margin-top:2px; font-weight:500}
 .td-timer{display:flex; gap:4px; align-items:center; position:relative; z-index:1; flex:0 0 auto}
 .td-timer span{font-variant-numeric:tabular-nums; font-weight:800; font-size:16px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:4px 7px; min-width:34px; text-align:center}
+button.td-strip{width:100%; text-align:left; cursor:pointer}
+button.td-strip:hover{filter:brightness(1.06)}
+.td-strip .td-l{display:block}
+.td-strip .td-more{display:inline-flex; align-items:center; gap:2px; margin-left:4px; padding:1px 7px; border-radius:99px; background:rgba(255,255,255,.14); color:#FDBA74; font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:-.01em}
+.td-strip .td-more .ic{width:10px; height:10px; color:#FDBA74}
+/* 타임특가 전용 리스트 검색창 + 타임특가 배지 */
+.td-search{display:flex; align-items:center; gap:4px; height:48px; margin:2px 0 10px; padding:0 5px 0 15px; border:1.5px solid #E5E7EB; border-radius:999px; background:#fff; box-shadow:0 1px 3px rgba(60,45,20,.05)}
+.td-search:focus-within{border-color:#2F55FF; box-shadow:0 0 0 3px rgba(47,85,255,.12)}
+.td-search-input{flex:1 1 auto; min-width:0; border:none; outline:none; background:transparent; font-size:14px; font-weight:700; color:#111827; letter-spacing:-.02em; height:100%}
+.td-search-input:focus-visible{outline:none}
+.td-search-input::placeholder{color:#9AA1AD; font-weight:600}
+.td-search-input::-webkit-search-cancel-button,.td-search-input::-webkit-search-decoration{-webkit-appearance:none; display:none}
+.td-search-clear{flex:0 0 auto; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; color:#64748B; background:#F1F5F9}
+.td-search-clear .ic{width:15px; height:15px}
+.td-search-clear.off{opacity:.45}
+.td-search-go{flex:0 0 auto; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; color:#2F55FF}
+.td-search-go:hover{background:#EEF2FF}
+.td-search-go .ic{width:20px; height:20px}
+.rr-td{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:800; color:#C2410C; background:#FFF1EB; border:1px solid #FED7AA; border-radius:7px; padding:2px 6px; line-height:1.35; letter-spacing:.01em; white-space:nowrap}
+.rr-td .ic{width:11px; height:11px}
+/* ---------- 실제 후기 (업체 상세 · 업체 모드) ---------- */
+.rv-sec{margin-top:4px}
+.rv-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.rv-head h4{margin:0; display:inline-flex; align-items:center; gap:6px}
+.rv-head-count{font-size:12.5px; font-weight:800; color:#FF5A1F}
+.rv-write-btn{flex:0 0 auto; height:32px; padding:0 11px; border-radius:10px}
+.rv-summary{display:flex; align-items:center; gap:14px; padding:11px 13px; border-radius:14px; background:#FFF8F3; border:1px solid #FED7C3; margin-bottom:10px}
+.rv-score,.rv-cnt{display:flex; flex-direction:column; gap:1px}
+.rv-score b{font-size:19px; font-weight:800; color:#111827; letter-spacing:-.02em; line-height:1.1}
+.rv-score span,.rv-cnt span{font-size:10.5px; font-weight:700; color:#9A6B4E}
+.rv-cnt b{font-size:16px; font-weight:800; color:#111827; line-height:1.2}
+.rv-avg-stars{margin-left:auto; display:inline-flex; gap:1px}
+.rv-stars{display:inline-flex; gap:1px; align-items:center}
+.rv-star{font-size:13px; line-height:1; color:#E5E7EB}
+.rv-star.on{color:#F59E0B}
+.rv-star.lg{font-size:17px}
+.rv-form{background:#fff; border:1.5px solid #FED7C3; border-radius:14px; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:4px}
+.rv-form .field-label{margin-top:6px}
+.rv-form .field-label em{font-style:normal; color:#FF5A1F; font-weight:800}
+.rv-star-picks{display:flex; align-items:center; gap:4px; margin-bottom:2px}
+.rv-star-pick{font-size:27px; line-height:1; color:#E5E7EB; padding:2px 1px; transition:transform .08s}
+.rv-star-pick.on{color:#F59E0B}
+.rv-star-pick:active{transform:scale(1.12)}
+.rv-rate-label{margin-left:6px; font-size:11.5px; font-weight:700; color:#9A6B4E}
+.rv-text-input{resize:vertical; min-height:74px; line-height:1.5}
+.rv-photo-row{margin-top:8px; position:relative}
+.rv-photo-input{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden}
+.rv-photo-btn{display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 11px; border-radius:10px; border:1.5px dashed #CBD5E1; background:#F8FAFC; font-size:12px; font-weight:800; color:#475569; cursor:pointer}
+.rv-photo-btn .ic{width:15px; height:15px}
+.rv-photo-prev{display:flex; align-items:center; gap:8px; margin-top:8px}
+.rv-photo-prev img{width:64px; height:64px; object-fit:cover; border-radius:10px; border:1px solid #E5E7EB}
+.rv-photo-del{display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:800; color:#B91C1C; background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:4px 7px}
+.rv-photo-del .ic{width:11px; height:11px}
+.rv-coupon-check{display:flex; align-items:flex-start; gap:7px; margin-top:10px; padding:8px 10px; border-radius:10px; background:#FFF7ED; border:1px solid #FED7AA; font-size:12px; font-weight:700; color:#7C2D12; cursor:pointer}
+.rv-coupon-check input{width:17px; height:17px; margin-top:1px; accent-color:#FF5A1F; flex:0 0 auto}
+.rv-coupon-check span{display:flex; flex-direction:column; gap:1px}
+.rv-coupon-check .ic{width:13px; height:13px; vertical-align:-2px; color:#EA580C}
+.rv-coupon-check em{font-style:normal; font-size:10.5px; font-weight:600; color:#9A3412}
+.rv-form-err{margin-top:8px; padding:8px 10px; border-radius:10px; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; font-size:12px; font-weight:800}
+.rv-form-actions{display:flex; justify-content:flex-end; gap:6px; margin-top:10px}
+.rv-list{display:flex; flex-direction:column; gap:8px}
+.rv-card{background:#fff; border:1px solid #ECEFF3; border-radius:14px; padding:12px; position:relative}
+.rv-card.mine{border-color:#FDBA74; background:#FFFDFB}
+.rv-top{display:flex; align-items:center; gap:8px}
+.rv-avatar{width:32px; height:32px; border-radius:50%; background:#EEF2FF; color:#2F55FF; font-size:13px; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
+.rv-who{display:flex; flex-direction:column; min-width:0; flex:1 1 auto}
+.rv-author{font-size:12.5px; font-weight:800; color:#111827; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rv-date{font-size:10.5px; font-weight:600; color:#9AA1AD}
+.rv-coupon-badge{display:inline-flex; align-items:center; gap:3px; margin-top:7px; padding:2px 7px; border-radius:99px; background:#FFF1EB; border:1px solid #FDBA74; color:#C2410C; font-size:10.5px; font-weight:800}
+.rv-coupon-badge .ic{width:11px; height:11px}
+.rv-text{margin:7px 0 0; font-size:13px; line-height:1.58; color:#1F2937; font-weight:500; white-space:pre-wrap; word-break:break-word}
+.rv-photo{display:block; margin-top:8px; width:100%; max-width:220px; max-height:220px; object-fit:cover; border-radius:12px; border:1px solid #E5E7EB}
+.rv-tools{display:flex; align-items:center; gap:6px; margin-top:8px; flex-wrap:wrap}
+.rv-del,.rv-reply-btn{display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:800; border-radius:8px; padding:5px 8px}
+.rv-del{color:#B91C1C; background:#FEF2F2; border:1px solid #FECACA}
+.rv-reply-btn{color:#1D4ED8; background:#EFF6FF; border:1px solid #BFDBFE}
+.rv-del .ic,.rv-reply-btn .ic{width:12px; height:12px}
+.rv-reply{margin-top:9px; background:#F8FAFC; border:1px solid #E2E8F0; border-left:3px solid #2F55FF; border-radius:10px; padding:9px 11px}
+.rv-reply b{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:#1D4ED8}
+.rv-reply b .ic{width:12px; height:12px}
+.rv-reply-date{font-size:10px; font-weight:600; color:#94A3B8; margin-left:5px}
+.rv-reply p{margin:4px 0 0; font-size:12.5px; line-height:1.5; color:#334155; font-weight:500; white-space:pre-wrap; word-break:break-word}
+.rv-reply-form{margin-top:9px; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:9px}
+.rv-reply-input{width:100%; min-height:58px; font-size:12.5px; line-height:1.5; resize:vertical}
+.rv-reply-actions{display:flex; justify-content:flex-end; gap:5px; margin-top:6px}
+.rv-empty{display:flex; flex-direction:column; align-items:center; gap:3px; padding:18px 10px; color:#94A3B8; text-align:center}
+.rv-empty .ic{width:22px; height:22px; color:#CBD5E1}
+.rv-empty b{font-size:12.5px; font-weight:800; color:#64748B}
+.rv-empty small{font-size:11px}
+.td-chips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 1px; margin:-6px -1px 0; scroll-snap-type:x proximity}
+.td-chips::-webkit-scrollbar{display:none}
+.td-chip{flex:0 0 auto; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:12.5px; font-weight:700; white-space:nowrap; letter-spacing:-.02em; transition:all .15s}
+.td-chip.active{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:800}
+.td-empty{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:24px 14px; border:1.5px dashed #CBD5E1; border-radius:16px; background:#F8FAFC; color:var(--muted); text-align:center}
+.td-empty .ic{width:22px; height:22px; color:var(--muted-2)}
+.td-empty b{font-size:13.5px; font-weight:800; color:var(--ink-2)}
+.td-empty small{font-size:11.5px; font-weight:600}
 .hscroll{display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding:2px 2px 6px; margin:0 -2px; scroll-snap-type:x proximity}
 .hscroll::-webkit-scrollbar{display:none}
 .deal-card{flex:0 0 222px; scroll-snap-align:start; background:#fff; border:1px solid var(--line); border-radius:17px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; text-align:left; transition:transform .15s, box-shadow .15s}
@@ -399,9 +556,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .cover.g-city{background:linear-gradient(140deg,#1E3A8A,#4F46E5 58%,#818CF8)}
 .cover.g-sand{background:linear-gradient(140deg,#92400E,#F59E0B 60%,#FDE68A)}
 .deal-card .dc-body{padding:10px 11px 11px; display:flex; flex-direction:column; gap:5px; flex:1}
-.deal-card .dc-name{font-size:12px; font-weight:600; color:var(--muted); display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.deal-card .dc-name .ic{width:13px; height:13px}
-.deal-card .dc-title{font-size:14px; font-weight:700; letter-spacing:-.02em; line-height:1.32}
+.deal-card .dc-region{position:absolute; left:8px; top:8px; z-index:3; display:inline-flex; align-items:center; gap:3px; background:rgba(15,27,51,.74); color:#fff; font-size:11px; font-weight:800; padding:4px 8px; border-radius:99px; backdrop-filter:blur(4px); letter-spacing:-.01em; white-space:nowrap; line-height:1.3}
+.deal-card .dc-region .ic{width:11px; height:11px}
+.deal-card .dc-store{font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
+.deal-card .dc-title{font-size:12px; font-weight:700; color:var(--ink-2); letter-spacing:-.02em; line-height:1.38; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
 .deal-card .dc-badges{display:flex; flex-wrap:wrap; gap:4px}
 .deal-card .dc-price{display:flex; align-items:baseline; gap:5px; margin-top:auto; padding-top:3px}
 .deal-card .dc-price s{font-size:12px; color:var(--muted-2)}
@@ -814,6 +972,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gallery-main .g-cat{position:absolute; left:10px; bottom:10px; z-index:4; background:rgba(15,27,51,.55); color:#fff; font-size:11px; font-weight:800; padding:5px 9px; border-radius:99px; backdrop-filter:blur(4px)}
 .gallery-main .g-nav{position:absolute; top:50%; transform:translateY(-50%); z-index:4; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.9); color:var(--ink); display:grid; place-items:center; box-shadow:0 4px 12px rgba(0,0,0,.22)}
 .gallery-main .g-nav.prev{left:10px} .gallery-main .g-nav.next{right:10px}
+.gallery-main .g-all{position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:4; display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.93); color:#111827; font-size:11.5px; font-weight:800; padding:7px 11px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.2); white-space:nowrap}
+.gallery-main .g-all:hover{background:#fff}
+.gallery-main .g-all .ic{width:14px; height:14px}
 .g-thumbs{display:flex; gap:6px; overflow-x:auto; padding:8px 12px 10px; background:#fff; border-bottom:1px solid var(--line-2); scrollbar-width:none}
 .g-thumbs::-webkit-scrollbar{display:none}
 .g-thumb{flex:0 0 56px; height:44px; border-radius:9px; overflow:hidden; border:2px solid transparent; padding:0; opacity:.72; transition:all .15s; background:var(--line-2)}
@@ -821,16 +982,47 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .g-thumb.active{border-color:var(--blue); opacity:1}
 .g-thumb:hover{opacity:1}
 .g-thumb-note{flex:0 0 auto; align-self:center; font-size:10.5px; font-weight:800; color:var(--muted); background:var(--line-2); border-radius:8px; padding:4px 7px; margin-left:2px}
-/* full-screen lightbox */
-.lightbox{position:relative; background:#070C1A; color:#fff; min-height:100dvh; display:flex; flex-direction:column}
-.lightbox-top{display:flex; align-items:center; justify-content:space-between; padding:12px 14px}
-.lightbox-top b{font-size:13px; font-weight:800; opacity:.9}
-.lightbox-close{width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.14); display:grid; place-items:center; color:#fff}
-.lightbox-stage{flex:1; display:flex; align-items:center; justify-content:center; position:relative; padding:0 8px}
-.lightbox-stage img{max-width:100%; max-height:72dvh; border-radius:12px; object-fit:contain; box-shadow:0 18px 50px rgba(0,0,0,.5)}
-.lightbox-nav{position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; display:grid; place-items:center}
-.lightbox-nav.prev{left:8px} .lightbox-nav.next{right:8px}
-.lightbox-foot{padding:12px 14px calc(16px + env(safe-area-inset-bottom)); text-align:center; font-size:12px; color:#CBD5E1; font-weight:700}
+/* 전체 사진 (업체 상세 → 전체 사진 화면) */
+.fp{height:100vh; height:100dvh; display:flex; flex-direction:column; background:#fff; color:#111827}
+.fp-head{flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:10px 14px 6px 8px; background:#fff}
+.fp-close{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:#111827; flex:0 0 auto}
+.fp-close:hover{background:#F3F4F6}
+.fp-close .ic{width:26px; height:26px}
+.fp-title{font-size:21px; font-weight:800; letter-spacing:-.03em; color:#111827; line-height:1.2}
+.fp-body{position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+.fp-tabs{position:sticky; top:0; z-index:3; display:flex; gap:8px; overflow-x:auto; padding:4px 14px 12px; background:#fff; scrollbar-width:none}
+.fp-tabs::-webkit-scrollbar{display:none}
+.fp-tab{flex:0 0 auto; height:42px; padding:0 17px; border-radius:999px; background:#F3F4F6; color:#374151; font-size:15px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; transition:background .15s, color .15s; font-variant-numeric:tabular-nums}
+.fp-tab.on{background:#111827; color:#fff; font-weight:800}
+.fp-sec{padding:2px 0 14px}
+.fp-sec-title{padding:12px 16px 8px; font-size:20px; font-weight:800; letter-spacing:-.03em; color:#111827; line-height:1.3}
+.fp-chips{display:flex; flex-wrap:wrap; gap:7px; padding:0 16px 12px}
+.fp-chip{border:1px solid #E5E7EB; background:#F9FAFB; color:#374151; font-size:13.5px; font-weight:700; padding:7px 12px; border-radius:11px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.fp-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px}
+.fp-cell{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:#F3F4F6; display:block; padding:0; cursor:zoom-in}
+.fp-cell img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; user-select:none; -webkit-user-select:none}
+/* full-screen photo lightbox (흰 배경 · 좌상단 X · 사진 우측 하단 번호 배지) */
+.lightbox{position:relative; height:100vh; height:100dvh; background:#fff; color:#111827; display:flex; flex-direction:column; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none}
+.lb-top{position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:center; padding:8px 12px; pointer-events:none}
+.lb-close{position:absolute; left:6px; top:6px; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; color:#111827; pointer-events:auto}
+.lb-close:hover{background:#F3F4F6}
+.lb-close .ic{width:28px; height:28px}
+.lb-cat{font-size:13px; font-weight:700; color:#6B7280; letter-spacing:-.01em; padding:6px 12px; border-radius:999px; background:rgba(17,24,39,.05)}
+.lb-stage{flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; width:100%; overflow:hidden; touch-action:pan-y}
+.lb-track{width:100%; will-change:transform; animation:lbIn .2s ease-out}
+.lb-track.enter-from-right{animation:lbInRight .24s cubic-bezier(.22,.8,.24,1)}
+.lb-track.enter-from-left{animation:lbInLeft .24s cubic-bezier(.22,.8,.24,1)}
+@keyframes lbIn{from{opacity:.4}to{opacity:1}}
+@keyframes lbInRight{from{opacity:.4; transform:translateX(34px)}to{opacity:1; transform:none}}
+@keyframes lbInLeft{from{opacity:.4; transform:translateX(-34px)}to{opacity:1; transform:none}}
+.lb-frame{position:relative; width:100%}
+.lb-img{width:100%; height:auto; max-height:calc(100dvh - 120px); object-fit:contain; display:block; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
+.lb-badge{position:absolute; right:12px; bottom:12px; background:rgba(0,0,0,.52); color:#fff; font-size:14px; font-weight:700; padding:7px 14px; border-radius:999px; letter-spacing:.01em; font-variant-numeric:tabular-nums; backdrop-filter:blur(2px)}
+@media(min-width:640px){
+  .fp-head,.fp-tabs,.fp-sec{width:100%; max-width:720px; margin-left:auto; margin-right:auto}
+  .lb-frame{max-width:960px; margin:0 auto}
+  .lb-badge{font-size:15px; padding:8px 16px}
+}
 /* photo manager */
 .photo-mgr{border:1.5px dashed #CBD5E1; border-radius:14px; padding:10px 11px; background:#FAFCFE; margin-top:6px}
 .pm-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
@@ -989,6 +1181,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .criteria-box.coral{background:var(--coral-soft); border-color:#FED7AA; color:#9A3412}
 .criteria-box>b{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800; color:inherit}
 .criteria-box>b .ic{width:15px; height:15px}
+/* 타임특가 등록 기준 (업체 모드) */
+.td-rule-box{background:linear-gradient(135deg,#FFF7ED,#FFEDD5); border:1.5px solid #FDBA74; border-radius:13px; padding:10px 12px; font-size:12px; line-height:1.6; color:#7C2D12; font-weight:600}
+.td-rule-box .ic{width:15px; height:15px; color:#EA580C; vertical-align:-2px}
+.td-rule-box b{font-weight:800; color:#9A3412}
+.td-check{display:flex; align-items:center; gap:9px; margin-top:8px; padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:#fff; cursor:pointer; user-select:none}
+.td-check input{width:19px; height:19px; flex:0 0 auto; accent-color:#FF5A1F}
+.td-check>span{display:flex; flex-direction:column; gap:1px}
+.td-check b{font-size:13px; font-weight:800; color:var(--ink); display:inline-flex; align-items:center; gap:4px}
+.td-check b .ic{width:14px; height:14px; color:#EA580C}
+.td-check small{font-size:11px; font-weight:600; color:var(--muted)}
+.td-check.on{border-color:#FDBA74; background:#FFFBF5}
+.td-rule-err{margin-top:7px; padding:8px 10px; border-radius:10px; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; font-size:12px; font-weight:800; line-height:1.45}
 .criteria-box ol{margin:6px 0 0 16px; padding:0; list-style:decimal}
 .criteria-box li{margin-bottom:2px}
 .criteria-box .cb-foot{display:block; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(6,95,70,.25); font-weight:700}
@@ -1077,8 +1281,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .reg-row{display:flex; align-items:center; gap:12px; width:100%; min-width:0; text-align:left; background:#fff; border:1px solid #EEE9E0; border-radius:18px; padding:10px 12px 10px 10px; box-shadow:0 1px 3px rgba(60,45,20,.05); transition:transform .15s, box-shadow .15s, border-color .15s}
 .reg-row:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(60,45,20,.10); border-color:#E3DACB}
 .reg-row:active{transform:scale(.995)}
-.rr-thumb{flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:#E7F4EF; display:grid; place-items:center; overflow:hidden}
+.rr-thumb{position:relative; flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:#E7F4EF; display:grid; place-items:center; overflow:hidden}
+.rr-fallback{position:absolute; inset:0; display:grid; place-items:center}
 .rr-thumb svg{width:42px; height:42px; display:block}
+.rr-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .rr-thumb.c-hotel{background:#EAF0FA}
 .rr-thumb.c-resort{background:#E6F4F1}
 .rr-thumb.c-food{background:#FBF0E5}
@@ -1137,14 +1343,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gate-swipe-hint .ic{width:12px; height:12px}
 .modal img, .gate img{-webkit-user-drag:none}
 
-/* ---------- 업체 상세 하단: 쿠폰받기 + 쿠폰 적용 ---------- */
+/* ---------- 업체 상세 상단: 찜 + 쿠폰받기 / 객실 가격 / 하단 결제 ---------- */
+.sd-top-actions{display:flex; gap:8px; padding:12px 16px 0}
+.sd-top-actions .btn{height:48px; border-radius:14px; font-size:15px}
+.sd-top-actions .btn-line{flex:0 0 50px; padding:0}
+.sd-top-actions .sd-get{flex:1 1 auto; min-width:0}
+.sd-top-actions .sd-get.owned{background:var(--line-2); color:var(--ink-2); box-shadow:none}
+.room-list{display:grid; gap:7px}
+.rm-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:13px; background:#fff}
+.rm-txt{flex:1 1 auto; min-width:0}
+.rm-txt b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.01em}
+.rm-txt small{display:block; font-size:11px; color:var(--muted); margin-top:2px}
+.rm-price{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:1px}
+.rm-orig{font-size:11px; font-weight:700; color:var(--muted-2); text-decoration:line-through}
+.rm-final{font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.rm-tag{font-style:normal; font-size:10px; font-weight:800; color:var(--coral-dark); background:var(--coral-soft); padding:1px 6px; border-radius:5px; margin-top:1px}
 .sd-actions{display:flex; flex-direction:column; gap:8px; padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
-.sd-act-row{display:flex; gap:8px}
 .sd-actions .btn{height:50px; border-radius:14px; font-size:15px}
 .sd-actions .btn-line{flex:0 0 52px; padding:0}
-.sd-act-row .btn{flex:0 0 auto}
-.sd-act-row .sd-get{flex:1 1 auto; min-width:0}
-.sd-act-row .sd-get.owned{background:var(--line-2); color:var(--ink-2); box-shadow:none}
 .sd-actions .sd-apply{flex:0 0 auto; width:100%}
 
 </style>
@@ -2895,6 +3111,19 @@ const REGION_TREE = [
   { key:'충청', areas:['천안/아산','대전/유성/둔산','청주/오송','충주/제천/단양','공주/부여/보령','서산/태안/당진','논산/계룡/금산','영동/옥천/보은'] }
 ];
 const STORE_PROVINCE = { '여수':'전라', '순천':'전라', '부산':'부산', '제주':'제주', '서울':'서울', '경기':'경기', '인천':'인천', '강원':'강원', '경상':'경상', '충청':'충청' };
+const TD_REGION_CHIPS = ['전체','서울','부산','제주','경기','인천','강원','경상','전라','충청'];
+function storeProvinceOf(st){ return st ? (STORE_PROVINCE[st.region] || st.region || '') : ''; }
+/* 타임특가 카드 지역 표시 — '전라 · 여수' · '서울 · 강남' · '제주 · 함덕' · '부산 · 해운대' */
+function storeAreaOf(st){
+  if(!st) return '';
+  const r = String(st.region||''); const prov = storeProvinceOf(st);
+  if(r && r !== prov) return r;
+  const toks = String(st.location||'').trim().split(/\s+/).filter(Boolean);
+  let t = toks[0] || '';
+  if(t === prov || t === r) t = toks[1] || '';
+  if(t.length > 2 && t.endsWith('역')) t = t.slice(0, -1);
+  return t || r || prov;
+}
 
 function storeMatchesArea(st, areaLabel){
   if(!st) return false;
@@ -2948,7 +3177,32 @@ function storeClaimDef(st){
   const defs = applicableCouponsForStore(st, false).map(x=>x.def).filter(Boolean);
   return defs.find(d => !owned.has(d.id)) || null;
 }
-
+/* 상세 '쿠폰받기' 버튼 문구 — 쿠폰에 지정된 할인율(%)·정액(원)을 함께 표시
+   업체 상세 진입 경로(entrySource): 'timedeal' → 타임특가 쿠폰만 / 'normal' → 일반 쿠폰만 표시·받기·적용
+   이미 받은/적용 중인 쿠폰이 있으면 "15% 할인 쿠폰 받음"으로 표시 */
+function isTimeDealCouponDef(def){ return !!(def && (def.pack === true || def.timeDeal === true)); }
+function applicableCouponsForEntry(st, walletOnly, entrySource){
+  const td = entrySource === 'timedeal';
+  return applicableCouponsForStore(st, walletOnly).filter(x => isTimeDealCouponDef(x.def) === td);
+}
+function storeClaimDefFor(st, entrySource){
+  if(!st) return null;
+  const owned = new Set(data.wallet.filter(w=>w.status==='active').map(w=>w.defId));
+  const defs = applicableCouponsForEntry(st, false, entrySource).map(x=>x.def).filter(Boolean);
+  return defs.find(d => !owned.has(d.id)) || null;
+}
+function storeCouponBtnInfo(st, entrySource){
+  const td = entrySource === 'timedeal';
+  if(!st) return { owned:true, def:null, text: td ? '타임특가 쿠폰 없음' : '쿠폰함에 있음' };
+  const allDefs = applicableCouponsForEntry(st, false, entrySource).map(x=>x.def).filter(Boolean);
+  const ownedDefs = applicableCouponsForEntry(st, true, entrySource).map(x=>x.def).filter(Boolean);
+  const ownedDef = ownedDefs.find(d=>allDefs.some(x=>x.id===d.id)) || ownedDefs[0] || null;
+  const prefix = td ? '타임특가 ' : '';
+  if(ownedDef) return { owned:true, def:ownedDef, text:`${prefix}${couponLabel(ownedDef)} 쿠폰 받음` };
+  const claim = storeClaimDefFor(st, entrySource) || allDefs[0] || null;
+  if(claim) return { owned:false, def:claim, text:`${prefix}${couponLabel(claim)} 쿠폰받기` };
+  return { owned:true, def:null, text: td ? '타임특가 쿠폰 없음' : '쿠폰함에 있음' };
+}
 
 const COVER_CLASSES = ['g-ocean','g-teal','g-sunset','g-berry','g-forest','g-rose','g-city','g-sand'];
 const CAT_ICONS = { '리조트':'umbrella', '호텔':'bed', '호텔/리조트':'bed', '모텔':'bed', '펜션/풀빌라':'home', '캠핑/글램핑':'umbrella', '식당':'food', '카페':'coffee', '반려견동반':'paw' };
@@ -3115,6 +3369,45 @@ const EXTRA_STORES = [
   { id:"gyeryong-sky-hotel", name:"계룡 스카이 호텔", region:"충청", category:"호텔", location:"충청 계룡 도보 3분", cover:"g-city", rating:4.4, reviews:298, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:102000, item:"스탠다드 더블", item2:"디럭스 트윈" }
 ];
 
+/* ---------- 실제 후기 기본 예시 데이터 (localStorage 저장) ---------- */
+const REVIEW_TEMPLATES = {
+  '호텔/리조트': [
+    { author:'여행좋아', rating:5, days:2, couponUsed:true, text:'객실 컨디션이 정말 좋았어요. {name} 오션뷰가 기대 이상이라 체크인하자마자 창문부터 열어봤네요. 쿠폰 할인도 바로 적용돼서 가격도 만족합니다.', reply:'소중한 후기 감사합니다! 다음 방문 때도 더 좋은 객실로 모시겠습니다.' },
+    { author:'주말나들이', rating:5, days:6, couponUsed:false, text:'위치가 좋고 침구도 깨끗했어요. 주차도 편해서 가족이랑 편하게 쉬다 갑니다.' },
+    { author:'민트초코', rating:4, days:11, couponUsed:true, text:'조식과 어메니티 구성이 알찼어요. 체크아웃 시간이 조금만 더 늦으면 좋겠어요.' }
+  ],
+  '식당': [
+    { author:'여수토박이', rating:5, days:1, couponUsed:true, text:'재료가 신선하고 양도 넉넉해요. {name} 대표 메뉴는 꼭 드셔보세요. 오후 시간대 타임특가 쿠폰 쓰니 가격도 착해졌어요!', reply:'찾아주셔서 감사합니다. 매일 신선한 재료로 정성껏 준비하겠습니다.' },
+    { author:'먹보대장', rating:4, days:5, couponUsed:false, text:'간도 딱 맞고 반찬 리필도 잘해주셨어요. 점심 시간엔 조금 붐비니 일찍 가시는 걸 추천해요.' },
+    { author:'순천언니', rating:5, days:9, couponUsed:true, text:'가족 모임으로 다녀왔는데 다들 만족했어요. 사장님도 친절하시고 2인 이상 할인도 좋네요.' }
+  ],
+  '카페': [
+    { author:'커피러버', rating:5, days:2, couponUsed:true, text:'창가 자리 뷰가 예술이에요. {name} 브런치 플레이트와 아메리카노 조합 추천합니다. 쿠폰 쓰면 가성비도 최고!', reply:'방문해 주셔서 감사해요. 창가 자리는 오전이 가장 여유롭습니다!' },
+    { author:'브런치족', rating:5, days:4, couponUsed:false, text:'분위기도 좋고 음료 맛도 괜찮아요. 반려견이랑 같이 앉기 편한 좌석도 있어요.' },
+    { author:'제주바람', rating:4, days:8, couponUsed:true, text:'디저트가 수제라 맛있어요. 주말 오후엔 대기가 조금 있으니 여유 있게 가세요.' }
+  ],
+  'default': [
+    { author:'다까까회원', rating:5, days:2, couponUsed:true, text:'{name} 이용하고 쿠폰 할인 잘 받았어요. 친절하시고 시설도 깔끔했습니다.', reply:'이용해 주셔서 감사합니다. 또 찾아주세요!' },
+    { author:'동네주민', rating:4, days:7, couponUsed:false, text:'가격 대비 만족스러웠어요. 주변 접근성도 괜찮습니다.' },
+    { author:'솔직후기', rating:5, days:13, couponUsed:true, text:'기대 이상이었어요. 다음에 또 이용할게요.' }
+  ]
+};
+function buildSeedReviews(stores){
+  const out = []; const now = Date.now();
+  (stores || []).forEach((st, i) => {
+    const grp = catGroupOf(st.category);
+    const tpl = REVIEW_TEMPLATES[grp] || REVIEW_TEMPLATES['default'];
+    const n = 2 + ((i + String(st.id || '').length) % 2);
+    for(let k = 0; k < n; k++){
+      const t = tpl[k % tpl.length];
+      out.push({ id: 'rv-' + st.id + '-' + (k + 1), storeId: st.id, author: t.author, rating: t.rating,
+        text: t.text.replace('{name}', st.name || '이곳'), photo: null, couponUsed: !!t.couponUsed, mine: false,
+        createdAt: now - (t.days * 86400000) - (k * 3600000) - ((i % 7) * 1800000),
+        reply: (k === 0 && t.reply) ? { text: t.reply, createdAt: now - ((t.days - 1) * 86400000), author: (st.name ? st.name + ' 사장님' : '사장님') } : null });
+    }
+  });
+  return out;
+}
 function seedData(){
   const d = {
     settings: { monthlyFee: 19900, partnerRate: 0.20, merchantReferralRate: 0.10, adPointRate: 0.30, freeTrialMonths: 3, adminPassword: '1234', qrPin: '1234' },
@@ -3172,7 +3465,7 @@ function seedData(){
     pack: { userClaimed:false, claimedAt:null },
     banners: [
       { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔/리조트 특가 보기', active:true, linkType:'category', linkValue:'호텔/리조트' },
-      { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가 모음', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50%', cta:'타임특가 담기', active:true, linkType:'pack', linkValue:'' },
+      { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가', sub:'지역별 타임특가 · 업체 상세에서 타임특가 쿠폰 하나씩 받기', cta:'타임특가 보기', active:true, linkType:'timedeal', linkValue:'' },
       { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 50% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
       { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 쿠폰 쓰면 할인액 30% 광고포인트', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
     ],
@@ -3211,6 +3504,7 @@ function seedData(){
     d.stores.push(st);
   });
   d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); let c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; if(!STORE_COORDS[st.id]){ c = { lat: c.lat + ((i % 4) + 2) * 0.0028, lng: c.lng + (((i * 3) % 5) - 2) * 0.0028 }; } st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } });
+  d.reviews = buildSeedReviews(d.stores);
   return d;
 }
 
@@ -3248,12 +3542,16 @@ let ui = {
   filters:{ region:'전체', category:'전체', quick:'전체' },
   explore:{ query:'', region:'전체', category:'전체', sort:'추천순' },
   homeRegion:'여수',
+  tdRegion:'전체',
+  tdQuery:'',
+  rvFormOpen:false, rvRating:0, rvPhoto:null, reviewReplyFor:null,
   regionPick:{ province:'서울' },
   regionResult:{ province:'전체', area:'전체' },
   gateSlide:0,
   obDir:'',
   apply:{ walletUid:null, amount:60000, party:2 },
   storeModal:{ storeId:null, itemIdx:0, csel:'auto', photoIdx:0, party:2 },
+  fpTab:null, lbDir:'',
   photoDraft:[], photoDraftCover:0, lightboxOpen:false,
   merchantCouponId:'c-food-50',
   merchantAmount:25000,
@@ -3306,6 +3604,7 @@ function loadData(){
       }
     });
     (merged.banners||[]).forEach(b=>{ if(!b.photo){ const baseB = freshBanners.find(x=>x.id===b.id); if(baseB) b.photo = baseB.photo; } });
+    (merged.banners||[]).forEach(b=>{ const freshB = freshBanners.find(x=>x.id===b.id); if(freshB && (b.linkType==='pack' || /한 번에|담기|모음/.test((b.cta||'')+' '+(b.title||'')))){ b.title = freshB.title; b.sub = freshB.sub; b.cta = freshB.cta; b.linkType = freshB.linkType; b.linkValue = freshB.linkValue; } });
     // 이전 버전 호환: 운영자 부담 웰컴 쿠폰 제거 · 업체 자체 타임특가 모음 명칭으로 갱신
     merged.coupons = (Array.isArray(merged.coupons) ? merged.coupons : []).filter(c=>c && c.id !== 'welcome-5000');
     merged.coupons.forEach(c=>{
@@ -3314,6 +3613,14 @@ function loadData(){
     seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc)); });
     merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
     merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
+    // 실제 후기: 저장된 후기 유지 + 후기가 없는 업체에는 기본 예시 후기 시드 보충
+    merged.reviews = Array.isArray(merged.reviews) ? merged.reviews.filter(r=>r && r.id && r.storeId) : [];
+    const seedRevAll = Array.isArray(base.reviews) ? base.reviews : [];
+    (merged.stores || []).forEach(st=>{
+      if(!merged.reviews.some(r=>r.storeId === st.id)){
+        seedRevAll.filter(r=>r.storeId === st.id).forEach(r=>merged.reviews.push(Object.assign({}, r, { reply: r.reply ? Object.assign({}, r.reply) : null })));
+      }
+    });
     return merged;
   }catch(e){ return null; }
 }
@@ -3942,7 +4249,7 @@ function navSnap(){
     view: ui.view,
     modal: ui.modal || null,
     modalData: ui.modalData ? JSON.parse(JSON.stringify(ui.modalData)) : null,
-    storeModal: (ui.modal === 'store' || ui.modal === 'lightbox') ? Object.assign({}, ui.storeModal) : null,
+    storeModal: (ui.modal === 'store' || ui.modal === 'lightbox' || ui.modal === 'fullPhotos') ? Object.assign({}, ui.storeModal) : null,
     regionPick: Object.assign({}, ui.regionPick || {}),
     regionResult: Object.assign({}, ui.regionResult || {})
   };
@@ -4047,11 +4354,15 @@ function renderModal(){
   else if(ui.modal === 'storeEdit') inner = modalStoreEdit();
   else if(ui.modal === 'qrPoster') inner = modalQrPoster();
   else if(ui.modal === 'lightbox') inner = modalLightbox();
+  else if(ui.modal === 'fullPhotos') inner = modalFullPhotos();
   else if(ui.modal === 'info') inner = modalInfo();
   const lb = ui.modal === 'lightbox';
+  const fp = ui.modal === 'fullPhotos';
   const isRegion = ui.modal === 'regionSelect';
-  root.innerHTML = `<div class="modal-backdrop" data-backdrop="1"></div><div class="modal-wrap${isRegion?' rg-wrap':''}" ${lb?'style="align-items:stretch;padding:0;background:#070C1A"':''}><div class="modal${isRegion?' modal-region':''}" role="dialog" aria-modal="true" aria-label="${isRegion?'지역 선택':'안내 창'}" ${lb?'style="max-width:none;max-height:none;border-radius:0;background:#070C1A"':''}>${inner}</div></div>`;
+  const full = lb || fp;
+  root.innerHTML = `<div class="modal-backdrop" data-backdrop="1"></div><div class="modal-wrap${isRegion?' rg-wrap':''}" ${full?'style="align-items:stretch;padding:0;background:#fff"':''}><div class="modal${isRegion?' modal-region':''}" role="dialog" aria-modal="true" aria-label="${isRegion?'지역 선택':(fp?'전체 사진':(lb?'사진 크게 보기':'안내 창'))}" ${full?'style="max-width:none;max-height:none;border-radius:0;background:#fff;box-shadow:none"':''}>${inner}</div></div>`;
   drawQrCanvases();
+  if(lb) attachLightboxSwipe();
 }
 
 function modalHead(title){ return `<div class="modal-head"><b>${title}</b><button class="modal-close" data-action="closeModal" aria-label="닫기" data-autofocus>${icon('x')}</button></div>`; }
@@ -4118,8 +4429,9 @@ function viewRegionList(){
     const thumbCls = grp === '식당' ? 'c-food' : grp === '카페' ? 'c-cafe' : grp === '반려견동반' ? 'c-pet' : (grp === '호텔/리조트' ? 'c-resort' : 'c-hotel');
     const locTxt = String(st.location || '');
     const metaTxt = grp + ' · ' + ((locTxt && !locTxt.startsWith(String(st.region || ''))) ? (String(st.region || '') + ' ' + locTxt) : (locTxt || String(st.region || '')));
+    const photo = storeCoverPhoto(st);
     return `<button class="reg-row" data-action="openStore" data-id="${st.id}">
-      <span class="rr-thumb ${thumbCls}">${catArt(grp)}</span>
+      <span class="rr-thumb ${thumbCls}"><span class="rr-fallback" aria-hidden="true">${catArt(grp)}</span>${photo ? `<img class="rr-img" src="${esc(photo)}" alt="" draggable="false" onerror="this.remove()">` : ''}</span>
       <span class="rr-main">
         <span class="rr-top">${ad?'<span class="rr-ad">AD</span>':''}<b class="rr-name">${esc(st.name)}</b></span>
         <span class="rr-sub"><b class="rr-off">${esc(storeDiscountHeadline(st))}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
@@ -4147,6 +4459,65 @@ function viewRegionList(){
   ${list.length ? `<div class="rl-list" id="region-results">${rows}</div>` : emptyBox}`;
 }
 
+function timedealListParts(qRaw){
+  const q = String(qRaw || '').trim();
+  const all = timeDealEntries();
+  const kw = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = all.filter(d=>{
+    if(!kw.length) return true;
+    const st = d.st;
+    const hay = [d.prov, d.area, st.region, st.location, st.name, st.category, (st.tags||[]).join(' '), d.title].join(' ').toLowerCase();
+    return kw.every(w => hay.includes(w));
+  });
+  const rows = list.map(d=>{
+    const st = d.st;
+    const photo = storeCoverPhoto(st);
+    const grp = catGroupOf(st.category);
+    const thumbCls = grp === '식당' ? 'c-food' : grp === '카페' ? 'c-cafe' : grp === '반려견동반' ? 'c-pet' : (grp === '호텔/리조트' ? 'c-resort' : 'c-hotel');
+    const metaTxt = `${st.category} · ${d.prov} ${d.area} · ${d.timeTxt}`;
+    return `<button class="reg-row" data-action="openStore" data-id="${st.id}" data-item="${d.itemIdx}" data-entry="timedeal">
+      <span class="rr-thumb ${thumbCls}"><span class="rr-fallback" aria-hidden="true">${catArt(grp)}</span>${photo ? `<img class="rr-img" src="${esc(photo)}" alt="" draggable="false" onerror="this.remove()">` : ''}</span>
+      <span class="rr-main">
+        <span class="rr-top"><span class="rr-td">${icon('flame')} 타임특가</span><b class="rr-name">${esc(st.name)}</b></span>
+        <span class="rr-sub"><b class="rr-off">${esc(d.offLabel)}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
+      </span>
+      <span class="rr-chev">${icon('chev-r')}</span>
+    </button>`;
+  }).join('');
+  const emptyBox = `<div class="empty rl-empty">
+      <div class="em-ic">${icon('search')}</div>
+      <b>${q ? `'${esc(q)}' 검색 결과가 없어요` : '타임특가가 아직 없어요'}</b>
+      <p>${q ? '지역명이나 업체명을 다시 확인하거나 검색어를 지워 전체 타임특가를 확인해 보세요.' : '다른 업체의 타임특가를 기다려 주세요.'}</p>
+      ${q ? `<div class="rl-empty-btns"><button class="btn btn-blue btn-sm" data-action="tdSearchClear">검색어 지우기</button></div>` : ''}
+    </div>`;
+  const body = list.length ? `<div class="rl-list" id="timedeal-results">${rows}</div>` : emptyBox;
+  const count = `${list.length}곳 · ${q ? `'${esc(q)}' 검색 결과` : '전체 타임특가'}`;
+  return { q, list, body, count };
+}
+function updateTdListDom(){
+  const q = String(ui.tdQuery || '').trim();
+  const { body, count } = timedealListParts(q);
+  const bodyEl = document.getElementById('td-list-body'); if(bodyEl) bodyEl.innerHTML = body;
+  const cntEl = document.getElementById('td-list-count'); if(cntEl) cntEl.textContent = count;
+  const clr = document.getElementById('td-search-clear'); if(clr) clr.classList.toggle('off', !q);
+}
+function viewTimedealList(){
+  const q = String(ui.tdQuery || '').trim();
+  const { body, count } = timedealListParts(q);
+  return `
+  <div class="rl-top">
+    <button class="rl-back" data-action="timedealListBack" aria-label="뒤로">${icon('arrow-left')}</button>
+    <div class="rl-ttl"><b>오늘의 타임특가</b><span>전체 타임특가 업체 · 업체를 누르면 상세·쿠폰 확인</span></div>
+  </div>
+  <form class="td-search" role="search" data-form="tdSearch" id="td-search-form" autocomplete="off">
+    <input class="td-search-input" id="td-search-input" name="q" type="search" enterkeyhint="search" placeholder="지역·업체명 검색 (예: 여수, 부산, 강남)" aria-label="타임특가 지역·업체명 검색" value="${esc(ui.tdQuery||'')}" data-input="tdQuery">
+    <button type="button" class="td-search-clear ${q?'':'off'}" id="td-search-clear" data-action="tdSearchClear" aria-label="검색어 지우기">${icon('x')}</button>
+    <button type="submit" class="td-search-go" aria-label="검색">${icon('search')}</button>
+  </form>
+  <div class="rl-count" id="td-list-count">${count}</div>
+  <div id="td-list-body">${body}</div>`;
+}
+
 function chooseRegion(province, area){
   const prov = province || '전체', ar = area || '전체';
   ui.regionResult = { province: prov, area: ar };
@@ -4156,6 +4527,111 @@ function chooseRegion(province, area){
   render();
   window.scrollTo(0, 0);
   navPush();
+}
+
+/* ---------- 실제 후기 (목록 · 작성 · 사장님 답글 · localStorage) ---------- */
+function reviewDateLabel(ts){ const d = new Date(ts || Date.now()); return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0'); }
+function reviewStarsHTML(rating, cls){ const r = Math.round(Number(rating)||0); let h = ''; for(let i=1;i<=5;i++) h += `<span class="rv-star ${i<=r?'on':''}${cls?' '+cls:''}">★</span>`; return h; }
+function storeReviewsFor(st){ return (data.reviews||[]).filter(r=>r.storeId===st.id).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); }
+function reviewStats(list){ const n = list.length; const avg = n ? list.reduce((a,r)=>a+(Number(r.rating)||0),0)/n : 0; return { n, avg, avgTxt: avg.toFixed(1) }; }
+function couponUsedForStore(st){ if(!st) return false; return (data.wallet||[]).some(w=>{ if(w.status!=='used') return false; const d = walletDef(w); if(!d) return false; return d.storeId ? d.storeId === st.id : (!d.category || d.category === st.category); }); }
+function renderModalKeepScroll(){ const m = document.querySelector('#modal-root .modal'); const sc = m ? m.scrollTop : 0; renderModal(); const m2 = document.querySelector('#modal-root .modal'); if(m2) m2.scrollTop = sc; }
+function reviewReplyFormHTML(r, ctx){
+  return `<form class="rv-reply-form" data-form="reviewReply" data-ctx="${ctx}">
+    <input type="hidden" name="revId" value="${esc(r.id)}">
+    <textarea class="input rv-reply-input" name="replyText" id="rv-reply-text" rows="2" maxlength="300" placeholder="사장님 답글을 입력해 주세요">${esc(r.reply ? r.reply.text : '')}</textarea>
+    <div class="rv-reply-actions">
+      <button type="button" class="btn btn-ghost btn-xs" data-action="rvReplyCancel">취소</button>
+      <button type="submit" class="btn btn-coral btn-xs">${icon('check-circle')} 답글 저장</button>
+    </div>
+  </form>`;
+}
+function reviewCardHTML(st, r, opts){
+  const owner = !!(opts && opts.owner);
+  const ctx = (opts && opts.ctx) || 'page';
+  const editing = ui.reviewReplyFor === r.id;
+  return `<article class="rv-card${r.mine ? ' mine' : ''}" data-review-id="${esc(r.id)}">
+    <div class="rv-top">
+      <span class="rv-avatar" aria-hidden="true">${esc(String(r.author || '고').slice(0,1))}</span>
+      <div class="rv-who"><b class="rv-author">${esc(r.author || '고객')}</b><span class="rv-date">${esc(reviewDateLabel(r.createdAt))}</span></div>
+      <span class="rv-stars" aria-label="별점 ${r.rating}점">${reviewStarsHTML(r.rating)}</span>
+    </div>
+    ${r.couponUsed ? `<span class="rv-coupon-badge">${icon('coupon')} 쿠폰 사용</span>` : ''}
+    <p class="rv-text">${esc(r.text || '')}</p>
+    ${r.photo ? `<img class="rv-photo" src="${esc(r.photo)}" alt="후기 사진">` : ''}
+    <div class="rv-tools">
+      ${r.mine ? `<button type="button" class="rv-del" data-action="rvDelete" data-id="${esc(r.id)}">${icon('trash')} 삭제</button>` : ''}
+      ${owner && !editing ? `<button type="button" class="rv-reply-btn" data-action="rvReplyOpen" data-id="${esc(r.id)}">${icon('edit')} ${r.reply ? '답글 수정' : '답글 달기'}</button>` : ''}
+    </div>
+    ${editing ? reviewReplyFormHTML(r, ctx) : (r.reply ? `<div class="rv-reply"><b>${icon('store')} ${esc(r.reply.author || '사장님')}</b><span class="rv-reply-date">${esc(reviewDateLabel(r.reply.createdAt))}</span><p>${esc(r.reply.text)}</p></div>` : '')}
+  </article>`;
+}
+function reviewsSectionHTML(st, opts){
+  const list = storeReviewsFor(st); const stats = reviewStats(list);
+  const owner = !!(opts && opts.owner);
+  const autoCoupon = couponUsedForStore(st);
+  const shown = (data.user && data.user.loggedIn) ? data.user.name : '';
+  const open = !!ui.rvFormOpen;
+  const rating = Number(ui.rvRating) || 0;
+  const pickStars = [1,2,3,4,5].map(v=>`<button type="button" class="rv-star-pick${v<=rating?' on':''}" data-action="rvRate" data-val="${v}" aria-label="${v}점">★</button>`).join('');
+  return `
+  <div class="sd-sec rv-sec" id="store-reviews">
+    <div class="rv-head">
+      <h4>${icon('star')} 후기 <span class="rv-head-count" id="rv-count">${stats.n}개</span></h4>
+      <button type="button" class="btn btn-coral btn-xs rv-write-btn" id="rv-write-btn" data-action="rvToggleForm">${icon('edit')} ${open ? '작성 닫기' : '후기 작성'}</button>
+    </div>
+    <div class="rv-summary" id="rv-summary">
+      <div class="rv-score"><b id="rv-avg">★ ${stats.avgTxt}</b><span>평균 별점</span></div>
+      <div class="rv-cnt"><b id="rv-total">${stats.n}개</b><span>전체 후기</span></div>
+      <div class="rv-avg-stars" aria-label="평균 별점 ${stats.avgTxt}">${reviewStarsHTML(stats.avg, 'lg')}</div>
+    </div>
+    ${open ? `<form class="rv-form" data-form="reviewSave" id="rv-form" autocomplete="off">
+      <input type="hidden" name="rvStore" value="${esc(st.id)}">
+      <input type="hidden" name="rvRating" id="rv-rating" value="${rating}">
+      <label class="field-label">별점 선택</label>
+      <div class="rv-star-picks" id="rv-star-picks" role="group" aria-label="별점 선택">${pickStars}<span class="rv-rate-label" id="rv-rate-label">${rating ? rating + '점' : '별을 눌러 점수를 선택하세요'}</span></div>
+      <label class="field-label" for="rv-author">닉네임</label>
+      <input class="input" id="rv-author" name="rvAuthor" type="text" maxlength="20" placeholder="닉네임 (예: 여수토박이)" value="${esc(shown)}">
+      <label class="field-label" for="rv-text">후기 내용 <em>*필수</em></label>
+      <textarea class="input rv-text-input" id="rv-text" name="rvText" rows="3" maxlength="500" placeholder="실제 이용 경험을 남겨주세요. (예: 쿠폰 쓰고 저렴하게 잘 이용했어요!)"></textarea>
+      <div class="rv-photo-row">
+        <label class="rv-photo-btn" for="rv-photo">${icon('image')} 사진 첨부 (선택)</label>
+        <input type="file" id="rv-photo" name="rvPhoto" accept="image/*" data-change="rvPhotoPick" class="rv-photo-input">
+        <div class="rv-photo-prev" id="rv-photo-prev" style="${ui.rvPhoto ? '' : 'display:none'}">${ui.rvPhoto ? `<img src="${esc(ui.rvPhoto)}" alt="후기 사진 미리보기"><button type="button" class="rv-photo-del" data-action="rvPhotoClear">${icon('x')} 사진 삭제</button>` : ''}</div>
+      </div>
+      <label class="rv-coupon-check"><input type="checkbox" name="rvCoupon" id="rv-coupon" ${autoCoupon ? 'checked' : ''}> <span>${icon('coupon')} 쿠폰 사용 인증 ${autoCoupon ? '<em>쿠폰 사용 이력이 있어 자동 체크됐어요</em>' : '<em>이 업체 쿠폰을 사용했다면 체크하세요</em>'}</span></label>
+      <div class="rv-form-err" id="rv-form-err" style="display:none"></div>
+      <div class="rv-form-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="rvCancelForm">취소</button>
+        <button type="submit" class="btn btn-coral btn-sm" id="rv-submit">${icon('check-circle')} 후기 등록</button>
+      </div>
+    </form>` : ''}
+    <div class="rv-list" id="rv-list">
+      ${list.length ? list.map(r=>reviewCardHTML(st, r, { owner, ctx:'modal' })).join('') : `<div class="rv-empty">${icon('star')}<b>아직 작성된 후기가 없어요</b><small>첫 후기를 남겨 주세요.</small></div>`}
+    </div>
+  </div>`;
+}
+function resizeReviewPhoto(file, cb){
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ showToast('이미지 파일만 첨부할 수 있어요.'); return; }
+  if(file.size > 12 * 1024 * 1024){ showToast('사진은 12MB 이하만 첨부할 수 있어요.'); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    try{
+      const max = 900;
+      const scale = Math.min(1, max / Math.max(img.naturalWidth || max, img.naturalHeight || max));
+      const w = Math.max(1, Math.round((img.naturalWidth || max) * scale)); const h = Math.max(1, Math.round((img.naturalHeight || max) * scale));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      let dataUrl = cv.toDataURL('image/jpeg', 0.72);
+      if(dataUrl.length > 400000) dataUrl = cv.toDataURL('image/jpeg', 0.55);
+      URL.revokeObjectURL(url);
+      cb(dataUrl);
+    }catch(e){ URL.revokeObjectURL(url); showToast('사진을 처리하지 못했어요.'); }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); showToast('이미지 파일을 읽지 못했어요.'); };
+  img.src = url;
 }
 
 function modalStore(){
@@ -4170,7 +4646,8 @@ function modalStore(){
   const viewDate = activeDate(dayOffset);
   const party = isParty ? (Number(m.party)||2) : 0;
   const pd = partyDiscountOf(st);
-  const cands = applicableCouponsForStore(st, true).map(x=>({...x, discount: couponDiscountFor(x.def, st, price, party, viewDate)}));
+  const entrySource = (m.entrySource === 'timedeal') ? 'timedeal' : 'normal';
+  const cands = applicableCouponsForEntry(st, true, entrySource).map(x=>({...x, discount: couponDiscountFor(x.def, st, price, party, viewDate)}));
   let selected = null;
   if(m.csel === 'none') selected = null;
   else if(m.csel === 'auto'){ selected = cands.slice().sort((a,b)=>b.discount-a.discount)[0] || null; }
@@ -4204,13 +4681,17 @@ function modalStore(){
         <span class="cs-txt"><b>쿠폰 사용 안 함</b><small>정상가로 계산</small></span>
         <span class="cs-val">0원</span>
       </button>
-    </div>` : `<div class="note-box">보유한 사용 가능 쿠폰이 없어요. <button class="link-more" data-action="claimPack" style="color:var(--blue);font-weight:800">오늘의 타임특가 한 번에 담기 ${icon('chev-r')}</button> 에서 쿠폰을 담아보세요.</div>`;
+    </div>` : (entrySource === 'timedeal'
+      ? `<div class="note-box">보유한 타임특가 쿠폰이 없어요. 위 <b>타임특가 쿠폰받기</b> 버튼으로 하나씩 받아보세요.</div>`
+      : `<div class="note-box">보유한 일반 쿠폰이 없어요. 위 <b>쿠폰받기</b> 버튼으로 이 업체의 일반 쿠폰을 받아보세요.</div>`);
+  const claimInfo = storeCouponBtnInfo(st, entrySource);
   return `
   <div class="gallery">
     <div class="gallery-main" aria-label="${esc(st.name)} 사진 갤러리">
-      <img src="${photos[pIdx]}" alt="${esc(st.name)} 사진 ${pIdx+1}" data-action="openLightbox" data-idx="${pIdx}">
+      <img src="${photos[pIdx]}" alt="${esc(st.name)} 사진 ${pIdx+1}" data-action="openFullPhotos" data-idx="${pIdx}">
       <button class="sh-close" data-action="closeModal" aria-label="닫기">${icon('x')}</button>
       <button class="sh-heart ${wished?'on':''}" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
+      <button class="g-all" data-action="openFullPhotos" aria-label="사진 전체 보기">${icon('image')} 사진 전체 보기</button>
       ${photos.length>1?`<button class="g-nav prev" data-action="storePhotoStep" data-dir="-1" aria-label="이전 사진">${icon('chev-l')}</button><button class="g-nav next" data-action="storePhotoStep" data-dir="1" aria-label="다음 사진">${icon('chev-r')}</button>`:''}
       <span class="g-cat">${esc(st.category)} · ${esc(st.region)}</span>
       <span class="g-count">${pIdx+1} / ${photos.length} · 최대 50장</span>
@@ -4227,8 +4708,12 @@ function modalStore(){
     </div>
     <div class="sd-tags">${(st.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
   </div>
-  <div class="sd-sec">
-    <h4>${icon(isParty ? (st.category==='카페'?'coffee':'food') : (st.category==='반려견동반'?'paw':'bed'))} ${isParty?'메뉴 선택':'객실 선택'}</h4>
+  <div class="sd-top-actions">
+    <button class="btn btn-line sd-wish" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
+    <button class="btn ${claimInfo.owned ? 'btn-ghost owned' : 'btn-mint'} sd-get" data-action="storeGetCoupon" data-id="${st.id}">${icon('coupon')} ${esc(claimInfo.text)}</button>
+  </div>
+  ${isParty ? `<div class="sd-sec" id="store-menu-select">
+    <h4>${icon(st.category==='카페'?'coffee':'food')} 메뉴 선택</h4>
     <div class="item-list">
       ${st.items.map((it, idx)=>`<button class="item-row ${idx===m.itemIdx?'sel':''}" data-action="storePickItem" data-idx="${idx}">
         <span class="ir-radio"></span>
@@ -4236,7 +4721,20 @@ function modalStore(){
         <span class="ir-price">${won(it.price)}<small>정상가</small></span>
       </button>`).join('')}
     </div>
-  </div>
+  </div>` : `<div class="sd-sec" id="store-room-price">
+    <h4>${icon(st.category==='반려견동반'?'paw':'bed')} 객실 가격</h4>
+    <div class="room-list">
+      ${st.items.map((it, idx)=>{
+        const d = (!dayBlocked && selected) ? couponDiscountFor(selected.def, st, it.price, 0, viewDate) : 0;
+        return `<div class="rm-row">
+          <div class="rm-txt"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></div>
+          <div class="rm-price">
+            ${d>0 ? `<span class="rm-orig">${won(it.price)}</span><b class="rm-final">${won(it.price - d)}</b><em class="rm-tag">쿠폰가</em>` : `<b class="rm-final">${won(it.price)}</b>`}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`}
   ${isParty ? `<div class="sd-sec" id="store-party-box">
     <h4>${icon('users')} 방문 인원 선택 <span class="party-badge" style="margin-left:4px">${pd.excludeSingle?'1인 제외 · ':''}2인 이상 ${pd.rate}% 할인</span></h4>
     <div class="party-chips" role="group" aria-label="방문 인원 선택">
@@ -4249,7 +4747,7 @@ function modalStore(){
         : `<p class="party-hint">보유 쿠폰을 선택하면 2인 이상 ${pd.rate}% 할인이 적용됩니다.${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))}</p>`)}
   </div>` : ''}
   <div class="sd-sec">
-    <h4>${icon('coupon')} 보유 쿠폰 적용</h4>
+    <h4>${icon('coupon')} ${entrySource === 'timedeal' ? '보유 타임특가 쿠폰 적용' : '보유 일반 쿠폰 적용'}</h4>
     ${isLodgingSt ? `<div class="day-row" id="store-day-row">
       <span class="badge-days ${dayBlocked?'off':''}" id="store-days-badge">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(effDays))}</span>
       <label class="field-label" for="store-date-select" style="margin:0;flex:0 0 auto">적용 날짜</label>
@@ -4266,35 +4764,164 @@ function modalStore(){
     </div>
   </div>
   <div class="sd-actions">
-    <div class="sd-act-row">
-      <button class="btn btn-line" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
-      <button class="btn ${storeClaimDef(st) ? 'btn-mint' : 'btn-ghost owned'} sd-get" data-action="storeGetCoupon" data-id="${st.id}">${icon('coupon')} ${storeClaimDef(st) ? '쿠폰받기' : '쿠폰함에 있음'}</button>
-    </div>
     <button class="btn btn-coral sd-apply" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요'))}</button>
-  </div>`;
+  </div>
+  ${reviewsSectionHTML(st, { owner: !!(merchantRegisteredStore() && merchantRegisteredStore().id === st.id) })}
+  `;
 }
 
+/* =========================================================
+   업체 사진 분류 · 전체 사진 화면 · 전체화면 라이트박스
+   ========================================================= */
+const PHOTO_ASSET_CLASS = {
+  'hotel-ocean-room':     { g:'room',     chip:'오션룸' },
+  'hotel-city-room':      { g:'room',     chip:'일반실' },
+  'hotel-suite':          { g:'room',     chip:'스위트' },
+  'hotel-rooftop':        { g:'exterior', chip:'루프탑' },
+  'hotel-beach-pool':     { g:'exterior', chip:'수영장' },
+  'resort-infinity-pool': { g:'exterior', chip:'수영장' },
+  'resort-pool-villa':    { g:'exterior', chip:'풀빌라' },
+  'resort-ocean-terrace': { g:'exterior', chip:'테라스' },
+  'resort-eco-forest':    { g:'exterior', chip:'정원' },
+  'pet-ocean-pension':    { g:'exterior', chip:'펜션' },
+  'pet-pool-villa':       { g:'exterior', chip:'풀빌라' },
+  'pet-beach-stay':       { g:'exterior', chip:'해변' },
+  'pet-dog-cafe':         { g:'interior', chip:'매장' },
+  'cafe-seaside-interior':{ g:'interior', chip:'매장' },
+  'food-korean-table':    { g:'menu', chip:'한식' },
+  'food-mulhoe':          { g:'menu', chip:'물회' },
+  'food-hanwoo':          { g:'menu', chip:'한우' },
+  'food-grilled-fish':    { g:'menu', chip:'생선구이' },
+  'food-clam-grill':      { g:'menu', chip:'조개구이' },
+  'cafe-ocean-brunch':    { g:'menu', chip:'브런치' },
+  'bakery-coffee':        { g:'menu', chip:'베이커리' },
+  'cafe-burger':          { g:'menu', chip:'버거' }
+};
+const HOTEL_LIKE_CATS = ['호텔','리조트','호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑'];
+function photoClassOf(src, hotelLike){
+  const m = String(src||'').match(/\/assets\/([^/?#]+)\.webp/i);
+  const id = m ? m[1] : '';
+  if(PHOTO_ASSET_CLASS[id]) return PHOTO_ASSET_CLASS[id];
+  if(/^hotel-(ocean-room|suite|city-room)$/.test(id)) return { g:'room', chip:'객실' };
+  if(/^food-/.test(id)) return { g:'menu', chip:'메뉴' };
+  if(/^(cafe|bakery)-/.test(id)) return { g:(id.includes('interior') ? 'interior' : 'menu'), chip:'메뉴' };
+  if(/^pet-dog-cafe/.test(id)) return { g:'interior', chip:'매장' };
+  return { g:(hotelLike ? 'exterior' : 'place'), chip:'' };
+}
+function storePhotoGroups(st){
+  const photos = storePhotos(st);
+  const n = photos.length;
+  const coverIdx = Math.min(Math.max(0, st.coverPhotoIdx||0), Math.max(0, n-1));
+  const hotelLike = HOTEL_LIKE_CATS.includes(st.category);
+  const buckets = new Map();
+  const add = (key, label, idx, chip) => {
+    if(!buckets.has(key)) buckets.set(key, { key, label, photos: [], chipCounts: new Map() });
+    const b = buckets.get(key);
+    b.photos.push({ idx, src: photos[idx] });
+    if(chip) b.chipCounts.set(chip, (b.chipCounts.get(chip)||0) + 1);
+  };
+  add('cover', '대표사진', coverIdx, '');
+  for(let i=0;i<n;i++){
+    if(i === coverIdx) continue;
+    const c = photoClassOf(photos[i], hotelLike);
+    if(hotelLike){
+      if(c.g === 'room') add('room', '객실', i, c.chip);
+      else add('exterior', '외관', i, c.chip);
+    } else {
+      if(c.g === 'menu' || c.g === 'room') add('menu', '메뉴/내부', i, c.chip);
+      else add('place', '매장/외관', i, c.chip);
+    }
+  }
+  const order = hotelLike ? ['cover','exterior','room'] : ['cover','place','menu'];
+  const groups = order.filter(k=>buckets.has(k)).map(k=>{
+    const b = buckets.get(k);
+    const chips = [...b.chipCounts.entries()].map(([label,count])=>({ label, count }));
+    return { key:b.key, label:b.label, photos:b.photos, chips };
+  });
+  const labels = new Array(n).fill('');
+  groups.forEach(g=>g.photos.forEach(p=>{ labels[p.idx] = g.label; }));
+  return { groups, labels, coverIdx };
+}
+function storePhotoLabel(st, idx){
+  try{ return storePhotoGroups(st).labels[idx] || ''; }catch(e){ return ''; }
+}
+function modalFullPhotos(){
+  const m = ui.storeModal || {};
+  const st = storeById(m.storeId);
+  if(!st) return modalInfo();
+  const { groups } = storePhotoGroups(st);
+  const activeKey = groups.some(g=>g.key === ui.fpTab) ? ui.fpTab : groups[0].key;
+  const tabs = groups.map(g=>`<button class="fp-tab ${g.key===activeKey?'on':''}" role="tab" aria-selected="${g.key===activeKey}" data-action="fpTab" data-val="${g.key}">${esc(g.label)} ${g.photos.length}</button>`).join('');
+  const secs = groups.map(g=>`
+    <section class="fp-sec" id="fp-sec-${g.key}" data-sec="${g.key}">
+      <h3 class="fp-sec-title">${esc(g.label)}</h3>
+      ${g.chips.length ? `<div class="fp-chips">${g.chips.map(c=>`<span class="fp-chip">${esc(c.label)} (${c.count})</span>`).join('')}</div>` : ''}
+      <div class="fp-grid">
+        ${g.photos.map(p=>`<button class="fp-cell" data-action="openLightbox" data-idx="${p.idx}" aria-label="${esc(st.name)} ${esc(g.label)} 사진 ${p.idx+1} 크게 보기"><img src="${esc(p.src)}" alt="" draggable="false"></button>`).join('')}
+      </div>
+    </section>`).join('');
+  return `<div class="fp" id="full-photos" data-store="${esc(st.id)}">
+    <div class="fp-head">
+      <button class="fp-close" data-action="closeFullPhotos" aria-label="전체 사진 닫기" data-autofocus>${icon('x')}</button>
+      <b class="fp-title">전체 사진</b>
+    </div>
+    <div class="fp-body" id="fp-body">
+      <div class="fp-tabs" role="tablist" aria-label="사진 분류">${tabs}</div>
+      ${secs}
+    </div>
+  </div>`;
+}
 function modalLightbox(){
   const m = ui.storeModal;
   const st = storeById(m.storeId);
   if(!st) return modalInfo();
   const photos = storePhotos(st);
   const pIdx = Math.min(Math.max(0, m.photoIdx||0), photos.length-1);
+  const label = storePhotoLabel(st, pIdx);
+  const dirCls = ui.lbDir === 'next' ? ' enter-from-right' : (ui.lbDir === 'prev' ? ' enter-from-left' : '');
   return `<div class="lightbox">
-    <div class="lightbox-top">
-      <b>${esc(st.name)} · ${pIdx+1} / ${photos.length}</b>
-      <button class="lightbox-close" data-action="closeLightbox" aria-label="큰 사진 닫기" data-autofocus>${icon('x')}</button>
+    <div class="lb-top">
+      <button class="lb-close" data-action="closeLightbox" aria-label="사진 크게 보기 닫기" data-autofocus>${icon('x')}</button>
+      <span class="lb-cat">${esc(label || st.name)}</span>
     </div>
-    <div class="lightbox-stage">
-      ${photos.length>1?`<button class="lightbox-nav prev" data-action="storePhotoStep" data-dir="-1" aria-label="이전 사진">${icon('chev-l')}</button>`:''}
-      <img src="${photos[pIdx]}" alt="${esc(st.name)} 큰 사진 ${pIdx+1}">
-      ${photos.length>1?`<button class="lightbox-nav next" data-action="storePhotoStep" data-dir="1" aria-label="다음 사진">${icon('chev-r')}</button>`:''}
-    </div>
-    <div class="lightbox-foot">${pIdx+1} / ${photos.length} · 최대 50장 · 썸네일을 눌러 다른 사진 보기</div>
-    <div class="g-thumbs" style="background:#0D1428;border-bottom:none">
-      ${photos.map((p,i)=>`<button class="g-thumb ${i===pIdx?'active':''}" data-action="storePhotoPick" data-idx="${i}" aria-label="사진 ${i+1}"><img src="${p}" alt=""></button>`).join('')}
+    <div class="lb-stage" id="lb-stage">
+      <div class="lb-track${dirCls}" id="lb-track">
+        <div class="lb-frame">
+          <img class="lb-img" src="${esc(photos[pIdx])}" alt="${esc(st.name)} ${esc(label || '사진')} ${pIdx+1}" draggable="false">
+          <span class="lb-badge" id="lb-badge">${pIdx+1} / ${photos.length}</span>
+        </div>
+      </div>
     </div>
   </div>`;
+}
+function lbStep(dir){
+  const st = storeById(ui.storeModal.storeId); if(!st) return;
+  const photos = storePhotos(st); const n = photos.length; if(n <= 1) return;
+  const cur = Math.min(Math.max(0, ui.storeModal.photoIdx||0), n-1);
+  const next = Math.min(Math.max(0, cur + dir), n-1);
+  if(next === cur) return;
+  ui.lbDir = dir > 0 ? 'next' : 'prev';
+  ui.storeModal.photoIdx = next;
+  renderModal();
+}
+function attachLightboxSwipe(){
+  const stage = document.getElementById('lb-stage');
+  const track = document.getElementById('lb-track');
+  if(!stage || !track) return;
+  const st = storeById(ui.storeModal.storeId);
+  const photos = st ? storePhotos(st) : [];
+  if(photos.length <= 1) return;
+  bindSwipe(stage, {
+    count: photos.length,
+    getIndex: () => Math.min(Math.max(0, ui.storeModal.photoIdx||0), photos.length-1),
+    apply: (px, animate) => {
+      track.style.animation = 'none';
+      track.style.transition = animate ? 'transform .26s cubic-bezier(.22,.8,.24,1)' : 'none';
+      track.style.transform = `translate3d(${px}px,0,0)`;
+    },
+    onNext: () => { lbStep(1); },
+    onPrev: () => { lbStep(-1); }
+  });
 }
 
 function modalCouponApply(){
@@ -4548,6 +5175,13 @@ function modalCouponEdit(){
           </div>
         </div>
       </div>
+      ${merchantMode ? `<div class="form-row" id="ce-timedeal-wrap">
+        <div><span class="field-label">타임특가 등록</span>
+          <div class="td-rule-box" id="ce-timedeal-rule">${icon('flame')} <b>타임특가 등록 기준:</b> 일반 쿠폰보다 높은 할인만 등록할 수 있습니다. <b>정률(%) 20% 이상</b> 또는 <b>정액(원) 10,000원 이상</b> 할인 시 홈 '오늘의 타임특가'에 노출됩니다.</div>
+          <label class="td-check ${d.timeDeal?'on':''}" for="ce-timedeal"><input type="checkbox" name="isTimeDeal" id="ce-timedeal" ${d.timeDeal?'checked':''} data-change="ceTimeDealToggle"> <span><b>${icon('flame')} 오늘의 타임특가로 등록</b><small>정률 20% 이상 또는 정액 10,000원 이상만 가능</small></span></label>
+          <div class="td-rule-err" id="ce-timedeal-error" style="display:none"></div>
+        </div>
+      </div>` : ''}
       <div class="form-row">
         <div><label class="field-label" for="ce-desc">안내 문구</label><input class="input" id="ce-desc" name="desc" type="text" value="${esc(d.desc||'')}" placeholder="예: 오후 2~4시 시간대 한정 · 최대 10,000원"></div>
       </div>
@@ -4703,8 +5337,8 @@ const OB_SLIDES = [
   {
     kicker:'STEP 3 · 쿠폰함',
     title:'사장님 타임특가 담고\n쿠폰함에서 바로 사용',
-    desc:'사장님이 업체 모드에서 직접 등록한 타임특가를 한 번에 담아 쿠폰함에 차곡차곡. 업체 상세에서 즉시 적용해 미리 결제 금액을 확인하세요.',
-    bullets:['원클릭으로 타임특가 4장 담기','사용 가능·사용 완료를 한눈에','결제 취소 시 쿠폰함으로 반환'],
+    desc:'사장님이 업체 모드에서 직접 등록한 타임특가를 홈 오늘의 타임특가에서 골라, 업체 상세에서 하나씩 받아 쿠폰함에 차곡차곡. 즉시 적용해 미리 결제 금액을 확인하세요.',
+    bullets:['오늘의 타임특가에서 지역·업체별로 골라 보기','업체 상세에서 타임특가 쿠폰 하나씩 받기','사용 가능·사용 완료를 한눈에'],
     visual:`<div class="mini-stack">
       <div class="ms-ticket">리조트 타임특가 10% <span>최대 30,000원</span></div>
       <div class="ms-ticket">호텔 타임특가 15% <span>최대 20,000원</span></div>
@@ -4823,17 +5457,12 @@ function onboardingHTML(){
         </div>
       </div>
     </div>
-    <div class="ob-dots" role="tablist" aria-label="온보딩 단계">
-      ${OB_SLIDES.map((_,idx)=>`<button class="${idx===i?'active':''}" data-action="obDot" data-val="${idx}" aria-label="${idx+1}번째 안내"></button>`).join('')}
-    </div>
     <div class="ob-foot">
-      <label class="ob-remember"><input type="checkbox" data-change="obRemember" ${ui.obRemember?'checked':''}> 다시 보지 않기</label>
-      <div class="ob-actions">
-        ${i>0 ? `<button class="btn ob-prev" data-action="obPrev">${icon('arrow-left')} 이전</button>` : ''}
-        ${last
-          ? `<button class="btn ob-next" data-action="obFinish">시작하기 ${icon('arrow-right')}</button>`
-          : `<button class="btn ob-next" data-action="obNext">다음 ${icon('arrow-right')}</button>`}
+      <div class="ob-dots" role="tablist" aria-label="온보딩 단계">
+        ${OB_SLIDES.map((_,idx)=>`<button class="${idx===i?'active':''}" data-action="obDot" data-val="${idx}" aria-label="${idx+1}번째 안내"></button>`).join('')}
       </div>
+      <label class="ob-remember"><input type="checkbox" data-change="obRemember" ${ui.obRemember?'checked':''}> 다시 보지 않기</label>
+      ${last ? `<div class="ob-actions"><button class="btn ob-start" data-action="obFinish">시작하기 ${icon('arrow-right')}</button></div>` : ''}
     </div>
   </div>`;
 }
@@ -4916,7 +5545,7 @@ function introHTML(){
             </div>
             <div class="gate-pack">
               <span class="gp-ic">${icon('gift')}</span>
-              <div><b>사장님 직접 등록 · 오늘의 타임특가 모음</b><small>수수료 0원 · 업체 자체 할인 · 리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
+              <div><b>사장님 직접 등록 · 오늘의 타임특가</b><small>수수료 0원 · 업체 자체 할인 · 리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
             </div>
           </div>
           <div class="gate-cats" aria-label="빠른 카테고리 진입">
@@ -5003,6 +5632,7 @@ function shellHTML(){
   let page = '';
   if(ui.view==='home') page = viewHome();
   else if(ui.view==='regionList') page = viewRegionList();
+  else if(ui.view==='timedealList') page = viewTimedealList();
   else if(ui.view==='explore') page = viewExplore();
   else if(ui.view==='category') page = viewCategory();
   else if(ui.view==='nearby') page = viewNearby();
@@ -5013,7 +5643,7 @@ function shellHTML(){
   else if(ui.view==='partner') page = viewPartner();
   else if(ui.view==='admin') page = viewAdmin();
   else page = viewHome();
-  return `<div class="shell${ui.view==='regionList'?' view-region':''}">${topbarHTML()}<main class="page" id="main-page">${page}</main>${bottomNavHTML()}</div>`;
+  return `<div class="shell${(ui.view==='regionList'||ui.view==='timedealList')?' view-region':''}">${topbarHTML()}<main class="page" id="main-page">${page}</main>${bottomNavHTML()}</div>`;
 }
 
 /* ---------- Home ---------- */
@@ -5051,29 +5681,57 @@ function storeCardHTML(st){
   </button>`;
 }
 
+/* ---------- 오늘의 타임특가 데이터 (홈 섹션 · 전용 리스트 공용) ---------- */
+const TD_STATIC_DEALS = [
+  { storeId:'yeosu-seaside', itemIdx:0, title:'스텐다드 오션뷰 · 오늘만 특가', defId:'c-hotel-15' },
+  { storeId:'yeosu-bada-table', itemIdx:0, title:'오징어 물회 · 2인 이상 10% 할인', defId:'c-food-50' },
+  { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 50% 할인', defId:'c-cafe-50' },
+  { storeId:'seoul-lumierre-gangnam', itemIdx:0, title:'디럭스 더블 · 상시 15% 할인 특가', defId:'c-hotel-15' },
+  { storeId:'busan-haeundae-resort', itemIdx:0, title:'디럭스 오션뷰 · 10% 할인 특가', defId:'c-resort-10' },
+  { storeId:'jeju-gloucester', itemIdx:0, title:'함덕 해변 · 15% 할인 특가', defId:'c-hotel-15' },
+  { storeId:'gapyeong-cheongpyeong-resort', itemIdx:0, title:'호수뷰 디럭스 · 10% 할인 특가', defId:'c-resort-10' },
+  { storeId:'incheon-songdo-harbor', itemIdx:0, title:'송도 센트럴파크 · 15% 할인 특가', defId:'c-hotel-15' },
+  { storeId:'gangwon-sokcho-resort', itemIdx:0, title:'속초 오션뷰 · 10% 할인 특가', defId:'c-resort-10' },
+  { storeId:'gyeongju-bomun-hotel', itemIdx:0, title:'보문호 뷰 · 15% 할인 특가', defId:'c-hotel-15' },
+  { storeId:'danyang-sobaek-resort', itemIdx:0, title:'도담삼봉 뷰 · 10% 할인 특가', defId:'c-resort-10' }
+];
+function timeDealEntries(){
+  const list = TD_STATIC_DEALS.map(d=>Object.assign({}, d));
+  // 업체 모드에서 기준(정률 20% 이상·정액 10,000원 이상)을 채워 타임특가로 등록한 쿠폰도 홈 '오늘의 타임특가'에 노출
+  data.coupons.filter(c=>c.timeDeal && c.storeId && storeById(c.storeId)).forEach(c=>{
+    if(!list.some(d=>d.defId === c.id)) list.push({ storeId:c.storeId, itemIdx:0, title:(c.name || (couponLabel(c)+' 타임특가')), defId:c.id });
+  });
+  return list.map(d=>{
+    const st = storeById(d.storeId); const def = defById(d.defId); if(!st || !def || !st.items || !st.items.length) return null;
+    const item = st.items[Math.min(Math.max(0, d.itemIdx||0), st.items.length-1)];
+    const price = item.price;
+    const partyDeal = isPartyStore(st);
+    const disc = partyDeal ? couponDiscountFor(def, st, price, 2) : discountFor(def, price, activeDate(), st);
+    const finalP = Math.max(0, price - disc);
+    const off = price > 0 ? Math.round(disc/price*100) : 0;
+    const prov = storeProvinceOf(st), area = storeAreaOf(st);
+    const timeTxt = partyDeal ? partyTimeLabel(partyDiscountOf(st)) : ((def.startHour==null || def.endHour==null) ? '상시' : rangeLabel(def.startHour, def.endHour));
+    const offLabel = disc > 0 ? (partyDeal ? (partyRate(st) + '% 할인') : (def.type === 'amount' ? (won(disc) + ' 할인') : (def.rate + '% 할인'))) : couponLabel(def);
+    return Object.assign({}, d, { st, def, price, partyDeal, disc, finalP, off, prov, area, regionTxt: prov + ' · ' + area, timeTxt, offLabel });
+  }).filter(Boolean);
+}
+
 function viewHome(){
   const activeBanners = data.banners.filter(b=>b.active);
-  const pack = data.pack;
   const regionNames = ['여수','순천','부산','제주'];
   if(!regionNames.includes(ui.homeRegion)) ui.homeRegion = '여수';
   const regionStores = data.stores.filter(s=>s.region===ui.homeRegion);
-  const deals = [
-    { storeId:'yeosu-seaside', itemIdx:0, title:'스텐다드 오션뷰 · 오늘만 특가', defId:'c-hotel-15', normal:77000 },
-    { storeId:'yeosu-bada-table', itemIdx:0, title:'오징어 물회 · 2인 이상 10% 할인', defId:'c-food-50', normal:22000 },
-    { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 50% 할인', defId:'c-cafe-50', normal:18000 }
-  ];
-  const dealCards = deals.map(d=>{
-    const st = storeById(d.storeId); const def = defById(d.defId); if(!st||!def) return '';
-    const price = st.items[d.itemIdx].price;
-    const partyDeal = isPartyStore(st);
-    const disc = partyDeal ? couponDiscountFor(def, st, price, 2) : discountFor(def, price, activeDate(), st);
-    const finalP = price - disc;
-    const off = Math.round(disc/price*100);
+  if(!TD_REGION_CHIPS.includes(ui.tdRegion)) ui.tdRegion = '전체';
+  const tdDeals = timeDealEntries().filter(d=>ui.tdRegion === '전체' || d.prov === ui.tdRegion);
+  const tdChips = TD_REGION_CHIPS.map(r=>`<button class="td-chip ${ui.tdRegion===r?'active':''}" data-action="setTdRegion" data-val="${r}" aria-pressed="${ui.tdRegion===r}">${r}</button>`).join('');
+  const dealCards = tdDeals.map(d=>{
+    const st = d.st, def = d.def, partyDeal = d.partyDeal, price = d.price, finalP = d.finalP, off = d.off;
     const hasPhoto = Array.isArray(st.photos) && st.photos.length > 0;
-    return `<button class="deal-card" data-action="openStore" data-id="${st.id}" data-item="${d.itemIdx}">
-      <div class="cover ${st.cover} ${hasPhoto?'has-photo':''} ">${coverImgHTML(st)}<span class="cv-tag">${esc(st.category)} · ${esc(st.region)}</span>${icon(storeIcon(st),'cv-ic')}</div>
+    const regionTxt = d.regionTxt;
+    return `<button class="deal-card" data-action="openStore" data-id="${st.id}" data-item="${d.itemIdx}" data-entry="timedeal" aria-label="${esc(st.name)} ${esc(regionTxt)} 타임특가">
+      <div class="cover ${st.cover} ${hasPhoto?'has-photo':''}">${coverImgHTML(st)}<span class="dc-region">${icon('pin')} ${esc(regionTxt)}</span><span class="cv-tag">${esc(st.category)}</span>${icon(storeIcon(st),'cv-ic')}</div>
       <div class="dc-body">
-        <div class="dc-name">${icon('pin')} ${esc(st.name)}</div>
+        <div class="dc-store">${esc(st.name)}</div>
         <div class="dc-title">${esc(d.title)}</div>
         <div class="dc-badges">${partyDeal
           ? `<span class="badge-time">${icon('clock')} ${esc(partyTimeLabel(partyDiscountOf(st)))} ${partyRate(st)}% 할인</span><span class="badge-limit">${icon('users')} 2인 이상 · 최대 ${won(partyDiscountOf(st).limit)}</span>`
@@ -5084,9 +5742,6 @@ function viewHome(){
   }).join('');
 
   const bannerSlides = activeBanners.length ? activeBanners : data.banners.slice(0,1);
-  const packBtn = pack.userClaimed
-    ? `<button class="btn done" data-action="go" data-view="coupons">${icon('check-circle')} 담기 완료 · 쿠폰함</button>`
-    : `<button class="btn btn-coral" data-action="claimPack">${icon('gift')} 타임특가 한 번에 담기</button>`;
 
   return `
   <form class="searchbar" role="search" data-form="homeSearch" id="home-searchbar" autocomplete="off">
@@ -5127,30 +5782,14 @@ function viewHome(){
   <div class="home-2col">
     <div class="home-main">
       <section class="sec timedeal" aria-label="오늘의 타임특가">
-        <div class="td-strip">
-          <div class="td-l"><b>${icon('flame')} 오늘의 타임특가</b><small>자정 마감 · 시간대·한도 쿠폰 적용가</small></div>
-          <div class="td-timer" id="td-timer"><span>00</span><span>00</span><span>00</span></div>
-        </div>
-        <div class="hscroll">${dealCards}</div>
-      </section>
-
-      <section class="sec" aria-label="업체 자체 타임특가 모음">
-        <div class="pack-card">
-          <div class="pack-top">
-            <div><b>${icon('gift')} 업체 자체 타임특가 모음</b><small>사장님 직접 등록 · 오늘의 타임특가 · 업체 자체 할인</small></div>
-            <span class="pill pill-coral">${pack.userClaimed?'담기 완료':'업체 자체 할인'}</span>
-          </div>
-          <div class="pack-mini">
-            <span>${icon('coupon')} 리조트 타임특가 10% · 최대 30,000원</span>
-            <span>${icon('coupon')} 호텔 타임특가 15% · 최대 20,000원</span>
-            <span>${icon('clock')} 식당 오후 2~4시 50% · 최대 10,000원</span>
-            <span>${icon('coffee')} 카페 오후 2~4시 50% · 최대 10,000원</span>
-          </div>
-          <div class="pack-foot">
-            <div class="pack-prog"><small>사장님 직접 등록 타임특가 4장</small></div>
-            ${packBtn}
-          </div>
-        </div>
+        <button type="button" class="td-strip" id="td-strip" data-action="openTimedealList" aria-label="오늘의 타임특가 지역별 전체보기">
+          <span class="td-l"><b>${icon('flame')} 오늘의 타임특가</b><small>자정 마감 · 시간대·한도 쿠폰 적용가 <em class="td-more">전체보기 ${icon('chev-r')}</em></small></span>
+          <span class="td-timer" id="td-timer"><span>00</span><span>00</span><span>00</span></span>
+        </button>
+        <div class="td-chips" role="group" aria-label="타임특가 지역 필터">${tdChips}</div>
+        ${tdDeals.length
+          ? `<div class="hscroll" id="td-deals">${dealCards}</div>`
+          : `<div class="td-empty" id="td-deals-empty">${icon('pin')}<b>${esc(ui.tdRegion)} 지역의 타임특가가 아직 없어요</b><small>다른 지역을 선택하거나 전체 지역을 확인해 보세요.</small></div>`}
       </section>
 
       <section class="sec region-wrap" aria-label="지역별 추천">
@@ -5277,7 +5916,7 @@ const PHOTO_CHIPS = [
   { label:'카페', plain:'카페', photo:'cafe-ocean-brunch', kind:'cat', val:'카페' }
 ];
 const PROMO_BANNERS = [
-  { tag:'사장님 직접 등록', title:'오늘의 업체 자체 타임특가 모음', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% · 업체 자체 할인', cta:'타임특가 담기', photo:'hotel-rooftop', action:'claimPack' },
+  { tag:'오늘의 타임특가', title:'지역별 타임특가 · 업체별로 하나씩 받기', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% · 사장님 직접 등록', cta:'타임특가 보기', photo:'hotel-rooftop', action:'timedeal' },
   { tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 사장님 모드', cta:'사장님 모드', photo:'cafe-seaside-interior', action:'merchant' },
   { tag:'타임세일', title:'오후 2~4시, 식당·카페 50% 할인', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', photo:'food-mulhoe', action:'food' }
 ];
@@ -5508,12 +6147,14 @@ function couponCardHTML(w){
   const isLodgingCoupon = Array.isArray(def.days) || !!(dStore && isLodgingStore(dStore)) || LODGING_CATS.includes(def.category);
   const ccToday = activeDate();
   const dayBlocked = !isUsed && isLodgingCoupon && !daysAllowDate(effDays, ccToday);
+  const isTdCard = (w.kind === 'timedeal') || (w.source === 'timedeal') || isTimeDealCouponDef(def);
   return `<article class="coupon-card ${isUsed||expired?'used':''}">
     <div class="coupon-stub ${stubTheme(def)}"><b class="num">${stubLabel(def).big}<small>${stubLabel(def).small}</small></b><span>${def.type==='amount'?'정액권':'할인권'}</span></div>
     <div class="coupon-info">
       <div class="ci-store">${icon('coupon')} ${esc(def.storeName || (def.category? def.category+' 전용':'전 업체'))}</div>
       <h3>${esc(def.name || ((def.storeName? def.storeName+' ' : '') + couponLabel(def)))}</h3>
       <div class="ci-badges">
+        <span class="badge-kind ${isTdCard?'td':'normal'}">${isTdCard ? '타임특가' : '일반'}</span>
         <span class="badge-time">${icon('clock')} ${esc(timeBadgeLabel(def))}</span>
         <span class="badge-limit">${icon('shield')} 최대 ${won(def.limit)}</span>
         ${PARTY_CATS.includes(def.category) ? `<span class="party-badge">${icon('users')} 2인 이상 할인 · 1인 제외</span>` : ''}
@@ -5541,13 +6182,9 @@ function viewCoupons(){
     <div><b style="color:var(--mint-dark)">${fmt(useds.reduce((a,w)=>{const d=walletDef(w); return a+(d?discountFor(d, 60000, activeDate(), d.storeId ? storeById(d.storeId) : null):0);},0))}원</b><small>누적 할인(예시)</small></div>
   </div>
   <div class="note-box" style="margin-bottom:12px">${icon('info')} 쿠폰 카드의 <b>시간대·한도 배지</b>를 확인하세요. 결제 금액을 입력하면 할인액(한도 적용)과 <b>업체 광고 포인트 30%</b>가 자동 계산됩니다.</div>
-  ${!data.pack.userClaimed?`
-  <div class="pack-card" style="margin-top:0;margin-bottom:12px">
-    <div class="pack-top"><div><b>${icon('gift')} 업체 자체 타임특가 모음</b><small>사장님 직접 등록 · 오늘의 타임특가 · 업체 자체 할인</small></div><span class="pill pill-coral">업체 자체 할인</span></div>
-    <div class="pack-foot" style="margin-top:10px"><div class="pack-prog"><small>오늘의 타임특가 4장</small></div><button class="btn btn-coral" data-action="claimPack">${icon('gift')} 오늘의 타임특가 한 번에 담기</button></div>
-  </div>`:''}
+  <div class="note-box" style="margin-bottom:12px">${icon('info')} <b>타임특가·일반 쿠폰</b>은 업체 상세 화면에서 하나씩 받을 수 있어요. <button class="link-more" data-action="openTimedealList" style="color:var(--blue);font-weight:800">오늘의 타임특가 보기 ${icon('chev-r')}</button></div>
   <div class="sec-head" style="margin-top:4px"><h2 class="sec-title" style="font-size:16px">${icon('coupon')} 사용 가능한 쿠폰</h2><span class="link-more">${actives.length}장</span></div>
-  <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>오늘의 타임특가를 한 번에 담거나 업체 상세에서 혜택을 확인해보세요.</p><button class="btn btn-coral btn-sm" data-action="claimPack">${icon('gift')} 오늘의 타임특가 한 번에 담기</button></div>`}</div>
+  <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>오늘의 타임특가에서 업체를 골라 상세 화면에서 쿠폰을 하나씩 받아보세요.</p><button class="btn btn-coral btn-sm" data-action="openTimedealList">${icon('flame')} 오늘의 타임특가 보기</button></div>`}</div>
   ${useds.length?`<div class="sec-head" style="margin-top:18px"><h2 class="sec-title" style="font-size:16px">${icon('check-circle')} 사용 완료</h2><span class="link-more">${useds.length}장</span></div><div class="coupon-list">${useds.map(couponCardHTML).join('')}</div>`:''}`;
 }
 
@@ -5737,6 +6374,14 @@ function viewMerchant(){
           <button class="btn btn-mint btn-block btn-sm" type="submit">${icon('check')} 숙박 할인 방식 저장</button>
         </form>
       </section>` : ''}
+
+      <section class="panel" id="merchant-reviews-panel">
+        <h3>${icon('star')} 고객 후기 · 사장님 답글 <span class="pill pill-coral" style="margin-left:auto">${storeReviewsFor(store).length}개</span></h3>
+        <p class="p-sub">고객 후기 옆 <b>답글 달기</b>로 사장님 답글을 남길 수 있어요. 저장한 답글은 고객 업체 상세의 후기 아래에 바로 표시됩니다.</p>
+        <div class="rv-list rv-list-merchant" id="merchant-rv-list">
+          ${storeReviewsFor(store).length ? storeReviewsFor(store).map(r=>reviewCardHTML(store, r, { owner:true, ctx:'page' })).join('') : `<div class="rv-empty">${icon('star')}<b>아직 후기가 없어요</b><small>고객 후기가 등록되면 여기서 답글을 달 수 있어요.</small></div>`}
+        </div>
+      </section>
 
       <section class="panel">
         <h3>${icon('coupon')} 쿠폰 사용 처리 · 결제 금액 입력</h3>
@@ -5999,7 +6644,7 @@ function viewAdmin(){
       <div class="admin-toolbar"><b>${icon('coupon')} 쿠폰 등록·수정 (${data.coupons.length}개)</b><button class="btn btn-blue btn-xs" data-action="adminNewCoupon">${icon('plus')} 쿠폰 등록</button></div>
       <p class="p-sub" style="margin-bottom:8px">할인율·할인 한도·시간대를 수정하면 고객 쿠폰 카드의 배지와 결제 계산에 바로 반영됩니다.</p>
       ${data.coupons.map(c=>`<div class="coupon-admin-row" data-coupon-id="${c.id}">
-        <div class="ca-main"><b>${esc(c.name || (c.storeName+' '+couponLabel(c)))}</b><small>${esc(c.storeName)} · ${esc(couponLabel(c))} · ${esc(timeBadgeLabel(c))} · 최대 ${won(c.limit)} ${c.pack?'· 타임특가 모음':''}</small></div>
+        <div class="ca-main"><b>${esc(c.name || (c.storeName+' '+couponLabel(c)))}</b><small>${esc(c.storeName)} · ${esc(couponLabel(c))} · ${esc(timeBadgeLabel(c))} · 최대 ${won(c.limit)} ${c.pack?'· 타임특가':''}</small></div>
         <div class="ca-act"><button class="btn btn-ghost btn-xs" data-action="adminEditCoupon" data-id="${c.id}">${icon('edit')} 수정</button><button class="btn btn-ghost btn-xs" data-action="adminDeleteCoupon" data-id="${c.id}" aria-label="삭제">${icon('trash')}</button></div>
       </div>`).join('')}
     </div>`;
@@ -6098,17 +6743,15 @@ function applyFiltersForCategory(cat){
   navPush();
 }
 function claimPack(){
-  const pack = data.pack;
-  if(pack.userClaimed){ showToast('오늘의 타임특가를 이미 담았어요. 쿠폰함에서 확인하세요.'); go('coupons'); return; }
-  const defs = packDefs();
-  const now = Date.now();
-  defs.forEach(d=>{
-    data.wallet.unshift({ uid:'w-'+d.id+'-'+now, defId:d.id, status:'active', source:'timedeal', claimedAt:now, expiresAt:now + (d.validDays||14)*86400000, usedAt:null });
-  });
-  pack.userClaimed = true; pack.claimedAt = now;
-  saveData();
-  showToast(`오늘의 타임특가 ${defs.length}장이 쿠폰함에 담겼습니다!`);
+  // 일괄 발급 제거 — 오늘의 타임특가 전용 리스트에서 업체를 골라 상세 화면에서 하나씩 받도록 이동
+  openTimedealList();
+}
+function openTimedealList(){
+  ui.tdQuery = '';
+  ui.view = 'timedealList';
   render();
+  window.scrollTo(0, 0);
+  navPush();
 }
 function applyWalletCoupon(uid, amount, party, date){
   const w = data.wallet.find(x=>x.uid===uid);
@@ -6156,21 +6799,20 @@ const actions = {
   regionListBack(){ if(!navBack()){ ui.view = 'home'; render(); } },
   storeGetCoupon(el){
     const st = storeById(el.dataset.id); if(!st) return;
-    const def = storeClaimDef(st);
-    if(!def){ showToast('이미 받은 쿠폰이에요 · 쿠폰함에서 확인하세요.'); return; }
+    const entry = (ui.storeModal && ui.storeModal.entrySource) === 'timedeal' ? 'timedeal' : 'normal';
+    const def = storeClaimDefFor(st, entry);
+    if(!def){ showToast(entry === 'timedeal' ? '받을 수 있는 타임특가 쿠폰이 없어요 · 쿠폰함에서 확인하세요.' : '이미 받은 쿠폰이에요 · 쿠폰함에서 확인하세요.'); return; }
     const now = Date.now();
-    data.wallet.unshift({ uid:'w-'+def.id+'-'+now, defId:def.id, status:'active', source:'store', claimedAt:now, expiresAt:now + (def.validDays||14)*86400000, usedAt:null });
+    data.wallet.unshift({ uid:'w-'+def.id+'-'+now, defId:def.id, status:'active', source:'store', kind: entry, claimedAt:now, expiresAt:now + (def.validDays||14)*86400000, usedAt:null });
     saveData();
     renderModal();
-    showToast(`${st.name} · ${couponLabel(def)} 쿠폰을 받았어요! 쿠폰함에 담겼습니다.`);
+    showToast(`${st.name} · ${couponLabel(def)} ${entry === 'timedeal' ? '타임특가 ' : ''}쿠폰을 받았어요! 쿠폰함에 담겼습니다.`);
   },
   gateDot(el){ gateSwipeGo(Number(el.dataset.val)||0); },
   go(el){ go(el.dataset.view); },
   enterMain(){ hideModal(); ui.autoDeadline = 0; ui.view='home'; render(); window.scrollTo(0,0); navReplace(); },
   enterFromIntro(el){ const cat = el.dataset.cat; applyFiltersForCategory(cat); },
   toggleAutoEnter(){ ui.autoEnter = !ui.autoEnter; ui.autoDeadline = Date.now() + 6000; render(); },
-  obNext(){ if(ui.obSlide < OB_SLIDES.length-1){ ui.obSlide++; ui.obDir = 'next'; render(); } },
-  obPrev(){ if(ui.obSlide > 0){ ui.obSlide--; ui.obDir = 'prev'; render(); } },
   obDot(el){ ui.obSlide = Number(el.dataset.val); ui.obDir = ''; render(); },
   obSkip(){ finishOnboarding(); },
   obFinish(){ finishOnboarding(); },
@@ -6209,14 +6851,25 @@ const actions = {
     window.scrollTo({top:0, behavior:'smooth'});
   },
   categoryReset(){ ui.filters.quick='전체'; ui.categoryNearby=null; ui.catQuery=''; ui.categorySort='추천순'; render(); },
-  promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack') claimPack(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당'); } },
+  promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack' || b.action==='timedeal') openTimedealList(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당'); } },
   catPromoToggle(){ ui.catPromo.paused = !ui.catPromo.paused; ui.catPromo.startedAt = Date.now(); render(); },
   setHomeRegion(el){ ui.homeRegion = el.dataset.val; render(); },
+  setTdRegion(el){ const y = window.scrollY; ui.tdRegion = el.dataset.val || '전체'; render(); window.scrollTo(0, y); },
+  openTimedealList(){ ui.tdQuery = ''; ui.view = 'timedealList'; render(); window.scrollTo(0,0); navPush(); },
+  timedealListBack(){ if(!navBack()){ ui.view = 'home'; render(); window.scrollTo(0,0); } },
+  tdSearchClear(){ ui.tdQuery = ''; const inp = document.getElementById('td-search-input'); if(inp) inp.value = ''; updateTdListDom(); },
+  rvToggleForm(){ ui.rvFormOpen = !ui.rvFormOpen; if(ui.rvFormOpen){ ui.rvRating = 0; ui.rvPhoto = null; } if(ui.modal === 'store') renderModalKeepScroll(); else render(); },
+  rvCancelForm(){ ui.rvFormOpen = false; ui.rvRating = 0; ui.rvPhoto = null; if(ui.modal === 'store') renderModalKeepScroll(); else render(); },
+  rvRate(el){ ui.rvRating = Number(el.dataset.val)||0; document.querySelectorAll('#rv-star-picks .rv-star-pick').forEach(b=>b.classList.toggle('on', Number(b.dataset.val) <= ui.rvRating)); const hid = document.getElementById('rv-rating'); if(hid) hid.value = ui.rvRating; const lbl = document.getElementById('rv-rate-label'); if(lbl) lbl.textContent = ui.rvRating + '점'; const er = document.getElementById('rv-form-err'); if(er){ er.style.display = 'none'; er.textContent = ''; } },
+  rvPhotoClear(){ ui.rvPhoto = null; const pv = document.getElementById('rv-photo-prev'); if(pv){ pv.innerHTML = ''; pv.style.display = 'none'; } const inp = document.getElementById('rv-photo'); if(inp) inp.value = ''; },
+  rvDelete(el){ const id = el.dataset.id; const r = (data.reviews||[]).find(x=>x.id===id); if(!r || !r.mine) return; data.reviews = data.reviews.filter(x=>x.id!==id); saveData(); if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); showToast('후기를 삭제했어요.'); },
+  rvReplyOpen(el){ ui.reviewReplyFor = el.dataset.id; if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); const ta = document.getElementById('rv-reply-text'); if(ta){ try{ ta.focus(); }catch(e){} } },
+  rvReplyCancel(){ ui.reviewReplyFor = null; if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); },
   bannerPrev(){ scrollBanner(-1); },
   bannerNext(){ scrollBanner(1); },
-  bannerClick(el){ const b = data.banners.find(x=>x.id===el.dataset.id); if(!b) return; if(b.linkType==='category') applyFiltersForCategory(b.linkValue); else if(b.linkType==='view') go(b.linkValue); else if(b.linkType==='pack'){ claimPack(); } },
+  bannerClick(el){ const b = data.banners.find(x=>x.id===el.dataset.id); if(!b) return; if(b.linkType==='category') applyFiltersForCategory(b.linkValue); else if(b.linkType==='view') go(b.linkValue); else if(b.linkType==='pack' || b.linkType==='timedeal'){ openTimedealList(); } },
   claimPack(){ claimPack(); },
-  openStore(el){ const id = el.dataset.id; const itemIdx = Number(el.dataset.item)||0; const st = storeById(id); if(!st) return; data.recent = [id, ...data.recent.filter(x=>x!==id)].slice(0,6); saveData(); const pid = Math.min(Math.max(0, st.coverPhotoIdx||0), Math.max(0, storePhotos(st).length-1)); ui.storeModal = { storeId:id, itemIdx, csel:'auto', photoIdx:pid, party:2, dayOffset:0 }; openModal('store'); },
+  openStore(el){ const id = el.dataset.id; const itemIdx = Number(el.dataset.item)||0; const st = storeById(id); if(!st) return; const entrySource = el.dataset.entry === 'timedeal' ? 'timedeal' : 'normal'; data.recent = [id, ...data.recent.filter(x=>x!==id)].slice(0,6); saveData(); const pid = Math.min(Math.max(0, st.coverPhotoIdx||0), Math.max(0, storePhotos(st).length-1)); ui.storeModal = { storeId:id, itemIdx, csel:'auto', photoIdx:pid, party:2, dayOffset:0, entrySource }; openModal('store'); },
   storeParty(el){ ui.storeModal.party = Number(el.dataset.val)||1; renderModal(); },
   applyParty(el){ const inp = $('#apply-amount'); if(inp) ui.apply.amount = Math.max(0, Number(inp.value)||0); ui.apply.party = Number(el.dataset.val)||1; renderModal(); },
   merchantPartyChip(el){ ui.merchantParty = Number(el.dataset.val)||1; render(); },
@@ -6230,8 +6883,22 @@ const actions = {
     ui.storeModal.photoIdx = (Math.min(Math.max(0, ui.storeModal.photoIdx||0), n-1) + dir + n) % n;
     renderModal();
   },
-  openLightbox(el){ ui.storeModal.photoIdx = Number(el.dataset.idx)||ui.storeModal.photoIdx||0; ui.modal = 'lightbox'; renderModal(); navPush(); },
-  closeLightbox(){ if(navBack()) return; ui.modal = 'store'; renderModal(); },
+  openFullPhotos(){ ui.fpTab = null; ui.modal = 'fullPhotos'; renderModal(); document.body.style.overflow = 'hidden'; navPush(); },
+  closeFullPhotos(){ if(navBack()) return; ui.modal = 'store'; renderModal(); },
+  fpTab(el){
+    const key = el.dataset.val;
+    const body = document.getElementById('fp-body');
+    const sec = document.getElementById('fp-sec-' + key);
+    document.querySelectorAll('.fp-tab').forEach(t=>{ const on = t.dataset.val === key; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    ui.fpTab = key;
+    if(body && sec){
+      const tabsH = (document.querySelector('.fp-tabs') || {}).offsetHeight || 0;
+      const top = Math.max(0, sec.offsetTop - tabsH + 2);
+      try{ body.scrollTo({ top, behavior:'smooth' }); }catch(e){ body.scrollTop = top; }
+    }
+  },
+  openLightbox(el){ ui.lbDir = ''; const ix = Number(el.dataset.idx); if(el.dataset.idx !== undefined && el.dataset.idx !== '' && !isNaN(ix)) ui.storeModal.photoIdx = ix; ui.modal = 'lightbox'; renderModal(); document.body.style.overflow = 'hidden'; navPush(); },
+  closeLightbox(){ if(navBack()) return; ui.modal = 'fullPhotos'; renderModal(); },
   photoCover(el){
     const target = el.dataset.target; const idx = Number(el.dataset.idx)||0;
     if(target==='draft'){ ui.storeDraftFields = Object.assign({}, ui.storeDraftFields||{}, captureStoreForm('sc')); ui.photoDraftCover = idx; renderModal(); }
@@ -6583,6 +7250,43 @@ function updateSimInputsAndResults(){
    Forms, inputs, delegated listeners
    ========================================================= */
 const forms = {
+  tdSearch(form){
+    const inp = form.querySelector('#td-search-input');
+    ui.tdQuery = String((inp && inp.value) || '').trim();
+    updateTdListDom();
+  },
+  reviewSave(form){
+    const st = storeById(form.rvStore.value); if(!st) return;
+    const rating = Number(form.rvRating.value) || Number(ui.rvRating) || 0;
+    const author = (form.rvAuthor.value || '').trim() || ((data.user && data.user.loggedIn && data.user.name) ? data.user.name : '다까까 회원');
+    const text = (form.rvText.value || '').trim();
+    const er = document.getElementById('rv-form-err');
+    const fail = (msg) => { if(er){ er.textContent = msg; er.style.display = ''; } showToast(msg); };
+    if(rating < 1 || rating > 5){ fail('별점(1~5점)을 선택해 주세요.'); return; }
+    if(!text){ fail('후기 내용을 입력해 주세요.'); return; }
+    const rv = { id: 'rv-u-' + Date.now(), storeId: st.id, author, rating, text: text.slice(0, 500), photo: ui.rvPhoto || null, couponUsed: !!(form.rvCoupon && form.rvCoupon.checked), mine: true, createdAt: Date.now(), reply: null };
+    if(!Array.isArray(data.reviews)) data.reviews = [];
+    data.reviews.unshift(rv);
+    saveData();
+    ui.rvFormOpen = false; ui.rvRating = 0; ui.rvPhoto = null;
+    if(ui.modal === 'store'){
+      renderModal();
+      const el = document.getElementById('store-reviews'); const m = document.querySelector('#modal-root .modal');
+      if(el && m) m.scrollTop = Math.max(0, el.offsetTop - 10);
+    } else render();
+    showToast(`후기를 등록했어요! ★${rating} · ${author}`);
+  },
+  reviewReply(form){
+    const id = form.revId.value; const rv = (data.reviews||[]).find(r=>r.id===id); if(!rv) return;
+    const text = (form.replyText.value || '').trim();
+    if(!text){ showToast('답글 내용을 입력해 주세요.'); return; }
+    const st = storeById(rv.storeId);
+    rv.reply = { text: text.slice(0, 300), createdAt: Date.now(), author: ((st ? st.name : '업체') + ' 사장님') };
+    saveData();
+    ui.reviewReplyFor = null;
+    if(ui.modal === 'store'){ renderModalKeepScroll(); } else render();
+    showToast('사장님 답글을 등록했어요.');
+  },
   homeSearch(form){
     const inp = form.querySelector('.hs-input');
     const kw = String((inp && inp.value) || '').trim();
@@ -6695,10 +7399,24 @@ const forms = {
     const isAutoName = !old || !old.name || old.name === prevAuto;
     if(ctype === 'amount' && rate <= 0){ /* 정액은 할인율 없이 진행 */ }
     if(ctype === 'percent' && (rate < 1 || rate > 90)){ showToast('할인율은 1%~90% 사이로 입력해 주세요.'); return; }
+    /* 타임특가 등록 기준: 정률 20% 이상 · 정액 10,000원 이상 (업체 모드) */
+    const isTimeDeal = !!(merchantMode && form.isTimeDeal && form.isTimeDeal.checked);
+    if(isTimeDeal){
+      let tdErr = '';
+      if(ctype === 'percent' && rate < 20) tdErr = '타임특가는 20% 이상 할인부터 등록할 수 있어요.';
+      else if(ctype === 'amount' && limit < 10000) tdErr = '타임특가는 10,000원 이상 할인부터 등록할 수 있어요.';
+      if(tdErr){
+        const er = document.getElementById('ce-timedeal-error');
+        if(er){ er.textContent = tdErr; er.style.display = ''; }
+        showToast(tdErr);
+        return;
+      }
+    }
     if(!isNew && old){
       old.storeName = storeName; old.category = category; old.storeId = mStore ? mStore.id : null; old.type = ctype; old.limit = limit;
       if(ctype === 'amount'){ old.amount = limit; old.rate = 0; } else { old.rate = Math.min(90, Math.max(1, rate)); old.amount = 0; }
       old.startHour = startHour; old.endHour = endHour; old.desc = desc || old.desc; old.pack = false;
+      if(merchantMode) old.timeDeal = isTimeDeal;
       if(lodgingDef) old.days = defDays; else delete old.days;
       old.name = (isAutoName || name === prevAuto) ? ((storeName + ' ' + couponLabel(old)).trim()) : name;
       saveData(); closeModalSoft(); render(); showToast(`쿠폰을 수정했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+old.rate+'%'} · ${timeBadgeLabel(old)}`);
@@ -6711,7 +7429,7 @@ const forms = {
       amount: ctype==='amount' ? limit : 0,
       limit,
       startHour: startHour===undefined?null:startHour, endHour: endHour===undefined?null:endHour,
-      validDays:14, pack:false, desc: desc || `${timeMode==='slot'?rangeLabel(startHour,endHour)+' ':''}${ctype==='amount'?won(limit)+' 할인':'정률 '+rate+'% 할인 · 최대 '+won(limit)}`
+      validDays:14, pack:false, timeDeal: isTimeDeal, desc: desc || `${timeMode==='slot'?rangeLabel(startHour,endHour)+' ':''}${ctype==='amount'?won(limit)+' 할인':'정률 '+rate+'% 할인 · 최대 '+won(limit)}`
     };
     data.coupons.unshift(newDef);
     if(!mStore && form.addWallet && form.addWallet.checked){
@@ -6840,6 +7558,7 @@ document.addEventListener('input', (e)=>{
   if(t.dataset && t.dataset.calc === 'couponApply'){ updateCouponApplyCalc(); }
   else if(t.dataset && t.dataset.calc === 'merchantUse'){ updateMerchantCalc(); }
   else if(t.dataset && t.dataset.input === 'exploreQuery'){ ui.explore.query = t.value; refreshExplore(); }
+  else if(t.dataset && t.dataset.input === 'tdQuery'){ ui.tdQuery = t.value; updateTdListDom(); }
   else if(t.dataset && t.dataset.input === 'qrAmount'){ ui.qr.amount = Math.max(0, Number(t.value)||0); updateQrCalc(); }
   else if(t.dataset && t.dataset.input === 'qrPin'){ ui.qr.pin = t.value; if(ui.qr.error){ ui.qr.error=''; const er = $('#qr-error'); if(er){ er.style.display='none'; er.textContent=''; } } }
   else if(t.dataset && t.dataset.input === 'restCalc'){ updateRestPreview(t.dataset.prefix); }
@@ -6871,6 +7590,19 @@ document.addEventListener('change', (e)=>{
   else if(t.dataset && t.dataset.change === 'seCatChange'){ const st = storeById(ui.modalData && ui.modalData.storeId); if(st){ ui.storeEditFields = Object.assign({}, ui.storeEditFields||{}, captureStoreForm('se'), {storeId:st.id}); ui.storeEditFields.category = t.value; renderModal(); } }
   else if(t.dataset && t.dataset.change === 'storeDayDate'){ if(ui.modal === 'store'){ ui.storeModal.dayOffset = Math.max(0, Math.min(6, Number(t.value)||0)); renderModal(); } }
   else if(t.dataset && t.dataset.change === 'ceCatChange'){ const wrap = document.getElementById('ce-days-wrap'); if(wrap) wrap.style.display = LODGING_CATS.includes(t.value) ? '' : 'none'; }
+  else if(t.dataset && t.dataset.change === 'ceTimeDealToggle'){
+    const lab = t.closest('.td-check'); if(lab) lab.classList.toggle('on', !!t.checked);
+    const er = document.getElementById('ce-timedeal-error'); if(er){ er.style.display = 'none'; er.textContent = ''; }
+  }
+  else if(t.dataset && t.dataset.change === 'rvPhotoPick'){
+    const f = t.files && t.files[0]; if(!f) return;
+    resizeReviewPhoto(f, (dataUrl)=>{
+      ui.rvPhoto = dataUrl;
+      const pv = document.getElementById('rv-photo-prev');
+      if(pv){ pv.innerHTML = `<img src="${dataUrl}" alt="후기 사진 미리보기"><button type="button" class="rv-photo-del" data-action="rvPhotoClear">${icon('x')} 사진 삭제</button>`; pv.style.display = ''; }
+      const er = document.getElementById('rv-form-err'); if(er){ er.style.display = 'none'; er.textContent = ''; }
+    });
+  }
   else if(t.dataset && t.dataset.change === 'merchantStoreSwitch'){ const st = storeById(t.value); if(st){ data.merchant.storeId = st.id; const ma = merchantAuthObj(); if(ma.loggedIn){ ma.storeId = st.id; ma.name = st.name + ' 사장님'; } ui.merchantParty = 2; ui.merchantAmount = 25000; saveData(); render(); window.scrollTo(0,0); } }
 });
 
@@ -6884,7 +7616,7 @@ document.addEventListener('submit', (e)=>{
 
 document.addEventListener('keydown', (e)=>{
   if(e.key === 'Escape' && ui.modal){
-    if(ui.modal === 'lightbox'){ if(!navBack()){ ui.modal = 'store'; renderModal(); } }
+    if(ui.modal === 'lightbox'){ if(!navBack()){ ui.modal = 'fullPhotos'; renderModal(); } }
     else closeModal();
   }
 });
@@ -6999,7 +7731,7 @@ function init(){
   }
 
   const qView = params.get('view') || (params.get('skipOnboarding') === '1' ? 'intro' : '');
-  const allowedViews = ['onboarding','intro','home','explore','category','nearby','coupons','wishlist','my','merchant','partner','admin','regionList'];
+  const allowedViews = ['onboarding','intro','home','explore','category','nearby','coupons','wishlist','my','merchant','partner','admin','regionList','timedealList'];
   if(qView && allowedViews.includes(qView)){
     ui.view = qView;
     if(qView !== 'onboarding') sessionStorage.setItem(SESSION_ONBOARDED,'1');
