@@ -6455,7 +6455,7 @@ function requestNearbyLocation(force){
   );
 }
 
-/* ---------- Category entry: "어디로 갈까요?" + circular photo chips + promo banner ---------- */
+/* ---------- Category entry: "거기로 갈까?" + circular photo chips + promo banner ---------- */
 const PHOTO_CHIPS = [
   { label:'이번주<br>핫딜', plain:'이번주 핫딜', photo:'hotel-rooftop', kind:'quick', val:'특가' },
   { label:'호텔/리조트', plain:'호텔/리조트', photo:'hotel-suite', kind:'cat', val:'호텔/리조트' },
@@ -6473,7 +6473,7 @@ const PROMO_BANNERS = [
 ];
 function whereToCardHTML(active){
   return `<div class="where-card">
-    <h2>어디로 갈까요?</h2>
+    <h2>거기로 갈까?</h2>
     <div class="where-btns">
       <button class="where-btn main" data-action="openRegionSelect"><span class="wb-ic">${icon('pin')}</span><b>지역선택</b><span class="where-arrow">${icon('chev-r')}</span></button>
       <button class="where-btn ${active==='station'?'active':''}" data-action="whereStation"><span class="wb-ic">${icon('train')}</span><b>역주변</b></button>
