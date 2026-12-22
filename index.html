@@ -263,7 +263,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gate-pack .gp-ic{width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg,#FF6A2B,#FF4D1C); display:grid; place-items:center; flex:0 0 auto; box-shadow:0 6px 14px rgba(255,90,31,.3)}
 .gate-pack b{display:block; font-size:13px; font-weight:800}
 .gate-pack small{font-size:11px; color:#CBD5E1; display:block; margin-top:1px}
-.gate-cats{display:grid; grid-template-columns:repeat(6,1fr); gap:5px}
+.gate-cats{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
 .gate-cat{border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:8px 1px 7px; display:flex; flex-direction:column; align-items:center; gap:5px; color:#fff; font-size:11.5px; font-weight:600; letter-spacing:-.04em; transition:all .16s; backdrop-filter:blur(8px); min-width:0; white-space:nowrap}
 .gate-cat:hover{background:rgba(255,255,255,.16); transform:translateY(-2px)}
 .gate-cat .gc-ic{width:36px; height:36px; border-radius:12px; background:#F3F5F8; display:grid; place-items:center; flex:0 0 auto}
@@ -315,23 +315,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .notice-badge{flex:0 0 auto; background:var(--blue); color:#fff; font-size:11px; font-weight:600; padding:4px 10px; border-radius:99px; line-height:1.2; letter-spacing:0}
 .notice-txt{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; font-weight:700; letter-spacing:-.02em}
 .notice-bar .ic{width:16px; height:16px; color:var(--muted-2); flex:0 0 auto}
-.cat-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:12px}
+.cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px 6px; margin-top:12px}
 .cat-btn{background:transparent; border:none; border-radius:16px; padding:0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .15s}
 .cat-btn:hover{transform:translateY(-2px)}
-.cat-tile{width:100%; max-width:52px; aspect-ratio:1/1; height:auto; border-radius:16px; background:#F3F5F8; display:grid; place-items:center; transition:background .15s}
+.cat-tile{width:100%; max-width:64px; aspect-ratio:1/1; height:auto; border-radius:18px; background:#F3F5F8; display:grid; place-items:center; transition:background .15s}
 .cat-btn:hover .cat-tile{background:#E9EEF5}
 .cat-tile svg{width:67%; height:auto; display:block}
 .cat-btn b{font-size:12px; font-weight:600; letter-spacing:-.04em; color:var(--ink); white-space:nowrap; line-height:1.2}
 @media(max-width:370px){ .cat-btn b{font-size:11px; letter-spacing:-.04em} .gate-cat{font-size:10.5px} }
 @media(min-width:640px){
-  .cat-grid{gap:10px}
+  .cat-grid{gap:12px 10px}
   .cat-tile{max-width:68px; border-radius:20px}
   .cat-btn b{font-size:13px; letter-spacing:-.02em; font-weight:600}
 }
 @media(min-width:980px){
-  .cat-grid{gap:14px}
+  .cat-grid{grid-template-columns:repeat(8,1fr); gap:10px}
   .cat-tile{max-width:78px; border-radius:22px}
-  .cat-btn b{font-size:14px; letter-spacing:-.02em; font-weight:600}
+  .cat-btn b{font-size:13.5px; letter-spacing:-.02em; font-weight:600}
 }
 .banner-wrap{position:relative; margin-top:12px}
 .banner-track{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:18px}
@@ -1030,6 +1030,123 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .day-warn .ic{width:15px; height:15px; flex:0 0 auto; margin-top:1px}
 .card-day-badge{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px}
 .sc-day-note{font-size:11px; font-weight:800; color:#B91C1C; margin-top:3px}
+
+/* =========================================================
+   [개편] 지역 선택 모달 · 지역별 업체 리스트 · NOL형 홈 검색 헤더 · 온보딩/인트로 스와이프
+   ========================================================= */
+/* ---------- 지역 선택 모달 (좌: 시/도, 우: 세부 권역) ---------- */
+.modal.modal-region{width:100%; max-width:100%; height:100dvh; max-height:100dvh; border-radius:0; padding:0; background:#fff; display:flex; flex-direction:column; overflow:hidden; animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
+.modal-wrap.rg-wrap{align-items:stretch; justify-content:center; padding:0}
+@media(min-width:640px){
+  .modal-wrap.rg-wrap{align-items:center; padding:24px}
+  .modal.modal-region{max-width:540px; height:min(84dvh,720px); max-height:84dvh; border-radius:22px; animation:popIn .2s ease-out}
+}
+.rg-head{flex:0 0 auto; display:flex; align-items:center; gap:8px; height:64px; padding:0 14px 0 10px; border-bottom:1px solid var(--line-2); background:#fff}
+.rg-close{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#111827}
+.rg-close:hover{background:var(--line-2)}
+.rg-close .ic{width:24px; height:24px}
+.rg-title{font-size:20px; font-weight:800; letter-spacing:-.03em; color:#111827}
+.rg-body{flex:1; min-height:0; display:flex}
+.rg-side{flex:0 0 94px; background:#F5F6F8; overflow-y:auto; padding:14px 8px 20px; display:flex; flex-direction:column; gap:4px}
+.rg-prov{flex:0 0 auto; height:44px; border-radius:999px; font-size:15.5px; font-weight:600; color:#6B7280; display:flex; align-items:center; justify-content:center; letter-spacing:-.02em; transition:background .15s, color .15s}
+.rg-prov:hover{color:#111827}
+.rg-prov.on{background:#fff; color:#111827; font-weight:800; box-shadow:0 1px 4px rgba(15,27,51,.10)}
+.rg-main{flex:1; min-width:0; overflow-y:auto; padding:14px 14px 28px; background:#fff}
+.rg-all{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; height:52px; padding:0 15px; border:1px solid #E5E7EB; border-radius:12px; background:#fff; margin-bottom:8px; transition:border-color .15s, background .15s}
+.rg-all:hover{border-color:#BFDBFE; background:#F8FAFF}
+.rg-all b{font-size:16.5px; font-weight:800; color:#111827; letter-spacing:-.02em}
+.rg-all .rg-all-r{display:inline-flex; align-items:center; gap:3px; font-size:14.5px; font-weight:700; color:#111827}
+.rg-all .rg-all-r .ic{width:17px; height:17px}
+.rg-area{width:100%; text-align:left; padding:14px 13px; font-size:16.5px; font-weight:600; color:#111827; letter-spacing:-.02em; border-radius:10px; display:block}
+.rg-area:hover{background:#F5F7FA}
+
+/* ---------- 지역 선택 후 업체 리스트 (컴팩트 카드 행) ---------- */
+.shell.view-region{background:#FAF7F1}
+.shell.view-region .page{background:#FAF7F1; max-width:820px}
+.rl-top{display:flex; align-items:center; gap:8px; margin-bottom:6px; min-width:0}
+.rl-back{width:38px; height:38px; border-radius:12px; background:#fff; border:1px solid #ECE7DD; display:grid; place-items:center; flex:0 0 auto; color:#111827}
+.rl-back .ic{width:18px; height:18px}
+.rl-ttl{flex:1; min-width:0}
+.rl-ttl b{display:block; font-size:19px; font-weight:800; letter-spacing:-.03em; color:#111827; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rl-ttl span{display:block; font-size:11.5px; font-weight:700; color:#8A8478; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rl-change{flex:0 0 auto; height:36px; padding:0 12px; border-radius:999px; border:1.5px solid #2F55FF; color:#2F55FF; background:#fff; font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:4px}
+.rl-change:hover{background:#F5F7FF}
+.rl-change .ic{width:14px; height:14px}
+.rl-count{font-size:12px; font-weight:700; color:#8A8478; margin:2px 2px 10px}
+.rl-list{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.reg-row{display:flex; align-items:center; gap:12px; width:100%; min-width:0; text-align:left; background:#fff; border:1px solid #EEE9E0; border-radius:18px; padding:10px 12px 10px 10px; box-shadow:0 1px 3px rgba(60,45,20,.05); transition:transform .15s, box-shadow .15s, border-color .15s}
+.reg-row:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(60,45,20,.10); border-color:#E3DACB}
+.reg-row:active{transform:scale(.995)}
+.rr-thumb{flex:0 0 auto; width:64px; height:64px; border-radius:16px; background:#E7F4EF; display:grid; place-items:center; overflow:hidden}
+.rr-thumb svg{width:42px; height:42px; display:block}
+.rr-thumb.c-hotel{background:#EAF0FA}
+.rr-thumb.c-resort{background:#E6F4F1}
+.rr-thumb.c-food{background:#FBF0E5}
+.rr-thumb.c-cafe{background:#F5EFE4}
+.rr-thumb.c-pet{background:#FBEDF3}
+.rr-main{flex:1 1 auto; min-width:0; overflow:hidden; display:flex; flex-direction:column; gap:3px}
+.rr-top{display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden}
+.rr-ad{flex:0 0 auto; font-size:10.5px; font-weight:800; color:#5B5344; background:#FFF8E9; border:1px solid #EFE2C4; border-radius:7px; padding:2px 6px; line-height:1.35; letter-spacing:.01em}
+.rr-name{flex:1 1 auto; min-width:0; font-size:17px; font-weight:800; color:#111827; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rr-sub{display:flex; align-items:baseline; gap:6px; min-width:0; overflow:hidden}
+.rr-off{flex:0 0 auto; font-size:16.5px; font-weight:800; color:#0E9C84; letter-spacing:-.03em; white-space:nowrap}
+.rr-meta{flex:1; min-width:0; font-size:13px; font-weight:700; color:#8A8478; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.02em}
+.rr-chev{flex:0 0 auto; color:#9AA1AD; display:grid; place-items:center}
+.rr-chev .ic{width:18px; height:18px}
+.region-head-btns{display:flex; align-items:center; gap:6px; flex:0 0 auto}
+.region-pick-btn{height:32px; padding:0 10px; border-radius:999px; border:1.5px solid #2F55FF; background:#fff; color:#2F55FF; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+.region-pick-btn .ic{width:13px; height:13px}
+.region-pick-btn:hover{background:#F5F7FF}
+.rl-empty{margin-top:8px}
+.rl-empty-btns{display:flex; gap:7px; justify-content:center; flex-wrap:wrap}
+@media(min-width:700px){ .rl-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ---------- 홈 맨 위 검색 헤더 (NOL 스타일: 굵은 파란 로고 + 파란 테두리 알약 검색창) ---------- */
+.searchbar{display:flex; align-items:center; gap:10px; background:transparent; border:none; border-radius:0; padding:2px 0 4px; box-shadow:none}
+.hs-logo{flex:0 0 auto; font-family:var(--font); font-weight:900; font-size:25px; line-height:1; letter-spacing:-.06em; color:#2563EB; background:linear-gradient(100deg,#2563EB 15%,#3B5BFF 90%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; white-space:nowrap; user-select:none}
+.hs-pill{flex:1; min-width:0; display:flex; align-items:center; gap:4px; height:46px; background:#fff; border:2px solid #3B5BFF; border-radius:999px; padding:0 4px 0 17px; box-shadow:0 2px 10px rgba(37,99,235,.10); transition:border-color .15s, box-shadow .15s}
+.hs-pill:focus-within{border-color:#2563EB; box-shadow:0 0 0 4px rgba(59,91,255,.14)}
+.hs-input{flex:1; min-width:0; height:100%; border:none; outline:none; background:transparent; padding:0; font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.02em; text-overflow:ellipsis; -webkit-appearance:none; appearance:none}
+.hs-input::placeholder{color:#98A1B2; font-weight:800; opacity:1}
+.hs-input::-webkit-search-cancel-button, .hs-input::-webkit-search-decoration{-webkit-appearance:none; display:none}
+.searchbar .sb-go.hs-go{flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:transparent; color:#2B55FF; display:grid; place-items:center}
+.searchbar .sb-go.hs-go:hover{background:#EEF2FF}
+.hs-go .ic{width:22px; height:22px}
+@media(min-width:980px){ .hs-logo{font-size:28px} .hs-pill{height:50px; max-width:520px} }
+
+/* ---------- 온보딩·인트로 좌우 스와이프 ---------- */
+.ob-body{touch-action:pan-y}
+.ob-slide{touch-action:pan-y; will-change:transform; user-select:none; -webkit-user-select:none}
+.ob-slide.dragging{animation:none !important}
+.ob-slide.enter-from-right{animation:obInRight .26s cubic-bezier(.22,.8,.24,1)}
+.ob-slide.enter-from-left{animation:obInLeft .26s cubic-bezier(.22,.8,.24,1)}
+@keyframes obInRight{from{opacity:.25; transform:translateX(52px)}to{opacity:1; transform:none}}
+@keyframes obInLeft{from{opacity:.25; transform:translateX(-52px)}to{opacity:1; transform:none}}
+.ob-dragfade{opacity:.92}
+.gate-carousel{touch-action:pan-y; user-select:none; -webkit-user-select:none; overflow:hidden; border-radius:20px; position:relative}
+.gate-carousel .gate-track{display:flex; width:100%; will-change:transform}
+.gate-carousel .gate-track.dragging{transition:none !important}
+.gate-carousel .gate-slide{flex:0 0 100%; min-width:100%; display:flex}
+.gate-carousel .gate-slide .gate-deal{flex:1; width:100%; margin:0}
+.gate-carousel .gd-bg{-webkit-user-drag:none; pointer-events:none; user-select:none}
+.gate-carousel .gate-deal{user-select:none; -webkit-user-select:none}
+.gate-dots{display:flex; gap:6px; justify-content:center; margin-top:9px}
+.gate-dots button{width:7px; height:7px; border-radius:99px; background:rgba(255,255,255,.32); transition:all .22s}
+.gate-dots button.active{width:20px; background:#38BDF8}
+.gate-swipe-hint{display:flex; align-items:center; justify-content:center; gap:5px; font-size:11px; font-weight:700; color:#93C5FD; margin-top:7px; letter-spacing:-.01em}
+.gate-swipe-hint .ic{width:12px; height:12px}
+.modal img, .gate img{-webkit-user-drag:none}
+
+/* ---------- 업체 상세 하단: 쿠폰받기 + 쿠폰 적용 ---------- */
+.sd-actions{display:flex; flex-direction:column; gap:8px; padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.sd-act-row{display:flex; gap:8px}
+.sd-actions .btn{height:50px; border-radius:14px; font-size:15px}
+.sd-actions .btn-line{flex:0 0 52px; padding:0}
+.sd-act-row .btn{flex:0 0 auto}
+.sd-act-row .sd-get{flex:1 1 auto; min-width:0}
+.sd-act-row .sd-get.owned{background:var(--line-2); color:var(--ink-2); box-shadow:none}
+.sd-actions .sd-apply{flex:0 0 auto; width:100%}
+
 </style>
 </head>
 <body>
@@ -2740,13 +2857,101 @@ const LS_KEY = 'allstay_preview_v3';
 const LS_HIDE_ONBOARDING = 'allstay_hide_onboarding_v1';
 const SESSION_ONBOARDED = 'allstay_onboarding_session_v1';
 
-const CATS = ['리조트','호텔','식당','카페','반려견동반'];
+const CATS = ['호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','식당','카페','반려견동반'];
+const HOME_CATS = ['호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','식당','카페','반려견동반','할인쿠폰'];
+const CAT_MEMBERS = {
+  '호텔/리조트': ['호텔','리조트'],
+  '모텔': ['모텔'],
+  '펜션/풀빌라': ['펜션/풀빌라'],
+  '캠핑/글램핑': ['캠핑/글램핑'],
+  '식당': ['식당'], '카페': ['카페'], '반려견동반': ['반려견동반']
+};
+function catMembers(cat){ return CAT_MEMBERS[cat] || [cat]; }
+function catGroupOf(rawCat){
+  if(!rawCat) return rawCat;
+  if(CAT_MEMBERS[rawCat]) return rawCat;
+  const k = Object.keys(CAT_MEMBERS).find(key => CAT_MEMBERS[key].includes(rawCat));
+  return k || rawCat;
+}
+function catMatches(storeCat, cat){
+  if(!cat || cat === '전체') return true;
+  if(storeCat === cat) return true;
+  return catMembers(cat).includes(storeCat);
+}
 const PARTY_CATS = ['식당','카페'];
 const PARTY_DEFAULT = { excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null };
 const REGIONS = ['전체','여수','순천','부산','제주'];
 
+/* ---------- 지역 선택 트리 (시/도 → 세부 권역) · 데모 업체 매칭 ---------- */
+const REGION_TREE = [
+  { key:'서울', areas:['강남/역삼/삼성','신사/청담/압구정','서초/교대/사당','잠실/송파/강동','을지로/명동/중구/동대문','서울역/이태원/용산','종로/인사동','홍대/합정/마포/서대문','여의도','영등포역','구로/신도림/금천','김포공항/염창/강서','건대입구/성수/왕십리','성북/강북/노원/도봉'] },
+  { key:'부산', areas:['해운대/센텀시티','광안리/수영','부산역/남포동/중구','서면/부전/범내골','송정/기장','영도/송도','동래/온천장/명륜','사상/하단'] },
+  { key:'제주', areas:['제주시/연동/공항','함덕/조천','중문/서귀포','성산/우도','애월/한림','표선/남원','대정/안덕/모슬포','구좌/김녕'] },
+  { key:'경기', areas:['수원/화성/오산','성남/분당/판교','용인/기흥','고양/일산/파주','부천/광명/시흥','안양/군포/의왕/과천','평택/안성/이천/여주','남양주/구리/하남','가평/청평/양평','포천/동두천/연천'] },
+  { key:'인천', areas:['송도/연수','구월/남동/논현','부평/청라','월미도/차이나타운','검단/계양','영종도/운서'] },
+  { key:'강원', areas:['춘천/청평','강릉/주문진/정동진','속초/양양/고성','평창/휘닉스/용평','원주/치악','삼척/동해/태백','홍천/인제','철원/화천/양구'] },
+  { key:'경상', areas:['경주/보문/불국사','대구/동성로/수성','포항/영덕/울진','창원/마산/진해','울산/태화강','김해/양산','통영/거제/남해','진주/사천/하동','안동/영주/문경','구미/경산/영천'] },
+  { key:'전라', areas:['여수/돌산/오동도','순천/광양','목포/무안/신안','광주/담양/화순','전주/한옥마을','군산/익산/김제','남원/곡성/구례','보성/고흥/장흥','해남/진도/완도','나주/영암/함평','정읍/부안/고창'] },
+  { key:'충청', areas:['천안/아산','대전/유성/둔산','청주/오송','충주/제천/단양','공주/부여/보령','서산/태안/당진','논산/계룡/금산','영동/옥천/보은'] }
+];
+const STORE_PROVINCE = { '여수':'전라', '순천':'전라', '부산':'부산', '제주':'제주', '서울':'서울', '경기':'경기', '인천':'인천', '강원':'강원', '경상':'경상', '충청':'충청' };
+
+function storeMatchesArea(st, areaLabel){
+  if(!st) return false;
+  const tokens = String(areaLabel||'').split('/').map(x=>x.trim()).filter(Boolean);
+  if(!tokens.length) return false;
+  const region = String(st.region||''), loc = String(st.location||'');
+  return tokens.some(tk => region === tk || region.includes(tk) || loc.includes(tk));
+}
+function storeMatchesProvince(st, provinceKey){
+  if(!st) return false;
+  if(provinceKey === '전체') return true;
+  if(STORE_PROVINCE[st.region] === provinceKey) return true;
+  const p = REGION_TREE.find(x=>x.key === provinceKey);
+  return !!(p && p.areas.some(a => storeMatchesArea(st, a)));
+}
+function regionResultStores(){
+  const r = ui.regionResult || { province:'전체', area:'전체' };
+  const prov = r.province || '전체', area = r.area || '전체';
+  let list = data.stores.slice();
+  if(prov !== '전체'){
+    if(area && area !== '전체') list = list.filter(s => storeMatchesArea(s, area) && storeMatchesProvince(s, prov));
+    else list = list.filter(s => storeMatchesProvince(s, prov));
+  }
+  list.sort((a,b) => (storeIsAd(b)?1:0) - (storeIsAd(a)?1:0) || (b.rating||0) - (a.rating||0));
+  return list;
+}
+/* 광고·노출 포인트 적용 업체(AD 배지) */
+function storeIsAd(st){
+  if(!st) return false;
+  if(st.ad) return true;
+  const m = data.merchant;
+  if(m && m.storeId === st.id && m.adStatus && m.adStatus.topUntil && new Date(m.adStatus.topUntil) > new Date()) return true;
+  return false;
+}
+/* 리스트용 대표 할인 문구 (호텔/리조트 정액이면 '15,000원 할인', 그 외 '10% 할인') */
+function storeDiscountHeadline(st){
+  if(!st) return '';
+  if(isPartyStore(st)){ const d = partyDiscountOf(st); return d.rate > 0 ? d.rate + '% 할인' : '할인 쿠폰'; }
+  if(isLodgingStore(st)){
+    const d = lodgingDiscountOf(st);
+    if(d.mode === 'amount') return won(d.amount) + ' 할인';
+    return d.rate > 0 ? d.rate + '% 할인' : '할인 쿠폰';
+  }
+  const b = bestPercentCoupon(st);
+  return b ? b.rate + '% 할인' : '할인 쿠폰';
+}
+/* 상세 '쿠폰받기' — 아직 쿠폰함에 없는 적용 가능 쿠폰 1장 */
+function storeClaimDef(st){
+  if(!st) return null;
+  const owned = new Set(data.wallet.filter(w=>w.status==='active').map(w=>w.defId));
+  const defs = applicableCouponsForStore(st, false).map(x=>x.def).filter(Boolean);
+  return defs.find(d => !owned.has(d.id)) || null;
+}
+
+
 const COVER_CLASSES = ['g-ocean','g-teal','g-sunset','g-berry','g-forest','g-rose','g-city','g-sand'];
-const CAT_ICONS = { '리조트':'umbrella', '호텔':'bed', '식당':'food', '카페':'coffee', '반려견동반':'paw' };
+const CAT_ICONS = { '리조트':'umbrella', '호텔':'bed', '호텔/리조트':'bed', '모텔':'bed', '펜션/풀빌라':'home', '캠핑/글램핑':'umbrella', '식당':'food', '카페':'coffee', '반려견동반':'paw' };
 
 /* ---------- 간편로그인(카카오·네이버·구글) · 시안용 데모 프로필 ---------- */
 const SOCIAL_PROVIDERS = {
@@ -2764,7 +2969,11 @@ const PHOTO_POOL = {
   '호텔': ['hotel-ocean-room','hotel-suite','hotel-rooftop','hotel-city-room','hotel-beach-pool','resort-infinity-pool'],
   '식당': ['food-korean-table','food-mulhoe','food-hanwoo','food-grilled-fish','food-clam-grill','cafe-ocean-brunch','bakery-coffee','cafe-burger','cafe-seaside-interior'],
   '카페': ['cafe-ocean-brunch','bakery-coffee','cafe-seaside-interior','cafe-burger','pet-dog-cafe'],
-  '반려견동반': ['pet-ocean-pension','pet-pool-villa','pet-beach-stay','pet-dog-cafe','resort-ocean-terrace','hotel-beach-pool']
+  '반려견동반': ['pet-ocean-pension','pet-pool-villa','pet-beach-stay','pet-dog-cafe','resort-ocean-terrace','hotel-beach-pool'],
+  '모텔': ['hotel-city-room','hotel-suite','hotel-rooftop','hotel-ocean-room','hotel-suite','hotel-city-room'],
+  '펜션/풀빌라': ['resort-pool-villa','resort-ocean-terrace','hotel-beach-pool','resort-eco-forest','pet-ocean-pension','resort-infinity-pool'],
+  '캠핑/글램핑': ['resort-eco-forest','resort-ocean-terrace','pet-pool-villa','resort-pool-villa','resort-infinity-pool','hotel-beach-pool'],
+  '호텔/리조트': ['hotel-ocean-room','hotel-suite','hotel-rooftop','resort-infinity-pool','resort-pool-villa','resort-eco-forest']
 };
 const STORE_PHOTO_IDS = {
   'yeosu-seaside': ['hotel-ocean-room','hotel-rooftop','hotel-suite','resort-infinity-pool','hotel-beach-pool','hotel-city-room'],
@@ -2787,7 +2996,7 @@ const STORE_PHOTO_IDS = {
 const assetSrc = name => './assets/' + name + '.webp';
 /* 이미 가입 완료된 데모 업체의 업체 상세정보(가입 기준 충족 상태) */
 function seedStoreProfile(st, i){
-  const lodging = st.category === '호텔' || st.category === '리조트';
+  const lodging = LODGING_CATS.includes(st.category) || st.category === '호텔' || st.category === '리조트';
   return {
     ownerName: st.region + ' 대표',
     phone: '010-0000-' + String(1000 + (i || 0)),
@@ -2806,6 +3015,105 @@ function makeSeedPhotos(st, storeIdx){
   for(let i=0;i<n;i++) arr.push(assetSrc(pool[(storeIdx + i) % pool.length]));
   return arr;
 }
+
+/* 예시 업체 추가분(지역·카테고리 확장) — seedData()에서 실제 업체 데이터로 변환 */
+const EXTRA_STORES = [
+  { id:"seoul-lumierre-gangnam", name:"호텔 루미에르 강남", region:"서울", category:"호텔", location:"서울 강남역 도보 3분", cover:"g-city", rating:4.6, reviews:1284, tags:["도심", "조식 가능", "피트니스"], ad:true, price:132000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
+  { id:"seoul-mapo-stay", name:"홍대 메이플 스테이 호텔", region:"서울", category:"호텔", location:"서울 홍대입구역 도보 2분", cover:"g-sunset", rating:4.5, reviews:967, tags:["도심", "루프탑", "주차 가능"], ad:false, price:98000, item:"스탠다드 더블", item2:"루프탑 스위트" },
+  { id:"seoul-jamsil-lake", name:"잠실 레이크사이드 호텔", region:"서울", category:"호텔", location:"서울 잠실역 도보 6분", cover:"g-ocean", rating:4.6, reviews:1105, tags:["호수뷰", "조식 가능", "피트니스"], ad:false, price:145000, item:"레이크뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"busan-haeundae-resort", name:"해운대 오션베이 리조트", region:"부산", category:"리조트", location:"부산 해운대 해변 도보 5분", cover:"g-ocean", rating:4.7, reviews:1620, tags:["오션뷰", "야외수영장", "바비큐"], ad:true, price:178000, item:"디럭스 오션뷰", item2:"패밀리 스위트" },
+  { id:"gangwon-sokcho-resort", name:"속초 설악 오션 리조트", region:"강원", category:"리조트", location:"강원 속초 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:936, tags:["오션뷰", "온천", "조식 포함"], ad:false, price:152000, item:"디럭스 오션뷰", item2:"스파 스위트" },
+  { id:"jeju-jungmun-resort", name:"제주 중문 오션 리조트", region:"제주", category:"리조트", location:"제주 중문 해변 도보 3분", cover:"g-teal", rating:4.7, reviews:1422, tags:["오션뷰", "풀빌라", "바비큐"], ad:false, price:189000, item:"디럭스 오션뷰", item2:"그랜드 스위트" },
+  { id:"gapyeong-cheongpyeong-resort", name:"가평 청평호수 리조트", region:"경기", category:"리조트", location:"경기 가평 청평호수 도보 2분", cover:"g-forest", rating:4.5, reviews:780, tags:["호수뷰", "키즈풀", "바비큐"], ad:false, price:139000, item:"호수뷰 디럭스", item2:"패밀리 룸" },
+  { id:"danyang-sobaek-resort", name:"단양 소백 리조트", region:"충청", category:"리조트", location:"충청 단양 도담삼봉 도보 5분", cover:"g-forest", rating:4.4, reviews:512, tags:["산뷰", "레저", "조식 포함"], ad:false, price:118000, item:"스탠다드 더블", item2:"패밀리 온돌" },
+  { id:"gyeongju-bomun-hotel", name:"경주 보문 호텔", region:"경상", category:"호텔", location:"경상 경주 보문호 도보 4분", cover:"g-berry", rating:4.5, reviews:892, tags:["호수뷰", "조식 가능", "주차 무료"], ad:false, price:124000, item:"디럭스 더블", item2:"보문뷰 트윈" },
+  { id:"incheon-songdo-harbor", name:"송도 하버 호텔", region:"인천", category:"호텔", location:"인천 송도 센트럴파크 도보 5분", cover:"g-city", rating:4.5, reviews:734, tags:["도심", "바다뷰", "조식 가능"], ad:false, price:129000, item:"시티뷰 더블", item2:"하버뷰 스위트" },
+  { id:"busan-seomyeon-brown-motel", name:"서면 브라운 모텔", region:"부산", category:"모텔", location:"부산 서면역 도보 3분", cover:"g-berry", rating:4.3, reviews:421, tags:["도심", "주차 가능", "조식"], ad:false, price:59000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"seoul-guro-sky-motel", name:"구로 스카이 모텔", region:"서울", category:"모텔", location:"서울 구로디지털단지역 도보 2분", cover:"g-city", rating:4.2, reviews:388, tags:["도심", "주차 가능"], ad:true, price:62000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"daegu-dongseongro-star-motel", name:"동성로 스타 모텔", region:"경상", category:"모텔", location:"경상 대구 동성로 도보 3분", cover:"g-berry", rating:4.3, reviews:356, tags:["도심", "주차 가능"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"incheon-bupyeong-luna-motel", name:"부평 루나 모텔", region:"인천", category:"모텔", location:"인천 부평역 도보 4분", cover:"g-city", rating:4.2, reviews:290, tags:["도심", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"jeju-city-harbor-motel", name:"제주시 하버 모텔", region:"제주", category:"모텔", location:"제주시 연동 도보 5분", cover:"g-ocean", rating:4.3, reviews:312, tags:["공항 10분", "주차 가능"], ad:false, price:65000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"yeosu-ocean-poolvilla", name:"여수 오션 풀빌라", region:"여수", category:"펜션/풀빌라", location:"여수 돌산 도보 4분", cover:"g-ocean", rating:4.8, reviews:264, tags:["오션뷰", "개인수영장", "바비큐"], ad:true, price:260000, item:"프라이빗 풀빌라", item2:"오션뷰 패밀리 풀빌라" },
+  { id:"gapyeong-cafein-poolvilla", name:"가평 카페인 풀빌라 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 가평 청평 도보 6분", cover:"g-forest", rating:4.6, reviews:412, tags:["개인수영장", "바비큐", "키즈"], ad:false, price:210000, item:"풀빌라 A동", item2:"풀빌라 B동" },
+  { id:"pyeongchang-starvilla-pension", name:"평창 스타빌라 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 평창 휘닉스 5분", cover:"g-teal", rating:4.5, reviews:301, tags:["스키장 인접", "바비큐", "조식"], ad:false, price:180000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
+  { id:"jeju-aewol-ocean-pension", name:"애월 바다뷰 독채 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 애월 해변 도보 4분", cover:"g-sunset", rating:4.7, reviews:356, tags:["오션뷰", "독채", "바비큐"], ad:false, price:220000, item:"오션뷰 독채", item2:"패밀리 독채" },
+  { id:"incheon-yeongjong-ocean-pension", name:"영종도 오션 펜션", region:"인천", category:"펜션/풀빌라", location:"인천 영종도 도보 3분", cover:"g-ocean", rating:4.4, reviews:188, tags:["오션뷰", "공항 15분", "주차 가능"], ad:false, price:160000, item:"스탠다드 룸", item2:"오션뷰 룸" },
+  { id:"taean-beach-poolvilla", name:"태안 해변 풀빌라", region:"충청", category:"펜션/풀빌라", location:"충청 태안 해변 도보 5분", cover:"g-sand", rating:4.5, reviews:233, tags:["해변", "개인수영장"], ad:false, price:195000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
+  { id:"tongyeong-sea-poolvilla", name:"통영 바다 풀빌라", region:"경상", category:"펜션/풀빌라", location:"경상 통영 도보 4분", cover:"g-teal", rating:4.6, reviews:276, tags:["오션뷰", "개인수영장"], ad:false, price:205000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
+  { id:"suncheon-garden-pension", name:"순천만 정원뷰 펜션", region:"순천", category:"펜션/풀빌라", location:"순천만 국가정원 도보 7분", cover:"g-forest", rating:4.5, reviews:198, tags:["정원뷰", "바비큐"], ad:false, price:140000, item:"정원뷰 룸", item2:"패밀리 룸" },
+  { id:"suncheon-forest-glamping", name:"순천만 숲속 글램핑", region:"순천", category:"캠핑/글램핑", location:"순천만 국가정원 도보 9분", cover:"g-forest", rating:4.6, reviews:241, tags:["글램핑", "바비큐", "조식"], ad:false, price:130000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
+  { id:"pyeongchang-forest-camp", name:"평창 숲속 캠핑장", region:"강원", category:"캠핑/글램핑", location:"강원 평창 용평 6분", cover:"g-forest", rating:4.5, reviews:318, tags:["오토캠핑", "전기시설", "바비큐"], ad:true, price:90000, item:"오토캠핑 사이트", item2:"글램핑 텐트", lodgingDiscount:{ mode:'amount', amount:10000, rate:0, limit:0, days:[0,1,2,3,4,5,6] } },
+  { id:"seoul-ttukseom-glamping", name:"뚝섬 한강 글램핑", region:"서울", category:"캠핑/글램핑", location:"서울 건대입구역 도보 5분", cover:"g-teal", rating:4.4, reviews:207, tags:["도심", "한강뷰", "글램핑"], ad:false, price:120000, item:"한강뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"jeju-seongsan-ocean-camp", name:"성산일출봉 오션 캠핑", region:"제주", category:"캠핑/글램핑", location:"제주 성산일출봉 도보 5분", cover:"g-ocean", rating:4.6, reviews:254, tags:["오션뷰", "일출", "바비큐"], ad:false, price:110000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"yangpyeong-river-glamping", name:"양평 수변 글램핑", region:"경기", category:"캠핑/글램핑", location:"경기 양평 도보 4분", cover:"g-forest", rating:4.5, reviews:222, tags:["강변", "글램핑", "바비큐"], ad:false, price:125000, item:"리버뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"gyeongju-bomun-glamping", name:"보문호 글램핑", region:"경상", category:"캠핑/글램핑", location:"경상 경주 보문 5분", cover:"g-berry", rating:4.5, reviews:198, tags:["호수뷰", "글램핑"], ad:false, price:118000, item:"호수뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"seoul-gangnam-sushi", name:"강남 스시 하우스", region:"서울", category:"식당", location:"서울 강남역 도보 4분", cover:"g-rose", rating:4.6, reviews:642, tags:["스시", "오마카세", "예약 가능"], ad:true, price:38000, item:"런치 스시 12pcs", item2:"디너 오마카세", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-hongdae-gopchang", name:"홍대 연남 곱창", region:"서울", category:"식당", location:"서울 홍대입구역 도보 3분", cover:"g-sunset", rating:4.5, reviews:521, tags:["곱창", "야식", "포장 가능"], ad:false, price:25000, item:"모둠 곱창", item2:"곱창 볶음밥", partyDiscount:{ excludeSingle:true, rate:15, limit:8000, startHour:17, endHour:22 } },
+  { id:"busan-haeundae-poem", name:"해운대 바다포차", region:"부산", category:"식당", location:"부산 해운대 해변 도보 2분", cover:"g-rose", rating:4.5, reviews:388, tags:["해산물", "야경", "포장 가능"], ad:false, price:28000, item:"해산물 한상", item2:"조개구이", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:18, endHour:22 } },
+  { id:"gangneung-chodang-tofu", name:"강릉 초당 순두부", region:"강원", category:"식당", location:"강원 강릉 초당 도보 3분", cover:"g-sand", rating:4.6, reviews:455, tags:["순두부", "한정식", "주차 가능"], ad:false, price:14000, item:"짬뽕 순두부", item2:"모둠 순두부", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"suwon-hwaseong-galbi", name:"수원 화성 왕갈비", region:"경기", category:"식당", location:"경기 수원 화성 도보 5분", cover:"g-rose", rating:4.6, reviews:612, tags:["소갈비", "한정식", "예약 가능"], ad:false, price:32000, item:"생갈비 200g", item2:"갈비찜", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"daejeon-jungang-kalguksu", name:"대전 중앙시장 칼국수", region:"충청", category:"식당", location:"충청 대전 중앙시장 도보 3분", cover:"g-sand", rating:4.4, reviews:287, tags:["칼국수", "시장", "포장 가능"], ad:false, price:10000, item:"바지락 칼국수", item2:"왕만두", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"gyeongju-bomun-hanjeongsik", name:"경주 보문 한정식", region:"경상", category:"식당", location:"경상 경주 보문 도보 4분", cover:"g-sand", rating:4.5, reviews:331, tags:["한정식", "단체 가능"], ad:false, price:24000, item:"보문 한정식", item2:"특선 한정식", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"incheon-sinpo-jjajang", name:"인천 차이나타운 짜장면", region:"인천", category:"식당", location:"인천 차이나타운 도보 2분", cover:"g-sunset", rating:4.4, reviews:519, tags:["중식", "차이나타운", "예약 가능"], ad:false, price:9000, item:"간짜장", item2:"탕수육", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-sinsa-roastery", name:"신사 로스터리 카페", region:"서울", category:"카페", location:"서울 신사역 도보 3분", cover:"g-sunset", rating:4.7, reviews:488, tags:["로스터리", "브런치", "수제 디저트"], ad:true, price:6500, item:"시그니처 라떼", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-kondae-bakery", name:"건대 베이커리 카페", region:"서울", category:"카페", location:"서울 건대입구역 도보 2분", cover:"g-sand", rating:4.6, reviews:396, tags:["베이커리", "소금빵", "테이크아웃"], ad:false, price:4500, item:"소금빵 2개", item2:"아메리카노 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"gangneung-bada-cafe", name:"강릉 바다뷰 카페", region:"강원", category:"카페", location:"강원 강릉 해변 도보 3분", cover:"g-ocean", rating:4.7, reviews:512, tags:["오션뷰", "테라스", "브런치"], ad:false, price:7000, item:"바다뷰 아메리카노", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:null, endHour:null } },
+  { id:"jeju-seongsan-cafe", name:"성산 바다 카페", region:"제주", category:"카페", location:"제주 성산 도보 4분", cover:"g-ocean", rating:4.6, reviews:377, tags:["오션뷰", "수제 디저트"], ad:false, price:6500, item:"시그니처 라떼", item2:"수제 케이크", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"busan-gwangalli-rooftop-cafe", name:"광안리 루프탑 카페", region:"부산", category:"카페", location:"부산 광안리 해변 도보 2분", cover:"g-sunset", rating:4.7, reviews:604, tags:["루프탑", "광안대교뷰", "브런치"], ad:false, price:7500, item:"루프탑 라떼", item2:"브런치 세트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"suwon-haenggung-cafe", name:"수원 행리단길 카페", region:"경기", category:"카페", location:"경기 수원 행궁동 도보 4분", cover:"g-sand", rating:4.5, reviews:318, tags:["행궁뷰", "베이커리"], ad:false, price:6000, item:"행궁 라떼", item2:"크루아상 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"daegu-dongseongro-cafe", name:"동성로 로스터리 카페", region:"경상", category:"카페", location:"경상 대구 동성로 도보 4분", cover:"g-city", rating:4.5, reviews:284, tags:["로스터리", "도심"], ad:false, price:5500, item:"아메리카노", item2:"콜드브루", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-jamsil-dog-cafe", name:"잠실 멍멍 카페", region:"서울", category:"반려견동반", location:"서울 잠실역 도보 5분", cover:"g-forest", rating:4.7, reviews:214, tags:["반려견동반", "도그카페", "실내 운동장"], ad:false, price:12000, item:"반려견 입장 + 음료", item2:"수제 간식 세트" },
+  { id:"busan-haeundae-dog-pension", name:"해운대 댕댕 펜션", region:"부산", category:"반려견동반", location:"부산 해운대 해변 도보 6분", cover:"g-ocean", rating:4.8, reviews:188, tags:["반려견동반", "오션뷰", "잔디 마당"], ad:false, price:149000, item:"도그 오션룸", item2:"패밀리 도그 스위트" },
+  { id:"gangwon-yangyang-dog-park", name:"양양 강아지 파크", region:"강원", category:"반려견동반", location:"강원 양양 해변 도보 4분", cover:"g-teal", rating:4.7, reviews:165, tags:["반려견동반", "운동장", "해변"], ad:false, price:139000, item:"도그 독채", item2:"패밀리 도그룸" },
+  { id:"gyeonggi-bundang-dog-cafe", name:"분당 도그 카페", region:"경기", category:"반려견동반", location:"경기 성남 분당 도보 4분", cover:"g-forest", rating:4.5, reviews:142, tags:["반려견동반", "도그카페"], ad:false, price:11000, item:"반려견 입장 + 음료", item2:"수제 간식" },
+  { id:"seoul-seocho-grand-hotel", name:"서초 그랑드 호텔", region:"서울", category:"호텔", location:"서울 서초역 도보 3분", cover:"g-city", rating:4.5, reviews:642, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:138000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
+  { id:"seoul-euljiro-boutique-hotel", name:"을지로 부티크 호텔", region:"서울", category:"호텔", location:"서울 을지로입구역 도보 2분", cover:"g-berry", rating:4.6, reviews:908, tags:["도심", "루프탑", "감성"], ad:false, price:118000, item:"스탠다드 더블", item2:"루프탑 스위트" },
+  { id:"seoul-station-city-hotel", name:"서울역 시티 호텔", region:"서울", category:"호텔", location:"서울 서울역 도보 3분", cover:"g-city", rating:4.4, reviews:1210, tags:["서울역", "조식 가능", "주차 가능"], ad:false, price:112000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"jongno-hanok-stay", name:"종로 인사동 한옥스테이", region:"서울", category:"펜션/풀빌라", location:"서울 종로3가역 도보 3분", cover:"g-sand", rating:4.7, reviews:304, tags:["한옥", "인사동", "조식"], ad:false, price:165000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
+  { id:"seoul-yeouido-riverview-hotel", name:"여의도 리버뷰 호텔", region:"서울", category:"호텔", location:"서울 여의도역 도보 4분", cover:"g-ocean", rating:4.5, reviews:776, tags:["한강뷰", "도심", "조식 가능"], ad:false, price:149000, item:"리버뷰 디럭스", item2:"리버뷰 스위트" },
+  { id:"yeongdeungpo-square-motel", name:"영등포 스퀘어 모텔", region:"서울", category:"모텔", location:"서울 영등포역 도보 2분", cover:"g-city", rating:4.2, reviews:264, tags:["도심", "주차 가능"], ad:false, price:60000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"gimpo-airport-hotel", name:"김포공항 에어포트 호텔", region:"서울", category:"호텔", location:"서울 김포공항역 도보 5분", cover:"g-city", rating:4.4, reviews:1044, tags:["공항 5분", "조식 가능", "주차 가능"], ad:false, price:126000, item:"스탠다드 더블", item2:"패밀리 트윈" },
+  { id:"seongbuk-hill-pension", name:"성북 힐링 펜션", region:"서울", category:"펜션/풀빌라", location:"서울 성북구 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["조용한", "테라스", "주차 가능"], ad:false, price:130000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"busan-gijang-wave-camp", name:"기장 파도 캠핑", region:"부산", category:"캠핑/글램핑", location:"부산 기장 도보 5분", cover:"g-ocean", rating:4.5, reviews:188, tags:["바다뷰", "오토캠핑", "바비큐"], ad:false, price:95000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"busan-dongnae-spa-motel", name:"동래 온천 모텔", region:"부산", category:"모텔", location:"부산 동래역 도보 3분", cover:"g-sunset", rating:4.3, reviews:302, tags:["온천", "도심", "주차 가능"], ad:false, price:62000, item:"스탠다드 룸", item2:"스파 룸" },
+  { id:"jeju-pyoseon-beach-pension", name:"표선 해변 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 표선 해변 도보 4분", cover:"g-sand", rating:4.6, reviews:226, tags:["해변", "바비큐", "주차 가능"], ad:false, price:175000, item:"오션뷰 룸", item2:"패밀리 룸" },
+  { id:"jeju-moseulpo-ocean-hotel", name:"모슬포 오션 호텔", region:"제주", category:"호텔", location:"제주 모슬포 도보 3분", cover:"g-ocean", rating:4.4, reviews:415, tags:["오션뷰", "조식 가능"], ad:false, price:98000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
+  { id:"jeju-gimnyeong-glamping", name:"김녕 글램핑", region:"제주", category:"캠핑/글램핑", location:"제주 김녕 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:196, tags:["해변", "글램핑", "바비큐"], ad:false, price:122000, item:"오션 글램핑", item2:"패밀리 글램핑" },
+  { id:"yongin-ever-hotel", name:"용인 에버 호텔", region:"경기", category:"호텔", location:"경기 용인 도보 5분", cover:"g-forest", rating:4.4, reviews:528, tags:["조식 가능", "주차 가능", "패밀리"], ad:false, price:115000, item:"스탠다드 더블", item2:"패밀리 트윈" },
+  { id:"ilsan-lake-motel", name:"일산 호수 모텔", region:"경기", category:"모텔", location:"경기 일산 호수공원 도보 4분", cover:"g-ocean", rating:4.2, reviews:283, tags:["호수뷰", "주차 가능"], ad:false, price:59000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
+  { id:"bucheon-cozy-motel", name:"부천 아늑 모텔", region:"경기", category:"모텔", location:"경기 부천역 도보 2분", cover:"g-berry", rating:4.2, reviews:244, tags:["도심", "주차 가능"], ad:false, price:54000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"anyang-business-hotel", name:"안양 비즈니스 호텔", region:"경기", category:"호텔", location:"경기 안양역 도보 3분", cover:"g-city", rating:4.4, reviews:481, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:105000, item:"스탠다드 더블", item2:"비즈니스 트윈" },
+  { id:"hanam-stay-pension", name:"하남 스테이 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 하남 도보 5분", cover:"g-forest", rating:4.4, reviews:132, tags:["바비큐", "주차 가능"], ad:false, price:145000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"pocheon-mountain-camp", name:"포천 산속 캠핑장", region:"경기", category:"캠핑/글램핑", location:"경기 포천 도보 6분", cover:"g-forest", rating:4.5, reviews:175, tags:["산속", "오토캠핑", "바비큐"], ad:false, price:88000, item:"오토캠핑 사이트", item2:"글램핑 텐트" },
+  { id:"incheon-guweol-business-hotel", name:"구월 비즈니스 호텔", region:"인천", category:"호텔", location:"인천 구월 도보 4분", cover:"g-city", rating:4.4, reviews:502, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"incheon-gyeyang-sky-motel", name:"계양 스카이 모텔", region:"인천", category:"모텔", location:"인천 계양 도보 3분", cover:"g-city", rating:4.2, reviews:205, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"wonju-chiak-pension", name:"원주 치악 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 원주 치악산 도보 4분", cover:"g-forest", rating:4.5, reviews:214, tags:["산뷰", "바비큐", "조식"], ad:false, price:128000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
+  { id:"gangwon-donghae-camp", name:"동해 바다 캠핑", region:"강원", category:"캠핑/글램핑", location:"강원 동해 도보 3분", cover:"g-ocean", rating:4.5, reviews:188, tags:["오션뷰", "오토캠핑"], ad:false, price:92000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"hongcheon-forest-glamping", name:"홍천 숲속 글램핑", region:"강원", category:"캠핑/글램핑", location:"강원 홍천 도보 5분", cover:"g-forest", rating:4.6, reviews:262, tags:["숲속", "글램핑", "바비큐"], ad:false, price:135000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
+  { id:"hwacheon-pension", name:"화천 산천어 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 화천 도보 3분", cover:"g-teal", rating:4.4, reviews:118, tags:["강변", "바비큐"], ad:false, price:132000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"pohang-yeongil-hotel", name:"포항 영일대 호텔", region:"경상", category:"호텔", location:"경상 포항 영일대 도보 4분", cover:"g-ocean", rating:4.5, reviews:571, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:119000, item:"오션뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"changwon-masan-motel", name:"마산 창원 모텔", region:"경상", category:"모텔", location:"경상 창원 도보 3분", cover:"g-berry", rating:4.2, reviews:221, tags:["도심", "주차 가능"], ad:false, price:56000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"ulsan-taehwa-hotel", name:"울산 태화강 호텔", region:"경상", category:"호텔", location:"경상 울산 도보 3분", cover:"g-teal", rating:4.5, reviews:489, tags:["강뷰", "조식 가능", "주차 가능"], ad:false, price:122000, item:"리버뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"gimhae-gaya-camp", name:"김해 가야 캠핑", region:"경상", category:"캠핑/글램핑", location:"경상 김해 도보 5분", cover:"g-forest", rating:4.4, reviews:164, tags:["글램핑", "바비큐"], ad:false, price:105000, item:"가야 글램핑", item2:"패밀리 글램핑" },
+  { id:"jinju-yudeung-pension", name:"진주 유등 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 진주 도보 4분", cover:"g-sunset", rating:4.5, reviews:187, tags:["강뷰", "바비큐"], ad:false, price:148000, item:"리버뷰 룸", item2:"패밀리 룸" },
+  { id:"andong-hahoe-pension", name:"안동 하회 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 안동 도보 5분", cover:"g-sand", rating:4.5, reviews:156, tags:["한옥", "정원", "조식"], ad:false, price:142000, item:"한옥 룸", item2:"패밀리 한옥" },
+  { id:"mokpo-yudalsan-hotel", name:"목포 유달산 호텔", region:"전라", category:"호텔", location:"전라 목포 도보 4분", cover:"g-teal", rating:4.4, reviews:462, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:109000, item:"오션뷰 더블", item2:"디럭스 트윈" },
+  { id:"gwangju-mudeung-pension", name:"광주 무등산 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 광주 도보 5분", cover:"g-forest", rating:4.5, reviews:201, tags:["산뷰", "바비큐"], ad:false, price:138000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"jeonju-hanok-stay", name:"전주 한옥스테이", region:"전라", category:"펜션/풀빌라", location:"전라 전주 한옥마을 도보 3분", cover:"g-sand", rating:4.7, reviews:412, tags:["한옥", "한옥마을", "조식"], ad:true, price:158000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
+  { id:"gunsan-modern-motel", name:"군산 근대 모텔", region:"전라", category:"모텔", location:"전라 군산 도보 3분", cover:"g-sunset", rating:4.2, reviews:214, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"namwon-jirisan-camp", name:"지리산 청정 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 남원 도보 5분", cover:"g-forest", rating:4.5, reviews:178, tags:["산속", "글램핑", "바비큐"], ad:false, price:112000, item:"숲속 글램핑", item2:"패밀리 글램핑" },
+  { id:"boseong-green-pension", name:"보성 녹차밭 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 보성 도보 4분", cover:"g-forest", rating:4.6, reviews:166, tags:["녹차밭", "조식", "바비큐"], ad:false, price:136000, item:"그린뷰 룸", item2:"패밀리 룸" },
+  { id:"haenam-tangeut-hotel", name:"해남 땅끝 호텔", region:"전라", category:"호텔", location:"전라 해남 도보 4분", cover:"g-ocean", rating:4.4, reviews:328, tags:["오션뷰", "조식 가능"], ad:false, price:96000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
+  { id:"cheonan-business-motel", name:"천안 비즈니스 모텔", region:"충청", category:"모텔", location:"충청 천안 도보 3분", cover:"g-city", rating:4.3, reviews:288, tags:["도심", "주차 가능"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"cheongju-osong-hotel", name:"청주 오송 호텔", region:"충청", category:"호텔", location:"충청 청주 도보 4분", cover:"g-city", rating:4.4, reviews:376, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:111000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"boryeong-mud-pension", name:"보령 머드 펜션", region:"충청", category:"펜션/풀빌라", location:"충청 보령 해변 도보 4분", cover:"g-sand", rating:4.5, reviews:204, tags:["해변", "개인수영장"], ad:false, price:172000, item:"오션뷰 룸", item2:"패밀리 룸" },
+  { id:"okcheon-valley-camp", name:"옥천 산속 캠핑", region:"충청", category:"캠핑/글램핑", location:"충청 옥천 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["계곡", "오토캠핑"], ad:false, price:86000, item:"계곡 캠핑", item2:"글램핑 텐트" },
+  { id:"yeoju-river-pension", name:"여주 리버뷰 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 여주 도보 4분", cover:"g-teal", rating:4.5, reviews:148, tags:["강뷰", "바비큐", "주차 가능"], ad:false, price:152000, item:"리버뷰 룸", item2:"패밀리 룸" },
+  { id:"gumi-geumo-hotel", name:"구미 금오산 호텔", region:"경상", category:"호텔", location:"경상 구미 도보 4분", cover:"g-forest", rating:4.4, reviews:352, tags:["산뷰", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"naju-lake-motel", name:"나주 호수 모텔", region:"전라", category:"모텔", location:"전라 나주 도보 3분", cover:"g-ocean", rating:4.2, reviews:186, tags:["호수뷰", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
+  { id:"buan-byeonsan-camp", name:"부안 변산 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 부안 변산 도보 4분", cover:"g-ocean", rating:4.5, reviews:172, tags:["해변", "오토캠핑", "바비큐"], ad:false, price:96000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"gyeryong-sky-hotel", name:"계룡 스카이 호텔", region:"충청", category:"호텔", location:"충청 계룡 도보 3분", cover:"g-city", rating:4.4, reviews:298, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:102000, item:"스탠다드 더블", item2:"디럭스 트윈" }
+];
 
 function seedData(){
   const d = {
@@ -2848,6 +3156,9 @@ function seedData(){
       { id:'c-resort-10', storeName:'리조트 전용', category:'리조트', type:'percent', rate:10, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:false, desc:'리조트 객실 결제 시 사용' },
       { id:'c-hotel-15', storeName:'호텔 전용', category:'호텔', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:false, desc:'호텔 객실 결제 시 사용' },
       { id:'c-pet-15', storeName:'반려견동반 전용', category:'반려견동반', type:'percent', rate:15, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'반려견동반 업체 결제 시 사용 · 최대 10,000원' },
+      { id:'c-pension-15', storeName:'펜션/풀빌라 전용', category:'펜션/풀빌라', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:false, desc:'펜션·풀빌라 객실 결제 시 사용' },
+      { id:'c-motel-10', storeName:'모텔 전용', category:'모텔', type:'percent', rate:10, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'모텔 객실 결제 시 사용' },
+      { id:'c-camping-10', storeName:'캠핑/글램핑 전용', category:'캠핑/글램핑', type:'percent', rate:10, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'캠핑·글램핑 이용 시 사용' },
       { id:'c-food-50', storeName:'식당 전용', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
       { id:'c-cafe-50', storeName:'카페 전용', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
       { id:'c-cafe-30', storeName:'제주 함덕 바다카페', storeId:'jeju-bada-cafe', category:'카페', type:'percent', rate:30, amount:0, limit:5000, startHour:10, endHour:12, validDays:14, pack:false, desc:'오전 10~12시 시간대 한정 · 최대 5,000원' },
@@ -2860,7 +3171,7 @@ function seedData(){
     wallet: [],
     pack: { userClaimed:false, claimedAt:null },
     banners: [
-      { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔 특가 보기', active:true, linkType:'category', linkValue:'호텔' },
+      { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔/리조트 특가 보기', active:true, linkType:'category', linkValue:'호텔/리조트' },
       { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가 모음', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50%', cta:'타임특가 담기', active:true, linkType:'pack', linkValue:'' },
       { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 50% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
       { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 쿠폰 쓰면 할인액 30% 광고포인트', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
@@ -2888,7 +3199,18 @@ function seedData(){
     recent: [],
     admin: { loggedIn:false }
   };
-  d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); const c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } });
+  EXTRA_STORES.forEach(x=>{
+    const lodgingCat = LODGING_CATS.includes(x.category) || x.category === '호텔' || x.category === '리조트';
+    const basePrice = x.price || (lodgingCat ? 120000 : (x.category === '카페' ? 12000 : 22000));
+    const items = lodgingCat
+      ? [ { name: x.item || '스탠다드 룸', price: basePrice, desc: '기준 2인 · 대표 객실' }, { name: x.item2 || '디럭스 룸', price: Math.round(basePrice*1.35/1000)*1000, desc: '기준 2인 · 인기 객실' } ]
+      : [ { name: x.item || '대표 메뉴', price: basePrice, desc: '대표 상품' }, { name: x.item2 || '세트 메뉴', price: Math.round(basePrice*1.3/500)*500, desc: '인기 조합' } ];
+    const st = { id:x.id, name:x.name, region:x.region, category:x.category, rating:x.rating, reviews:x.reviews, location:x.location, cover:x.cover, tags:x.tags, items, ad:!!x.ad };
+    if(x.partyDiscount) st.partyDiscount = x.partyDiscount;
+    if(x.lodgingDiscount) st.lodgingDiscount = x.lodgingDiscount;
+    d.stores.push(st);
+  });
+  d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); let c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; if(!STORE_COORDS[st.id]){ c = { lat: c.lat + ((i % 4) + 2) * 0.0028, lng: c.lng + (((i * 3) % 5) - 2) * 0.0028 }; } st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } });
   return d;
 }
 
@@ -2919,13 +3241,17 @@ let ui = {
   bannerIndex:0,
   adminTab:'overview',
   sim:{ stores:30, freeTrial:8, partnerStores:10, merchantRefStores:5, partnerRate:20, merchantRate:10, discountUse:3000000 },
-  category:'리조트', categoryNearby:null, categorySort:'추천순', catQuery:'',
+  category:'호텔/리조트', categoryNearby:null, categorySort:'추천순', catQuery:'',
   nearby:{ lat:null, lng:null, status:'idle', error:'' }, nearbyCat:'전체', nearbyQuery:'',
   catPromo:{ idx:0, paused:false, startedAt:Date.now() },
   search:{ region:'전체', date:'오늘', guests:2 },
   filters:{ region:'전체', category:'전체', quick:'전체' },
   explore:{ query:'', region:'전체', category:'전체', sort:'추천순' },
   homeRegion:'여수',
+  regionPick:{ province:'서울' },
+  regionResult:{ province:'전체', area:'전체' },
+  gateSlide:0,
+  obDir:'',
   apply:{ walletUid:null, amount:60000, party:2 },
   storeModal:{ storeId:null, itemIdx:0, csel:'auto', photoIdx:0, party:2 },
   photoDraft:[], photoDraftCover:0, lightboxOpen:false,
@@ -2956,6 +3282,13 @@ function loadData(){
     // 간편로그인 계정 필드 보강 (이전 버전 호환)
     merged.user = Object.assign({ loggedIn:false, name:'', provider:null, email:'', role:'customer' }, merged.user || {});
     merged.merchantAuth = Object.assign({ loggedIn:false, provider:null, name:'', email:'', registered:false, storeId:null, registeredAt:null }, merged.merchantAuth || {});
+    // 예시 업체 추가분 자동 병합 (기존 저장 업체·수정 내용은 그대로 유지)
+    merged.stores = Array.isArray(merged.stores) ? merged.stores : [];
+    freshStores.forEach(fs=>{
+      if(!merged.stores.some(x=>x && x.id === fs.id)){
+        merged.stores.push(Object.assign({}, fs, { photos: fs.photos.slice(), profile: fs.profile ? Object.assign({}, fs.profile) : fs.profile }));
+      }
+    });
     // 이전 버전(SVG 데이터 URL) 사진 → 로컬 실사 사진으로 자동 교체
     (merged.stores||[]).forEach(st=>{
       if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT);
@@ -2978,7 +3311,7 @@ function loadData(){
     merged.coupons.forEach(c=>{
       if(c.pack){ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC){ c.storeName = freshC.storeName; c.desc = freshC.desc; } }
     });
-    if(!seedCoupons.every(bc=>merged.coupons.some(c=>c.id===bc.id))) merged.coupons = seedCoupons.map(c=>Object.assign({}, c));
+    seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc)); });
     merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
     merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
     return merged;
@@ -3002,8 +3335,13 @@ const CAT_ART = {
   '카페': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCafA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D99A5B"/><stop offset="1" stop-color="#9A5B25"/></linearGradient><linearGradient id="cgCafB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDE7C6"/><stop offset="1" stop-color="#F6C77E"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><ellipse cx="23" cy="39" rx="15.5" ry="3.3" fill="url(#cgCafB)"/><ellipse cx="23" cy="37.9" rx="11.5" ry="2.2" fill="#E9B978" opacity=".55"/><path d="M33.5 20.5h1.9a5.4 5.4 0 0 1 0 10.8h-2.4" fill="none" stroke="#A8662E" stroke-width="3.4" stroke-linecap="round"/><path d="M10.5 16.5h24v13.2c0 4.2-3.2 7.3-7.3 7.3h-9.4c-4.1 0-7.3-3.1-7.3-7.3V16.5Z" fill="url(#cgCafA)"/><path d="M10.5 16.5h7.5v20.5h-1.4c-3.4 0-6.1-2.6-6.1-6.2V16.5Z" fill="#FFFFFF" opacity=".16"/><ellipse cx="22.5" cy="17" rx="12" ry="3.6" fill="#F7E3C3"/><ellipse cx="22.5" cy="17.2" rx="9.3" ry="2.5" fill="#6B3E1D"/><path d="M22.5 16c-.9-1.2-2.7-.7-2.7.8 0 1.3 1.8 2.3 2.7 2.9.9-.6 2.7-1.6 2.7-2.9 0-1.5-1.8-2-2.7-.8Z" fill="#FFF3E0" opacity=".92"/><path d="M17.5 10.6c-1.5-1.6 1.5-2.6 0-4.4M25.5 10.6c-1.5-1.6 1.5-2.6 0-4.4" fill="none" stroke="#FDBA74" stroke-width="2" stroke-linecap="round"/></svg>`,
   '반려견동반': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgPetA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA3C2"/><stop offset="1" stop-color="#F43F7A"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="14.5" ry="2.4" fill="#0F172A" opacity=".08"/><ellipse cx="11.6" cy="19" rx="4.5" ry="5.7" transform="rotate(-22 11.6 19)" fill="url(#cgPetA)"/><ellipse cx="20.4" cy="11.6" rx="4.5" ry="5.8" transform="rotate(-8 20.4 11.6)" fill="url(#cgPetA)"/><ellipse cx="30.8" cy="11.9" rx="4.5" ry="5.8" transform="rotate(8 30.8 11.9)" fill="url(#cgPetA)"/><ellipse cx="38.8" cy="19.4" rx="4.5" ry="5.7" transform="rotate(22 38.8 19.4)" fill="url(#cgPetA)"/><path d="M24 21.8c-4.7 0-8.7 2.3-10.9 5.8-2 3.2-3.5 6.5-3.5 9.5 0 3.8 3 6.1 6.7 6.1 2.6 0 5.1-1.1 7.7-1.1s5.1 1.1 7.7 1.1c3.7 0 6.7-2.3 6.7-6.1 0-3-1.5-6.3-3.5-9.5-2.2-3.5-6.2-5.8-10.9-5.8Z" fill="url(#cgPetA)"/><ellipse cx="20.2" cy="27.4" rx="4.2" ry="2.7" fill="#fff" opacity=".26"/></svg>`,
   '할인쿠폰': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCpA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><ellipse cx="24" cy="42.3" rx="16" ry="2.5" fill="#0F172A" opacity=".08"/><g transform="rotate(-8 24 24)"><path d="M6 15.5a3.5 3.5 0 0 1 3.5-3.5h29A3.5 3.5 0 0 1 42 15.5v4.6a3.9 3.9 0 0 0 0 7.8v4.6a3.5 3.5 0 0 1-3.5 3.5h-29A3.5 3.5 0 0 1 6 32.5v-4.6a3.9 3.9 0 0 0 0-7.8v-4.6Z" fill="url(#cgCpA)"/><rect x="6.5" y="14.6" width="35" height="8.4" rx="4" fill="#FFFFFF" opacity=".18"/><path d="M30 13v22" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="2.4 3.2" stroke-linecap="round" opacity=".8"/><circle cx="18" cy="19.4" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="18" cy="29" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M15 31.5 21 17" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="36" cy="18" r="2.3" fill="#FDE68A"/><circle cx="36" cy="24" r="1.5" fill="#FDE68A" opacity=".75"/><circle cx="36" cy="29.5" r="2.3" fill="#FDE68A"/></g></svg>`
+
+  ,'호텔/리조트': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgHtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B794F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="cgHtB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="7" y="14" width="15" height="26.5" rx="3.6" fill="url(#cgHtB)"/><rect x="24" y="10" width="16.5" height="30.5" rx="3.8" fill="url(#cgHtA)"/><rect x="24" y="10" width="16.5" height="4" rx="2" fill="#FFFFFF" opacity=".22"/><rect x="7" y="14" width="7" height="26.5" rx="3.5" fill="#FFFFFF" opacity=".14"/><g fill="#EDE9FE"><rect x="11" y="19" width="3.2" height="3.6" rx="1"/><rect x="16" y="19" width="3.2" height="3.6" rx="1"/><rect x="11" y="25.4" width="3.2" height="3.6" rx="1"/><rect x="16" y="25.4" width="3.2" height="3.6" rx="1"/><rect x="28.4" y="17" width="3.4" height="3.8" rx="1"/><rect x="34.4" y="17" width="3.4" height="3.8" rx="1"/><rect x="28.4" y="23.8" width="3.4" height="3.8" rx="1"/><rect x="34.4" y="23.8" width="3.4" height="3.8" rx="1"/><rect x="28.4" y="30.6" width="3.4" height="3.8" rx="1"/></g><rect x="33.6" y="31.6" width="6" height="8.6" rx="1.6" fill="#4C1D95"/></svg>`,
+  '모텔': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgMtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="15" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="10" y="9" width="28" height="31.5" rx="5" fill="url(#cgMtA)"/><rect x="10" y="9" width="28" height="5.5" rx="2.8" fill="#FFFFFF" opacity=".28"/><rect x="10" y="9" width="9" height="31.5" rx="4.5" fill="#FFFFFF" opacity=".12"/><rect x="15" y="18" width="7" height="4.6" rx="1.4" fill="#FFF7ED"/><rect x="26" y="18" width="7" height="4.6" rx="1.4" fill="#FFF7ED"/><rect x="15" y="26" width="7" height="4.6" rx="1.4" fill="#FFF7ED" opacity=".85"/><rect x="26" y="26" width="7" height="4.6" rx="1.4" fill="#FFF7ED" opacity=".85"/><rect x="20.5" y="33" width="7" height="7.5" rx="1.6" fill="#C2410C"/></svg>`,
+  '펜션/풀빌라': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgPnA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="cgPnB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="9" y="21" width="20.5" height="19.5" rx="3.2" fill="url(#cgPnA)"/><path d="M6.4 22.8 19.2 12.6 32 22.8a1.2 1.2 0 0 0-.75 2.2H7.15a1.2 1.2 0 0 0-.75-2.2Z" fill="#99F6E4"/><rect x="12.4" y="26" width="5" height="4.6" rx="1.3" fill="#ECFEFF"/><rect x="21" y="26" width="5" height="4.6" rx="1.3" fill="#ECFEFF"/><rect x="16" y="34" width="6.4" height="6.5" rx="1.6" fill="#0F766E"/><path d="M40 15v18" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><path d="M29.4 22.4c1-5.2 4.4-8.3 10.2-8.3 5 0 8.2 3.1 9.2 8.3-1.6-1.3-3.2-1.3-4.8 0-1.2-1.1-2.5-1.1-3.7 0-1.2-1.1-2.5-1.1-3.7 0-1.2-1.1-2.5-1.1-3.7 0-1.1-1.1-2.2-1.1-3.5 0Z" fill="url(#cgPnB)"/><path d="M34 13.6c1.6 1.9 2.4 4.7 2.4 8.2M39.6 13.8c0 3.5-.6 6.2-1.7 8.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".55"/></svg>`,
+  '캠핑/글램핑': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><path d="M24 8.6 43.5 40.4H4.5L24 8.6Z" fill="url(#cgCmB)"/><path d="M24 19.6 31.4 40.4H16.6L24 19.6Z" fill="#F0FDF4" opacity=".9"/><path d="M24 24.5 28.6 40.4h-9.2L24 24.5Z" fill="#166534"/><rect x="2.6" y="38.6" width="7.2" height="4.2" rx="1.8" fill="#B45309"/><rect x="38.2" y="38.6" width="7.2" height="4.2" rx="1.8" fill="#B45309"/><path d="M21 8.6h6" stroke="#065F46" stroke-width="2" stroke-linecap="round"/></svg>`
 };
-function catArt(cat){ return CAT_ART[cat] || CAT_ART['호텔']; }
+function catArt(cat){ return CAT_ART[cat] || CAT_ART[catGroupOf(cat)] || CAT_ART['호텔/리조트'] || CAT_ART['호텔'] || ''; }
 const nowStr = () => { const d = new Date(); const p = v => String(v).padStart(2,'0'); return `${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
 function hourLabel(h){
@@ -3041,8 +3379,8 @@ function timeBadgeLabel(def){
 function stubTheme(def){
   if(!def) return 't-blue';
   if(def.type==='amount') return 't-purple';
-  if(def.category==='호텔') return 't-blue';
-  if(def.category==='리조트') return 't-mint';
+  if(def.category==='호텔' || def.category==='호텔/리조트' || def.category==='모텔') return 't-blue';
+  if(def.category==='리조트' || def.category==='펜션/풀빌라' || def.category==='캠핑/글램핑') return 't-mint';
   if(def.category==='카페') return 't-cafe';
   return 't-blue';
 }
@@ -3165,10 +3503,10 @@ function readPartyInputs(root, prefix){
   return { excludeSingle: ex ? !!ex.checked : true, rate: Math.min(90, Math.max(0, Number(rateEl && rateEl.value)||0)), limit: Math.max(0, Number(limEl && limEl.value)||0), startHour: okSlot ? sh : null, endHour: okSlot ? eh : null };
 }
 /* ---------- 숙박(호텔·리조트·반려견동반) 할인 방식: 정률(%) 또는 정액(원) 선택 ---------- */
-const LODGING_CATS = ['리조트','호텔','반려견동반'];
+const LODGING_CATS = ['호텔','리조트','호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','반려견동반'];
 const ALL_DAYS = [0,1,2,3,4,5,6];
 const DAY_LABELS = ['일','월','화','수','목','금','토'];
-const LODGING_DEFAULT = { '리조트': { mode:'percent', rate:10, limit:30000, amount:0 }, '호텔': { mode:'percent', rate:15, limit:20000, amount:0 }, '반려견동반': { mode:'percent', rate:15, limit:10000, amount:0 } };
+const LODGING_DEFAULT = { '리조트': { mode:'percent', rate:10, limit:30000, amount:0 }, '호텔': { mode:'percent', rate:15, limit:20000, amount:0 }, '호텔/리조트': { mode:'percent', rate:15, limit:20000, amount:0 }, '모텔': { mode:'percent', rate:10, limit:10000, amount:0 }, '펜션/풀빌라': { mode:'percent', rate:15, limit:20000, amount:0 }, '캠핑/글램핑': { mode:'percent', rate:10, limit:10000, amount:0 }, '반려견동반': { mode:'percent', rate:15, limit:10000, amount:0 } };
 function isLodgingStore(st){ return !!st && LODGING_CATS.includes(st.category); }
 function lodgingDiscountDefault(st){ return Object.assign({ days: ALL_DAYS.slice() }, LODGING_DEFAULT[(st && st.category) || '호텔'] || LODGING_DEFAULT['호텔']); }
 
@@ -3426,10 +3764,11 @@ function drawQrCanvases(){
 }
 function enterQr(storeId, preview){
   const st = storeById(storeId); if(!st) return;
-  closeModal();
+  hideModal();
   ui.view = 'qr';
   ui.qr = { storeId: st.id, amount: (st.items[0] && st.items[0].price) || 0, party: 2, pin: '', error: '', done: false, result: null, preview: !!preview };
   render(); window.scrollTo(0, 0);
+  navPush();
 }
 function updateQrCalc(){
   const q = ui.qr; const st = storeById(q.storeId); if(!st) return;
@@ -3567,7 +3906,10 @@ function applicableCouponsForStore(store, walletOnly){
   return list.filter(x=>{
     const d = x.def; if(!d) return false;
     if(d.storeId && d.storeId !== store.id) return false;
-    if(d.category && d.category !== store.category) return false;
+    if(d.category && d.category !== store.category){
+      const mergedGroup = (store.category === '호텔/리조트' && (d.category === '호텔' || d.category === '리조트'));
+      if(!mergedGroup) return false;
+    }
     return true;
   });
 }
@@ -3588,22 +3930,102 @@ function showToast(msg){
 /* =========================================================
    Modal system
    ========================================================= */
+/* =========================================================
+   히스토리 / 뒤로가기 (휴대폰 하드웨어·제스처 백 버튼)
+   - 화면·모달을 열 때마다 history 스택을 쌓고, 뒤로가기 시 최상단 화면/모달만 한 단계씩 닫는다.
+   - 루트(홈)에서만 일반 브라우저 뒤로가기(앱 이탈)로 넘어간다.
+   ========================================================= */
+let navStack = [];
+let navApplying = false;
+function navSnap(){
+  return {
+    view: ui.view,
+    modal: ui.modal || null,
+    modalData: ui.modalData ? JSON.parse(JSON.stringify(ui.modalData)) : null,
+    storeModal: (ui.modal === 'store' || ui.modal === 'lightbox') ? Object.assign({}, ui.storeModal) : null,
+    regionPick: Object.assign({}, ui.regionPick || {}),
+    regionResult: Object.assign({}, ui.regionResult || {})
+  };
+}
+function navCurIndex(){
+  const st = (typeof history !== 'undefined') ? history.state : null;
+  return (st && st.dk === 1 && typeof st.i === 'number') ? st.i : Math.max(0, navStack.length - 1);
+}
+function navInit(){
+  navStack = [navSnap()];
+  try{ history.replaceState({ dk:1, i:0 }, ''); }catch(e){}
+}
+function navPush(){
+  if(navApplying) return;
+  try{
+    const cur = navCurIndex();
+    navStack.length = cur + 1;
+    navStack.push(navSnap());
+    history.pushState({ dk:1, i: navStack.length - 1 }, '');
+  }catch(e){}
+}
+function navReplace(){
+  if(navApplying) return;
+  try{
+    const cur = navCurIndex();
+    navStack.length = cur + 1;
+    navStack[cur] = navSnap();
+    history.replaceState({ dk:1, i: cur }, '');
+  }catch(e){}
+}
+function navBack(){
+  try{
+    if(navApplying) return false;
+    const st = history.state;
+    if(st && st.dk === 1 && typeof st.i === 'number' && st.i > 0 && navStack[st.i - 1]){ history.back(); return true; }
+  }catch(e){}
+  return false;
+}
+function applyNavSnap(snap){
+  if(!snap) return;
+  navApplying = true;
+  ui.view = snap.view || 'home';
+  ui.modal = snap.modal || null;
+  ui.modalData = snap.modalData ? Object.assign({}, snap.modalData) : null;
+  if(snap.storeModal) ui.storeModal = Object.assign({}, snap.storeModal);
+  if(snap.regionPick) ui.regionPick = Object.assign({}, snap.regionPick);
+  if(snap.regionResult) ui.regionResult = Object.assign({}, snap.regionResult);
+  ui.lastFocus = null;
+  document.body.style.overflow = ui.modal ? 'hidden' : '';
+  if(ui.view === 'intro' && ui.autoEnter) ui.autoDeadline = Date.now() + 6000;
+  render();
+  navApplying = false;
+}
+window.addEventListener('popstate', (e)=>{
+  const st = e.state;
+  if(!st || st.dk !== 1) return;   // 앱 루트를 넘어가는 기본 뒤로가기 → 브라우저/앱 종료 방향
+  const snap = navStack[st.i];
+  if(snap) applyNavSnap(snap);
+});
+
+function hideModal(){
+  ui.modal = null; ui.modalData = null;
+  const mr = $('#modal-root'); if(mr) mr.innerHTML = '';
+  document.body.style.overflow = '';
+  if(ui.lastFocus && typeof ui.lastFocus.focus === 'function'){ try{ ui.lastFocus.focus({preventScroll:true}); }catch(e){} }
+  ui.lastFocus = null;
+}
+function closeModal(){
+  hideModal();
+  if(!navBack()) renderModal();
+}
+function closeModalSoft(){ hideModal(); navReplace(); }
+
 function openModal(type, payload){
   ui.lastFocus = document.activeElement;
   ui.modal = type; ui.modalData = payload || {};
   renderModal();
   document.body.style.overflow = 'hidden';
+  navPush();
   setTimeout(()=>{
     const focusEl = document.querySelector('.modal [data-autofocus]') || document.querySelector('.modal .modal-close');
     if(focusEl) focusEl.focus({preventScroll:true});
   }, 30);
-}
-function closeModal(){
-  ui.modal = null; ui.modalData = null;
-  $('#modal-root').innerHTML = '';
-  document.body.style.overflow = '';
-  if(ui.lastFocus && typeof ui.lastFocus.focus === 'function'){ try{ ui.lastFocus.focus({preventScroll:true}); }catch(e){} }
-  ui.lastFocus = null;
 }
 function renderModal(){
   const root = $('#modal-root');
@@ -3615,6 +4037,7 @@ function renderModal(){
   }
   let inner = '';
   if(ui.modal === 'search') inner = modalSearch();
+  else if(ui.modal === 'regionSelect') inner = modalRegionSelect();
   else if(ui.modal === 'store') inner = modalStore();
   else if(ui.modal === 'couponApply') inner = modalCouponApply();
   else if(ui.modal === 'login') inner = modalLogin();
@@ -3626,7 +4049,8 @@ function renderModal(){
   else if(ui.modal === 'lightbox') inner = modalLightbox();
   else if(ui.modal === 'info') inner = modalInfo();
   const lb = ui.modal === 'lightbox';
-  root.innerHTML = `<div class="modal-backdrop" data-backdrop="1"></div><div class="modal-wrap" ${lb?'style="align-items:stretch;padding:0;background:#070C1A"':''}><div class="modal" role="dialog" aria-modal="true" aria-label="안내 창" ${lb?'style="max-width:none;max-height:none;border-radius:0;background:#070C1A"':''}>${inner}</div></div>`;
+  const isRegion = ui.modal === 'regionSelect';
+  root.innerHTML = `<div class="modal-backdrop" data-backdrop="1"></div><div class="modal-wrap${isRegion?' rg-wrap':''}" ${lb?'style="align-items:stretch;padding:0;background:#070C1A"':''}><div class="modal${isRegion?' modal-region':''}" role="dialog" aria-modal="true" aria-label="${isRegion?'지역 선택':'안내 창'}" ${lb?'style="max-width:none;max-height:none;border-radius:0;background:#070C1A"':''}>${inner}</div></div>`;
   drawQrCanvases();
 }
 
@@ -3655,6 +4079,83 @@ function modalSearch(){
     </div>
     <button class="btn btn-blue btn-block" data-action="submitSearch">${icon('search')} 검색하기</button>
   </div>`;
+}
+
+/* =========================================================
+   지역 선택 (시/도 → 세부 권역) · 지역별 업체 리스트
+   ========================================================= */
+function modalRegionSelect(){
+  const pick = ui.regionPick || { province:'서울' };
+  const prov = REGION_TREE.find(p=>p.key === pick.province) || REGION_TREE[0];
+  return `<div class="rg-head">
+      <button class="rg-close" data-action="closeModal" aria-label="지역 선택 닫기" data-autofocus>${icon('x')}</button>
+      <b class="rg-title">지역 선택</b>
+    </div>
+    <div class="rg-body">
+      <div class="rg-side" role="tablist" aria-label="시/도 선택">
+        ${REGION_TREE.map(p=>`<button class="rg-prov ${p.key===prov.key?'on':''}" role="tab" aria-selected="${p.key===prov.key}" data-action="regionProvince" data-val="${esc(p.key)}">${esc(p.key)}</button>`).join('')}
+      </div>
+      <div class="rg-main" id="region-area-list">
+        <button class="rg-all" data-action="regionPickAll">
+          <b>${esc(prov.key)}</b>
+          <span class="rg-all-r">전체 ${icon('chev-r')}</span>
+        </button>
+        ${prov.areas.map(a=>`<button class="rg-area" data-action="regionPickArea" data-val="${esc(a)}">${esc(a)}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function viewRegionList(){
+  const r = ui.regionResult || { province:'전체', area:'전체' };
+  const prov = r.province || '전체', area = r.area || '전체';
+  const list = regionResultStores();
+  const place = prov === '전체' ? '전체 지역' : prov;
+  const title = prov === '전체' ? '전체 지역' : (area === '전체' ? prov + ' 전체' : prov + ' · ' + area);
+  const sub = prov === '전체' ? '전국' : (area === '전체' ? prov + ' 전체' : prov + ' ' + area);
+  const rows = list.map(st => {
+    const ad = storeIsAd(st);
+    const grp = catGroupOf(st.category);
+    const thumbCls = grp === '식당' ? 'c-food' : grp === '카페' ? 'c-cafe' : grp === '반려견동반' ? 'c-pet' : (grp === '호텔/리조트' ? 'c-resort' : 'c-hotel');
+    const locTxt = String(st.location || '');
+    const metaTxt = grp + ' · ' + ((locTxt && !locTxt.startsWith(String(st.region || ''))) ? (String(st.region || '') + ' ' + locTxt) : (locTxt || String(st.region || '')));
+    return `<button class="reg-row" data-action="openStore" data-id="${st.id}">
+      <span class="rr-thumb ${thumbCls}">${catArt(grp)}</span>
+      <span class="rr-main">
+        <span class="rr-top">${ad?'<span class="rr-ad">AD</span>':''}<b class="rr-name">${esc(st.name)}</b></span>
+        <span class="rr-sub"><b class="rr-off">${esc(storeDiscountHeadline(st))}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
+      </span>
+      <span class="rr-chev">${icon('chev-r')}</span>
+    </button>`;
+  }).join('');
+  const emptyBox = `<div class="empty rl-empty">
+      <div class="em-ic">${icon('pin')}</div>
+      <b>${prov === '전체' ? '등록된 업체가 없어요' : esc(place) + ' 지역에는 아직 등록된 업체가 없어요'}</b>
+      <p>${area !== '전체' ? esc(area) + ' 권역에 아직 업체가 없어요. ' + esc(prov) + ' 전체를 보거나 다른 지역을 선택해 보세요.' : '다른 지역을 선택하거나 전체 지역에서 둘러보세요.'}</p>
+      <div class="rl-empty-btns">
+        ${area !== '전체' ? `<button class="btn btn-blue btn-sm" data-action="regionProvinceAll">${esc(prov)} 전체 보기</button>` : ''}
+        <button class="btn ${area !== '전체' ? 'btn-ghost' : 'btn-blue'} btn-sm" data-action="regionPickNational">전체 지역 보기</button>
+        <button class="btn btn-ghost btn-sm" data-action="openRegionSelect">다른 지역 선택</button>
+      </div>
+    </div>`;
+  return `
+  <div class="rl-top">
+    <button class="rl-back" data-action="regionListBack" aria-label="뒤로">${icon('arrow-left')}</button>
+    <div class="rl-ttl"><b>${esc(title)}</b><span>지역 선택 결과 · 업체를 누르면 상세·쿠폰 확인</span></div>
+    <button class="rl-change" data-action="openRegionSelect">${icon('pin')} 지역 변경</button>
+  </div>
+  <div class="rl-count">${list.length}곳 · ${esc(sub)}</div>
+  ${list.length ? `<div class="rl-list" id="region-results">${rows}</div>` : emptyBox}`;
+}
+
+function chooseRegion(province, area){
+  const prov = province || '전체', ar = area || '전체';
+  ui.regionResult = { province: prov, area: ar };
+  if(prov !== '전체') ui.regionPick.province = prov;
+  hideModal();
+  ui.view = 'regionList';
+  render();
+  window.scrollTo(0, 0);
+  navPush();
 }
 
 function modalStore(){
@@ -3765,8 +4266,11 @@ function modalStore(){
     </div>
   </div>
   <div class="sd-actions">
-    <button class="btn btn-line" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
-    <button class="btn btn-coral" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요'))}</button>
+    <div class="sd-act-row">
+      <button class="btn btn-line" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
+      <button class="btn ${storeClaimDef(st) ? 'btn-mint' : 'btn-ghost owned'} sd-get" data-action="storeGetCoupon" data-id="${st.id}">${icon('coupon')} ${storeClaimDef(st) ? '쿠폰받기' : '쿠폰함에 있음'}</button>
+    </div>
+    <button class="btn btn-coral sd-apply" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요'))}</button>
   </div>`;
 }
 
@@ -3808,7 +4312,7 @@ function modalCouponApply(){
   const partyWarn = isParty && partyWarnNeeded(pStore, party);
   const st = def.storeId ? storeById(def.storeId) : null;
   const effDays = lodgingEffectiveDays(def, st);
-  const isLodgingCoupon = Array.isArray(def.days) || !!(st && isLodgingStore(st)) || ['리조트','호텔'].includes(def.category);
+  const isLodgingCoupon = Array.isArray(def.days) || !!(st && isLodgingStore(st)) || LODGING_CATS.includes(def.category);
   const dayBlocked = !isParty && !daysAllowDate(effDays, activeDate());
   const discount = isParty ? partyDiscountFor(pStore, party, amount) : discountFor(def, amount, activeDate(), st);
   const finalPrice = Math.max(0, amount - discount);
@@ -3979,7 +4483,7 @@ function modalCouponEdit(){
   const byStore = d.storeId ? 'store' : (d.category ? 'category' : 'all');
   const displayName = isNew ? '' : (d.name || ((d.storeName||'') + ' ' + couponLabel(d)).trim());
   const ceCat = mStore ? mStore.category : (byStore === 'all' ? 'all' : (d.category || 'all'));
-  const ceLodging = (ceCat === '리조트' || ceCat === '호텔');
+  const ceLodging = LODGING_CATS.includes(ceCat);
   const ceDays = Array.isArray(d.days) ? lodgingDaysNorm(d.days) : ALL_DAYS.slice();
   return `${modalHead(title)}
   <div class="modal-body" id="coupon-edit-modal" data-merchant="${merchantMode?'1':'0'}">
@@ -3996,6 +4500,10 @@ function modalCouponEdit(){
         <div><label class="field-label" for="ce-cat">대상</label>
           <select class="input" id="ce-cat" name="catTarget" data-change="ceCatChange">
             <option value="all" ${byStore==='all'?'selected':''}>전체 업체</option>
+            <option value="호텔/리조트" ${byStore==='category'&&d.category==='호텔/리조트'?'selected':''}>호텔/리조트 전용</option>
+            <option value="모텔" ${byStore==='category'&&d.category==='모텔'?'selected':''}>모텔 전용</option>
+            <option value="펜션/풀빌라" ${byStore==='category'&&d.category==='펜션/풀빌라'?'selected':''}>펜션/풀빌라 전용</option>
+            <option value="캠핑/글램핑" ${byStore==='category'&&d.category==='캠핑/글램핑'?'selected':''}>캠핑/글램핑 전용</option>
             <option value="리조트" ${byStore==='category'&&d.category==='리조트'?'selected':''}>리조트 전용</option>
             <option value="호텔" ${byStore==='category'&&d.category==='호텔'?'selected':''}>호텔 전용</option>
             <option value="식당" ${byStore==='category'&&d.category==='식당'?'selected':''}>식당 전용 (2인 이상 할인)</option>
@@ -4096,12 +4604,17 @@ function storeDiscountDraft(st, f){
   return { excludeSingle: (f && typeof f.excludeSingle === 'boolean') ? f.excludeSingle : base.excludeSingle, rate: g('rate', base.rate), limit: g('limit', base.limit), startHour: slot ? g('startHour', base.startHour==null?14:base.startHour) : null, endHour: slot ? g('endHour', base.endHour==null?16:base.endHour) : null };
 }
 function storeCatOptions(selected){
-  return CATS.map(c=>`<option value="${c}" ${c===selected?'selected':''}>${c}</option>`).join('');
+  const opts = CATS.slice();
+  if(selected && !opts.includes(selected) && selected !== '전체'){
+    const g = catGroupOf(selected), gi = opts.indexOf(g);
+    if(gi >= 0) opts.splice(gi + 1, 0, selected); else opts.unshift(selected);
+  }
+  return opts.map(c=>`<option value="${c}" ${c===selected?'selected':''}>${c}</option>`).join('');
 }
 function modalStoreCreate(){
   const f = ui.storeDraftFields || {};
   const photos = ui.photoDraft || [];
-  const region = f.region || '여수', cat = f.category || '호텔';
+  const region = f.region || '여수', cat = f.category || '호텔/리조트';
   const isParty = PARTY_CATS.includes(cat);
   const isLodging = LODGING_CATS.includes(cat);
   const pd = storeDiscountDraft({ category: cat, partyDiscount: null }, f);
@@ -4215,17 +4728,92 @@ const OB_SLIDES = [
   }
 ];
 
+/* =========================================================
+   좌우 스와이프 (터치·마우스 드래그) — 온보딩 · 인트로
+   ========================================================= */
+function bindSwipe(el, opts){
+  if(!el || el.dataset.swipeBound === '1') return;
+  el.dataset.swipeBound = '1';
+  const now = () => (window.performance && performance.now) ? performance.now() : Date.now();
+  let drag = null;
+  const apply = (px, animate) => { if(opts.apply) opts.apply(px, !!animate); };
+  const snapBack = () => apply(0, true);
+  el.addEventListener('pointerdown', (e)=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, lock:null, t:now() };
+  });
+  // 이동/종료는 document에서 받는다 — 손가락이 슬라이드를 벗어나도 드래그가 끊기지 않게
+  document.addEventListener('pointermove', (e)=>{
+    if(!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(drag.lock === null){
+      if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      drag.lock = Math.abs(dx) > Math.abs(dy) * 1.12 ? 'x' : 'y';
+      if(drag.lock === 'y'){ drag = null; return; }
+      el.classList.add('dragging');
+    }
+    if(drag.lock !== 'x') return;
+    if(e.cancelable) e.preventDefault();
+    const idx = opts.getIndex ? opts.getIndex() : 0;
+    let vx = dx;
+    if((idx <= 0 && vx > 0) || (idx >= opts.count - 1 && vx < 0)) vx = vx * 0.32;   // 경계 저항(표시용)
+    drag.dx = dx;      // 판정은 손가락 이동량 원본으로
+    apply(vx, false);
+  });
+  const finish = (e)=>{
+    if(!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null;
+    el.classList.remove('dragging');
+    if(d.lock !== 'x') return;
+    const dt = Math.max(1, now() - d.t);
+    const v = Math.abs(d.dx) / dt;
+    const thresh = Math.min(86, Math.max(40, (el.clientWidth || 1) * 0.16));
+    const idx = opts.getIndex ? opts.getIndex() : 0;
+    if(d.dx < 0 && (Math.abs(d.dx) >= thresh || v > 0.45)){
+      if(idx < opts.count - 1){ if(opts.onNext) opts.onNext(); }
+      else if(opts.onOverNext) opts.onOverNext();
+      else snapBack();
+    } else if(d.dx > 0 && (d.dx >= thresh || v > 0.45)){
+      if(idx > 0){ if(opts.onPrev) opts.onPrev(); }
+      else snapBack();
+    } else snapBack();
+  };
+  document.addEventListener('pointerup', finish);
+  document.addEventListener('pointercancel', (e)=>{ if(drag && e.pointerId === drag.id){ drag = null; el.classList.remove('dragging'); snapBack(); } });
+}
+function obSwipeGo(idx){
+  if(idx < 0 || idx >= OB_SLIDES.length) return;
+  ui.obDir = idx > ui.obSlide ? 'next' : (idx < ui.obSlide ? 'prev' : '');
+  ui.obSlide = idx;
+  render();
+}
+function attachObSwipe(){
+  const slide = document.getElementById('ob-slide');
+  if(!slide) return;
+  bindSwipe(slide, {
+    count: OB_SLIDES.length,
+    getIndex: () => ui.obSlide,
+    apply: (px, animate) => {
+      slide.style.transition = animate ? 'transform .26s cubic-bezier(.22,.8,.24,1)' : 'none';
+      slide.style.transform = `translate3d(${px}px,0,0)`;
+    },
+    onNext: () => { if(ui.obSlide < OB_SLIDES.length - 1) obSwipeGo(ui.obSlide + 1); },
+    onPrev: () => { if(ui.obSlide > 0) obSwipeGo(ui.obSlide - 1); },
+    onOverNext: () => { finishOnboarding(); }
+  });
+}
 function onboardingHTML(){
   const i = ui.obSlide;
   const s = OB_SLIDES[i];
   const last = i === OB_SLIDES.length - 1;
+  const dirCls = ui.obDir === 'next' ? ' enter-from-right' : (ui.obDir === 'prev' ? ' enter-from-left' : '');
   return `<div class="ob">
     <div class="ob-top">
       <div class="ob-brand"><span class="brand-mark">${icon('ticket')}</span> 다까까 <span class="brand-preview" style="background:rgba(45,212,191,.18);color:#5EEAD4">미리보기</span></div>
       <button class="ob-skip" data-action="obSkip">건너뛰기 ${icon('chev-r')}</button>
     </div>
     <div class="ob-body">
-      <div class="ob-slide" key="${i}">
+      <div class="ob-slide${dirCls}" id="ob-slide" data-idx="${i}">
         <div class="ob-visual">${s.visual}</div>
         <div class="ob-text">
           <span class="ob-kicker">${esc(s.kicker)}</span>
@@ -4253,8 +4841,59 @@ function onboardingHTML(){
 /* =========================================================
    Intro gateway
    ========================================================= */
+/* 인트로 게이트 — 사진이 들어간 혜택 슬라이드 (좌우 스와이프) */
+const GATE_SLIDES = [
+  { tag:'오늘의 대표 특가', icon:'flame', right:'여수 · 호텔', photo:'hotel-ocean-room',
+    title:'씨사이드 인 여수 호텔 앤 리조트', desc:'스텐다드 오션뷰 · 호텔 15% 쿠폰 적용 시',
+    price:`<s>${won(77000)}</s><b>${won(65450)}</b><i>15% 쿠폰</i>` },
+  { tag:'시간대 타임특가', icon:'clock', right:'최대 10,000원', photo:'food-mulhoe',
+    title:'오후 2~4시, 식당·카페 50%', desc:'여수 바다식당 · 여수 오션뷰 브런치 카페 · 제주 함덕 바다카페',
+    price:`<b style="font-size:22px">오후 2~4시</b><i>한도 10,000원</i>` },
+  { tag:'반려견동반', icon:'paw', right:'여수 · 제주', photo:'pet-ocean-pension',
+    title:'여수 도그비치 오션펜션', desc:'반려견 2마리 동반 · 바다 도보 3분 · 잔디 운동장',
+    price:`<s>${won(129000)}</s><b>${won(119000)}</b><i>반려견동반 15%</i>` }
+];
+function gateSlidesHTML(){
+  return GATE_SLIDES.map((sl, idx)=>`<div class="gate-slide" data-idx="${idx}" aria-hidden="${idx !== (Number(ui.gateSlide)||0)}">
+      <div class="gate-deal has-photo">
+        <img class="gd-bg" src="./assets/${sl.photo}.webp" alt="" draggable="false"><span class="gd-shade"></span>
+        <div class="gate-deal-top"><span class="gd-tag">${icon(sl.icon)} ${esc(sl.tag)}</span><span class="gd-tag">${esc(sl.right)}</span></div>
+        <h2>${esc(sl.title)}</h2>
+        <p>${esc(sl.desc)}</p>
+        <div class="gd-price">${sl.price}</div>
+      </div>
+    </div>`).join('');
+}
+function gateSwipeGo(idx){
+  if(idx < 0 || idx >= GATE_SLIDES.length) return;
+  ui.gateSlide = idx;
+  const track = document.getElementById('gate-track');
+  if(!track){ render(); return; }
+  track.dataset.index = idx;
+  track.style.transition = 'transform .26s cubic-bezier(.22,.8,.24,1)';
+  track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+  document.querySelectorAll('.gate-slide').forEach((el,i)=> el.setAttribute('aria-hidden', i === idx ? 'false' : 'true'));
+  document.querySelectorAll('.gate-dots button').forEach((b,i)=>{ b.classList.toggle('active', i === idx); b.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
+}
+function attachGateSwipe(){
+  const track = document.getElementById('gate-track');
+  if(!track) return;
+  bindSwipe(track, {
+    count: GATE_SLIDES.length,
+    getIndex: () => Math.max(0, Math.min(GATE_SLIDES.length - 1, Number(track.dataset.index ?? ui.gateSlide) || 0)),
+    apply: (px, animate) => {
+      const idx = Math.max(0, Math.min(GATE_SLIDES.length - 1, Number(track.dataset.index ?? ui.gateSlide) || 0));
+      track.style.transition = animate ? 'transform .26s cubic-bezier(.22,.8,.24,1)' : 'none';
+      track.style.transform = `translate3d(calc(${-idx * 100}% + ${px}px), 0, 0)`;
+    },
+    onNext: () => gateSwipeGo((Number(track.dataset.index ?? ui.gateSlide) || 0) + 1),
+    onPrev: () => gateSwipeGo((Number(track.dataset.index ?? ui.gateSlide) || 0) - 1)
+  });
+}
+
 function introHTML(){
   const resStore = storeById('yeosu-seaside');
+  const gi = Math.max(0, Math.min(GATE_SLIDES.length - 1, Number(ui.gateSlide) || 0));
   return `<div class="gate">
     <div class="gate-wrap">
       <div class="gate-top">
@@ -4267,12 +4906,13 @@ function introHTML(){
           <h1 class="gate-title">리조트·호텔·식당·카페<br>반려견동반 할인을 한 곳에서,<br><em>오늘 바로.</em></h1>
           <p class="gate-desc">여수·순천·부산·제주 숙소와 동네 식당·카페, 반려견동반 업체까지. 시간대·한도가 분명한 쿠폰으로 결제 전에 할인액을 미리 확인하세요.</p>
           <div class="gate-cards">
-            <div class="gate-deal has-photo">
-              <img class="gd-bg" src="./assets/hotel-ocean-room.webp" alt=""><span class="gd-shade"></span>
-              <div class="gate-deal-top"><span class="gd-tag">${icon('flame')} 오늘의 대표 특가</span><span class="gd-tag">${esc(resStore.region)} · ${esc(resStore.category)}</span></div>
-              <h2>${esc(resStore.name)}</h2>
-              <p>스텐다드 오션뷰 · 호텔 15% 쿠폰 적용 시</p>
-              <div class="gd-price"><s>${won(77000)}</s><b>${won(65450)}</b><i>15% 쿠폰</i></div>
+            <div class="gate-carousel" id="gate-carousel" aria-label="오늘의 혜택 사진 슬라이드 · 좌우로 밀어 넘기기">
+              <div class="gate-track" id="gate-track" data-index="${gi}" style="transform:translate3d(-${gi * 100}%, 0, 0)">
+                ${gateSlidesHTML()}
+              </div>
+            </div>
+            <div class="gate-dots" role="tablist" aria-label="인트로 혜택 슬라이드">
+              ${GATE_SLIDES.map((_, idx)=>`<button class="${idx === gi ? 'active' : ''}" role="tab" aria-selected="${idx === gi}" data-action="gateDot" data-val="${idx}" aria-label="${idx + 1}번째 혜택"></button>`).join('')}
             </div>
             <div class="gate-pack">
               <span class="gp-ic">${icon('gift')}</span>
@@ -4280,12 +4920,7 @@ function introHTML(){
             </div>
           </div>
           <div class="gate-cats" aria-label="빠른 카테고리 진입">
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="리조트"><span class="gc-ic">${catArt('리조트')}</span>리조트</button>
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="호텔"><span class="gc-ic">${catArt('호텔')}</span>호텔</button>
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="식당"><span class="gc-ic">${catArt('식당')}</span>식당</button>
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="카페"><span class="gc-ic">${catArt('카페')}</span>카페</button>
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="반려견동반"><span class="gc-ic">${catArt('반려견동반')}</span>반려견동반</button>
-            <button class="gate-cat" data-action="enterFromIntro" data-cat="할인쿠폰"><span class="gc-ic">${catArt('할인쿠폰')}</span>할인쿠폰</button>
+            ${HOME_CATS.map(c=>`<button class="gate-cat" data-action="enterFromIntro" data-cat="${c}"><span class="gc-ic">${catArt(c)}</span>${c}</button>`).join('')}
           </div>
           <div>
             <button class="gate-cta" data-action="enterMain">메인 홈으로 들어가기 ${icon('arrow-right')}</button>
@@ -4367,6 +5002,7 @@ function bottomNavHTML(){
 function shellHTML(){
   let page = '';
   if(ui.view==='home') page = viewHome();
+  else if(ui.view==='regionList') page = viewRegionList();
   else if(ui.view==='explore') page = viewExplore();
   else if(ui.view==='category') page = viewCategory();
   else if(ui.view==='nearby') page = viewNearby();
@@ -4377,7 +5013,7 @@ function shellHTML(){
   else if(ui.view==='partner') page = viewPartner();
   else if(ui.view==='admin') page = viewAdmin();
   else page = viewHome();
-  return `<div class="shell">${topbarHTML()}<main class="page" id="main-page">${page}</main>${bottomNavHTML()}</div>`;
+  return `<div class="shell${ui.view==='regionList'?' view-region':''}">${topbarHTML()}<main class="page" id="main-page">${page}</main>${bottomNavHTML()}</div>`;
 }
 
 /* ---------- Home ---------- */
@@ -4453,14 +5089,13 @@ function viewHome(){
     : `<button class="btn btn-coral" data-action="claimPack">${icon('gift')} 타임특가 한 번에 담기</button>`;
 
   return `
-  <div class="searchbar" role="search">
-    <button class="sb-seg" data-action="openSearch"><span class="sb-k">지역</span><span class="sb-v">${icon('pin')} ${esc(ui.search.region==='전체'?'전국':ui.search.region)}</span></button>
-    <span class="sb-div"></span>
-    <button class="sb-seg" data-action="openSearch"><span class="sb-k">날짜</span><span class="sb-v">${icon('calendar')} ${esc(ui.search.date)}</span></button>
-    <span class="sb-div"></span>
-    <button class="sb-seg" data-action="openSearch"><span class="sb-k">인원</span><span class="sb-v">${icon('users')} ${ui.search.guests}명</span></button>
-    <button class="sb-go" data-action="openSearch" aria-label="검색">${icon('search')}</button>
-  </div>
+  <form class="searchbar" role="search" data-form="homeSearch" id="home-searchbar" autocomplete="off">
+    <span class="hs-logo" aria-hidden="true">다까까</span>
+    <div class="hs-pill">
+      <input class="hs-input" id="home-search-input" type="search" name="q" enterkeyhint="search" placeholder="지역·업체·할인쿠폰 검색" aria-label="지역·업체·할인쿠폰 검색" data-input="homeSearch">
+      <button class="sb-go hs-go" type="submit" aria-label="검색">${icon('search')}</button>
+    </div>
+  </form>
 
   <div class="home-top">
   <div class="notice-bar" role="button" tabindex="0" data-action="go" data-view="merchant" aria-label="공지: 다까까 업체 첫 가입 3개월 무료 · 수수료 0원 안내">
@@ -4470,12 +5105,7 @@ function viewHome(){
   </div>
 
   <div class="cat-grid" aria-label="카테고리">
-    <button class="cat-btn" data-action="goCategory" data-cat="리조트"><span class="cat-tile">${catArt('리조트')}</span><b>리조트</b></button>
-    <button class="cat-btn" data-action="goCategory" data-cat="호텔"><span class="cat-tile">${catArt('호텔')}</span><b>호텔</b></button>
-    <button class="cat-btn" data-action="goCategory" data-cat="식당"><span class="cat-tile">${catArt('식당')}</span><b>식당</b></button>
-    <button class="cat-btn" data-action="goCategory" data-cat="카페"><span class="cat-tile">${catArt('카페')}</span><b>카페</b></button>
-    <button class="cat-btn" data-action="goCategory" data-cat="반려견동반"><span class="cat-tile">${catArt('반려견동반')}</span><b>반려견동반</b></button>
-    <button class="cat-btn" data-action="goCategory" data-cat="할인쿠폰"><span class="cat-tile">${catArt('할인쿠폰')}</span><b>할인쿠폰</b></button>
+    ${HOME_CATS.map(c=>`<button class="cat-btn" data-action="goCategory" data-cat="${c}"><span class="cat-tile">${catArt(c)}</span><b>${c}</b></button>`).join('')}
   </div>
   </div>
 
@@ -4526,7 +5156,10 @@ function viewHome(){
       <section class="sec region-wrap" aria-label="지역별 추천">
         <div class="sec-head">
           <div><h2 class="sec-title">${icon('pin')} 지역별 추천</h2><p class="sec-sub">${esc(ui.search.date)} · ${ui.search.guests}명 기준 · 시안용 예시 데이터</p></div>
-          <button class="link-more" data-action="go" data-view="explore">더보기 ${icon('chev-r')}</button>
+          <div class="region-head-btns">
+            <button class="region-pick-btn" data-action="openRegionSelect">${icon('pin')} 지역선택</button>
+            <button class="link-more" data-action="go" data-view="explore">더보기 ${icon('chev-r')}</button>
+          </div>
         </div>
         <div class="region-tabs">
           ${regionNames.map(r=>`<button class="region-tab ${ui.homeRegion===r?'active':''}" data-action="setHomeRegion" data-val="${r}">${icon('pin')} ${r}</button>`).join('')}
@@ -4556,7 +5189,13 @@ const REGION_COORDS = {
   '여수': { lat:34.7395, lng:127.7430 },
   '순천': { lat:34.9110, lng:127.5060 },
   '부산': { lat:35.1300, lng:129.0900 },
-  '제주': { lat:33.5200, lng:126.6000 }
+  '제주': { lat:33.5200, lng:126.6000 },
+  '서울': { lat:37.5665, lng:126.9780 },
+  '경기': { lat:37.4138, lng:127.5183 },
+  '인천': { lat:37.4563, lng:126.7052 },
+  '강원': { lat:37.8228, lng:128.1555 },
+  '경상': { lat:35.8562, lng:128.4862 },
+  '충청': { lat:36.5184, lng:127.3820 }
 };
 const STORE_COORDS = {
   'yeosu-seaside': { lat:34.7405, lng:127.7520 },
@@ -4629,11 +5268,11 @@ function requestNearbyLocation(force){
 /* ---------- Category entry: "어디로 갈까요?" + circular photo chips + promo banner ---------- */
 const PHOTO_CHIPS = [
   { label:'이번주<br>핫딜', plain:'이번주 핫딜', photo:'hotel-rooftop', kind:'quick', val:'특가' },
-  { label:'프리미엄<br>호텔', plain:'프리미엄 호텔', photo:'hotel-suite', kind:'cat', val:'호텔' },
-  { label:'리조트', plain:'리조트', photo:'resort-infinity-pool', kind:'cat', val:'리조트' },
-  { label:'시간대<br>특가', plain:'시간대 특가', photo:'food-clam-grill', kind:'quick', val:'시간대' },
+  { label:'호텔/리조트', plain:'호텔/리조트', photo:'hotel-suite', kind:'cat', val:'호텔/리조트' },
+  { label:'모텔', plain:'모텔', photo:'hotel-city-room', kind:'cat', val:'모텔' },
+  { label:'펜션/풀빌라', plain:'펜션/풀빌라', photo:'resort-pool-villa', kind:'cat', val:'펜션/풀빌라' },
+  { label:'캠핑/글램핑', plain:'캠핑/글램핑', photo:'resort-eco-forest', kind:'cat', val:'캠핑/글램핑' },
   { label:'반려견<br>동반', plain:'반려견동반', photo:'pet-dog-cafe', kind:'cat', val:'반려견동반' },
-  { label:'오션뷰<br>호텔', plain:'오션뷰 호텔', photo:'hotel-ocean-room', kind:'query', val:'오션뷰' },
   { label:'맛집', plain:'맛집', photo:'food-korean-table', kind:'cat', val:'식당' },
   { label:'카페', plain:'카페', photo:'cafe-ocean-brunch', kind:'cat', val:'카페' }
 ];
@@ -4646,7 +5285,7 @@ function whereToCardHTML(active){
   return `<div class="where-card">
     <h2>어디로 갈까요?</h2>
     <div class="where-btns">
-      <button class="where-btn main" data-action="openSearch"><span class="wb-ic">${icon('pin')}</span><b>지역선택</b><span class="where-arrow">${icon('chev-r')}</span></button>
+      <button class="where-btn main" data-action="openRegionSelect"><span class="wb-ic">${icon('pin')}</span><b>지역선택</b><span class="where-arrow">${icon('chev-r')}</span></button>
       <button class="where-btn ${active==='station'?'active':''}" data-action="whereStation"><span class="wb-ic">${icon('train')}</span><b>역주변</b></button>
       <button class="where-btn ${active==='nearby'?'active':''}" data-action="whereNearby"><span class="wb-ic">${icon('nav')}</span><b>내주변</b></button>
     </div>
@@ -4724,7 +5363,7 @@ function prodCardHTML(st){
 }
 function categoryResults(){
   let list = data.stores.slice();
-  if(ui.category && ui.category !== '전체') list = list.filter(s=>s.category===ui.category);
+  if(ui.category && ui.category !== '전체') list = list.filter(s=>catMatches(s.category, ui.category));
   if(ui.categoryNearby === 'station') list = list.filter(s=>(s.location||'').includes('역'));
   if(ui.categoryNearby === 'nearby'){
     const rg = ui.search.region !== '전체' ? ui.search.region : ui.homeRegion;
@@ -4741,7 +5380,7 @@ function categoryResults(){
   return list;
 }
 function viewCategory(){
-  const cat = ui.category || '리조트';
+  const cat = ui.category || '호텔/리조트';
   const list = categoryResults();
   const nearLabel = ui.categoryNearby==='station' ? '역주변' : (ui.categoryNearby==='nearby' ? '내주변('+(ui.search.region!=='전체'?ui.search.region:ui.homeRegion)+')' : '');
   const hasFilter = ui.filters.quick!=='전체' || !!ui.categoryNearby || !!ui.catQuery;
@@ -4777,7 +5416,7 @@ function viewCategory(){
 function nearbyResults(){
   const cat = ui.nearbyCat || '전체';
   let list = data.stores.slice();
-  if(cat !== '전체') list = list.filter(s=>s.category===cat);
+  if(cat !== '전체') list = list.filter(s=>catMatches(s.category, cat));
   if(ui.filters.quick === '특가') list = list.filter(s=>sotkaCouponFor(s));
   if(ui.filters.quick === '시간대') list = list.filter(s=>applicableCouponsForStore(s,false).some(x=>x.def.startHour!=null));
   if(ui.filters.quick === '반려견') list = list.filter(s=>s.category==='반려견동반' || (s.tags||[]).some(t=>t.includes('반려견')));
@@ -4810,7 +5449,7 @@ function exploreResults(){
   let list = data.stores.slice();
   if(q.query.trim()){ const kw = q.query.trim().toLowerCase(); list = list.filter(s=>(s.name+' '+s.region+' '+s.category+' '+(s.tags||[]).join(' ')+' '+(s.location||'')).toLowerCase().includes(kw)); }
   if(q.region !== '전체') list = list.filter(s=>s.region===q.region);
-  if(q.category !== '전체') list = list.filter(s=>s.category===q.category);
+  if(q.category !== '전체') list = list.filter(s=>catMatches(s.category, q.category));
   if(ui.filters.quick === '시간대') list = list.filter(s=> applicableCouponsForStore(s,false).some(x=>x.def.startHour!=null));
   if(ui.filters.quick === '특가') list = list.filter(s=> sotkaCouponFor(s));
   if(ui.filters.quick === '반려견') list = list.filter(s=> s.category==='반려견동반' || (s.tags||[]).some(t=>t.includes('반려견')));
@@ -4840,7 +5479,7 @@ function viewExplore(){
     <button class="btn btn-blue" data-action="exploreSearchBtn">${icon('search')}</button>
   </div>
   <div class="chips" aria-label="지역 필터">
-    ${['전체','여수','순천','부산','제주'].map(r=>`<button class="chip ${q.region===r?'active':''}" data-action="exploreRegion" data-val="${r}">${r==='전체'?'전국':r}</button>`).join('')}
+    ${['전체','여수','순천','부산','제주','서울','경기','인천','강원','경상','충청'].map(r=>`<button class="chip ${q.region===r?'active':''}" data-action="exploreRegion" data-val="${r}">${r==='전체'?'전국':r}</button>`).join('')}
   </div>
   <div class="chips" style="margin-top:4px" aria-label="카테고리 필터">
     ${['전체', ...CATS].map(c=>`<button class="chip ${q.category===c?'active':''}" data-action="exploreCategory" data-val="${c}">${c==='전체'?'전체 카테고리':c}</button>`).join('')}
@@ -4866,7 +5505,7 @@ function couponCardHTML(w){
   const usableNow = inTimeSlot(def);
   const dStore = def.storeId ? storeById(def.storeId) : null;
   const effDays = lodgingEffectiveDays(def, dStore);
-  const isLodgingCoupon = Array.isArray(def.days) || !!(dStore && isLodgingStore(dStore)) || ['리조트','호텔'].includes(def.category);
+  const isLodgingCoupon = Array.isArray(def.days) || !!(dStore && isLodgingStore(dStore)) || LODGING_CATS.includes(def.category);
   const ccToday = activeDate();
   const dayBlocked = !isUsed && isLodgingCoupon && !daysAllowDate(effDays, ccToday);
   return `<article class="coupon-card ${isUsed||expired?'used':''}">
@@ -5326,7 +5965,7 @@ function viewAdmin(){
     body = `
     <div class="admin-stat-grid">
       <div class="admin-stat"><small>업체 월정액</small><b>${won(data.settings.monthlyFee)}</b><span>수수료 0원 · 변경 가능</span></div>
-      <div class="admin-stat"><small>등록 업체</small><b>${data.stores.length}곳</b><span>리조트·호텔·식당·카페·반려견동반</span></div>
+      <div class="admin-stat"><small>등록 업체</small><b>${data.stores.length}곳</b><span>호텔/리조트·모텔·펜션/풀빌라·캠핑/글램핑·식당·카페·반려견동반</span></div>
       <div class="admin-stat"><small>등록 쿠폰</small><b>${data.coupons.length}개</b><span>시간대·한도 설정</span></div>
       <div class="admin-stat"><small>파트너</small><b>${data.partner.registered?1:0}명</b><span>소개 업체 ${data.partner.registered?data.partner.referred.filter(x=>x.active).length:0}곳</span></div>
     </div>
@@ -5421,7 +6060,7 @@ function viewAdmin(){
    Actions
    ========================================================= */
 function enterMain(category){
-  ui.modal = null; $('#modal-root').innerHTML=''; document.body.style.overflow='';
+  hideModal();
   if(category === '할인쿠폰'){ ui.view = 'coupons'; }
   else {
     ui.view = 'home';
@@ -5429,9 +6068,11 @@ function enterMain(category){
   }
   render();
   window.scrollTo(0,0);
+  navReplace();
 }
 function go(view){
-  closeModal();
+  const prevView = ui.view;
+  hideModal();
   if(view === 'merchant' && !ensureMerchantAccess('view')) return;
   ui.view = view;
   if(view==='admin'){ ui.adminError=''; }
@@ -5440,10 +6081,11 @@ function go(view){
   render();
   window.scrollTo(0,0);
   if(view==='nearby'){ requestNearbyLocation(); }
+  if(view !== prevView) navPush(); else navReplace();
 }
 function applyFiltersForCategory(cat){
   if(cat === '할인쿠폰'){ go('coupons'); return; }
-  closeModal();
+  hideModal();
   ui.category = cat;
   ui.categoryNearby = null;
   ui.catQuery = '';
@@ -5453,6 +6095,7 @@ function applyFiltersForCategory(cat){
   ui.view = 'category';
   render();
   window.scrollTo(0,0);
+  navPush();
 }
 function claimPack(){
   const pack = data.pack;
@@ -5499,20 +6142,43 @@ function applyWalletCoupon(uid, amount, party, date){
 
 const actions = {
   closeModal(){ closeModal(); },
+  navBackAction(){ if(!navBack()) closeModal(); },
+  openRegionSelect(){
+    const cur = ui.regionResult && ui.regionResult.province;
+    ui.regionPick.province = REGION_TREE.some(p=>p.key === cur) ? cur : REGION_TREE[0].key;
+    openModal('regionSelect');
+  },
+  regionProvince(el){ ui.regionPick.province = el.dataset.val; renderModal(); navReplace(); },
+  regionPickAll(){ const prov = (ui.regionPick && ui.regionPick.province) || REGION_TREE[0].key; chooseRegion(prov, '전체'); },
+  regionPickArea(el){ const prov = (ui.regionPick && ui.regionPick.province) || REGION_TREE[0].key; chooseRegion(prov, el.dataset.val); },
+  regionProvinceAll(){ chooseRegion((ui.regionResult && ui.regionResult.province) || '전체', '전체'); },
+  regionPickNational(){ chooseRegion('전체', '전체'); },
+  regionListBack(){ if(!navBack()){ ui.view = 'home'; render(); } },
+  storeGetCoupon(el){
+    const st = storeById(el.dataset.id); if(!st) return;
+    const def = storeClaimDef(st);
+    if(!def){ showToast('이미 받은 쿠폰이에요 · 쿠폰함에서 확인하세요.'); return; }
+    const now = Date.now();
+    data.wallet.unshift({ uid:'w-'+def.id+'-'+now, defId:def.id, status:'active', source:'store', claimedAt:now, expiresAt:now + (def.validDays||14)*86400000, usedAt:null });
+    saveData();
+    renderModal();
+    showToast(`${st.name} · ${couponLabel(def)} 쿠폰을 받았어요! 쿠폰함에 담겼습니다.`);
+  },
+  gateDot(el){ gateSwipeGo(Number(el.dataset.val)||0); },
   go(el){ go(el.dataset.view); },
-  enterMain(){ closeModal(); ui.view='home'; render(); window.scrollTo(0,0); },
+  enterMain(){ hideModal(); ui.autoDeadline = 0; ui.view='home'; render(); window.scrollTo(0,0); navReplace(); },
   enterFromIntro(el){ const cat = el.dataset.cat; applyFiltersForCategory(cat); },
   toggleAutoEnter(){ ui.autoEnter = !ui.autoEnter; ui.autoDeadline = Date.now() + 6000; render(); },
-  obNext(){ if(ui.obSlide < OB_SLIDES.length-1){ ui.obSlide++; render(); } },
-  obPrev(){ if(ui.obSlide > 0){ ui.obSlide--; render(); } },
-  obDot(el){ ui.obSlide = Number(el.dataset.val); render(); },
+  obNext(){ if(ui.obSlide < OB_SLIDES.length-1){ ui.obSlide++; ui.obDir = 'next'; render(); } },
+  obPrev(){ if(ui.obSlide > 0){ ui.obSlide--; ui.obDir = 'prev'; render(); } },
+  obDot(el){ ui.obSlide = Number(el.dataset.val); ui.obDir = ''; render(); },
   obSkip(){ finishOnboarding(); },
   obFinish(){ finishOnboarding(); },
   openSearch(){ openModal('search'); },
   setSearchRegion(el){ ui.search.region = el.dataset.val; renderModal(); },
   setSearchDate(el){ ui.search.date = el.dataset.val; renderModal(); },
   setGuests(el){ ui.search.guests = Number(el.dataset.val); renderModal(); },
-  submitSearch(){ closeModal(); ui.explore.region = ui.search.region; ui.explore.category = '전체'; ui.explore.query=''; ui.filters.quick='전체'; go('explore'); showToast(`'${ui.search.region==='전체'?'전국':ui.search.region} · ${ui.search.date} · ${ui.search.guests}명' 조건으로 검색했어요.`); },
+  submitSearch(){ hideModal(); ui.explore.region = ui.search.region; ui.explore.category = '전체'; ui.explore.query=''; ui.filters.quick='전체'; go('explore'); showToast(`'${ui.search.region==='전체'?'전국':ui.search.region} · ${ui.search.date} · ${ui.search.guests}명' 조건으로 검색했어요.`); },
   goCategory(el){ applyFiltersForCategory(el.dataset.cat); },
   quickFilter(el){ const v = el.dataset.val; if(v==='내주변'){ go('nearby'); return; } if(v==='카페'){ ui.filters.quick='전체'; ui.filters.category='카페'; ui.explore.region = ui.search.region; ui.explore.category='카페'; ui.explore.query=''; go('explore'); return; } ui.filters.quick = v; if(v==='전체') ui.filters.category='전체'; if(ui.view==='home'){ ui.explore.region = ui.search.region; ui.explore.category = ui.filters.quick==='전체'?'전체':ui.filters.category; go('explore'); } else { render(); } },
   whereStation(){
@@ -5564,8 +6230,8 @@ const actions = {
     ui.storeModal.photoIdx = (Math.min(Math.max(0, ui.storeModal.photoIdx||0), n-1) + dir + n) % n;
     renderModal();
   },
-  openLightbox(el){ ui.storeModal.photoIdx = Number(el.dataset.idx)||ui.storeModal.photoIdx||0; ui.modal = 'lightbox'; renderModal(); },
-  closeLightbox(){ ui.modal = 'store'; renderModal(); },
+  openLightbox(el){ ui.storeModal.photoIdx = Number(el.dataset.idx)||ui.storeModal.photoIdx||0; ui.modal = 'lightbox'; renderModal(); navPush(); },
+  closeLightbox(){ if(navBack()) return; ui.modal = 'store'; renderModal(); },
   photoCover(el){
     const target = el.dataset.target; const idx = Number(el.dataset.idx)||0;
     if(target==='draft'){ ui.storeDraftFields = Object.assign({}, ui.storeDraftFields||{}, captureStoreForm('sc')); ui.photoDraftCover = idx; renderModal(); }
@@ -5651,12 +6317,12 @@ const actions = {
       if(wasRegistered){
         // 이미 가입 완료한 업체 → 간편로그인만으로 바로 업체 모드·쿠폰·타임특가·QR 관리 진입
         data.merchant.storeId = a.storeId;
-        saveData(); closeModal(); render();
+        saveData(); closeModalSoft(); render();
         showToast(`${prov.label} 간편로그인 완료 · ${a.name}님, 가입 완료 업체라 상세정보 입력 없이 바로 업체 모드가 열려요.`);
         resumeMerchantIntent();
       } else {
         a.registered = false;
-        saveData(); closeModal(); render();
+        saveData(); closeModalSoft(); render();
         ui.merchantIntent = ui.merchantIntent || 'view';
         openModal('merchantProfile', { gate:false });
         showToast(`${prov.label} 간편인증 완료 · 업체 상세정보를 입력·등록하면 업체 회원 가입이 완료돼요.`);
@@ -5665,7 +6331,7 @@ const actions = {
     }
     // 일반 회원: 카카오·네이버·구글 간편로그인 1단계로 가입·로그인 완료
     data.user = { loggedIn:true, name: prov.demoName, provider: prov.key, email: prov.demoEmail, role:'customer' };
-    saveData(); closeModal(); render();
+    saveData(); closeModalSoft(); render();
     showToast(`${prov.label} 간편로그인 완료 · ${prov.demoName}님, 환영합니다!`);
   },
   merchantDemoLogin(){
@@ -5675,7 +6341,7 @@ const actions = {
     const a = merchantAuthObj();
     a.loggedIn = true; a.registered = true; a.storeId = st.id; a.name = st.name + ' 사장님'; a.email = a.email || 'demo@dakkaka.example'; a.registeredAt = a.registeredAt || Date.now();
     data.merchant.storeId = st.id;
-    saveData(); closeModal();
+    saveData(); closeModalSoft();
     showToast(`'${st.name}' 가입 완료 업체로 로그인했어요.`);
     resumeMerchantIntent();
   },
@@ -5685,7 +6351,7 @@ const actions = {
   },
   logoutMerchant(){
     const a = merchantAuthObj(); a.loggedIn = false; saveData();
-    closeModal(); ui.view = 'my'; render(); window.scrollTo(0,0);
+    { const _pv = ui.view; hideModal(); ui.view = 'my'; render(); window.scrollTo(0,0); if(_pv !== 'my') navPush(); else navReplace(); }
     showToast('업체 계정에서 로그아웃했어요. 가입 정보는 유지돼 다음 간편로그인 시 바로 업체 모드가 열려요.');
   },
   merchantCouponCreate(){
@@ -5743,9 +6409,9 @@ const actions = {
     const perStore = Math.round(data.settings.monthlyFee * data.settings.partnerRate);
     saveData(); render(); showToast(`'${next.name}' 업체를 추가했어요. 첫 ${fm}개월 무료 체험 중 · ${fm+1}개월 차부터 월 ${fmt(perStore)}원이 더해져요.`);
   },
-  replayOnboarding(){ sessionStorage.removeItem(SESSION_ONBOARDED); ui.obSlide=0; closeModal(); ui.view='onboarding'; render(); window.scrollTo(0,0); },
-  replayIntro(){ closeModal(); ui.view='intro'; ui.autoDeadline = Date.now()+6000; render(); window.scrollTo(0,0); },
-  resetData(){ try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_HIDE_ONBOARDING); sessionStorage.removeItem(SESSION_ONBOARDED); }catch(e){} data = seedData(); saveData(); ui.view='onboarding'; ui.obSlide=0; closeModal(); render(); showToast('데모 데이터를 처음 상태로 되돌렸어요.'); },
+  replayOnboarding(){ sessionStorage.removeItem(SESSION_ONBOARDED); ui.obSlide=0; ui.obDir=''; hideModal(); ui.view='onboarding'; render(); window.scrollTo(0,0); navPush(); },
+  replayIntro(){ hideModal(); ui.gateSlide=0; ui.view='intro'; ui.autoDeadline = Date.now()+6000; render(); window.scrollTo(0,0); navPush(); },
+  resetData(){ try{ localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_HIDE_ONBOARDING); sessionStorage.removeItem(SESSION_ONBOARDED); }catch(e){} data = seedData(); saveData(); ui.view='onboarding'; ui.obSlide=0; ui.obDir=''; hideModal(); render(); navReplace(); showToast('데모 데이터를 처음 상태로 되돌렸어요.'); },
   adminNewCoupon(){ openModal('couponEdit', {defId:null}); },
   adminEditCoupon(el){ openModal('couponEdit', {defId: el.dataset.id}); },
   adminDeleteCoupon(el){ const id = el.dataset.id; const d = defById(id); if(!d) return; if(d.pack){ showToast('업체 자체 타임특가 모음 쿠폰은 삭제할 수 없어요.'); return; } data.coupons = data.coupons.filter(c=>c.id!==id); saveData(); render(); showToast('쿠폰을 삭제했어요.'); },
@@ -5853,7 +6519,9 @@ const actions = {
 function finishOnboarding(){
   sessionStorage.setItem(SESSION_ONBOARDED,'1');
   if(ui.obRemember){ try{ localStorage.setItem(LS_HIDE_ONBOARDING,'1'); }catch(e){} }
+  ui.obDir = ''; ui.gateSlide = 0;
   ui.view = 'intro'; ui.autoDeadline = Date.now()+6000; render(); window.scrollTo(0,0);
+  navReplace();
 }
 function scrollBanner(dir){
   const track = $('#banner-track'); if(!track) return;
@@ -5915,10 +6583,21 @@ function updateSimInputsAndResults(){
    Forms, inputs, delegated listeners
    ========================================================= */
 const forms = {
+  homeSearch(form){
+    const inp = form.querySelector('.hs-input');
+    const kw = String((inp && inp.value) || '').trim();
+    if(!kw){ openModal('search'); return; }
+    hideModal();
+    if(inp) inp.blur();
+    ui.explore.query = kw;
+    ui.explore.region = '전체'; ui.explore.category = '전체'; ui.filters.quick = '전체';
+    go('explore');
+    showToast(`'${kw}' 검색 결과를 보여드려요.`);
+  },
   login(form){
     const name = (form.name.value||'').trim() || '회원';
     data.user = Object.assign({}, data.user || {}, { loggedIn:true, name, provider: (data.user && data.user.provider) || null, role:'customer' });
-    saveData(); closeModal(); render();
+    saveData(); closeModalSoft(); render();
     showToast(`${name}님, 환영합니다! 오늘의 타임특가를 쿠폰함에 담아보세요.`);
   },
   merchantProfile(form){
@@ -5956,7 +6635,7 @@ const forms = {
     data.stores.push(store);
     a.loggedIn = true; a.registered = true; a.storeId = id; a.registeredAt = Date.now();
     data.merchant = { storeId: id, name, balance: 0, adStatus: { topUntil:null, bannerUntil:null }, acquiredCustomers: 0, referredStores: 0, referralCode: 'DAK-' + String(1000 + Math.floor(Math.random()*9000)), history: [] };
-    saveData(); closeModal(); render();
+    saveData(); closeModalSoft(); render();
     showToast(`'${name}' 업체 상세정보 등록 완료 · 업체 회원 가입이 완료됐어요. 이제 쿠폰·타임특가를 등록할 수 있어요.`);
     resumeMerchantIntent();
   },
@@ -6022,7 +6701,7 @@ const forms = {
       old.startHour = startHour; old.endHour = endHour; old.desc = desc || old.desc; old.pack = false;
       if(lodgingDef) old.days = defDays; else delete old.days;
       old.name = (isAutoName || name === prevAuto) ? ((storeName + ' ' + couponLabel(old)).trim()) : name;
-      saveData(); closeModal(); render(); showToast(`쿠폰을 수정했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+old.rate+'%'} · ${timeBadgeLabel(old)}`);
+      saveData(); closeModalSoft(); render(); showToast(`쿠폰을 수정했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+old.rate+'%'} · ${timeBadgeLabel(old)}`);
       return;
     }
     const newDef = {
@@ -6039,7 +6718,7 @@ const forms = {
       const now = Date.now();
       data.wallet.unshift({ uid:'w-'+newDef.id, defId:newDef.id, status:'active', source:'admin', claimedAt:now, expiresAt: now + 14*86400000, usedAt:null });
     }
-    saveData(); closeModal(); render();
+    saveData(); closeModalSoft(); render();
     showToast(mStore ? `'${mStore.name}' 업체 쿠폰·타임특가를 등록했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+newDef.rate+'%'} · ${timeBadgeLabel(newDef)}` : '쿠폰을 등록했어요. 고객 쿠폰함에서 확인할 수 있습니다.');
   },
   storeCreate(form){
@@ -6056,7 +6735,7 @@ const forms = {
     if(lodgingDiscount && (!lodgingDiscount.days || lodgingDiscount.days.length === 0)){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
     data.stores.push({ id, name, region, category, rating:4.6, reviews:0, location: location || (region+' 중심가'), cover, tags:[category,'신규 등록','쿠폰 사용 가능'], partyDiscount, lodgingDiscount: LODGING_CATS.includes(category) ? lodgingDiscount : lodgingDiscountDefault({category:category}), items:[{ name:itemName, price, desc:'대표 상품' }], photos, coverPhotoIdx: coverIdx, lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02, profileComplete:true, qrPin: data.settings.qrPin || '1234', profile: seedStoreProfile({ region, location }, data.stores.length) });
     ui.photoDraft = []; ui.photoDraftCover = 0; ui.storeDraftFields = null;
-    saveData(); closeModal(); render(); showToast(`'${name}' 업체를 등록했어요. 사진 ${photos.length}장 · 홈·지역/검색에 노출됩니다.`);
+    saveData(); closeModalSoft(); render(); showToast(`'${name}' 업체를 등록했어요. 사진 ${photos.length}장 · 홈·지역/검색에 노출됩니다.`);
   },
   storeUpdate(form){
     const st = storeById(form.dataset.id); if(!st) return;
@@ -6070,7 +6749,7 @@ const forms = {
     else delete st.lodgingDiscount;
     if(!st.items || !st.items.length) st.items = [{ name:itemName, price, desc:'대표 상품' }];
     else { st.items[0].name = itemName; st.items[0].price = price; }
-    saveData(); ui.storeEditFields = null; closeModal(); render();
+    saveData(); ui.storeEditFields = null; closeModalSoft(); render();
     showToast('업체 정보와 사진을 저장했어요.');
   },
   merchantParty(form){
@@ -6191,7 +6870,7 @@ document.addEventListener('change', (e)=>{
   else if(t.dataset && t.dataset.change === 'scCatChange'){ ui.storeDraftFields = Object.assign({}, ui.storeDraftFields||{}, captureStoreForm('sc')); ui.storeDraftFields.category = t.value; renderModal(); }
   else if(t.dataset && t.dataset.change === 'seCatChange'){ const st = storeById(ui.modalData && ui.modalData.storeId); if(st){ ui.storeEditFields = Object.assign({}, ui.storeEditFields||{}, captureStoreForm('se'), {storeId:st.id}); ui.storeEditFields.category = t.value; renderModal(); } }
   else if(t.dataset && t.dataset.change === 'storeDayDate'){ if(ui.modal === 'store'){ ui.storeModal.dayOffset = Math.max(0, Math.min(6, Number(t.value)||0)); renderModal(); } }
-  else if(t.dataset && t.dataset.change === 'ceCatChange'){ const wrap = document.getElementById('ce-days-wrap'); if(wrap) wrap.style.display = ['리조트','호텔'].includes(t.value) ? '' : 'none'; }
+  else if(t.dataset && t.dataset.change === 'ceCatChange'){ const wrap = document.getElementById('ce-days-wrap'); if(wrap) wrap.style.display = LODGING_CATS.includes(t.value) ? '' : 'none'; }
   else if(t.dataset && t.dataset.change === 'merchantStoreSwitch'){ const st = storeById(t.value); if(st){ data.merchant.storeId = st.id; const ma = merchantAuthObj(); if(ma.loggedIn){ ma.storeId = st.id; ma.name = st.name + ' 사장님'; } ui.merchantParty = 2; ui.merchantAmount = 25000; saveData(); render(); window.scrollTo(0,0); } }
 });
 
@@ -6205,7 +6884,7 @@ document.addEventListener('submit', (e)=>{
 
 document.addEventListener('keydown', (e)=>{
   if(e.key === 'Escape' && ui.modal){
-    if(ui.modal === 'lightbox'){ ui.modal = 'store'; renderModal(); }
+    if(ui.modal === 'lightbox'){ if(!navBack()){ ui.modal = 'store'; renderModal(); } }
     else closeModal();
   }
 });
@@ -6238,7 +6917,7 @@ function updateTimers(){
       const pct = Math.min(100, Math.max(0, (1 - remain/6000)*100));
       if(fill) fill.style.width = pct + '%';
       if(txt) txt.textContent = Math.ceil(remain/1000)+'초 후 자동 입장';
-      if(remain <= 0 && !ui.modal){ ui.autoEnter = true; ui.autoDeadline = 0; ui.view = 'home'; render(); window.scrollTo(0,0); }
+      if(remain <= 0 && !ui.modal){ ui.autoEnter = true; ui.autoDeadline = 0; ui.view = 'home'; render(); window.scrollTo(0,0); navReplace(); }
     } else {
       if(fill) fill.style.width = '0%';
       if(txt) txt.textContent = '자동 입장 꺼짐';
@@ -6265,8 +6944,8 @@ setInterval(updateTimers, 250);
 
 function render(){
   const app = document.getElementById('app');
-  if(ui.view === 'onboarding'){ app.innerHTML = onboardingHTML(); }
-  else if(ui.view === 'intro'){ app.innerHTML = introHTML(); }
+  if(ui.view === 'onboarding'){ app.innerHTML = onboardingHTML(); attachObSwipe(); }
+  else if(ui.view === 'intro'){ app.innerHTML = introHTML(); attachGateSwipe(); }
   else if(ui.view === 'qr'){ app.innerHTML = qrEntryHTML(); }
   else { app.innerHTML = shellHTML(); }
   if(document.body.style.overflow === 'hidden' && !ui.modal){ document.body.style.overflow=''; }
@@ -6314,12 +6993,13 @@ function init(){
     const qst = storeById(qStore);
     ui.view = 'qr';
     ui.qr = { storeId: qst.id, amount: (qst.items[0] && qst.items[0].price) || 0, party: 2, pin: '', error: '', done: false, result: null, preview: false };
+    navInit();
     render();
     return;
   }
 
   const qView = params.get('view') || (params.get('skipOnboarding') === '1' ? 'intro' : '');
-  const allowedViews = ['onboarding','intro','home','explore','category','nearby','coupons','wishlist','my','merchant','partner','admin'];
+  const allowedViews = ['onboarding','intro','home','explore','category','nearby','coupons','wishlist','my','merchant','partner','admin','regionList'];
   if(qView && allowedViews.includes(qView)){
     ui.view = qView;
     if(qView !== 'onboarding') sessionStorage.setItem(SESSION_ONBOARDED,'1');
@@ -6332,6 +7012,7 @@ function init(){
   }
   if(params.get('noauto') === '1') ui.autoEnter = false;
   if(ui.view === 'intro' && ui.autoEnter) ui.autoDeadline = Date.now()+6000;
+  navInit();
   render();
   if(ui.view === 'nearby'){ requestNearbyLocation(); }
 }
