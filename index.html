@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1533">
-<meta name="description" content="다까까 · 리조트·호텔·식당·카페 할인쿠폰과 시간대 타임특가, 동네 가게 광고 포인트를 한 곳에서. 미리보기 시안">
+<meta name="description" content="다까까 · 리조트·호텔·식당·카페 할인쿠폰과 시간대 타임특가, 동네 가게 광고 포인트를 한 곳에서.">
 <meta name="application-name" content="다까까">
 <meta name="apple-mobile-web-app-title" content="다까까">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4b">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>다까까 · 리조트·호텔·식당·카페 할인쿠폰 (미리보기 시안)</title>
+<title>다까까 · 리조트·호텔·식당·카페 할인쿠폰</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -3536,7 +3536,7 @@ function buildSeedReviews(stores){
 }
 function seedData(){
   const d = {
-    settings: { monthlyFee: 19900, partnerRate: 0.20, merchantReferralRate: 0.10, adPointRate: 0.30, freeTrialMonths: 3, adminPassword: '1234', qrPin: '1234' },
+    settings: { monthlyFee: 19900, partnerRate: 0.20, merchantReferralRate: 0.10, adPointRate: 0.30, freeTrialMonths: 6, adminPassword: '1234', qrPin: '1234' },
     stores: [
       { id:'yeosu-seaside', name:'씨사이드 인 여수 호텔 앤 리조트', region:'여수', category:'호텔', rating:4.8, reviews:1530, location:'여수 돌산대교 1.7km', cover:'g-ocean', tags:['오션뷰','루프탑 수영장','주차 무료'],
         items:[ {name:'스텐다드 오션뷰', price:77000, desc:'기준 2인 · 침대 1개 · 바다 전망'}, {name:'프리미엄스파 오션뷰', price:84000, desc:'기준 2인 · 스파 욕조 · 오션뷰'}, {name:'VIP풀빌라룸 오션뷰', price:205000, desc:'기준 4인 · 최대 6인 · 루프탑 수영장'} ] },
@@ -3554,7 +3554,7 @@ function seedData(){
         items:[ {name:'스탠다드 더블', price:86000, desc:'기준 2인 · 시티뷰'}, {name:'오션뷰 패밀리', price:138000, desc:'기준 4인 · 바다 전망'} ] },
       { id:'jeju-palace', name:'제주 팔레스 호텔', region:'제주', category:'호텔', rating:4.4, reviews:725, location:'제주시 연동', cover:'g-berry', tags:['도심','공항 10분','주차 무료'],
         items:[ {name:'디럭스 더블', price:92000, desc:'기준 2인 · 도심 전망'}, {name:'패밀리 트윈', price:132000, desc:'기준 4인 · 침대 2개'} ] },
-      { id:'yeosu-bada-table', name:'여수 바다식당', region:'여수', category:'식당', rating:4.6, reviews:287, location:'여수 이순신광장 도보 5분', cover:'g-rose', tags:['해산물','물회','주차 가능'], partyDiscount:{excludeSingle:true,rate:10,limit:10000,startHour:null,endHour:null},
+      { id:'yeosu-bada-table', name:'여수 바다식당', region:'여수', category:'식당', rating:4.6, reviews:287, location:'여수 이순신광장 도보 5분', cover:'g-rose', tags:['해산물','물회','주차 가능'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:null,endHour:null},
         items:[ {name:'오징어 물회', price:22000, desc:'여수 산 오징어 + 채소'}, {name:'서대회', price:25000, desc:'제철 서대 + 초장'}, {name:'해산물 한상', price:45000, desc:'2인 기준 · 제철 해산물'} ] },
       { id:'yeosu-sunset', name:'여수 낭만포차', region:'여수', category:'식당', rating:4.5, reviews:190, location:'여수 종포해양공원 도보 3분', cover:'g-berry', tags:['야경','조개구이','포장 가능'], partyDiscount:{excludeSingle:true,rate:30,limit:8000,startHour:18,endHour:20},
         items:[ {name:'조개구이', price:30000, desc:'2인 기준 · 계절 조개'}, {name:'케이준 감자', price:8000, desc:'매콤 시즈닝'} ] },
@@ -3582,8 +3582,8 @@ function seedData(){
       { id:'c-cafe-50', storeName:'카페 전용', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
       { id:'c-cafe-30', storeName:'제주 함덕 바다카페', storeId:'jeju-bada-cafe', category:'카페', type:'percent', rate:30, amount:0, limit:5000, startHour:10, endHour:12, validDays:14, pack:false, desc:'오전 10~12시 시간대 한정 · 최대 5,000원' },
       { id:'c-dinner-30', storeName:'여수 낭만포차', storeId:'yeosu-sunset', category:'식당', type:'percent', rate:30, amount:0, limit:8000, startHour:18, endHour:20, validDays:14, pack:false, desc:'저녁 6~8시 시간대 한정 · 최대 8,000원' },
-      { id:'pack-resort', storeName:'리조트 타임특가', category:'리조트', type:'percent', rate:10, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 리조트 타임특가 10%' },
-      { id:'pack-hotel', storeName:'호텔 타임특가', category:'호텔', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 호텔 타임특가 15%' },
+      { id:'pack-resort', storeName:'리조트 타임특가', category:'리조트', type:'percent', rate:20, amount:0, limit:40000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 리조트 타임특가 20% · 최대 40,000원' },
+      { id:'pack-hotel', storeName:'호텔 타임특가', category:'호텔', type:'percent', rate:20, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 호텔 타임특가 20% · 최대 30,000원' },
       { id:'pack-food', storeName:'식당 오후 2~4시 타임특가', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 식당 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' },
       { id:'pack-cafe', storeName:'카페 오후 2~4시 타임특가', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 카페 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' }
     ],
@@ -3594,7 +3594,7 @@ function seedData(){
       { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔/리조트 특가 보기', active:true, linkType:'category', linkValue:'호텔/리조트' },
       { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가', sub:'지역별 타임특가 · 업체 상세에서 타임특가 쿠폰 하나씩 받기', cta:'타임특가 보기', active:true, linkType:'timedeal', linkValue:'' },
       { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 50% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
-      { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 쿠폰 쓰면 할인액 30% 광고포인트', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
+      { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'지역별 선착순 100곳 · 6개월 무료', sub:'무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환) · 수수료 0원', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
     ],
     merchant: {
       storeId:'yeosu-bada-table', name:'여수 바다식당', balance:18600,
@@ -3705,7 +3705,7 @@ function loadData(){
     const freshBanners = base.banners;
     const seedCoupons = base.coupons.map(c=>Object.assign({}, c));
     const merged = Object.assign(base, parsed, { settings: Object.assign(base.settings, parsed.settings||{}) });
-    if(!merged.settings.freeTrialMonths) merged.settings.freeTrialMonths = 3;
+    if(!merged.settings.freeTrialMonths || merged.settings.freeTrialMonths < 6) merged.settings.freeTrialMonths = 6;
     // 간편로그인 계정 필드 보강 (이전 버전 호환)
     merged.user = Object.assign({ loggedIn:false, name:'', provider:null, email:'', role:'customer' }, merged.user || {});
     merged.merchantAuth = Object.assign({ loggedIn:false, provider:null, name:'', email:'', registered:false, storeId:null, registeredAt:null }, merged.merchantAuth || {});
@@ -3737,7 +3737,7 @@ function loadData(){
     // 이전 버전 호환: 운영자 부담 웰컴 쿠폰 제거 · 업체 자체 타임특가 모음 명칭으로 갱신
     merged.coupons = (Array.isArray(merged.coupons) ? merged.coupons : []).filter(c=>c && c.id !== 'welcome-5000');
     merged.coupons.forEach(c=>{
-      if(c.pack){ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC){ c.storeName = freshC.storeName; c.desc = freshC.desc; } }
+      if(c.pack){ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC){ c.storeName = freshC.storeName; c.desc = freshC.desc; c.type = freshC.type; c.rate = freshC.rate; c.amount = freshC.amount; c.limit = freshC.limit; c.startHour = freshC.startHour; c.endHour = freshC.endHour; } }
     });
     seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc)); });
     merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
@@ -5533,24 +5533,24 @@ const OB_SLIDES = [
     desc:'사장님이 업체 모드에서 직접 등록한 타임특가를 홈 오늘의 타임특가에서 골라, 업체 상세에서 하나씩 받아 쿠폰함에 차곡차곡. 즉시 적용해 미리 결제 금액을 확인하세요.',
     bullets:['오늘의 타임특가에서 지역·업체별로 골라 보기','업체 상세에서 타임특가 쿠폰 하나씩 받기','사용 가능·사용 완료를 한눈에'],
     visual:`<div class="mini-stack">
-      <div class="ms-ticket">리조트 타임특가 10% <span>최대 30,000원</span></div>
-      <div class="ms-ticket">호텔 타임특가 15% <span>최대 20,000원</span></div>
+      <div class="ms-ticket">리조트 타임특가 20% <span>최대 40,000원</span></div>
+      <div class="ms-ticket">호텔 타임특가 20% <span>최대 30,000원</span></div>
       <div class="ms-ticket">식당 오후 2~4시 50% <span>최대 10,000원</span></div>
       <div class="ms-ticket">카페 오후 2~4시 50% <span>1인 제외</span></div>
     </div>`
   },
   {
     kicker:'STEP 4 · 사장님·파트너',
-    title:'첫 가입 3개월 무료,\n4개월 차부터 월정액만',
-    desc:'업체는 첫 가입 3개월 무료로 시작해요. 4개월 차부터 월정액만 내고 쿠폰을 발행하고, 고객이 쿠폰을 쓰면 할인액의 30%가 앱 내 광고 전용 포인트로 쌓입니다.',
-    bullets:['첫 가입 3개월 무료 · 4개월 차부터 월 19,900원(조정 가능)','수수료 0% · 할인액 30% → 상단 노출·배너 전용 포인트','소개 업체가 4개월 차 유료 전환·유지되는 동안 파트너 수익 매달 반복'],
+    title:'지역별 선착순 100곳,\n6개월 무료',
+    desc:'업체는 지역별 선착순 100곳까지 6개월 무료예요. 무료 종료 30일 전 안내하고 자동 결제는 없어요. 동의한 업체만 7개월 차부터 월정액 19,900원으로 전환돼요.',
+    bullets:['지역별 선착순 100곳 · 6개월 무료 · 7개월 차부터 월 19,900원(조정 가능)','무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환)','수수료 0% · 할인액 30% → 광고 포인트 · 소개 업체 유료 전환 시 파트너 수익 매달 반복'],
     visual:`<div class="mini-merchant">
       <div class="mm-row"><span>수수료</span><b>0원</b></div>
-      <div class="mm-row"><span>첫 가입 3개월</span><b>0원 · 무료</b></div>
-      <div class="mm-row"><span>4개월 차부터 월정액</span><b>19,900원</b></div>
+      <div class="mm-row"><span>지역별 선착순 100곳</span><b>6개월 무료</b></div>
+      <div class="mm-row"><span>7개월 차부터 월정액</span><b>19,900원</b></div>
       <div class="mm-point"><small>광고 전용 포인트 (할인액 30%)</small><b>+3,000P</b></div>
       <div class="mm-row"><span>파트너 반복 수수료</span><b>월 3,980원</b></div>
-      <div class="mm-foot">현금 환급 아님 · 앱 내 광고에만 사용</div>
+      <div class="mm-foot">무료 종료 30일 전 안내 · 자동 결제 없음<br>현금 환급 아님 · 앱 내 광고에만 사용</div>
     </div>`
   }
 ];
@@ -5636,7 +5636,7 @@ function onboardingHTML(){
   const dirCls = ui.obDir === 'next' ? ' enter-from-right' : (ui.obDir === 'prev' ? ' enter-from-left' : '');
   return `<div class="ob">
     <div class="ob-top">
-      <div class="ob-brand"><span class="brand-mark">${icon('ticket')}</span> 다까까 <span class="brand-preview" style="background:rgba(45,212,191,.18);color:#5EEAD4">미리보기</span></div>
+      <div class="ob-brand"><span class="brand-mark">${icon('ticket')}</span> 다까까</div>
       <button class="ob-skip" data-action="obSkip">건너뛰기 ${icon('chev-r')}</button>
     </div>
     <div class="ob-body">
@@ -5666,8 +5666,8 @@ function onboardingHTML(){
 /* 인트로 게이트 — 사진이 들어간 혜택 슬라이드 (좌우 스와이프) */
 const GATE_SLIDES = [
   { tag:'오늘의 대표 특가', icon:'flame', right:'여수 · 호텔', photo:'hotel-ocean-room',
-    title:'씨사이드 인 여수 호텔 앤 리조트', desc:'스텐다드 오션뷰 · 호텔 15% 쿠폰 적용 시',
-    price:`<s>${won(77000)}</s><b>${won(65450)}</b><i>15% 쿠폰</i>` },
+    title:'씨사이드 인 여수 호텔 앤 리조트', desc:'스텐다드 오션뷰 · 호텔 타임특가 20% 적용 시',
+    price:`<s>${won(77000)}</s><b>${won(61600)}</b><i>타임특가 20%</i>` },
   { tag:'시간대 타임특가', icon:'clock', right:'최대 10,000원', photo:'food-mulhoe',
     title:'오후 2~4시, 식당·카페 50%', desc:'여수 바다식당 · 여수 오션뷰 브런치 카페 · 제주 함덕 바다카페',
     price:`<b style="font-size:22px">오후 2~4시</b><i>한도 10,000원</i>` },
@@ -5720,7 +5720,6 @@ function introHTML(){
     <div class="gate-wrap">
       <div class="gate-top">
         <div class="gate-brand"><span class="brand-mark">${icon('ticket')}</span> 다까까</div>
-        <span class="gate-chip">미리보기 시안</span>
       </div>
       <div class="gate-main">
         <div class="gate-left">
@@ -5738,7 +5737,7 @@ function introHTML(){
             </div>
             <div class="gate-pack">
               <span class="gp-ic">${icon('gift')}</span>
-              <div><b>사장님 직접 등록 · 오늘의 타임특가</b><small>수수료 0원 · 업체 자체 할인 · 리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
+              <div><b>사장님 직접 등록 · 오늘의 타임특가</b><small>수수료 0원 · 업체 자체 할인 · 리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
             </div>
           </div>
           <div class="gate-cats" aria-label="빠른 카테고리 진입">
@@ -5764,7 +5763,7 @@ function introHTML(){
             </div>
             <div class="gate-pack">
               <span class="gp-ic" style="background:linear-gradient(135deg,#10B981,#059669)">${icon('store')}</span>
-              <div><b>사장님 첫 가입 3개월 무료 · 4개월 차부터 월 19,900원</b><small>수수료 0원 · 쿠폰이 쓰이면 할인액의 30%가 앱 내 광고 전용 포인트로 적립</small></div>
+              <div><b>사장님 지역별 선착순 100곳 · 6개월 무료</b><small>무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환) · 수수료 0원</small></div>
             </div>
           </div>
         </div>
@@ -5790,7 +5789,7 @@ function topbarHTML(){
   const active = ['merchant','partner','admin'].includes(ui.view) ? '' : ui.view;
   return `<header class="topbar"><div class="topbar-in">
     <button class="brand" data-action="go" data-view="home" aria-label="다까까 홈">
-      <span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span><span class="brand-preview">미리보기</span>
+      <span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span>
     </button>
     <nav class="desk-nav" aria-label="주 메뉴">
       ${MAIN_TABS.map(t=>`<button class="${active===t.key?'active':''}" data-action="go" data-view="${t.key}">${t.label}</button>`).join('')}
@@ -5843,7 +5842,7 @@ function shellHTML(){
 function storeCardHTML(st){
   const wished = data.wishlist.includes(st.id);
   const party = isPartyStore(st);
-  const c = applicableCouponsForStore(st, false).filter(d=>d.category===st.category || !d.category);
+  const c = applicableCouponsForStore(st, false).filter(d=>(d.def.category===st.category || !d.def.category) && !isTimeDealCouponDef(d.def));
   const bestDef = c.map(x=>x.def).filter(d=>d.type==='percent').sort((a,b)=>b.rate-a.rate)[0] || null;
   const base = Math.min(...st.items.map(i=>i.price));
   const isLodgingSt = isLodgingStore(st);
@@ -5876,17 +5875,17 @@ function storeCardHTML(st){
 
 /* ---------- 오늘의 타임특가 데이터 (홈 섹션 · 전용 리스트 공용) ---------- */
 const TD_STATIC_DEALS = [
-  { storeId:'yeosu-seaside', itemIdx:0, title:'스텐다드 오션뷰 · 오늘만 특가', defId:'c-hotel-15' },
-  { storeId:'yeosu-bada-table', itemIdx:0, title:'오징어 물회 · 2인 이상 10% 할인', defId:'c-food-50' },
-  { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 50% 할인', defId:'c-cafe-50' },
-  { storeId:'seoul-lumierre-gangnam', itemIdx:0, title:'디럭스 더블 · 상시 15% 할인 특가', defId:'c-hotel-15' },
-  { storeId:'busan-haeundae-resort', itemIdx:0, title:'디럭스 오션뷰 · 10% 할인 특가', defId:'c-resort-10' },
-  { storeId:'jeju-gloucester', itemIdx:0, title:'함덕 해변 · 15% 할인 특가', defId:'c-hotel-15' },
-  { storeId:'gapyeong-cheongpyeong-resort', itemIdx:0, title:'호수뷰 디럭스 · 10% 할인 특가', defId:'c-resort-10' },
-  { storeId:'incheon-songdo-harbor', itemIdx:0, title:'송도 센트럴파크 · 15% 할인 특가', defId:'c-hotel-15' },
-  { storeId:'gangwon-sokcho-resort', itemIdx:0, title:'속초 오션뷰 · 10% 할인 특가', defId:'c-resort-10' },
-  { storeId:'gyeongju-bomun-hotel', itemIdx:0, title:'보문호 뷰 · 15% 할인 특가', defId:'c-hotel-15' },
-  { storeId:'danyang-sobaek-resort', itemIdx:0, title:'도담삼봉 뷰 · 10% 할인 특가', defId:'c-resort-10' }
+  { storeId:'yeosu-seaside', itemIdx:0, title:'스텐다드 오션뷰 · 오늘만 특가', defId:'pack-hotel' },
+  { storeId:'yeosu-bada-table', itemIdx:0, title:'오징어 물회 · 2인 이상 20% 할인', defId:'pack-food' },
+  { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 50% 할인', defId:'pack-cafe' },
+  { storeId:'seoul-lumierre-gangnam', itemIdx:0, title:'디럭스 더블 · 상시 20% 할인 특가', defId:'pack-hotel' },
+  { storeId:'busan-haeundae-resort', itemIdx:0, title:'디럭스 오션뷰 · 20% 할인 특가', defId:'pack-resort' },
+  { storeId:'jeju-gloucester', itemIdx:0, title:'함덕 해변 · 20% 할인 특가', defId:'pack-hotel' },
+  { storeId:'gapyeong-cheongpyeong-resort', itemIdx:0, title:'호수뷰 디럭스 · 20% 할인 특가', defId:'pack-resort' },
+  { storeId:'incheon-songdo-harbor', itemIdx:0, title:'송도 센트럴파크 · 20% 할인 특가', defId:'pack-hotel' },
+  { storeId:'gangwon-sokcho-resort', itemIdx:0, title:'속초 오션뷰 · 20% 할인 특가', defId:'pack-resort' },
+  { storeId:'gyeongju-bomun-hotel', itemIdx:0, title:'보문호 뷰 · 20% 할인 특가', defId:'pack-hotel' },
+  { storeId:'danyang-sobaek-resort', itemIdx:0, title:'도담삼봉 뷰 · 20% 할인 특가', defId:'pack-resort' }
 ];
 function timeDealEntries(){
   const list = TD_STATIC_DEALS.map(d=>Object.assign({}, d));
@@ -5947,9 +5946,9 @@ function viewHome(){
   </form>
 
   <div class="home-top">
-  <div class="notice-bar" role="button" tabindex="0" data-action="go" data-view="merchant" aria-label="공지: 다까까 업체 첫 가입 3개월 무료 · 수수료 0원 안내">
+  <div class="notice-bar" role="button" tabindex="0" data-action="go" data-view="merchant" aria-label="공지: 다까까 업체 지역별 선착순 6개월 무료 · 수수료 0원 안내">
     <span class="notice-badge">공지</span>
-    <span class="notice-txt">업체 첫 가입 3개월 무료 · 수수료 0원 안내</span>
+    <span class="notice-txt">업체 지역별 선착순 6개월 무료 · 수수료 0원</span>
     ${icon('chev-r')}
   </div>
 
@@ -6008,8 +6007,8 @@ function viewHome(){
       </div>
       <div class="panel" style="margin-top:0">
         <h3>${icon('store')} 사장님이신가요?</h3>
-        <p class="p-sub">첫 가입 3개월 무료 · 4개월 차부터 월정액 ${won(data.settings.monthlyFee)}. 수수료 0원, 쿠폰이 쓰이면 할인액의 30%가 앱 내 광고 전용 포인트로 적립됩니다.</p>
-        <button class="btn btn-mint btn-sm btn-block" data-action="go" data-view="merchant">업체 대시보드 미리보기 ${icon('arrow-right')}</button>
+        <p class="p-sub">지역별 선착순 100곳 · 6개월 무료. 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 ${won(data.settings.monthlyFee)} 전환). 수수료 0원, 쿠폰이 쓰이면 할인액의 30%가 앱 내 광고 전용 포인트로 적립됩니다.</p>
+        <button class="btn btn-mint btn-sm btn-block" data-action="go" data-view="merchant">업체 대시보드 보기 ${icon('arrow-right')}</button>
       </div>
     </aside>
   </div>`;
@@ -6110,8 +6109,8 @@ const PHOTO_CHIPS = [
   { label:'카페', plain:'카페', photo:'cafe-ocean-brunch', kind:'cat', val:'카페' }
 ];
 const PROMO_BANNERS = [
-  { tag:'오늘의 타임특가', title:'지역별 타임특가 · 업체별로 하나씩 받기', sub:'리조트 10% · 호텔 15% · 식당·카페 오후 2~4시 50% · 사장님 직접 등록', cta:'타임특가 보기', photo:'hotel-rooftop', action:'timedeal' },
-  { tag:'사장님', title:'첫 가입 3개월 무료 · 수수료 0원', sub:'4개월 차부터 월정액 19,900원 · 사장님 모드', cta:'사장님 모드', photo:'cafe-seaside-interior', action:'merchant' },
+  { tag:'오늘의 타임특가', title:'지역별 타임특가 · 업체별로 하나씩 받기', sub:'리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 50% · 사장님 직접 등록', cta:'타임특가 보기', photo:'hotel-rooftop', action:'timedeal' },
+  { tag:'사장님', title:'지역별 선착순 100곳 · 6개월 무료', sub:'무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환) · 수수료 0원', cta:'사장님 모드', photo:'cafe-seaside-interior', action:'merchant' },
   { tag:'타임세일', title:'오후 2~4시, 식당·카페 50% 할인', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', photo:'food-mulhoe', action:'food' }
 ];
 function whereToCardHTML(active){
@@ -6165,7 +6164,7 @@ function promoBannerHTML(){
   </div>`;
 }
 function bestPercentCoupon(st){
-  const c = applicableCouponsForStore(st, false).filter(d=>d.category===st.category || !d.category);
+  const c = applicableCouponsForStore(st, false).filter(d=>(d.def.category===st.category || !d.def.category) && !isTimeDealCouponDef(d.def));
   return c.map(x=>x.def).filter(d=>d.type==='percent').sort((a,b)=>b.rate-a.rate)[0] || null;
 }
 function sotkaCouponFor(st){ const b = bestPercentCoupon(st); return !!(b && (b.rate||0) >= 10); }
@@ -6437,13 +6436,13 @@ function viewMy(){
 
   ${recentStores.length?`<div class="sec-head" style="margin-top:20px"><h2 class="sec-title" style="font-size:16px">${icon('eye')} 최근 본 업체</h2></div><div class="store-grid">${recentStores.map(storeCardHTML).join('')}</div>`:''}
 
-  <div class="sec-head" style="margin-top:20px"><h2 class="sec-title" style="font-size:16px">${icon('info')} 미리보기 안내</h2></div>
+  <div class="sec-head" style="margin-top:20px"><h2 class="sec-title" style="font-size:16px">${icon('info')} 데모 안내</h2></div>
   <div class="card menu-list" style="margin-top:0">
     <button class="menu-item" data-action="replayOnboarding"><span class="mi-ic mi-blue">${icon('play')}</span><span class="mi-txt"><b>온보딩 다시 보기</b><small>첫 실행 안내 슬라이드 4장</small></span>${icon('chev-r')}</button>
     <button class="menu-item" data-action="replayIntro"><span class="mi-ic mi-coral">${icon('sparkles')}</span><span class="mi-txt"><b>인트로 게이트 다시 보기</b><small>메인 홈 들어가기 전 화면</small></span>${icon('chev-r')}</button>
     <button class="menu-item" data-action="resetData"><span class="mi-ic mi-grey">${icon('refresh')}</span><span class="mi-txt"><b>데모 데이터 초기화</b><small>쿠폰·포인트·설정을 처음 상태로</small></span>${icon('chev-r')}</button>
   </div>
-  <p class="demo-note">다까까(dakkakka) · 로컬 미리보기 시안으로 실제 예약·결제·회원가입·외부 전송이 없습니다.<br>시안용 예시 데이터입니다.</p>`;
+  <p class="demo-note">다까까(dakkakka) · 로컬 데모로 실제 예약·결제·회원가입·외부 전송이 없습니다.<br>시안용 예시 데이터입니다.</p>`;
 }
 
 /* ---------- Merchant ---------- */
@@ -6482,7 +6481,7 @@ function viewMerchant(){
   const calc = merchantCalc(selDef ? selDef.id : '', amount, party, store);
   const topActive = m.adStatus.topUntil && new Date(m.adStatus.topUntil) > new Date();
   const bannerActive = m.adStatus.bannerUntil && new Date(m.adStatus.bannerUntil) > new Date();
-  const fm = data.settings.freeTrialMonths || 3;
+  const fm = data.settings.freeTrialMonths || 6;
   return `
   <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>업체 사장님 모드</h1><button class="btn btn-ghost btn-xs" data-action="logoutMerchant" style="flex:0 0 auto">${icon('logout')} 로그아웃</button></div>
   <div class="criteria-box" id="merchant-signup-done" style="margin-bottom:10px"><b>${icon('check-circle')} 업체 회원 가입 완료</b> — ${esc(auth.name || store.name)} (${esc((SOCIAL_PROVIDERS[auth.provider] ? SOCIAL_PROVIDERS[auth.provider].label : '데모'))} 인증${auth.provider ? '' : '·가입 완료 업체'})가 업체 상세정보 입력까지 마쳐 쿠폰·타임특가·매장 QR 등록 권한이 활성화됐어요.<span class="cb-foot">업체 상세정보: ${esc(store.profile && store.profile.address ? store.profile.address : store.location)} · 대표자 ${esc(store.profile && store.profile.ownerName ? store.profile.ownerName : '-')} · 직원 PIN ${esc(storeQrPin(store))}</span></div>
@@ -6493,19 +6492,19 @@ function viewMerchant(){
     </select>
   </div>
   <div class="sub-hero mint">
-    <div class="sh-top"><span class="sh-chip">${icon('store')} ${esc(store.name)} · ${esc(store.region)}</span><span class="sh-chip">첫 가입 3개월 무료 · ${fm+1}개월 차부터 월정액 ${won(fee)}/월 · 수수료 0원</span></div>
+    <div class="sh-top"><span class="sh-chip">${icon('store')} ${esc(store.name)} · ${esc(store.region)}</span><span class="sh-chip">지역별 선착순 6개월 무료 · ${fm+1}개월 차부터 월정액 ${won(fee)}/월 · 수수료 0원</span></div>
     <h2>${icon('coins')} 내 광고 포인트 적립 현황</h2>
     <div class="sh-bal"><b class="num" id="merchant-balance">${fmt(m.balance)}</b><small>P 보유 잔액</small></div>
     <p>쿠폰 사용 시 <b>할인액의 30%</b>가 자동 적립 · 현금 환급 불가 · 앱 안에서 우리 업체 상단 노출·배너 광고에만 사용하는 비현금 포인트</p>
   </div>
 
   <div class="trial-box" id="merchant-trial">
-    <div class="trial-head"><b>${icon('gift')} 첫 가입 3개월 무료 혜택</b><span class="pill pill-mint">무료 체험 중</span></div>
-    <div class="trial-steps" style="grid-template-columns:repeat(${fm+1},1fr)">
+    <div class="trial-head"><b>${icon('gift')} 지역별 선착순 100곳 · 6개월 무료 혜택</b><span class="pill pill-mint">무료 체험 중</span></div>
+    <div class="trial-steps" style="grid-template-columns:repeat(${fm>=5?Math.ceil((fm+1)/2):fm+1},1fr)">
       ${Array.from({length: fm}, (_,i)=>`<div class="on"><small>${i+1}개월 차</small><b>0원</b></div>`).join('')}
       <div><small>${fm+1}개월 차부터</small><b>${won(fee)}/월</b></div>
     </div>
-    <p class="hint">첫 가입 3개월은 월정액 <b>0원</b>(무료 체험) · ${fm+1}개월 차부터 월정액 <b>${won(fee)}</b>만 납부 · <b>수수료 0%</b></p>
+    <p class="hint">지역별 선착순 100곳 · ${fm}개월은 월정액 <b>0원</b>(무료) · 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 <b>${won(fee)}</b> 전환) · ${fm+1}개월 차부터 월정액 <b>${won(fee)}</b>만 납부 · <b>수수료 0%</b></p>
   </div>
 
   <section class="panel" id="merchant-coupon-register" style="margin-top:12px">
@@ -6643,7 +6642,7 @@ function viewMerchant(){
       </section>
     </div>
   </div>
-  <div class="note-box" style="margin-top:12px">사장님 모드도 고객 모드와 같은 앱 안에서 전환됩니다. <b>첫 가입 3개월 무료</b> 후 ${fm+1}개월 차부터 월정액이 적용되고, 업체 쿠폰·타임특가는 위 <b>업체 쿠폰·타임특가 등록</b>에서 우리 매장 전용으로 등록할 수 있어요.</div>`;
+  <div class="note-box" style="margin-top:12px">사장님 모드도 고객 모드와 같은 앱 안에서 전환됩니다. <b>지역별 선착순 100곳 · 6개월 무료</b>(무료 종료 30일 전 안내 · 자동 결제 없음, 동의 시 월 ${won(fee)} 전환) 후 ${fm+1}개월 차부터 월정액이 적용되고, 업체 쿠폰·타임특가는 위 <b>업체 쿠폰·타임특가 등록</b>에서 우리 매장 전용으로 등록할 수 있어요.</div>`;
 }
 
 /* ---------- Partner ---------- */
@@ -6655,7 +6654,7 @@ const PARTNER_POOL = [
   { name:'여수 낭만포차', region:'여수' }
 ];
 function trialInfoFor(r){
-  const fm = data.settings.freeTrialMonths || 3;
+  const fm = data.settings.freeTrialMonths || 6;
   const months = Math.max(1, Math.floor((Date.now() - (r.joinedAt || Date.now())) / (30*86400000)) + 1);
   const inTrial = !!r.active && months <= fm;
   const paying = !!r.active && months > fm;
@@ -6664,23 +6663,23 @@ function trialInfoFor(r){
 function viewPartner(){
   const p = data.partner;
   const fee = data.settings.monthlyFee;
-  const fm = data.settings.freeTrialMonths || 3;
+  const fm = data.settings.freeTrialMonths || 6;
   const perStore = Math.round(fee * data.settings.partnerRate);
   if(!p.registered){
     return `
     <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>영업 파트너</h1><span class="pill pill-purple">반복 수수료</span></div>
     <div class="sub-hero purple">
-      <div class="sh-top"><span class="sh-chip">${icon('link')} 영업 파트너 센터</span><span class="sh-chip">가입비 0원</span><span class="sh-chip">소개 업체 첫 가입 3개월 무료</span></div>
+      <div class="sh-top"><span class="sh-chip">${icon('link')} 영업 파트너 센터</span><span class="sh-chip">가입비 0원</span><span class="sh-chip">소개 업체 지역별 선착순 6개월 무료</span></div>
       <h2>업체를 소개하고, 매달 반복 수익을 받으세요</h2>
-      <p>소개한 업체는 <b>첫 가입 3개월 무료</b>로 시작하고, ${fm+1}개월 차부터 월정액(${won(fee)})을 납부·유지하는 동안 매달 월정액의 ${Math.round(data.settings.partnerRate*100)}%(${won(perStore)})가 반복 지급됩니다.</p>
+      <p>소개한 업체는 <b>지역별 선착순 100곳 · 6개월 무료</b>로 시작하고, 무료 종료 30일 전 안내 후 동의한 업체만 ${fm+1}개월 차부터 월정액(${won(fee)})으로 전환(자동 결제 없음)되며, 월정액을 납부·유지하는 동안 매달 월정액의 ${Math.round(data.settings.partnerRate*100)}%(${won(perStore)})가 반복 지급됩니다.</p>
     </div>
     <div class="trial-box" id="partner-trial-intro" style="border-color:#C7D2FE">
-      <div class="trial-head"><b style="color:#4F40D8">${icon('gift')} 첫 가입 3개월 무료 · 파트너 수익 구조</b><span class="pill pill-purple">${fm}개월 무료</span></div>
-      <div class="trial-steps" style="grid-template-columns:repeat(${fm+1},1fr)">
+      <div class="trial-head"><b style="color:#4F40D8">${icon('gift')} 지역별 선착순 100곳 · 6개월 무료 · 파트너 수익 구조</b><span class="pill pill-purple">${fm}개월 무료</span></div>
+      <div class="trial-steps" style="grid-template-columns:repeat(${fm>=5?Math.ceil((fm+1)/2):fm+1},1fr)">
         ${Array.from({length: fm}, (_,i)=>`<div class="on" style="background:#EEECFF;border-color:#C7D2FE"><small>${i+1}개월 차</small><b style="color:#4F40D8">0원</b></div>`).join('')}
         <div><small>${fm+1}개월 차부터</small><b>${won(perStore)}/월</b></div>
       </div>
-      <p class="hint">무료 체험 ${fm}개월 동안은 파트너 수수료가 발생하지 않아요. <b>${fm+1}개월 차 유료 전환부터 매달 반복 지급</b>됩니다.</p>
+      <p class="hint">지역별 선착순 100곳 · 무료 체험 ${fm}개월 동안은 파트너 수수료가 발생하지 않아요. 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 ${won(fee)} 전환). <b>${fm+1}개월 차 유료 전환부터 매달 반복 지급</b>됩니다.</p>
     </div>
     <section class="panel">
       <h3>${icon('user')} 파트너 등록</h3>
@@ -6699,7 +6698,7 @@ function viewPartner(){
     <div class="panel">
       <h3>${icon('coins')} 수익 구조</h3>
       <div class="hist-list">
-        <div class="hist-row earn"><span class="hi-ic">${icon('store')}</span><span class="hi-txt"><b>업체 1곳 소개</b><small>첫 가입 3개월 무료 체험 → ${fm+1}개월 차부터 월정액 ${won(fee)} 납부·유지 시</small></span><span class="hi-pts">${fm+1}개월 차부터 월 ${won(perStore)}</span></div>
+        <div class="hist-row earn"><span class="hi-ic">${icon('store')}</span><span class="hi-txt"><b>업체 1곳 소개</b><small>지역별 선착순 6개월 무료 체험 → ${fm+1}개월 차부터 월정액 ${won(fee)} 납부·유지 시</small></span><span class="hi-pts">${fm+1}개월 차부터 월 ${won(perStore)}</span></div>
         <div class="hist-row earn"><span class="hi-ic">${icon('users')}</span><span class="hi-txt"><b>소개 업체 5곳</b><small>5곳 모두 유료 전환·유지 시 · 매달 반복 지급</small></span><span class="hi-pts">월 ${won(perStore*5)}</span></div>
         <div class="hist-row earn"><span class="hi-ic">${icon('trend')}</span><span class="hi-txt"><b>소개 업체 10곳</b><small>10곳 모두 유료 전환·유지 시 · 영업 지역 확대</small></span><span class="hi-pts">월 ${won(perStore*10)}</span></div>
       </div>
@@ -6713,20 +6712,20 @@ function viewPartner(){
   return `
   <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>영업 파트너 센터</h1><span class="pill pill-purple">${esc(p.name)} 파트너</span></div>
   <div class="sub-hero purple">
-    <div class="sh-top"><span class="sh-chip">${icon('link')} 파트너 코드 ${esc(p.code)}</span><span class="sh-chip">첫 가입 3개월 무료 · ${fm+1}개월 차부터 반복 지급</span></div>
+    <div class="sh-top"><span class="sh-chip">${icon('link')} 파트너 코드 ${esc(p.code)}</span><span class="sh-chip">지역별 선착순 6개월 무료 · ${fm+1}개월 차부터 반복 지급</span></div>
     <h2>이번 달 예상 수익</h2>
     <div class="sh-bal"><b class="num" id="partner-income">${fmt(monthly)}</b><small>원 / 월</small></div>
     <p>유료 전환·유지 중 ${payingList.length}곳 × 월 ${won(perStore)} (월정액 ${won(fee)}의 ${Math.round(data.settings.partnerRate*100)}%) · 무료 체험 중 ${trialList.length}곳은 ${fm+1}개월 차부터 반영</p>
   </div>
   <div class="trial-box" id="partner-trial" style="border-color:#C7D2FE">
-    <div class="trial-head"><b style="color:#4F40D8">${icon('gift')} 첫 가입 3개월 무료 적용</b><span class="pill pill-purple">무료 체험 ${trialList.length}곳</span></div>
-    <div class="trial-steps" style="grid-template-columns:repeat(${fm+1},1fr)">
+    <div class="trial-head"><b style="color:#4F40D8">${icon('gift')} 지역별 선착순 100곳 · 6개월 무료 적용</b><span class="pill pill-purple">무료 체험 ${trialList.length}곳</span></div>
+    <div class="trial-steps" style="grid-template-columns:repeat(${fm>=5?Math.ceil((fm+1)/2):fm+1},1fr)">
       ${Array.from({length: fm}, (_,i)=>`<div class="on" style="background:#EEECFF;border-color:#C7D2FE"><small>${i+1}개월 차</small><b style="color:#4F40D8">0원</b></div>`).join('')}
       <div><small>${fm+1}개월 차부터</small><b>${won(perStore)}/월</b></div>
     </div>
-    <p class="hint">소개 업체는 첫 가입 ${fm}개월 무료 체험 후 <b>${fm+1}개월 차부터 월정액 ${won(fee)} 납부·유지</b> 시 파트너에게 매달 <b>${won(perStore)}</b> 지급 · 무료 체험 중 ${trialList.length}곳은 아직 수익에 포함되지 않습니다.</p>
+    <p class="hint">소개 업체는 지역별 선착순 100곳 · ${fm}개월 무료 체험 후(무료 종료 30일 전 안내 · 자동 결제 없음, 동의 시 월 ${won(fee)} 전환) <b>${fm+1}개월 차부터 월정액 ${won(fee)} 납부·유지</b> 시 파트너에게 매달 <b>${won(perStore)}</b> 지급 · 무료 체험 중 ${trialList.length}곳은 아직 수익에 포함되지 않습니다.</p>
   </div>
-  <div class="recurring-banner">${icon('refresh')} 정산 구조: 첫 가입 3개월 무료 체험 → ${fm+1}개월 차부터 매달 월정액 ${won(fee)} 납부·유지 → 파트너에게 매달 ${won(perStore)} 반복 지급</div>
+  <div class="recurring-banner">${icon('refresh')} 정산 구조: 지역별 선착순 100곳 · ${fm}개월 무료 체험 → ${fm+1}개월 차부터 매달 월정액 ${won(fee)} 납부·유지 → 파트너에게 매달 ${won(perStore)} 반복 지급</div>
   <div class="kpi-row">
     <div class="kpi purple"><small>유료 유지 업체</small><b>${payingList.length}<em>곳</em></b></div>
     <div class="kpi" style="background:var(--purple-soft)"><small>무료 체험 중</small><b style="color:#4F40D8">${trialList.length}<em>곳</em></b></div>
@@ -6738,12 +6737,12 @@ function viewPartner(){
     <div class="referred-list">
       ${infos.map(({r,t})=>`<div class="referred-row">
         <div><b>${esc(r.name)}</b><small>${esc(r.region)} · ${t.inTrial ? `무료 체험 ${t.months}개월 차 (${fm+1}개월 차부터 월정액)` : (t.paying ? '유료 유지 중 · 매달 반복' : '계약 대기')}</small></div>
-        <div class="rr-amt">${t.paying ? '월 '+won(perStore) : (t.inTrial ? `+${fm+1}개월 차부터` : '-')}<small>${t.paying ? '반복 지급' : (t.inTrial ? '첫 3개월 무료' : '가입 후 시작')}</small></div>
+        <div class="rr-amt">${t.paying ? '월 '+won(perStore) : (t.inTrial ? `+${fm+1}개월 차부터` : '-')}<small>${t.paying ? '반복 지급' : (t.inTrial ? '선착순 6개월 무료' : '가입 후 시작')}</small></div>
       </div>`).join('')}
     </div>
     <div class="ref-code"><span>${icon('link')} 내 소개 코드: ${esc(p.code)}</span><button data-action="copyText" data-text="${esc(p.code)}">${icon('copy')} 복사</button></div>
   </section>
-  <p class="demo-note">시안용 예시입니다. 실제 수익은 소개 업체가 첫 가입 3개월 무료 체험을 마치고 ${fm+1}개월 차부터 월정액을 납부·유지하는 조건에 따라 달라집니다.</p>`;
+  <p class="demo-note">시안용 예시입니다. 실제 수익은 소개 업체가 지역별 선착순 100곳 · 6개월 무료 체험을 마치고 ${fm+1}개월 차부터 월정액을 납부·유지하는 조건에 따라 달라집니다.</p>`;
 }
 
 /* ---------- Admin ---------- */
@@ -6763,7 +6762,7 @@ function normalizeSim(){
 function simCompute(){
   const fee = data.settings.monthlyFee;
   const s = normalizeSim();
-  const fm = data.settings.freeTrialMonths || 3;
+  const fm = data.settings.freeTrialMonths || 6;
   const stores = s.stores;
   const freeTrial = s.freeTrial;
   const paidStores = Math.max(0, stores - freeTrial);
@@ -6783,7 +6782,7 @@ function simCompute(){
 function simResultsHTML(){
   const r = simCompute();
   return `
-  <div class="sim-row"><span>무료 체험 중 (첫 가입 ${r.fm}개월 무료)<span class="formula">전체 ${r.stores}곳 중 ${r.freeTrial}곳 · 1~${r.fm}개월 차 월정액 0원</span></span><span>${r.freeTrial}곳 · 0원</span></div>
+  <div class="sim-row"><span>무료 체험 중 (지역별 선착순 ${r.fm}개월 무료)<span class="formula">전체 ${r.stores}곳 중 ${r.freeTrial}곳 · 1~${r.fm}개월 차 월정액 0원</span></span><span>${r.freeTrial}곳 · 0원</span></div>
   <div class="sim-row"><span>유료 과금 대상 업체<span class="formula">전체 ${r.stores}곳 − 무료 체험 ${r.freeTrial}곳</span></span><span>${r.paidStores}곳</span></div>
   <div class="sim-row"><span>월정액 총매출<span class="formula">${won(r.fee)} × 유료 과금 ${r.paidStores}곳</span></span><span>${won(r.gross)}</span></div>
   <div class="sim-row minus"><span>파트너 반복 리워드<span class="formula">${won(r.fee)} × ${r.partnerStores}곳 × ${r.partnerRate}% (매달 반복)</span></span><span>-${won(r.partnerReward)}</span></div>
@@ -6822,13 +6821,13 @@ function viewAdmin(){
     </div>
     <div class="panel">
       <h3>${icon('chart')} 이번 달 예상 (시뮬레이터 기본값 기준)</h3>
-      <p class="p-sub">전체 ${r.stores}곳 중 무료 체험 ${r.freeTrial}곳(첫 가입 ${r.fm}개월 무료) 제외 · 유료 과금 ${r.paidStores}곳 × 월정액 ${won(r.fee)} = 총매출 ${won(r.gross)} · 반복 리워드 ${won(r.partnerReward + r.merchantReward)} 차감 후 <b>실제 예상 월 순수익 ${won(r.net)}</b>. 광고 포인트 ${fmt(r.adPoints)}P는 비현금(광고 전용)입니다.</p>
+      <p class="p-sub">전체 ${r.stores}곳 중 무료 체험 ${r.freeTrial}곳(지역별 선착순 100곳 · ${r.fm}개월 무료) 제외 · 유료 과금 ${r.paidStores}곳 × 월정액 ${won(r.fee)} = 총매출 ${won(r.gross)} · 반복 리워드 ${won(r.partnerReward + r.merchantReward)} 차감 후 <b>실제 예상 월 순수익 ${won(r.net)}</b>. 광고 포인트 ${fmt(r.adPoints)}P는 비현금(광고 전용)입니다.</p>
       <button class="btn btn-blue btn-sm" data-action="adminTab" data-val="sim">수익 시뮬레이터 열기 ${icon('arrow-right')}</button>
     </div>
     <div class="panel">
       <h3>${icon('info')} 운영 구조 요약</h3>
       <div class="hist-list">
-        <div class="hist-row earn"><span class="hi-ic">${icon('gift')}</span><span class="hi-txt"><b>첫 가입 3개월 무료 · ${r.fm+1}개월 차부터 월정액 ${won(data.settings.monthlyFee)}</b><small>1~${r.fm}개월 차 월정액 0원 · 수수료 0% 구조</small></span></div>
+        <div class="hist-row earn"><span class="hi-ic">${icon('gift')}</span><span class="hi-txt"><b>지역별 선착순 100곳 · ${r.fm}개월 무료 · ${r.fm+1}개월 차부터 월정액 ${won(data.settings.monthlyFee)}</b><small>1~${r.fm}개월 차 월정액 0원 · 수수료 0% 구조 · 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 ${won(data.settings.monthlyFee)} 전환)</small></span></div>
         <div class="hist-row earn"><span class="hi-ic">${icon('store')}</span><span class="hi-txt"><b>업체 월정액 ${won(data.settings.monthlyFee)} · 수수료 0원</b><small>유료 전환된 업체는 매출 수수료 없이 월정액만 받는 구조</small></span></div>
         <div class="hist-row earn"><span class="hi-ic">${icon('mega')}</span><span class="hi-txt"><b>할인액의 30% → 업체 광고 포인트</b><small>현금 환급 아님 · 앱 내 상단 노출/배너 전용</small></span></div>
         <div class="hist-row earn"><span class="hi-ic">${icon('link')}</span><span class="hi-txt"><b>파트너 반복 리워드 ${Math.round(data.settings.partnerRate*100)}%</b><small>소개 업체가 월정액을 유지하는 동안 매달 지급</small></span></div>
@@ -6839,7 +6838,7 @@ function viewAdmin(){
     body = `
     <div class="panel">
       <h3>${icon('wallet')} 업체 월정액 설정</h3>
-      <p class="p-sub">기본 월 19,900원 · 첫 가입 3개월 무료 후 4개월 차부터 적용되는 월정액 <b style="color:var(--blue)">${won(data.settings.monthlyFee)}</b> · 변경하면 업체 안내, 파트너 예상 수익, 수익 시뮬레이터에 바로 반영됩니다.</p>
+      <p class="p-sub">기본 월 19,900원 · 지역별 선착순 100곳 · ${r.fm}개월 무료 후 ${r.fm+1}개월 차부터 적용되는 월정액 <b style="color:var(--blue)">${won(data.settings.monthlyFee)}</b> · 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 ${won(data.settings.monthlyFee)} 전환) · 변경하면 업체 안내, 파트너 예상 수익, 수익 시뮬레이터에 바로 반영됩니다.</p>
       <form data-form="monthlyFee" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
         <div style="flex:1;min-width:160px"><label class="field-label" for="admin-fee">월정액 (원)</label><input class="input num" id="admin-fee" name="fee" type="number" inputmode="numeric" min="1000" max="100000" step="100" value="${data.settings.monthlyFee}" required></div>
         <button class="btn btn-blue" type="submit" style="height:44px">${icon('check')} 저장</button>
@@ -6924,14 +6923,14 @@ function viewAdmin(){
     body = `
     <div class="panel" style="padding:14px">
       <h3>${icon('chart')} 수익 시뮬레이터</h3>
-      <p class="p-sub">전체 업체 중 <b>무료 체험 중(첫 가입 3개월 무료)</b> 업체를 빼고 <b>유료 과금 대상</b> 업체 × 월정액으로 총매출을 계산합니다. 여기서 파트너·업체 소개 반복 리워드를 빼면 운영자의 실제 예상 월 순수익이 됩니다. 광고 포인트는 비현금(광고 전용)으로 따로 표시합니다.</p>
+      <p class="p-sub">전체 업체 중 <b>무료 체험 중(지역별 선착순 100곳 · ${r.fm}개월 무료)</b> 업체를 빼고 <b>유료 과금 대상</b> 업체 × 월정액으로 총매출을 계산합니다. 여기서 파트너·업체 소개 반복 리워드를 빼면 운영자의 실제 예상 월 순수익이 됩니다. 광고 포인트는 비현금(광고 전용)으로 따로 표시합니다.</p>
       <div class="sim-layout">
         <div class="sim-grid">
           <div class="sim-field"><label>업체 월정액 <span>${won(data.settings.monthlyFee)}</span></label>
             <div class="sim-input-row"><input type="number" inputmode="numeric" min="1000" max="100000" step="100" value="${data.settings.monthlyFee}" data-sim="fee"><small>원/월 (월정액 설정과 연동)</small></div>
           </div>
           <div class="sim-field"><label>전체 업체 수 <span>${sim.stores}곳</span></label><input type="range" min="1" max="200" value="${sim.stores}" data-sim="stores"><div class="sim-input-row"><input type="number" inputmode="numeric" min="1" max="200" value="${sim.stores}" data-sim="stores"><small>곳</small></div></div>
-          <div class="sim-field"><label>무료 체험 중 (첫 가입 ${r.fm}개월 무료) <span>${sim.freeTrial}곳</span></label><input type="range" min="0" max="200" value="${sim.freeTrial}" data-sim="freeTrial"><div class="sim-input-row"><input type="number" inputmode="numeric" min="0" max="200" value="${sim.freeTrial}" data-sim="freeTrial"><small>곳 · 1~${r.fm}개월 차 0원 (전체 중)</small></div></div>
+          <div class="sim-field"><label>무료 체험 중 (지역별 선착순 ${r.fm}개월 무료) <span>${sim.freeTrial}곳</span></label><input type="range" min="0" max="200" value="${sim.freeTrial}" data-sim="freeTrial"><div class="sim-input-row"><input type="number" inputmode="numeric" min="0" max="200" value="${sim.freeTrial}" data-sim="freeTrial"><small>곳 · 1~${r.fm}개월 차 0원 (전체 중)</small></div></div>
           <div class="sim-field"><label>파트너 소개 업체 수 <span>${sim.partnerStores}곳</span></label><input type="range" min="0" max="200" value="${sim.partnerStores}" data-sim="partnerStores"><div class="sim-input-row"><input type="number" inputmode="numeric" min="0" max="200" value="${sim.partnerStores}" data-sim="partnerStores"><small>곳 · 매달 반복</small></div></div>
           <div class="sim-field"><label>파트너 배분율 <span>${sim.partnerRate}%</span></label><input type="range" min="0" max="50" step="1" value="${sim.partnerRate}" data-sim="partnerRate"><div class="sim-input-row"><input type="number" inputmode="numeric" min="0" max="50" value="${sim.partnerRate}" data-sim="partnerRate"><small>% · 월정액의 일부 (기본 20%)</small></div></div>
           <div class="sim-field"><label>업체 소개 업체 수 <span>${sim.merchantRefStores}곳</span></label><input type="range" min="0" max="200" value="${sim.merchantRefStores}" data-sim="merchantRefStores"><div class="sim-input-row"><input type="number" inputmode="numeric" min="0" max="200" value="${sim.merchantRefStores}" data-sim="merchantRefStores"><small>곳 · 파트너 소개와 별도</small></div></div>
@@ -7402,9 +7401,9 @@ const actions = {
     const next = PARTNER_POOL.find(x=>!used.includes(x.name));
     if(!next){ showToast('추가할 수 있는 예시 업체가 모두 등록되었어요.'); return; }
     p.referred.push({ name:next.name, region:next.region, active:true, joinedAt: Date.now() });
-    const fm = data.settings.freeTrialMonths || 3;
+    const fm = data.settings.freeTrialMonths || 6;
     const perStore = Math.round(data.settings.monthlyFee * data.settings.partnerRate);
-    saveData(); render(); showToast(`'${next.name}' 업체를 추가했어요. 첫 ${fm}개월 무료 체험 중 · ${fm+1}개월 차부터 월 ${fmt(perStore)}원이 더해져요.`);
+    saveData(); render(); showToast(`'${next.name}' 업체를 추가했어요. 지역별 선착순 ${fm}개월 무료 체험 중 · ${fm+1}개월 차부터 월 ${fmt(perStore)}원이 더해져요.`);
   },
   replayOnboarding(){ sessionStorage.removeItem(SESSION_ONBOARDED); ui.obSlide=0; ui.obDir=''; hideModal(); ui.view='onboarding'; render(); window.scrollTo(0,0); navPush(); },
   replayIntro(){ hideModal(); ui.gateSlide=0; ui.view='intro'; ui.autoDeadline = Date.now()+6000; render(); window.scrollTo(0,0); navPush(); },
@@ -7679,9 +7678,9 @@ const forms = {
     const code = 'STAY-P-' + String(Math.floor(1000 + Math.random()*9000));
     const DAY = 86400000;
     data.partner = { registered:true, name, phone, region, code, referred:[
-      { name:'여수 바다식당', region:'여수', active:true, joinedAt:Date.now() - 210*DAY },
+      { name:'여수 바다식당', region:'여수', active:true, joinedAt:Date.now() - 240*DAY },
       { name:'순천만 밥상', region:'순천', active:true, joinedAt:Date.now() - 40*DAY },
-      { name:'여수 낭만포차', region:'여수', active:true, joinedAt:Date.now() - 150*DAY }
+      { name:'여수 낭만포차', region:'여수', active:true, joinedAt:Date.now() - 220*DAY }
     ] };
     saveData(); render(); showToast(`${name} 파트너 등록 완료 · 파트너 코드 ${code} 발급`);
   },
@@ -7745,8 +7744,7 @@ const forms = {
     if(!isNew && old){
       old.storeName = storeName; old.category = category; old.storeId = mStore ? mStore.id : null; old.type = ctype; old.limit = limit;
       if(ctype === 'amount'){ old.amount = limit; old.rate = 0; } else { old.rate = Math.min(90, Math.max(1, rate)); old.amount = 0; }
-      old.startHour = startHour; old.endHour = endHour; old.desc = desc || old.desc; old.pack = false;
-      if(merchantMode) old.timeDeal = isTimeDeal;
+      old.startHour = startHour; old.endHour = endHour; old.desc = desc || old.desc; if(merchantMode){ old.pack = false; old.timeDeal = isTimeDeal; }
       if(lodgingDef) old.days = defDays; else delete old.days;
       old.name = (isAutoName || name === prevAuto) ? ((storeName + ' ' + couponLabel(old)).trim()) : name;
       saveData(); closeModalSoft(); render(); showToast(`쿠폰을 수정했어요 · ${ctype==='amount'?'정액 '+won(limit):'정률 '+old.rate+'%'} · ${timeBadgeLabel(old)}`);
@@ -8023,7 +8021,7 @@ function render(){
 
 function setupPWA(){
   try{
-    if(document.querySelector('link[rel="manifest"]')){ document.title = '다까까 · 리조트·호텔·식당·카페 할인쿠폰 (미리보기 시안)'; return; }
+    if(document.querySelector('link[rel="manifest"]')){ document.title = '다까까 · 리조트·호텔·식당·카페 할인쿠폰'; return; }
     const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232563EB'/%3E%3Cpath d='M128 176h256v64a40 40 0 0 0 0 80v64H128v-64a40 40 0 0 0 0-80v-64Z' fill='none' stroke='%23fff' stroke-width='28' stroke-linejoin='round'/%3E%3Cpath d='M304 176v160' stroke='%23fff' stroke-width='22' stroke-dasharray='22 28'/%3E%3C/svg%3E";
     const manifest = {
       name:'다까까', short_name:'다까까', lang:'ko', start_url: location.href.split('?')[0], scope: location.href.split('index.html')[0],
@@ -8033,7 +8031,7 @@ function setupPWA(){
     };
     const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
     const link = document.createElement('link'); link.rel='manifest'; link.href=URL.createObjectURL(blob); document.head.appendChild(link);
-    document.title = '다까까 · 리조트·호텔·식당·카페 할인쿠폰 (미리보기 시안)';
+    document.title = '다까까 · 리조트·호텔·식당·카페 할인쿠폰';
   }catch(e){}
 }
 
