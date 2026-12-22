@@ -1444,6 +1444,80 @@ button.td-strip:hover{filter:brightness(1.06)}
 .sd-actions .btn-line{flex:0 0 52px; padding:0}
 .sd-actions .sd-apply{flex:0 0 auto; width:100%}
 
+/* =========================================================
+   [v9] 항목별 반려견동반 필터 · 지역 선택창 항목/건수 스코프
+   ※ 지역 선택 모달 크기(.modal-region·.rg-head·.rg-body·.rg-side·.rg-prov·.rg-all·.rg-area) 수치 변경 없음
+   ========================================================= */
+.pet-toggle{flex:0 0 auto; height:34px; padding:0 13px; border-radius:99px; background:#fff; border:1.5px solid #F9A8C4; color:#BE185D; font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:all .15s}
+.pet-toggle .ic{width:14px; height:14px}
+.pet-toggle:hover{background:#FFF1F6}
+.pet-toggle.active{background:#F43F7A; border-color:#F43F7A; color:#fff}
+.pet-toggle.active .ic{color:#fff}
+.cat-pet-bar{display:flex; align-items:center; gap:8px; margin:10px 0 0; min-width:0}
+.cat-pet-hint{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:700; color:#8A8478; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+.cat-pet-hint b{color:#BE185D; font-weight:800}
+.pet-subcats{margin:10px 0 0; min-width:0}
+.pet-subcats .chips{padding:2px 0 4px}
+.pet-subcats .chip{height:32px; padding:0 11px; font-size:12px}
+.pet-subcats .chip.active{background:#F43F7A; border-color:#F43F7A; color:#fff}
+.cover .cv-pet{position:relative; z-index:2; margin-left:4px; display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#fff; background:rgba(244,63,122,.92); padding:3px 7px; border-radius:99px; line-height:1.25; white-space:nowrap; backdrop-filter:blur(4px)}
+.cover .cv-pet .ic{width:11px; height:11px; color:#fff}
+.prod-photo .cv-pet{position:absolute; right:8px; bottom:8px; z-index:2; display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#fff; background:rgba(244,63,122,.92); padding:3px 7px; border-radius:99px; line-height:1.25; white-space:nowrap}
+.prod-photo .cv-pet .ic{width:11px; height:11px; color:#fff}
+.reg-row .rr-pet{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:800; color:#BE185D; background:#FFF1F6; border:1px solid #FBCFE0; border-radius:7px; padding:2px 6px; line-height:1.35; white-space:nowrap}
+.reg-row .rr-pet .ic{width:10px; height:10px}
+.sd-tags .sd-pet{background:#FFF1F6; color:#BE185D; border:1px solid #FBCFE0; display:inline-flex; align-items:center; gap:3px}
+.sd-tags .sd-pet .ic{width:11px; height:11px}
+/* 지역 선택 모달 우측 스코프 필터 — 모달·좌측 시/도 크기는 그대로 두고 우측 목록 안에서만 전환 */
+.rg-scope{display:flex; align-items:center; gap:6px; margin:0 0 8px; min-width:0}
+.rg-pet{flex:0 0 auto; height:30px; padding:0 10px; border-radius:999px; border:1.5px solid #F9A8C4; background:#fff; color:#BE185D; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.rg-pet .ic{width:13px; height:13px}
+.rg-pet.on{background:#F43F7A; border-color:#F43F7A; color:#fff}
+.rg-scope-lbl{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:800; color:#6B7280; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rg-scope-lbl b{color:#111827}
+.rg-cats{display:flex; gap:4px; overflow-x:auto; padding:0 0 6px; margin:0 0 4px; scrollbar-width:none}
+.rg-cats::-webkit-scrollbar{display:none}
+.rg-cat{flex:0 0 auto; height:30px; padding:0 9px; border-radius:999px; background:#F5F6F8; border:1px solid transparent; font-size:12px; font-weight:800; color:#6B7280; white-space:nowrap}
+.rg-cat.on{background:#111827; border-color:#111827; color:#fff}
+.rg-all .rg-all-r .rg-cnt{font-style:normal; font-size:12.5px; font-weight:800; color:#2F55FF; background:#EEF2FF; border-radius:8px; padding:2px 6px; margin-right:2px}
+.rg-all .rg-all-r .rg-cnt.zero{color:#9AA1AD; background:#F3F4F6}
+.rg-area{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.rg-area .rg-area-t{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rg-area .rg-area-c{flex:0 0 auto; font-size:12px; font-weight:800; color:#2F55FF; background:#EEF2FF; border-radius:8px; padding:2px 6px; white-space:nowrap}
+.rg-area .rg-area-c.zero{color:#9AA1AD; background:#F3F4F6}
+/* 지역별 업체 리스트 상단 스코프 필터 */
+.rl-scope{display:flex; gap:6px; align-items:center; flex-wrap:nowrap; overflow-x:auto; margin:0 0 8px; padding-bottom:2px; scrollbar-width:none}
+.rl-scope::-webkit-scrollbar{display:none}
+.rl-scope .chip{height:32px; padding:0 11px; font-size:12px}
+.rl-scope .pet-toggle{height:32px; padding:0 11px; font-size:12px}
+.rl-scope-lbl{flex:0 0 auto; font-size:12px; font-weight:800; color:#8A8478; padding:0 4px; white-space:nowrap}
+
+/* ---------- v10: 쿠폰 사용 가능 요일(allowedDays) · 주말 핵심 요일 우선 노출 ---------- */
+.badge-allowed{display:inline-flex; align-items:center; gap:3px; border-radius:8px; padding:2px 6px; font-size:10.5px; font-weight:800; line-height:1.35; white-space:nowrap; border:1px solid transparent; letter-spacing:-.01em}
+.badge-allowed .ic{width:11px; height:11px; flex:0 0 auto}
+.badge-allowed.wk{background:#ECFDF5; color:#047857; border-color:#A7F3D0}
+.badge-allowed.wd{background:#FFF7ED; color:#B45309; border-color:#FED7AA}
+.badge-allowed.none{background:#F3F4F6; color:#6B7280; border-color:#E5E7EB}
+.card-allowed-row{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px}
+.prod-body .card-allowed-row{margin-top:3px}
+.reg-row .rr-allowed-row{display:flex; flex-wrap:wrap; gap:4px; margin-top:1px}
+.reg-row .badge-allowed{font-size:10px; padding:1px 5px}
+.rr-off.none{color:#9AA1AD}
+.sd-allowed{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-top:8px; padding:7px 9px; background:#F8FAFC; border:1px solid #E5EAF2; border-radius:10px; font-size:12px; font-weight:700; color:var(--ink-2); line-height:1.4}
+.sd-allowed-lbl{display:inline; line-height:1.45}
+.sd-allowed-lbl .ic{width:13px; height:13px; color:#2563EB; vertical-align:-2px; margin-right:2px}
+.sd-allowed-lbl b{color:#111827; font-weight:800}
+.allowed-picker{margin-top:2px; padding:10px 11px; border:1px solid #BFDBFE; border-radius:12px; background:#F5F9FF}
+.allowed-picker .day-chip{border-color:#BFDBFE; color:#1D4ED8}
+.allowed-picker .day-chip.active{background:#2563EB; border-color:#2563EB; color:#fff}
+.allowed-picker .day-btn.on{background:#2563EB; border-color:#2563EB; color:#fff}
+.allowed-picker .hint{margin-top:6px}
+.days-boost-note{margin-top:8px; display:flex; align-items:flex-start; gap:6px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; border-radius:11px; padding:8px 10px; font-size:12px; font-weight:700; line-height:1.45}
+.days-boost-note .ic{width:15px; height:15px; flex:0 0 auto; margin-top:1px}
+.days-boost-note b.ok{color:#047857}
+.days-boost-note b.no{color:#B45309}
+#merchant-days-panel .pill{font-size:11px}
+
 </style>
 </head>
 <body>
@@ -3176,6 +3250,83 @@ function catMatches(storeCat, cat){
   if(storeCat === cat) return true;
   return catMembers(cat).includes(storeCat);
 }
+/* ---------- 반려견동반 (v9) ---------- */
+/* 시드 업체 중 반려견동반 가능 업체(각 카테고리 골고루) — 시드 데이터에 petFriendly:true/false 가 모두 명시돼 있음 */
+const PET_TRUE_SEED_IDS = new Set(['yeosu-dog-pension','jeju-dog-stay','suncheon-dog-cafe','seoul-jamsil-dog-cafe','busan-haeundae-dog-pension','gangwon-yangyang-dog-park','gyeonggi-bundang-dog-cafe','yeosu-seaside','suncheon-eco','busan-haeundae-resort','gangwon-sokcho-resort','jeju-gloucester','gapyeong-cheongpyeong-resort','seoul-mapo-stay','busan-dongnae-spa-motel','daegu-dongseongro-star-motel','jeju-city-harbor-motel','ilsan-lake-motel','yeosu-ocean-poolvilla','suncheon-garden-pension','pyeongchang-starvilla-pension','jeju-aewol-ocean-pension','gapyeong-cafein-poolvilla','suncheon-forest-glamping','pyeongchang-forest-camp','yangpyeong-river-glamping','busan-gijang-wave-camp','jeju-seongsan-ocean-camp','suncheon-table','yeosu-sunset','gangneung-chodang-tofu','busan-haeundae-poem','jeju-bada-cafe','yeosu-brunch-cafe','suncheon-bakery-cafe','gangneung-bada-cafe','busan-gwangalli-rooftop-cafe']);
+const PET_SUBCATS = ['전체','호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','식당','카페'];
+function hasPetTag(st){ return (st && Array.isArray(st.tags) ? st.tags : []).some(t=>String(t).replace(/\s+/g,'').includes('반려견동반')); }
+function isPetStore(st){
+  if(!st) return false;
+  if(typeof st.petFriendly === 'boolean') return st.petFriendly;
+  return st.category === '반려견동반' || hasPetTag(st);
+}
+/* 카테고리 필터: '반려견동반'은 반려견동반 가능 업체 전체(전용 카테고리 + 각 카테고리 반려견동반 가능 업체) */
+function storeMatchesCatFilter(st, cat){
+  if(!cat || cat === '전체') return true;
+  if(cat === '반려견동반') return isPetStore(st);
+  return catMatches(st.category, cat);
+}
+function applyStorePetFriendly(st, on){
+  if(!st) return;
+  st.petFriendly = !!on;
+  const tags = Array.isArray(st.tags) ? st.tags.slice() : [];
+  const norm = t => String(t).replace(/\s+/g,'');
+  if(on){ if(!tags.some(t=>norm(t).includes('반려견동반'))) tags.push('반려견동반'); st.tags = tags; }
+  else { st.tags = tags.filter(t=>norm(t) !== '반려견동반'); }
+}
+/* 지역 선택창 항목 스코프: { cat: 전체|호텔/리조트|... , pet: boolean } */
+function normRegionScope(scope){
+  const s = scope || {};
+  const cat = s.cat === '반려견동반' ? '전체' : (s.cat || '전체');
+  const pet = (s.cat === '반려견동반') || !!s.pet;
+  return { cat, pet };
+}
+function regionScopeFromView(){
+  if(ui.view === 'category'){
+    const c = ui.category || '전체';
+    if(c === '반려견동반') return { cat:'전체', pet:true };
+    return { cat:c, pet:!!ui.categoryPet };
+  }
+  if(ui.view === 'explore'){
+    const c = ui.explore.category || '전체';
+    if(c === '반려견동반') return { cat:'전체', pet:true };
+    return { cat:c, pet: ui.filters.quick === '반려견' };
+  }
+  if(ui.view === 'nearby'){
+    const c = ui.nearbyCat || '전체';
+    if(c === '반려견동반') return { cat:'전체', pet:true };
+    return { cat:c === '전체' ? '전체' : c, pet: ui.filters.quick === '반려견' };
+  }
+  if(ui.view === 'regionList'){
+    const r = ui.regionResult || {};
+    return normRegionScope({ cat:r.cat || '전체', pet:r.pet });
+  }
+  return { cat:'전체', pet:false };
+}
+function storeInRegionScope(st, scope){
+  const sc = normRegionScope(scope);
+  if(sc.pet && !isPetStore(st)) return false;
+  if(sc.cat !== '전체' && !catMatches(st.category, sc.cat)) return false;
+  return true;
+}
+function regionScopeStores(province, area, scope){
+  const prov = province || '전체', ar = area || '전체';
+  return data.stores.filter(s=>{
+    if(!storeInRegionScope(s, scope)) return false;
+    if(prov !== '전체'){
+      if(ar !== '전체') return storeMatchesArea(s, ar) && storeMatchesProvince(s, prov);
+      return storeMatchesProvince(s, prov);
+    }
+    return true;
+  });
+}
+function regionScopeLabel(scope){
+  const sc = normRegionScope(scope);
+  if(sc.pet && sc.cat !== '전체') return '반려견동반 · ' + sc.cat;
+  if(sc.pet) return '반려견동반';
+  if(sc.cat !== '전체') return sc.cat;
+  return '전체 업종';
+}
 const PARTY_CATS = ['식당','카페'];
 const PARTY_DEFAULT = { excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null };
 const REGIONS = ['전체','여수','순천','부산','제주'];
@@ -3266,15 +3417,11 @@ function storeMatchesProvince(st, provinceKey){
   return !!(p && p.areas.some(a => storeMatchesArea(st, a)));
 }
 function regionResultStores(){
-  const r = ui.regionResult || { province:'전체', area:'전체' };
+  const r = ui.regionResult || { province:'전체', area:'전체', cat:'전체', pet:false };
   const prov = r.province || '전체', area = r.area || '전체';
-  let list = data.stores.slice();
-  if(prov !== '전체'){
-    if(area && area !== '전체') list = list.filter(s => storeMatchesArea(s, area) && storeMatchesProvince(s, prov));
-    else list = list.filter(s => storeMatchesProvince(s, prov));
-  }
+  let list = regionScopeStores(prov, area, r);
   list.sort((a,b) => (storeIsAd(b)?1:0) - (storeIsAd(a)?1:0) || (b.rating||0) - (a.rating||0));
-  return list;
+  return sortWeekendBoost(list);
 }
 /* 광고·노출 포인트 적용 업체(AD 배지) */
 function storeIsAd(st){
@@ -3287,6 +3434,7 @@ function storeIsAd(st){
 /* 리스트용 대표 할인 문구 (호텔/리조트 정액이면 '15,000원 할인', 그 외 '10% 할인') */
 function storeDiscountHeadline(st){
   if(!st) return '';
+  if(st.couponEnabled === false) return '쿠폰 미등록';
   if(isPartyStore(st)){ const d = partyDiscountOf(st); return d.rate > 0 ? d.rate + '% 할인' : '할인 쿠폰'; }
   if(isLodgingStore(st)){
     const d = lodgingDiscountOf(st);
@@ -3298,7 +3446,7 @@ function storeDiscountHeadline(st){
 }
 /* 상세 '쿠폰받기' — 아직 쿠폰함에 없는 적용 가능 쿠폰 1장 */
 function storeClaimDef(st){
-  if(!st) return null;
+  if(!st || st.couponEnabled === false) return null;
   const owned = new Set(data.wallet.filter(w=>w.status==='active').map(w=>w.defId));
   const defs = applicableCouponsForStore(st, false).map(x=>x.def).filter(Boolean);
   return defs.find(d => !owned.has(d.id)) || null;
@@ -3312,7 +3460,7 @@ function applicableCouponsForEntry(st, walletOnly, entrySource){
   return applicableCouponsForStore(st, walletOnly).filter(x => isTimeDealCouponDef(x.def) === td);
 }
 function storeClaimDefFor(st, entrySource){
-  if(!st) return null;
+  if(!st || st.couponEnabled === false) return null;
   const owned = new Set(data.wallet.filter(w=>w.status==='active').map(w=>w.defId));
   const defs = applicableCouponsForEntry(st, false, entrySource).map(x=>x.def).filter(Boolean);
   return defs.find(d => !owned.has(d.id)) || null;
@@ -3320,6 +3468,7 @@ function storeClaimDefFor(st, entrySource){
 function storeCouponBtnInfo(st, entrySource){
   const td = entrySource === 'timedeal';
   if(!st) return { owned:true, def:null, text: td ? '타임특가 쿠폰 없음' : '쿠폰함에 있음' };
+  if(st.couponEnabled === false) return { owned:false, def:null, text:'쿠폰 미등록 업체', disabled:true };
   const allDefs = applicableCouponsForEntry(st, false, entrySource).map(x=>x.def).filter(Boolean);
   const ownedDefs = applicableCouponsForEntry(st, true, entrySource).map(x=>x.def).filter(Boolean);
   const ownedDef = ownedDefs.find(d=>allDefs.some(x=>x.id===d.id)) || ownedDefs[0] || null;
@@ -3398,101 +3547,101 @@ function makeSeedPhotos(st, storeIdx){
 
 /* 예시 업체 추가분(지역·카테고리 확장) — seedData()에서 실제 업체 데이터로 변환 */
 const EXTRA_STORES = [
-  { id:"seoul-lumierre-gangnam", name:"호텔 루미에르 강남", region:"서울", category:"호텔", location:"서울 강남역 도보 3분", cover:"g-city", rating:4.6, reviews:1284, tags:["도심", "조식 가능", "피트니스"], ad:true, price:132000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
-  { id:"seoul-mapo-stay", name:"홍대 메이플 스테이 호텔", region:"서울", category:"호텔", location:"서울 홍대입구역 도보 2분", cover:"g-sunset", rating:4.5, reviews:967, tags:["도심", "루프탑", "주차 가능"], ad:false, price:98000, item:"스탠다드 더블", item2:"루프탑 스위트" },
-  { id:"seoul-jamsil-lake", name:"잠실 레이크사이드 호텔", region:"서울", category:"호텔", location:"서울 잠실역 도보 6분", cover:"g-ocean", rating:4.6, reviews:1105, tags:["호수뷰", "조식 가능", "피트니스"], ad:false, price:145000, item:"레이크뷰 디럭스", item2:"패밀리 트윈" },
-  { id:"busan-haeundae-resort", name:"해운대 오션베이 리조트", region:"부산", category:"리조트", location:"부산 해운대 해변 도보 5분", cover:"g-ocean", rating:4.7, reviews:1620, tags:["오션뷰", "야외수영장", "바비큐"], ad:true, price:178000, item:"디럭스 오션뷰", item2:"패밀리 스위트" },
-  { id:"gangwon-sokcho-resort", name:"속초 설악 오션 리조트", region:"강원", category:"리조트", location:"강원 속초 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:936, tags:["오션뷰", "온천", "조식 포함"], ad:false, price:152000, item:"디럭스 오션뷰", item2:"스파 스위트" },
-  { id:"jeju-jungmun-resort", name:"제주 중문 오션 리조트", region:"제주", category:"리조트", location:"제주 중문 해변 도보 3분", cover:"g-teal", rating:4.7, reviews:1422, tags:["오션뷰", "풀빌라", "바비큐"], ad:false, price:189000, item:"디럭스 오션뷰", item2:"그랜드 스위트" },
-  { id:"gapyeong-cheongpyeong-resort", name:"가평 청평호수 리조트", region:"경기", category:"리조트", location:"경기 가평 청평호수 도보 2분", cover:"g-forest", rating:4.5, reviews:780, tags:["호수뷰", "키즈풀", "바비큐"], ad:false, price:139000, item:"호수뷰 디럭스", item2:"패밀리 룸" },
-  { id:"danyang-sobaek-resort", name:"단양 소백 리조트", region:"충청", category:"리조트", location:"충청 단양 도담삼봉 도보 5분", cover:"g-forest", rating:4.4, reviews:512, tags:["산뷰", "레저", "조식 포함"], ad:false, price:118000, item:"스탠다드 더블", item2:"패밀리 온돌" },
-  { id:"gyeongju-bomun-hotel", name:"경주 보문 호텔", region:"경상", category:"호텔", location:"경상 경주 보문호 도보 4분", cover:"g-berry", rating:4.5, reviews:892, tags:["호수뷰", "조식 가능", "주차 무료"], ad:false, price:124000, item:"디럭스 더블", item2:"보문뷰 트윈" },
-  { id:"incheon-songdo-harbor", name:"송도 하버 호텔", region:"인천", category:"호텔", location:"인천 송도 센트럴파크 도보 5분", cover:"g-city", rating:4.5, reviews:734, tags:["도심", "바다뷰", "조식 가능"], ad:false, price:129000, item:"시티뷰 더블", item2:"하버뷰 스위트" },
-  { id:"busan-seomyeon-brown-motel", name:"서면 브라운 모텔", region:"부산", category:"모텔", location:"부산 서면역 도보 3분", cover:"g-berry", rating:4.3, reviews:421, tags:["도심", "주차 가능", "조식"], ad:false, price:59000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"seoul-guro-sky-motel", name:"구로 스카이 모텔", region:"서울", category:"모텔", location:"서울 구로디지털단지역 도보 2분", cover:"g-city", rating:4.2, reviews:388, tags:["도심", "주차 가능"], ad:true, price:62000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"daegu-dongseongro-star-motel", name:"동성로 스타 모텔", region:"경상", category:"모텔", location:"경상 대구 동성로 도보 3분", cover:"g-berry", rating:4.3, reviews:356, tags:["도심", "주차 가능"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"incheon-bupyeong-luna-motel", name:"부평 루나 모텔", region:"인천", category:"모텔", location:"인천 부평역 도보 4분", cover:"g-city", rating:4.2, reviews:290, tags:["도심", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"jeju-city-harbor-motel", name:"제주시 하버 모텔", region:"제주", category:"모텔", location:"제주시 연동 도보 5분", cover:"g-ocean", rating:4.3, reviews:312, tags:["공항 10분", "주차 가능"], ad:false, price:65000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"yeosu-ocean-poolvilla", name:"여수 오션 풀빌라", region:"여수", category:"펜션/풀빌라", location:"여수 돌산 도보 4분", cover:"g-ocean", rating:4.8, reviews:264, tags:["오션뷰", "개인수영장", "바비큐"], ad:true, price:260000, item:"프라이빗 풀빌라", item2:"오션뷰 패밀리 풀빌라" },
-  { id:"gapyeong-cafein-poolvilla", name:"가평 카페인 풀빌라 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 가평 청평 도보 6분", cover:"g-forest", rating:4.6, reviews:412, tags:["개인수영장", "바비큐", "키즈"], ad:false, price:210000, item:"풀빌라 A동", item2:"풀빌라 B동" },
-  { id:"pyeongchang-starvilla-pension", name:"평창 스타빌라 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 평창 휘닉스 5분", cover:"g-teal", rating:4.5, reviews:301, tags:["스키장 인접", "바비큐", "조식"], ad:false, price:180000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
-  { id:"jeju-aewol-ocean-pension", name:"애월 바다뷰 독채 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 애월 해변 도보 4분", cover:"g-sunset", rating:4.7, reviews:356, tags:["오션뷰", "독채", "바비큐"], ad:false, price:220000, item:"오션뷰 독채", item2:"패밀리 독채" },
-  { id:"incheon-yeongjong-ocean-pension", name:"영종도 오션 펜션", region:"인천", category:"펜션/풀빌라", location:"인천 영종도 도보 3분", cover:"g-ocean", rating:4.4, reviews:188, tags:["오션뷰", "공항 15분", "주차 가능"], ad:false, price:160000, item:"스탠다드 룸", item2:"오션뷰 룸" },
-  { id:"taean-beach-poolvilla", name:"태안 해변 풀빌라", region:"충청", category:"펜션/풀빌라", location:"충청 태안 해변 도보 5분", cover:"g-sand", rating:4.5, reviews:233, tags:["해변", "개인수영장"], ad:false, price:195000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
-  { id:"tongyeong-sea-poolvilla", name:"통영 바다 풀빌라", region:"경상", category:"펜션/풀빌라", location:"경상 통영 도보 4분", cover:"g-teal", rating:4.6, reviews:276, tags:["오션뷰", "개인수영장"], ad:false, price:205000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
-  { id:"suncheon-garden-pension", name:"순천만 정원뷰 펜션", region:"순천", category:"펜션/풀빌라", location:"순천만 국가정원 도보 7분", cover:"g-forest", rating:4.5, reviews:198, tags:["정원뷰", "바비큐"], ad:false, price:140000, item:"정원뷰 룸", item2:"패밀리 룸" },
-  { id:"suncheon-forest-glamping", name:"순천만 숲속 글램핑", region:"순천", category:"캠핑/글램핑", location:"순천만 국가정원 도보 9분", cover:"g-forest", rating:4.6, reviews:241, tags:["글램핑", "바비큐", "조식"], ad:false, price:130000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
-  { id:"pyeongchang-forest-camp", name:"평창 숲속 캠핑장", region:"강원", category:"캠핑/글램핑", location:"강원 평창 용평 6분", cover:"g-forest", rating:4.5, reviews:318, tags:["오토캠핑", "전기시설", "바비큐"], ad:true, price:90000, item:"오토캠핑 사이트", item2:"글램핑 텐트", lodgingDiscount:{ mode:'amount', amount:10000, rate:0, limit:0, days:[0,1,2,3,4,5,6] } },
-  { id:"seoul-ttukseom-glamping", name:"뚝섬 한강 글램핑", region:"서울", category:"캠핑/글램핑", location:"서울 건대입구역 도보 5분", cover:"g-teal", rating:4.4, reviews:207, tags:["도심", "한강뷰", "글램핑"], ad:false, price:120000, item:"한강뷰 글램핑", item2:"패밀리 글램핑" },
-  { id:"jeju-seongsan-ocean-camp", name:"성산일출봉 오션 캠핑", region:"제주", category:"캠핑/글램핑", location:"제주 성산일출봉 도보 5분", cover:"g-ocean", rating:4.6, reviews:254, tags:["오션뷰", "일출", "바비큐"], ad:false, price:110000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
-  { id:"yangpyeong-river-glamping", name:"양평 수변 글램핑", region:"경기", category:"캠핑/글램핑", location:"경기 양평 도보 4분", cover:"g-forest", rating:4.5, reviews:222, tags:["강변", "글램핑", "바비큐"], ad:false, price:125000, item:"리버뷰 글램핑", item2:"패밀리 글램핑" },
-  { id:"gyeongju-bomun-glamping", name:"보문호 글램핑", region:"경상", category:"캠핑/글램핑", location:"경상 경주 보문 5분", cover:"g-berry", rating:4.5, reviews:198, tags:["호수뷰", "글램핑"], ad:false, price:118000, item:"호수뷰 글램핑", item2:"패밀리 글램핑" },
-  { id:"seoul-gangnam-sushi", name:"강남 스시 하우스", region:"서울", category:"식당", location:"서울 강남역 도보 4분", cover:"g-rose", rating:4.6, reviews:642, tags:["스시", "오마카세", "예약 가능"], ad:true, price:38000, item:"런치 스시 12pcs", item2:"디너 오마카세", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
-  { id:"seoul-hongdae-gopchang", name:"홍대 연남 곱창", region:"서울", category:"식당", location:"서울 홍대입구역 도보 3분", cover:"g-sunset", rating:4.5, reviews:521, tags:["곱창", "야식", "포장 가능"], ad:false, price:25000, item:"모둠 곱창", item2:"곱창 볶음밥", partyDiscount:{ excludeSingle:true, rate:15, limit:8000, startHour:17, endHour:22 } },
-  { id:"busan-haeundae-poem", name:"해운대 바다포차", region:"부산", category:"식당", location:"부산 해운대 해변 도보 2분", cover:"g-rose", rating:4.5, reviews:388, tags:["해산물", "야경", "포장 가능"], ad:false, price:28000, item:"해산물 한상", item2:"조개구이", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:18, endHour:22 } },
-  { id:"gangneung-chodang-tofu", name:"강릉 초당 순두부", region:"강원", category:"식당", location:"강원 강릉 초당 도보 3분", cover:"g-sand", rating:4.6, reviews:455, tags:["순두부", "한정식", "주차 가능"], ad:false, price:14000, item:"짬뽕 순두부", item2:"모둠 순두부", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"suwon-hwaseong-galbi", name:"수원 화성 왕갈비", region:"경기", category:"식당", location:"경기 수원 화성 도보 5분", cover:"g-rose", rating:4.6, reviews:612, tags:["소갈비", "한정식", "예약 가능"], ad:false, price:32000, item:"생갈비 200g", item2:"갈비찜", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"daejeon-jungang-kalguksu", name:"대전 중앙시장 칼국수", region:"충청", category:"식당", location:"충청 대전 중앙시장 도보 3분", cover:"g-sand", rating:4.4, reviews:287, tags:["칼국수", "시장", "포장 가능"], ad:false, price:10000, item:"바지락 칼국수", item2:"왕만두", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"gyeongju-bomun-hanjeongsik", name:"경주 보문 한정식", region:"경상", category:"식당", location:"경상 경주 보문 도보 4분", cover:"g-sand", rating:4.5, reviews:331, tags:["한정식", "단체 가능"], ad:false, price:24000, item:"보문 한정식", item2:"특선 한정식", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"incheon-sinpo-jjajang", name:"인천 차이나타운 짜장면", region:"인천", category:"식당", location:"인천 차이나타운 도보 2분", cover:"g-sunset", rating:4.4, reviews:519, tags:["중식", "차이나타운", "예약 가능"], ad:false, price:9000, item:"간짜장", item2:"탕수육", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"seoul-sinsa-roastery", name:"신사 로스터리 카페", region:"서울", category:"카페", location:"서울 신사역 도보 3분", cover:"g-sunset", rating:4.7, reviews:488, tags:["로스터리", "브런치", "수제 디저트"], ad:true, price:6500, item:"시그니처 라떼", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
-  { id:"seoul-kondae-bakery", name:"건대 베이커리 카페", region:"서울", category:"카페", location:"서울 건대입구역 도보 2분", cover:"g-sand", rating:4.6, reviews:396, tags:["베이커리", "소금빵", "테이크아웃"], ad:false, price:4500, item:"소금빵 2개", item2:"아메리카노 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"gangneung-bada-cafe", name:"강릉 바다뷰 카페", region:"강원", category:"카페", location:"강원 강릉 해변 도보 3분", cover:"g-ocean", rating:4.7, reviews:512, tags:["오션뷰", "테라스", "브런치"], ad:false, price:7000, item:"바다뷰 아메리카노", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:null, endHour:null } },
-  { id:"jeju-seongsan-cafe", name:"성산 바다 카페", region:"제주", category:"카페", location:"제주 성산 도보 4분", cover:"g-ocean", rating:4.6, reviews:377, tags:["오션뷰", "수제 디저트"], ad:false, price:6500, item:"시그니처 라떼", item2:"수제 케이크", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"busan-gwangalli-rooftop-cafe", name:"광안리 루프탑 카페", region:"부산", category:"카페", location:"부산 광안리 해변 도보 2분", cover:"g-sunset", rating:4.7, reviews:604, tags:["루프탑", "광안대교뷰", "브런치"], ad:false, price:7500, item:"루프탑 라떼", item2:"브런치 세트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
-  { id:"suwon-haenggung-cafe", name:"수원 행리단길 카페", region:"경기", category:"카페", location:"경기 수원 행궁동 도보 4분", cover:"g-sand", rating:4.5, reviews:318, tags:["행궁뷰", "베이커리"], ad:false, price:6000, item:"행궁 라떼", item2:"크루아상 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"daegu-dongseongro-cafe", name:"동성로 로스터리 카페", region:"경상", category:"카페", location:"경상 대구 동성로 도보 4분", cover:"g-city", rating:4.5, reviews:284, tags:["로스터리", "도심"], ad:false, price:5500, item:"아메리카노", item2:"콜드브루", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
-  { id:"seoul-jamsil-dog-cafe", name:"잠실 멍멍 카페", region:"서울", category:"반려견동반", location:"서울 잠실역 도보 5분", cover:"g-forest", rating:4.7, reviews:214, tags:["반려견동반", "도그카페", "실내 운동장"], ad:false, price:12000, item:"반려견 입장 + 음료", item2:"수제 간식 세트" },
-  { id:"busan-haeundae-dog-pension", name:"해운대 댕댕 펜션", region:"부산", category:"반려견동반", location:"부산 해운대 해변 도보 6분", cover:"g-ocean", rating:4.8, reviews:188, tags:["반려견동반", "오션뷰", "잔디 마당"], ad:false, price:149000, item:"도그 오션룸", item2:"패밀리 도그 스위트" },
-  { id:"gangwon-yangyang-dog-park", name:"양양 강아지 파크", region:"강원", category:"반려견동반", location:"강원 양양 해변 도보 4분", cover:"g-teal", rating:4.7, reviews:165, tags:["반려견동반", "운동장", "해변"], ad:false, price:139000, item:"도그 독채", item2:"패밀리 도그룸" },
-  { id:"gyeonggi-bundang-dog-cafe", name:"분당 도그 카페", region:"경기", category:"반려견동반", location:"경기 성남 분당 도보 4분", cover:"g-forest", rating:4.5, reviews:142, tags:["반려견동반", "도그카페"], ad:false, price:11000, item:"반려견 입장 + 음료", item2:"수제 간식" },
-  { id:"seoul-seocho-grand-hotel", name:"서초 그랑드 호텔", region:"서울", category:"호텔", location:"서울 서초역 도보 3분", cover:"g-city", rating:4.5, reviews:642, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:138000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
-  { id:"seoul-euljiro-boutique-hotel", name:"을지로 부티크 호텔", region:"서울", category:"호텔", location:"서울 을지로입구역 도보 2분", cover:"g-berry", rating:4.6, reviews:908, tags:["도심", "루프탑", "감성"], ad:false, price:118000, item:"스탠다드 더블", item2:"루프탑 스위트" },
-  { id:"seoul-station-city-hotel", name:"서울역 시티 호텔", region:"서울", category:"호텔", location:"서울 서울역 도보 3분", cover:"g-city", rating:4.4, reviews:1210, tags:["서울역", "조식 가능", "주차 가능"], ad:false, price:112000, item:"스탠다드 더블", item2:"디럭스 트윈" },
-  { id:"jongno-hanok-stay", name:"종로 인사동 한옥스테이", region:"서울", category:"펜션/풀빌라", location:"서울 종로3가역 도보 3분", cover:"g-sand", rating:4.7, reviews:304, tags:["한옥", "인사동", "조식"], ad:false, price:165000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
-  { id:"seoul-yeouido-riverview-hotel", name:"여의도 리버뷰 호텔", region:"서울", category:"호텔", location:"서울 여의도역 도보 4분", cover:"g-ocean", rating:4.5, reviews:776, tags:["한강뷰", "도심", "조식 가능"], ad:false, price:149000, item:"리버뷰 디럭스", item2:"리버뷰 스위트" },
-  { id:"yeongdeungpo-square-motel", name:"영등포 스퀘어 모텔", region:"서울", category:"모텔", location:"서울 영등포역 도보 2분", cover:"g-city", rating:4.2, reviews:264, tags:["도심", "주차 가능"], ad:false, price:60000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"gimpo-airport-hotel", name:"김포공항 에어포트 호텔", region:"서울", category:"호텔", location:"서울 김포공항역 도보 5분", cover:"g-city", rating:4.4, reviews:1044, tags:["공항 5분", "조식 가능", "주차 가능"], ad:false, price:126000, item:"스탠다드 더블", item2:"패밀리 트윈" },
-  { id:"seongbuk-hill-pension", name:"성북 힐링 펜션", region:"서울", category:"펜션/풀빌라", location:"서울 성북구 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["조용한", "테라스", "주차 가능"], ad:false, price:130000, item:"스탠다드 룸", item2:"패밀리 룸" },
-  { id:"busan-gijang-wave-camp", name:"기장 파도 캠핑", region:"부산", category:"캠핑/글램핑", location:"부산 기장 도보 5분", cover:"g-ocean", rating:4.5, reviews:188, tags:["바다뷰", "오토캠핑", "바비큐"], ad:false, price:95000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
-  { id:"busan-dongnae-spa-motel", name:"동래 온천 모텔", region:"부산", category:"모텔", location:"부산 동래역 도보 3분", cover:"g-sunset", rating:4.3, reviews:302, tags:["온천", "도심", "주차 가능"], ad:false, price:62000, item:"스탠다드 룸", item2:"스파 룸" },
-  { id:"jeju-pyoseon-beach-pension", name:"표선 해변 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 표선 해변 도보 4분", cover:"g-sand", rating:4.6, reviews:226, tags:["해변", "바비큐", "주차 가능"], ad:false, price:175000, item:"오션뷰 룸", item2:"패밀리 룸" },
-  { id:"jeju-moseulpo-ocean-hotel", name:"모슬포 오션 호텔", region:"제주", category:"호텔", location:"제주 모슬포 도보 3분", cover:"g-ocean", rating:4.4, reviews:415, tags:["오션뷰", "조식 가능"], ad:false, price:98000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
-  { id:"jeju-gimnyeong-glamping", name:"김녕 글램핑", region:"제주", category:"캠핑/글램핑", location:"제주 김녕 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:196, tags:["해변", "글램핑", "바비큐"], ad:false, price:122000, item:"오션 글램핑", item2:"패밀리 글램핑" },
-  { id:"yongin-ever-hotel", name:"용인 에버 호텔", region:"경기", category:"호텔", location:"경기 용인 도보 5분", cover:"g-forest", rating:4.4, reviews:528, tags:["조식 가능", "주차 가능", "패밀리"], ad:false, price:115000, item:"스탠다드 더블", item2:"패밀리 트윈" },
-  { id:"ilsan-lake-motel", name:"일산 호수 모텔", region:"경기", category:"모텔", location:"경기 일산 호수공원 도보 4분", cover:"g-ocean", rating:4.2, reviews:283, tags:["호수뷰", "주차 가능"], ad:false, price:59000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
-  { id:"bucheon-cozy-motel", name:"부천 아늑 모텔", region:"경기", category:"모텔", location:"경기 부천역 도보 2분", cover:"g-berry", rating:4.2, reviews:244, tags:["도심", "주차 가능"], ad:false, price:54000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"anyang-business-hotel", name:"안양 비즈니스 호텔", region:"경기", category:"호텔", location:"경기 안양역 도보 3분", cover:"g-city", rating:4.4, reviews:481, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:105000, item:"스탠다드 더블", item2:"비즈니스 트윈" },
-  { id:"hanam-stay-pension", name:"하남 스테이 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 하남 도보 5분", cover:"g-forest", rating:4.4, reviews:132, tags:["바비큐", "주차 가능"], ad:false, price:145000, item:"스탠다드 룸", item2:"패밀리 룸" },
-  { id:"pocheon-mountain-camp", name:"포천 산속 캠핑장", region:"경기", category:"캠핑/글램핑", location:"경기 포천 도보 6분", cover:"g-forest", rating:4.5, reviews:175, tags:["산속", "오토캠핑", "바비큐"], ad:false, price:88000, item:"오토캠핑 사이트", item2:"글램핑 텐트" },
-  { id:"incheon-guweol-business-hotel", name:"구월 비즈니스 호텔", region:"인천", category:"호텔", location:"인천 구월 도보 4분", cover:"g-city", rating:4.4, reviews:502, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
-  { id:"incheon-gyeyang-sky-motel", name:"계양 스카이 모텔", region:"인천", category:"모텔", location:"인천 계양 도보 3분", cover:"g-city", rating:4.2, reviews:205, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"wonju-chiak-pension", name:"원주 치악 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 원주 치악산 도보 4분", cover:"g-forest", rating:4.5, reviews:214, tags:["산뷰", "바비큐", "조식"], ad:false, price:128000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
-  { id:"gangwon-donghae-camp", name:"동해 바다 캠핑", region:"강원", category:"캠핑/글램핑", location:"강원 동해 도보 3분", cover:"g-ocean", rating:4.5, reviews:188, tags:["오션뷰", "오토캠핑"], ad:false, price:92000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
-  { id:"hongcheon-forest-glamping", name:"홍천 숲속 글램핑", region:"강원", category:"캠핑/글램핑", location:"강원 홍천 도보 5분", cover:"g-forest", rating:4.6, reviews:262, tags:["숲속", "글램핑", "바비큐"], ad:false, price:135000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
-  { id:"hwacheon-pension", name:"화천 산천어 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 화천 도보 3분", cover:"g-teal", rating:4.4, reviews:118, tags:["강변", "바비큐"], ad:false, price:132000, item:"스탠다드 룸", item2:"패밀리 룸" },
-  { id:"pohang-yeongil-hotel", name:"포항 영일대 호텔", region:"경상", category:"호텔", location:"경상 포항 영일대 도보 4분", cover:"g-ocean", rating:4.5, reviews:571, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:119000, item:"오션뷰 디럭스", item2:"패밀리 트윈" },
-  { id:"changwon-masan-motel", name:"마산 창원 모텔", region:"경상", category:"모텔", location:"경상 창원 도보 3분", cover:"g-berry", rating:4.2, reviews:221, tags:["도심", "주차 가능"], ad:false, price:56000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"ulsan-taehwa-hotel", name:"울산 태화강 호텔", region:"경상", category:"호텔", location:"경상 울산 도보 3분", cover:"g-teal", rating:4.5, reviews:489, tags:["강뷰", "조식 가능", "주차 가능"], ad:false, price:122000, item:"리버뷰 디럭스", item2:"패밀리 트윈" },
-  { id:"gimhae-gaya-camp", name:"김해 가야 캠핑", region:"경상", category:"캠핑/글램핑", location:"경상 김해 도보 5분", cover:"g-forest", rating:4.4, reviews:164, tags:["글램핑", "바비큐"], ad:false, price:105000, item:"가야 글램핑", item2:"패밀리 글램핑" },
-  { id:"jinju-yudeung-pension", name:"진주 유등 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 진주 도보 4분", cover:"g-sunset", rating:4.5, reviews:187, tags:["강뷰", "바비큐"], ad:false, price:148000, item:"리버뷰 룸", item2:"패밀리 룸" },
-  { id:"andong-hahoe-pension", name:"안동 하회 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 안동 도보 5분", cover:"g-sand", rating:4.5, reviews:156, tags:["한옥", "정원", "조식"], ad:false, price:142000, item:"한옥 룸", item2:"패밀리 한옥" },
-  { id:"mokpo-yudalsan-hotel", name:"목포 유달산 호텔", region:"전라", category:"호텔", location:"전라 목포 도보 4분", cover:"g-teal", rating:4.4, reviews:462, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:109000, item:"오션뷰 더블", item2:"디럭스 트윈" },
-  { id:"gwangju-mudeung-pension", name:"광주 무등산 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 광주 도보 5분", cover:"g-forest", rating:4.5, reviews:201, tags:["산뷰", "바비큐"], ad:false, price:138000, item:"스탠다드 룸", item2:"패밀리 룸" },
-  { id:"jeonju-hanok-stay", name:"전주 한옥스테이", region:"전라", category:"펜션/풀빌라", location:"전라 전주 한옥마을 도보 3분", cover:"g-sand", rating:4.7, reviews:412, tags:["한옥", "한옥마을", "조식"], ad:true, price:158000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
-  { id:"gunsan-modern-motel", name:"군산 근대 모텔", region:"전라", category:"모텔", location:"전라 군산 도보 3분", cover:"g-sunset", rating:4.2, reviews:214, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"namwon-jirisan-camp", name:"지리산 청정 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 남원 도보 5분", cover:"g-forest", rating:4.5, reviews:178, tags:["산속", "글램핑", "바비큐"], ad:false, price:112000, item:"숲속 글램핑", item2:"패밀리 글램핑" },
-  { id:"boseong-green-pension", name:"보성 녹차밭 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 보성 도보 4분", cover:"g-forest", rating:4.6, reviews:166, tags:["녹차밭", "조식", "바비큐"], ad:false, price:136000, item:"그린뷰 룸", item2:"패밀리 룸" },
-  { id:"haenam-tangeut-hotel", name:"해남 땅끝 호텔", region:"전라", category:"호텔", location:"전라 해남 도보 4분", cover:"g-ocean", rating:4.4, reviews:328, tags:["오션뷰", "조식 가능"], ad:false, price:96000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
-  { id:"cheonan-business-motel", name:"천안 비즈니스 모텔", region:"충청", category:"모텔", location:"충청 천안 도보 3분", cover:"g-city", rating:4.3, reviews:288, tags:["도심", "주차 가능"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
-  { id:"cheongju-osong-hotel", name:"청주 오송 호텔", region:"충청", category:"호텔", location:"충청 청주 도보 4분", cover:"g-city", rating:4.4, reviews:376, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:111000, item:"스탠다드 더블", item2:"디럭스 트윈" },
-  { id:"boryeong-mud-pension", name:"보령 머드 펜션", region:"충청", category:"펜션/풀빌라", location:"충청 보령 해변 도보 4분", cover:"g-sand", rating:4.5, reviews:204, tags:["해변", "개인수영장"], ad:false, price:172000, item:"오션뷰 룸", item2:"패밀리 룸" },
-  { id:"okcheon-valley-camp", name:"옥천 산속 캠핑", region:"충청", category:"캠핑/글램핑", location:"충청 옥천 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["계곡", "오토캠핑"], ad:false, price:86000, item:"계곡 캠핑", item2:"글램핑 텐트" },
-  { id:"yeoju-river-pension", name:"여주 리버뷰 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 여주 도보 4분", cover:"g-teal", rating:4.5, reviews:148, tags:["강뷰", "바비큐", "주차 가능"], ad:false, price:152000, item:"리버뷰 룸", item2:"패밀리 룸" },
-  { id:"gumi-geumo-hotel", name:"구미 금오산 호텔", region:"경상", category:"호텔", location:"경상 구미 도보 4분", cover:"g-forest", rating:4.4, reviews:352, tags:["산뷰", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
-  { id:"naju-lake-motel", name:"나주 호수 모텔", region:"전라", category:"모텔", location:"전라 나주 도보 3분", cover:"g-ocean", rating:4.2, reviews:186, tags:["호수뷰", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
-  { id:"buan-byeonsan-camp", name:"부안 변산 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 부안 변산 도보 4분", cover:"g-ocean", rating:4.5, reviews:172, tags:["해변", "오토캠핑", "바비큐"], ad:false, price:96000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
-  { id:"gyeryong-sky-hotel", name:"계룡 스카이 호텔", region:"충청", category:"호텔", location:"충청 계룡 도보 3분", cover:"g-city", rating:4.4, reviews:298, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:102000, item:"스탠다드 더블", item2:"디럭스 트윈" }
+  { id:"seoul-lumierre-gangnam", petFriendly:false, name:"호텔 루미에르 강남", region:"서울", category:"호텔", location:"서울 강남역 도보 3분", cover:"g-city", rating:4.6, reviews:1284, tags:["도심", "조식 가능", "피트니스"], ad:true, price:132000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
+  { id:"seoul-mapo-stay", petFriendly:true, name:"홍대 메이플 스테이 호텔", region:"서울", category:"호텔", location:"서울 홍대입구역 도보 2분", cover:"g-sunset", rating:4.5, reviews:967, tags:["도심", "루프탑", "주차 가능", "반려견동반"], ad:false, price:98000, item:"스탠다드 더블", item2:"루프탑 스위트" },
+  { id:"seoul-jamsil-lake", petFriendly:false, name:"잠실 레이크사이드 호텔", region:"서울", category:"호텔", location:"서울 잠실역 도보 6분", cover:"g-ocean", rating:4.6, reviews:1105, tags:["호수뷰", "조식 가능", "피트니스"], ad:false, price:145000, item:"레이크뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"busan-haeundae-resort", petFriendly:true, name:"해운대 오션베이 리조트", region:"부산", category:"리조트", location:"부산 해운대 해변 도보 5분", cover:"g-ocean", rating:4.7, reviews:1620, tags:["오션뷰", "야외수영장", "바비큐", "반려견동반"], ad:true, price:178000, item:"디럭스 오션뷰", item2:"패밀리 스위트" },
+  { id:"gangwon-sokcho-resort", petFriendly:true, name:"속초 설악 오션 리조트", region:"강원", category:"리조트", location:"강원 속초 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:936, tags:["오션뷰", "온천", "조식 포함", "반려견동반"], ad:false, price:152000, item:"디럭스 오션뷰", item2:"스파 스위트" },
+  { id:"jeju-jungmun-resort", petFriendly:false, name:"제주 중문 오션 리조트", region:"제주", category:"리조트", location:"제주 중문 해변 도보 3분", cover:"g-teal", rating:4.7, reviews:1422, tags:["오션뷰", "풀빌라", "바비큐"], ad:false, price:189000, item:"디럭스 오션뷰", item2:"그랜드 스위트" },
+  { id:"gapyeong-cheongpyeong-resort", petFriendly:true, name:"가평 청평호수 리조트", region:"경기", category:"리조트", location:"경기 가평 청평호수 도보 2분", cover:"g-forest", rating:4.5, reviews:780, tags:["호수뷰", "키즈풀", "바비큐", "반려견동반"], ad:false, price:139000, item:"호수뷰 디럭스", item2:"패밀리 룸" },
+  { id:"danyang-sobaek-resort", petFriendly:false, name:"단양 소백 리조트", region:"충청", category:"리조트", location:"충청 단양 도담삼봉 도보 5분", cover:"g-forest", rating:4.4, reviews:512, tags:["산뷰", "레저", "조식 포함"], ad:false, price:118000, item:"스탠다드 더블", item2:"패밀리 온돌" },
+  { id:"gyeongju-bomun-hotel", petFriendly:false, name:"경주 보문 호텔", region:"경상", category:"호텔", location:"경상 경주 보문호 도보 4분", cover:"g-berry", rating:4.5, reviews:892, tags:["호수뷰", "조식 가능", "주차 무료"], ad:false, price:124000, item:"디럭스 더블", item2:"보문뷰 트윈" },
+  { id:"incheon-songdo-harbor", petFriendly:false, name:"송도 하버 호텔", region:"인천", category:"호텔", location:"인천 송도 센트럴파크 도보 5분", cover:"g-city", rating:4.5, reviews:734, tags:["도심", "바다뷰", "조식 가능"], ad:false, price:129000, item:"시티뷰 더블", item2:"하버뷰 스위트" },
+  { id:"busan-seomyeon-brown-motel", petFriendly:false, name:"서면 브라운 모텔", region:"부산", category:"모텔", location:"부산 서면역 도보 3분", cover:"g-berry", rating:4.3, reviews:421, tags:["도심", "주차 가능", "조식"], ad:false, price:59000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"seoul-guro-sky-motel", petFriendly:false, name:"구로 스카이 모텔", region:"서울", category:"모텔", location:"서울 구로디지털단지역 도보 2분", cover:"g-city", rating:4.2, reviews:388, tags:["도심", "주차 가능"], ad:true, price:62000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"daegu-dongseongro-star-motel", petFriendly:true, name:"동성로 스타 모텔", region:"경상", category:"모텔", location:"경상 대구 동성로 도보 3분", cover:"g-berry", rating:4.3, reviews:356, tags:["도심", "주차 가능", "반려견동반"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"incheon-bupyeong-luna-motel", petFriendly:false, name:"부평 루나 모텔", region:"인천", category:"모텔", location:"인천 부평역 도보 4분", cover:"g-city", rating:4.2, reviews:290, tags:["도심", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"jeju-city-harbor-motel", petFriendly:true, name:"제주시 하버 모텔", region:"제주", category:"모텔", location:"제주시 연동 도보 5분", cover:"g-ocean", rating:4.3, reviews:312, tags:["공항 10분", "주차 가능", "반려견동반"], ad:false, price:65000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"yeosu-ocean-poolvilla", petFriendly:true, name:"여수 오션 풀빌라", region:"여수", category:"펜션/풀빌라", location:"여수 돌산 도보 4분", cover:"g-ocean", rating:4.8, reviews:264, tags:["오션뷰", "개인수영장", "바비큐", "반려견동반"], ad:true, price:260000, item:"프라이빗 풀빌라", item2:"오션뷰 패밀리 풀빌라" },
+  { id:"gapyeong-cafein-poolvilla", petFriendly:true, name:"가평 카페인 풀빌라 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 가평 청평 도보 6분", cover:"g-forest", rating:4.6, reviews:412, tags:["개인수영장", "바비큐", "키즈", "반려견동반"], ad:false, price:210000, item:"풀빌라 A동", item2:"풀빌라 B동" },
+  { id:"pyeongchang-starvilla-pension", petFriendly:true, name:"평창 스타빌라 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 평창 휘닉스 5분", cover:"g-teal", rating:4.5, reviews:301, tags:["스키장 인접", "바비큐", "조식", "반려견동반"], ad:false, price:180000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
+  { id:"jeju-aewol-ocean-pension", petFriendly:true, name:"애월 바다뷰 독채 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 애월 해변 도보 4분", cover:"g-sunset", rating:4.7, reviews:356, tags:["오션뷰", "독채", "바비큐", "반려견동반"], ad:false, price:220000, item:"오션뷰 독채", item2:"패밀리 독채" },
+  { id:"incheon-yeongjong-ocean-pension", petFriendly:false, name:"영종도 오션 펜션", region:"인천", category:"펜션/풀빌라", location:"인천 영종도 도보 3분", cover:"g-ocean", rating:4.4, reviews:188, tags:["오션뷰", "공항 15분", "주차 가능"], ad:false, price:160000, item:"스탠다드 룸", item2:"오션뷰 룸" },
+  { id:"taean-beach-poolvilla", petFriendly:false, name:"태안 해변 풀빌라", region:"충청", category:"펜션/풀빌라", location:"충청 태안 해변 도보 5분", cover:"g-sand", rating:4.5, reviews:233, tags:["해변", "개인수영장"], ad:false, price:195000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
+  { id:"tongyeong-sea-poolvilla", petFriendly:false, name:"통영 바다 풀빌라", region:"경상", category:"펜션/풀빌라", location:"경상 통영 도보 4분", cover:"g-teal", rating:4.6, reviews:276, tags:["오션뷰", "개인수영장"], ad:false, price:205000, item:"프라이빗 풀빌라", item2:"패밀리 풀빌라" },
+  { id:"suncheon-garden-pension", petFriendly:true, name:"순천만 정원뷰 펜션", region:"순천", category:"펜션/풀빌라", location:"순천만 국가정원 도보 7분", cover:"g-forest", rating:4.5, reviews:198, tags:["정원뷰", "바비큐", "반려견동반"], ad:false, price:140000, item:"정원뷰 룸", item2:"패밀리 룸" },
+  { id:"suncheon-forest-glamping", petFriendly:true, name:"순천만 숲속 글램핑", region:"순천", category:"캠핑/글램핑", location:"순천만 국가정원 도보 9분", cover:"g-forest", rating:4.6, reviews:241, tags:["글램핑", "바비큐", "조식", "반려견동반"], ad:false, price:130000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
+  { id:"pyeongchang-forest-camp", petFriendly:true, name:"평창 숲속 캠핑장", region:"강원", category:"캠핑/글램핑", location:"강원 평창 용평 6분", cover:"g-forest", rating:4.5, reviews:318, tags:["오토캠핑", "전기시설", "바비큐", "반려견동반"], ad:true, price:90000, item:"오토캠핑 사이트", item2:"글램핑 텐트", lodgingDiscount:{ mode:'amount', amount:10000, rate:0, limit:0, days:[0,1,2,3,4,5,6] } },
+  { id:"seoul-ttukseom-glamping", petFriendly:false, name:"뚝섬 한강 글램핑", region:"서울", category:"캠핑/글램핑", location:"서울 건대입구역 도보 5분", cover:"g-teal", rating:4.4, reviews:207, tags:["도심", "한강뷰", "글램핑"], ad:false, price:120000, item:"한강뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"jeju-seongsan-ocean-camp", petFriendly:true, name:"성산일출봉 오션 캠핑", region:"제주", category:"캠핑/글램핑", location:"제주 성산일출봉 도보 5분", cover:"g-ocean", rating:4.6, reviews:254, tags:["오션뷰", "일출", "바비큐", "반려견동반"], ad:false, price:110000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"yangpyeong-river-glamping", petFriendly:true, name:"양평 수변 글램핑", region:"경기", category:"캠핑/글램핑", location:"경기 양평 도보 4분", cover:"g-forest", rating:4.5, reviews:222, tags:["강변", "글램핑", "바비큐", "반려견동반"], ad:false, price:125000, item:"리버뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"gyeongju-bomun-glamping", petFriendly:false, name:"보문호 글램핑", region:"경상", category:"캠핑/글램핑", location:"경상 경주 보문 5분", cover:"g-berry", rating:4.5, reviews:198, tags:["호수뷰", "글램핑"], ad:false, price:118000, item:"호수뷰 글램핑", item2:"패밀리 글램핑" },
+  { id:"seoul-gangnam-sushi", petFriendly:false, name:"강남 스시 하우스", region:"서울", category:"식당", location:"서울 강남역 도보 4분", cover:"g-rose", rating:4.6, reviews:642, tags:["스시", "오마카세", "예약 가능"], ad:true, price:38000, item:"런치 스시 12pcs", item2:"디너 오마카세", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-hongdae-gopchang", petFriendly:false, name:"홍대 연남 곱창", region:"서울", category:"식당", location:"서울 홍대입구역 도보 3분", cover:"g-sunset", rating:4.5, reviews:521, tags:["곱창", "야식", "포장 가능"], ad:false, price:25000, item:"모둠 곱창", item2:"곱창 볶음밥", partyDiscount:{ excludeSingle:true, rate:15, limit:8000, startHour:17, endHour:22 } },
+  { id:"busan-haeundae-poem", petFriendly:true, name:"해운대 바다포차", region:"부산", category:"식당", location:"부산 해운대 해변 도보 2분", cover:"g-rose", rating:4.5, reviews:388, tags:["해산물", "야경", "포장 가능", "반려견동반"], ad:false, price:28000, item:"해산물 한상", item2:"조개구이", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:18, endHour:22 } },
+  { id:"gangneung-chodang-tofu", petFriendly:true, name:"강릉 초당 순두부", region:"강원", category:"식당", location:"강원 강릉 초당 도보 3분", cover:"g-sand", rating:4.6, reviews:455, tags:["순두부", "한정식", "주차 가능", "반려견동반"], ad:false, price:14000, item:"짬뽕 순두부", item2:"모둠 순두부", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"suwon-hwaseong-galbi", petFriendly:false, name:"수원 화성 왕갈비", region:"경기", category:"식당", location:"경기 수원 화성 도보 5분", cover:"g-rose", rating:4.6, reviews:612, tags:["소갈비", "한정식", "예약 가능"], ad:false, price:32000, item:"생갈비 200g", item2:"갈비찜", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"daejeon-jungang-kalguksu", petFriendly:false, name:"대전 중앙시장 칼국수", region:"충청", category:"식당", location:"충청 대전 중앙시장 도보 3분", cover:"g-sand", rating:4.4, reviews:287, tags:["칼국수", "시장", "포장 가능"], ad:false, price:10000, item:"바지락 칼국수", item2:"왕만두", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"gyeongju-bomun-hanjeongsik", petFriendly:false, name:"경주 보문 한정식", region:"경상", category:"식당", location:"경상 경주 보문 도보 4분", cover:"g-sand", rating:4.5, reviews:331, tags:["한정식", "단체 가능"], ad:false, price:24000, item:"보문 한정식", item2:"특선 한정식", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"incheon-sinpo-jjajang", petFriendly:false, name:"인천 차이나타운 짜장면", region:"인천", category:"식당", location:"인천 차이나타운 도보 2분", cover:"g-sunset", rating:4.4, reviews:519, tags:["중식", "차이나타운", "예약 가능"], ad:false, price:9000, item:"간짜장", item2:"탕수육", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-sinsa-roastery", petFriendly:false, name:"신사 로스터리 카페", region:"서울", category:"카페", location:"서울 신사역 도보 3분", cover:"g-sunset", rating:4.7, reviews:488, tags:["로스터리", "브런치", "수제 디저트"], ad:true, price:6500, item:"시그니처 라떼", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-kondae-bakery", petFriendly:false, name:"건대 베이커리 카페", region:"서울", category:"카페", location:"서울 건대입구역 도보 2분", cover:"g-sand", rating:4.6, reviews:396, tags:["베이커리", "소금빵", "테이크아웃"], ad:false, price:4500, item:"소금빵 2개", item2:"아메리카노 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"gangneung-bada-cafe", petFriendly:true, name:"강릉 바다뷰 카페", region:"강원", category:"카페", location:"강원 강릉 해변 도보 3분", cover:"g-ocean", rating:4.7, reviews:512, tags:["오션뷰", "테라스", "브런치", "반려견동반"], ad:false, price:7000, item:"바다뷰 아메리카노", item2:"브런치 플레이트", partyDiscount:{ excludeSingle:true, rate:30, limit:10000, startHour:null, endHour:null } },
+  { id:"jeju-seongsan-cafe", petFriendly:false, name:"성산 바다 카페", region:"제주", category:"카페", location:"제주 성산 도보 4분", cover:"g-ocean", rating:4.6, reviews:377, tags:["오션뷰", "수제 디저트"], ad:false, price:6500, item:"시그니처 라떼", item2:"수제 케이크", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"busan-gwangalli-rooftop-cafe", petFriendly:true, name:"광안리 루프탑 카페", region:"부산", category:"카페", location:"부산 광안리 해변 도보 2분", cover:"g-sunset", rating:4.7, reviews:604, tags:["루프탑", "광안대교뷰", "브런치", "반려견동반"], ad:false, price:7500, item:"루프탑 라떼", item2:"브런치 세트", partyDiscount:{ excludeSingle:true, rate:20, limit:10000, startHour:null, endHour:null } },
+  { id:"suwon-haenggung-cafe", petFriendly:false, name:"수원 행리단길 카페", region:"경기", category:"카페", location:"경기 수원 행궁동 도보 4분", cover:"g-sand", rating:4.5, reviews:318, tags:["행궁뷰", "베이커리"], ad:false, price:6000, item:"행궁 라떼", item2:"크루아상 세트", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"daegu-dongseongro-cafe", petFriendly:false, name:"동성로 로스터리 카페", region:"경상", category:"카페", location:"경상 대구 동성로 도보 4분", cover:"g-city", rating:4.5, reviews:284, tags:["로스터리", "도심"], ad:false, price:5500, item:"아메리카노", item2:"콜드브루", partyDiscount:{ excludeSingle:true, rate:10, limit:10000, startHour:null, endHour:null } },
+  { id:"seoul-jamsil-dog-cafe", petFriendly:true, name:"잠실 멍멍 카페", region:"서울", category:"반려견동반", location:"서울 잠실역 도보 5분", cover:"g-forest", rating:4.7, reviews:214, tags:["반려견동반", "도그카페", "실내 운동장"], ad:false, price:12000, item:"반려견 입장 + 음료", item2:"수제 간식 세트" },
+  { id:"busan-haeundae-dog-pension", petFriendly:true, name:"해운대 댕댕 펜션", region:"부산", category:"반려견동반", location:"부산 해운대 해변 도보 6분", cover:"g-ocean", rating:4.8, reviews:188, tags:["반려견동반", "오션뷰", "잔디 마당"], ad:false, price:149000, item:"도그 오션룸", item2:"패밀리 도그 스위트" },
+  { id:"gangwon-yangyang-dog-park", petFriendly:true, name:"양양 강아지 파크", region:"강원", category:"반려견동반", location:"강원 양양 해변 도보 4분", cover:"g-teal", rating:4.7, reviews:165, tags:["반려견동반", "운동장", "해변"], ad:false, price:139000, item:"도그 독채", item2:"패밀리 도그룸" },
+  { id:"gyeonggi-bundang-dog-cafe", petFriendly:true, name:"분당 도그 카페", region:"경기", category:"반려견동반", location:"경기 성남 분당 도보 4분", cover:"g-forest", rating:4.5, reviews:142, tags:["반려견동반", "도그카페"], ad:false, price:11000, item:"반려견 입장 + 음료", item2:"수제 간식" },
+  { id:"seoul-seocho-grand-hotel", petFriendly:false, name:"서초 그랑드 호텔", region:"서울", category:"호텔", location:"서울 서초역 도보 3분", cover:"g-city", rating:4.5, reviews:642, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:138000, item:"디럭스 더블", item2:"이그제큐티브 트윈" },
+  { id:"seoul-euljiro-boutique-hotel", petFriendly:false, name:"을지로 부티크 호텔", region:"서울", category:"호텔", location:"서울 을지로입구역 도보 2분", cover:"g-berry", rating:4.6, reviews:908, tags:["도심", "루프탑", "감성"], ad:false, price:118000, item:"스탠다드 더블", item2:"루프탑 스위트" },
+  { id:"seoul-station-city-hotel", petFriendly:false, name:"서울역 시티 호텔", region:"서울", category:"호텔", location:"서울 서울역 도보 3분", cover:"g-city", rating:4.4, reviews:1210, tags:["서울역", "조식 가능", "주차 가능"], ad:false, price:112000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"jongno-hanok-stay", petFriendly:false, name:"종로 인사동 한옥스테이", region:"서울", category:"펜션/풀빌라", location:"서울 종로3가역 도보 3분", cover:"g-sand", rating:4.7, reviews:304, tags:["한옥", "인사동", "조식"], ad:false, price:165000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
+  { id:"seoul-yeouido-riverview-hotel", petFriendly:false, name:"여의도 리버뷰 호텔", region:"서울", category:"호텔", location:"서울 여의도역 도보 4분", cover:"g-ocean", rating:4.5, reviews:776, tags:["한강뷰", "도심", "조식 가능"], ad:false, price:149000, item:"리버뷰 디럭스", item2:"리버뷰 스위트" },
+  { id:"yeongdeungpo-square-motel", petFriendly:false, name:"영등포 스퀘어 모텔", region:"서울", category:"모텔", location:"서울 영등포역 도보 2분", cover:"g-city", rating:4.2, reviews:264, tags:["도심", "주차 가능"], ad:false, price:60000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"gimpo-airport-hotel", petFriendly:false, name:"김포공항 에어포트 호텔", region:"서울", category:"호텔", location:"서울 김포공항역 도보 5분", cover:"g-city", rating:4.4, reviews:1044, tags:["공항 5분", "조식 가능", "주차 가능"], ad:false, price:126000, item:"스탠다드 더블", item2:"패밀리 트윈" },
+  { id:"seongbuk-hill-pension", petFriendly:false, name:"성북 힐링 펜션", region:"서울", category:"펜션/풀빌라", location:"서울 성북구 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["조용한", "테라스", "주차 가능"], ad:false, price:130000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"busan-gijang-wave-camp", petFriendly:true, name:"기장 파도 캠핑", region:"부산", category:"캠핑/글램핑", location:"부산 기장 도보 5분", cover:"g-ocean", rating:4.5, reviews:188, tags:["바다뷰", "오토캠핑", "바비큐", "반려견동반"], ad:false, price:95000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"busan-dongnae-spa-motel", petFriendly:true, name:"동래 온천 모텔", region:"부산", category:"모텔", location:"부산 동래역 도보 3분", cover:"g-sunset", rating:4.3, reviews:302, tags:["온천", "도심", "주차 가능", "반려견동반"], ad:false, price:62000, item:"스탠다드 룸", item2:"스파 룸" },
+  { id:"jeju-pyoseon-beach-pension", petFriendly:false, name:"표선 해변 펜션", region:"제주", category:"펜션/풀빌라", location:"제주 표선 해변 도보 4분", cover:"g-sand", rating:4.6, reviews:226, tags:["해변", "바비큐", "주차 가능"], ad:false, price:175000, item:"오션뷰 룸", item2:"패밀리 룸" },
+  { id:"jeju-moseulpo-ocean-hotel", petFriendly:false, name:"모슬포 오션 호텔", region:"제주", category:"호텔", location:"제주 모슬포 도보 3분", cover:"g-ocean", rating:4.4, reviews:415, tags:["오션뷰", "조식 가능"], ad:false, price:98000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
+  { id:"jeju-gimnyeong-glamping", petFriendly:false, name:"김녕 글램핑", region:"제주", category:"캠핑/글램핑", location:"제주 김녕 해변 도보 4분", cover:"g-teal", rating:4.6, reviews:196, tags:["해변", "글램핑", "바비큐"], ad:false, price:122000, item:"오션 글램핑", item2:"패밀리 글램핑" },
+  { id:"yongin-ever-hotel", petFriendly:false, name:"용인 에버 호텔", region:"경기", category:"호텔", location:"경기 용인 도보 5분", cover:"g-forest", rating:4.4, reviews:528, tags:["조식 가능", "주차 가능", "패밀리"], ad:false, price:115000, item:"스탠다드 더블", item2:"패밀리 트윈" },
+  { id:"ilsan-lake-motel", petFriendly:true, name:"일산 호수 모텔", region:"경기", category:"모텔", location:"경기 일산 호수공원 도보 4분", cover:"g-ocean", rating:4.2, reviews:283, tags:["호수뷰", "주차 가능", "반려견동반"], ad:false, price:59000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
+  { id:"bucheon-cozy-motel", petFriendly:false, name:"부천 아늑 모텔", region:"경기", category:"모텔", location:"경기 부천역 도보 2분", cover:"g-berry", rating:4.2, reviews:244, tags:["도심", "주차 가능"], ad:false, price:54000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"anyang-business-hotel", petFriendly:false, name:"안양 비즈니스 호텔", region:"경기", category:"호텔", location:"경기 안양역 도보 3분", cover:"g-city", rating:4.4, reviews:481, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:105000, item:"스탠다드 더블", item2:"비즈니스 트윈" },
+  { id:"hanam-stay-pension", petFriendly:false, name:"하남 스테이 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 하남 도보 5분", cover:"g-forest", rating:4.4, reviews:132, tags:["바비큐", "주차 가능"], ad:false, price:145000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"pocheon-mountain-camp", petFriendly:false, name:"포천 산속 캠핑장", region:"경기", category:"캠핑/글램핑", location:"경기 포천 도보 6분", cover:"g-forest", rating:4.5, reviews:175, tags:["산속", "오토캠핑", "바비큐"], ad:false, price:88000, item:"오토캠핑 사이트", item2:"글램핑 텐트" },
+  { id:"incheon-guweol-business-hotel", petFriendly:false, name:"구월 비즈니스 호텔", region:"인천", category:"호텔", location:"인천 구월 도보 4분", cover:"g-city", rating:4.4, reviews:502, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"incheon-gyeyang-sky-motel", petFriendly:false, name:"계양 스카이 모텔", region:"인천", category:"모텔", location:"인천 계양 도보 3분", cover:"g-city", rating:4.2, reviews:205, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"wonju-chiak-pension", petFriendly:false, name:"원주 치악 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 원주 치악산 도보 4분", cover:"g-forest", rating:4.5, reviews:214, tags:["산뷰", "바비큐", "조식"], ad:false, price:128000, item:"스탠다드 펜션", item2:"패밀리 펜션" },
+  { id:"gangwon-donghae-camp", petFriendly:false, name:"동해 바다 캠핑", region:"강원", category:"캠핑/글램핑", location:"강원 동해 도보 3분", cover:"g-ocean", rating:4.5, reviews:188, tags:["오션뷰", "오토캠핑"], ad:false, price:92000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"hongcheon-forest-glamping", petFriendly:false, name:"홍천 숲속 글램핑", region:"강원", category:"캠핑/글램핑", location:"강원 홍천 도보 5분", cover:"g-forest", rating:4.6, reviews:262, tags:["숲속", "글램핑", "바비큐"], ad:false, price:135000, item:"프리미엄 글램핑", item2:"패밀리 글램핑" },
+  { id:"hwacheon-pension", petFriendly:false, name:"화천 산천어 펜션", region:"강원", category:"펜션/풀빌라", location:"강원 화천 도보 3분", cover:"g-teal", rating:4.4, reviews:118, tags:["강변", "바비큐"], ad:false, price:132000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"pohang-yeongil-hotel", petFriendly:false, name:"포항 영일대 호텔", region:"경상", category:"호텔", location:"경상 포항 영일대 도보 4분", cover:"g-ocean", rating:4.5, reviews:571, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:119000, item:"오션뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"changwon-masan-motel", petFriendly:false, name:"마산 창원 모텔", region:"경상", category:"모텔", location:"경상 창원 도보 3분", cover:"g-berry", rating:4.2, reviews:221, tags:["도심", "주차 가능"], ad:false, price:56000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"ulsan-taehwa-hotel", petFriendly:false, name:"울산 태화강 호텔", region:"경상", category:"호텔", location:"경상 울산 도보 3분", cover:"g-teal", rating:4.5, reviews:489, tags:["강뷰", "조식 가능", "주차 가능"], ad:false, price:122000, item:"리버뷰 디럭스", item2:"패밀리 트윈" },
+  { id:"gimhae-gaya-camp", petFriendly:false, name:"김해 가야 캠핑", region:"경상", category:"캠핑/글램핑", location:"경상 김해 도보 5분", cover:"g-forest", rating:4.4, reviews:164, tags:["글램핑", "바비큐"], ad:false, price:105000, item:"가야 글램핑", item2:"패밀리 글램핑" },
+  { id:"jinju-yudeung-pension", petFriendly:false, name:"진주 유등 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 진주 도보 4분", cover:"g-sunset", rating:4.5, reviews:187, tags:["강뷰", "바비큐"], ad:false, price:148000, item:"리버뷰 룸", item2:"패밀리 룸" },
+  { id:"andong-hahoe-pension", petFriendly:false, name:"안동 하회 펜션", region:"경상", category:"펜션/풀빌라", location:"경상 안동 도보 5분", cover:"g-sand", rating:4.5, reviews:156, tags:["한옥", "정원", "조식"], ad:false, price:142000, item:"한옥 룸", item2:"패밀리 한옥" },
+  { id:"mokpo-yudalsan-hotel", petFriendly:false, name:"목포 유달산 호텔", region:"전라", category:"호텔", location:"전라 목포 도보 4분", cover:"g-teal", rating:4.4, reviews:462, tags:["오션뷰", "조식 가능", "주차 가능"], ad:false, price:109000, item:"오션뷰 더블", item2:"디럭스 트윈" },
+  { id:"gwangju-mudeung-pension", petFriendly:false, name:"광주 무등산 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 광주 도보 5분", cover:"g-forest", rating:4.5, reviews:201, tags:["산뷰", "바비큐"], ad:false, price:138000, item:"스탠다드 룸", item2:"패밀리 룸" },
+  { id:"jeonju-hanok-stay", petFriendly:false, name:"전주 한옥스테이", region:"전라", category:"펜션/풀빌라", location:"전라 전주 한옥마을 도보 3분", cover:"g-sand", rating:4.7, reviews:412, tags:["한옥", "한옥마을", "조식"], ad:true, price:158000, item:"한옥 스탠다드", item2:"한옥 패밀리" },
+  { id:"gunsan-modern-motel", petFriendly:false, name:"군산 근대 모텔", region:"전라", category:"모텔", location:"전라 군산 도보 3분", cover:"g-sunset", rating:4.2, reviews:214, tags:["도심", "주차 가능"], ad:false, price:53000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"namwon-jirisan-camp", petFriendly:false, name:"지리산 청정 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 남원 도보 5분", cover:"g-forest", rating:4.5, reviews:178, tags:["산속", "글램핑", "바비큐"], ad:false, price:112000, item:"숲속 글램핑", item2:"패밀리 글램핑" },
+  { id:"boseong-green-pension", petFriendly:false, name:"보성 녹차밭 펜션", region:"전라", category:"펜션/풀빌라", location:"전라 보성 도보 4분", cover:"g-forest", rating:4.6, reviews:166, tags:["녹차밭", "조식", "바비큐"], ad:false, price:136000, item:"그린뷰 룸", item2:"패밀리 룸" },
+  { id:"haenam-tangeut-hotel", petFriendly:false, name:"해남 땅끝 호텔", region:"전라", category:"호텔", location:"전라 해남 도보 4분", cover:"g-ocean", rating:4.4, reviews:328, tags:["오션뷰", "조식 가능"], ad:false, price:96000, item:"스탠다드 더블", item2:"오션뷰 트윈" },
+  { id:"cheonan-business-motel", petFriendly:false, name:"천안 비즈니스 모텔", region:"충청", category:"모텔", location:"충청 천안 도보 3분", cover:"g-city", rating:4.3, reviews:288, tags:["도심", "주차 가능"], ad:false, price:58000, item:"스탠다드 룸", item2:"디럭스 룸" },
+  { id:"cheongju-osong-hotel", petFriendly:false, name:"청주 오송 호텔", region:"충청", category:"호텔", location:"충청 청주 도보 4분", cover:"g-city", rating:4.4, reviews:376, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:111000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"boryeong-mud-pension", petFriendly:false, name:"보령 머드 펜션", region:"충청", category:"펜션/풀빌라", location:"충청 보령 해변 도보 4분", cover:"g-sand", rating:4.5, reviews:204, tags:["해변", "개인수영장"], ad:false, price:172000, item:"오션뷰 룸", item2:"패밀리 룸" },
+  { id:"okcheon-valley-camp", petFriendly:false, name:"옥천 산속 캠핑", region:"충청", category:"캠핑/글램핑", location:"충청 옥천 도보 5분", cover:"g-forest", rating:4.4, reviews:142, tags:["계곡", "오토캠핑"], ad:false, price:86000, item:"계곡 캠핑", item2:"글램핑 텐트" },
+  { id:"yeoju-river-pension", petFriendly:false, name:"여주 리버뷰 펜션", region:"경기", category:"펜션/풀빌라", location:"경기 여주 도보 4분", cover:"g-teal", rating:4.5, reviews:148, tags:["강뷰", "바비큐", "주차 가능"], ad:false, price:152000, item:"리버뷰 룸", item2:"패밀리 룸" },
+  { id:"gumi-geumo-hotel", petFriendly:false, name:"구미 금오산 호텔", region:"경상", category:"호텔", location:"경상 구미 도보 4분", cover:"g-forest", rating:4.4, reviews:352, tags:["산뷰", "조식 가능", "주차 가능"], ad:false, price:108000, item:"스탠다드 더블", item2:"디럭스 트윈" },
+  { id:"naju-lake-motel", petFriendly:false, name:"나주 호수 모텔", region:"전라", category:"모텔", location:"전라 나주 도보 3분", cover:"g-ocean", rating:4.2, reviews:186, tags:["호수뷰", "주차 가능"], ad:false, price:55000, item:"스탠다드 룸", item2:"레이크뷰 룸" },
+  { id:"buan-byeonsan-camp", petFriendly:false, name:"부안 변산 캠핑", region:"전라", category:"캠핑/글램핑", location:"전라 부안 변산 도보 4분", cover:"g-ocean", rating:4.5, reviews:172, tags:["해변", "오토캠핑", "바비큐"], ad:false, price:96000, item:"오션뷰 캠핑", item2:"글램핑 텐트" },
+  { id:"gyeryong-sky-hotel", petFriendly:false, name:"계룡 스카이 호텔", region:"충청", category:"호텔", location:"충청 계룡 도보 3분", cover:"g-city", rating:4.4, reviews:298, tags:["도심", "조식 가능", "주차 가능"], ad:false, price:102000, item:"스탠다드 더블", item2:"디럭스 트윈" }
 ];
 
 /* ---------- 실제 후기 기본 예시 데이터 (localStorage 저장) ---------- */
@@ -3538,37 +3687,37 @@ function seedData(){
   const d = {
     settings: { monthlyFee: 19900, partnerRate: 0.20, merchantReferralRate: 0.10, adPointRate: 0.30, freeTrialMonths: 6, adminPassword: '1234', qrPin: '1234' },
     stores: [
-      { id:'yeosu-seaside', name:'씨사이드 인 여수 호텔 앤 리조트', region:'여수', category:'호텔', rating:4.8, reviews:1530, location:'여수 돌산대교 1.7km', cover:'g-ocean', tags:['오션뷰','루프탑 수영장','주차 무료'],
+      { id:'yeosu-seaside', petFriendly:true, name:'씨사이드 인 여수 호텔 앤 리조트', region:'여수', category:'호텔', rating:4.8, reviews:1530, location:'여수 돌산대교 1.7km', cover:'g-ocean', tags:['오션뷰','루프탑 수영장','주차 무료','반려견동반'],
         items:[ {name:'스텐다드 오션뷰', price:77000, desc:'기준 2인 · 침대 1개 · 바다 전망'}, {name:'프리미엄스파 오션뷰', price:84000, desc:'기준 2인 · 스파 욕조 · 오션뷰'}, {name:'VIP풀빌라룸 오션뷰', price:205000, desc:'기준 4인 · 최대 6인 · 루프탑 수영장'} ] },
-      { id:'yeosu-ocean-resort', name:'여수 자은도 오션뷰 리조트', region:'여수', category:'리조트', rating:4.7, reviews:842, location:'여수 자은도 · 돌산대교 12분', cover:'g-teal', tags:['오션뷰','패밀리룸','바비큐'],
+      { id:'yeosu-ocean-resort', petFriendly:false, name:'여수 자은도 오션뷰 리조트', region:'여수', category:'리조트', rating:4.7, reviews:842, location:'여수 자은도 · 돌산대교 12분', cover:'g-teal', tags:['오션뷰','패밀리룸','바비큐'],
         items:[ {name:'디럭스 오션뷰', price:159000, desc:'기준 2인 · 최대 4인 · 테라스'}, {name:'패밀리 스위트', price:239000, desc:'기준 4인 · 최대 6인 · 주방'} ] },
-      { id:'suncheon-eco', name:'순천만 에코스테이', region:'순천', category:'리조트', rating:4.6, reviews:412, location:'순천만 국가정원 2.1km', cover:'g-forest', tags:['정원뷰','조식 포함','주차 무료'],
+      { id:'suncheon-eco', petFriendly:true, name:'순천만 에코스테이', region:'순천', category:'리조트', rating:4.6, reviews:412, location:'순천만 국가정원 2.1km', cover:'g-forest', tags:['정원뷰','조식 포함','주차 무료','반려견동반'],
         items:[ {name:'습지뷰 디럭스', price:139000, desc:'기준 2인 · 조식 2인 포함'}, {name:'패밀리 룸', price:179000, desc:'기준 4인 · 조식 4인 포함'} ] },
-      { id:'suncheon-table', name:'순천만 밥상', region:'순천', category:'식당', rating:4.7, reviews:318, location:'순천만 국가정원 도보 8분', cover:'g-sand', tags:['한정식','주차 가능','예약 가능'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
+      { id:'suncheon-table', petFriendly:true, name:'순천만 밥상', region:'순천', category:'식당', rating:4.7, reviews:318, location:'순천만 국가정원 도보 8분', cover:'g-sand', tags:['한정식','주차 가능','예약 가능','반려견동반'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
         items:[ {name:'순천만 꼬막정식', price:28000, desc:'꼬막 3종 + 계절 반찬'}, {name:'계절 생선구이', price:24000, desc:'생선구이 + 된장찌개'}, {name:'순천 한상차림', price:45000, desc:'2인 기준 · 제철 해산물'} ] },
-      { id:'busan-avani', name:'아바니 센트럴 부산', region:'부산', category:'호텔', rating:4.6, reviews:2104, location:'부산역 도보 5분', cover:'g-city', tags:['도심','조식 가능','피트니스'],
+      { id:'busan-avani', petFriendly:false, name:'아바니 센트럴 부산', region:'부산', category:'호텔', rating:4.6, reviews:2104, location:'부산역 도보 5분', cover:'g-city', tags:['도심','조식 가능','피트니스'],
         items:[ {name:'디럭스 더블', price:128000, desc:'기준 2인 · 도심 전망'}, {name:'이그제큐티브 트윈', price:189000, desc:'기준 2인 · 라운지 이용'} ] },
-      { id:'busan-gwangalli', name:'호텔 센트럴베이 광안리', region:'부산', category:'호텔', rating:4.5, reviews:984, location:'광안리 해변 도보 3분', cover:'g-ocean', tags:['오션뷰','광안대교뷰','주차 가능'],
+      { id:'busan-gwangalli', petFriendly:false, name:'호텔 센트럴베이 광안리', region:'부산', category:'호텔', rating:4.5, reviews:984, location:'광안리 해변 도보 3분', cover:'g-ocean', tags:['오션뷰','광안대교뷰','주차 가능'],
         items:[ {name:'스탠다드 더블', price:119000, desc:'기준 2인 · 부분 오션뷰'}, {name:'오션뷰 디럭스', price:159000, desc:'기준 2인 · 광안대교 전망'} ] },
-      { id:'jeju-gloucester', name:'글로스터호텔 함덕', region:'제주', category:'호텔', rating:4.5, reviews:1320, location:'함덕 해변 도보 4분', cover:'g-teal', tags:['해변','야외수영장','조식 가능'],
+      { id:'jeju-gloucester', petFriendly:true, name:'글로스터호텔 함덕', region:'제주', category:'호텔', rating:4.5, reviews:1320, location:'함덕 해변 도보 4분', cover:'g-teal', tags:['해변','야외수영장','조식 가능','반려견동반'],
         items:[ {name:'스탠다드 더블', price:86000, desc:'기준 2인 · 시티뷰'}, {name:'오션뷰 패밀리', price:138000, desc:'기준 4인 · 바다 전망'} ] },
-      { id:'jeju-palace', name:'제주 팔레스 호텔', region:'제주', category:'호텔', rating:4.4, reviews:725, location:'제주시 연동', cover:'g-berry', tags:['도심','공항 10분','주차 무료'],
+      { id:'jeju-palace', petFriendly:false, name:'제주 팔레스 호텔', region:'제주', category:'호텔', rating:4.4, reviews:725, location:'제주시 연동', cover:'g-berry', tags:['도심','공항 10분','주차 무료'],
         items:[ {name:'디럭스 더블', price:92000, desc:'기준 2인 · 도심 전망'}, {name:'패밀리 트윈', price:132000, desc:'기준 4인 · 침대 2개'} ] },
-      { id:'yeosu-bada-table', name:'여수 바다식당', region:'여수', category:'식당', rating:4.6, reviews:287, location:'여수 이순신광장 도보 5분', cover:'g-rose', tags:['해산물','물회','주차 가능'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:null,endHour:null},
+      { id:'yeosu-bada-table', petFriendly:false, name:'여수 바다식당', region:'여수', category:'식당', rating:4.6, reviews:287, location:'여수 이순신광장 도보 5분', cover:'g-rose', tags:['해산물','물회','주차 가능'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:null,endHour:null},
         items:[ {name:'오징어 물회', price:22000, desc:'여수 산 오징어 + 채소'}, {name:'서대회', price:25000, desc:'제철 서대 + 초장'}, {name:'해산물 한상', price:45000, desc:'2인 기준 · 제철 해산물'} ] },
-      { id:'yeosu-sunset', name:'여수 낭만포차', region:'여수', category:'식당', rating:4.5, reviews:190, location:'여수 종포해양공원 도보 3분', cover:'g-berry', tags:['야경','조개구이','포장 가능'], partyDiscount:{excludeSingle:true,rate:30,limit:8000,startHour:18,endHour:20},
+      { id:'yeosu-sunset', petFriendly:true, name:'여수 낭만포차', region:'여수', category:'식당', rating:4.5, reviews:190, location:'여수 종포해양공원 도보 3분', cover:'g-berry', tags:['야경','조개구이','포장 가능','반려견동반'], partyDiscount:{excludeSingle:true,rate:30,limit:8000,startHour:18,endHour:20},
         items:[ {name:'조개구이', price:30000, desc:'2인 기준 · 계절 조개'}, {name:'케이준 감자', price:8000, desc:'매콤 시즈닝'} ] },
-      { id:'yeosu-brunch-cafe', name:'여수 오션뷰 브런치 카페', region:'여수', category:'카페', rating:4.8, reviews:342, location:'여수 이순신광장 도보 7분', cover:'g-sunset', tags:['오션뷰','브런치','수제 디저트'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
+      { id:'yeosu-brunch-cafe', petFriendly:true, name:'여수 오션뷰 브런치 카페', region:'여수', category:'카페', rating:4.8, reviews:342, location:'여수 이순신광장 도보 7분', cover:'g-sunset', tags:['오션뷰','브런치','수제 디저트','반려견동반'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
         items:[ {name:'오션뷰 브런치 플레이트', price:18000, desc:'스크램블·베이컨·샐러드 + 아메리카노'}, {name:'수제 버거 세트', price:15000, desc:'소고기 패티 + 감자튀김'}, {name:'시그니처 아메리카노', price:5500, desc:'오션뷰 창가석 · 시그니처 원두'} ] },
-      { id:'jeju-bada-cafe', name:'제주 함덕 바다카페', region:'제주', category:'카페', rating:4.8, reviews:508, location:'함덕 해변 도보 2분', cover:'g-sunset', tags:['오션뷰 카페','브런치','반려견 동반'], partyDiscount:{excludeSingle:true,rate:30,limit:5000,startHour:10,endHour:12},
+      { id:'jeju-bada-cafe', petFriendly:true, name:'제주 함덕 바다카페', region:'제주', category:'카페', rating:4.8, reviews:508, location:'함덕 해변 도보 2분', cover:'g-sunset', tags:['오션뷰 카페','브런치','반려견 동반'], partyDiscount:{excludeSingle:true,rate:30,limit:5000,startHour:10,endHour:12},
         items:[ {name:'브런치 플레이트', price:18000, desc:'스크램블 + 베이컨 + 샐러드'}, {name:'수제 버거', price:15000, desc:'소고기 패티 + 감자튀김'}, {name:'아메리카노', price:5000, desc:'시그니처 원두'} ] },
-      { id:'yeosu-dog-pension', name:'여수 도그비치 오션펜션', region:'여수', category:'반려견동반', rating:4.9, reviews:214, location:'여수 돌산 · 바다 도보 3분', cover:'g-teal', tags:['반려견동반','오션뷰','잔디 운동장'],
+      { id:'yeosu-dog-pension', petFriendly:true, name:'여수 도그비치 오션펜션', region:'여수', category:'반려견동반', rating:4.9, reviews:214, location:'여수 돌산 · 바다 도보 3분', cover:'g-teal', tags:['반려견동반','오션뷰','잔디 운동장'],
         items:[ {name:'도그 패밀리 오션룸', price:129000, desc:'기준 2인 · 반려견 2마리 동반 · 잔디 마당'}, {name:'프라이빗 풀빌라', price:219000, desc:'기준 4인 · 반려견 동반 · 개인 수영장'} ] },
-      { id:'jeju-dog-stay', name:'제주 함덕 멍비치 스테이', region:'제주', category:'반려견동반', rating:4.8, reviews:176, location:'함덕 해변 도보 3분', cover:'g-ocean', tags:['반려견동반','해변','야외수영장'],
+      { id:'jeju-dog-stay', petFriendly:true, name:'제주 함덕 멍비치 스테이', region:'제주', category:'반려견동반', rating:4.8, reviews:176, location:'함덕 해변 도보 3분', cover:'g-ocean', tags:['반려견동반','해변','야외수영장'],
         items:[ {name:'오션뷰 도그룸', price:119000, desc:'기준 2인 · 반려견 동반 · 해변 도보 3분'}, {name:'패밀리 스위트', price:169000, desc:'기준 4인 · 반려견 2마리 동반'} ] },
-      { id:'suncheon-dog-cafe', name:'순천만 도그가든 카페', region:'순천', category:'반려견동반', rating:4.7, reviews:132, location:'순천만 국가정원 도보 6분', cover:'g-forest', tags:['반려견동반','도그카페','수제 간식'],
+      { id:'suncheon-dog-cafe', petFriendly:true, name:'순천만 도그가든 카페', region:'순천', category:'반려견동반', rating:4.7, reviews:132, location:'순천만 국가정원 도보 6분', cover:'g-forest', tags:['반려견동반','도그카페','수제 간식'],
         items:[ {name:'반려견 수제 간식 세트', price:9000, desc:'수제 닭가슴살·간식 3종'}, {name:'시그니처 브런치', price:15000, desc:'브런치 플레이트 + 아메리카노'} ] },
-      { id:'suncheon-bakery-cafe', name:'순천만 베이커리 카페', region:'순천', category:'카페', rating:4.7, reviews:205, location:'순천만 국가정원 도보 5분', cover:'g-sand', tags:['베이커리','정원뷰','주차 가능'], partyDiscount:{excludeSingle:true,rate:10,limit:10000,startHour:null,endHour:null},
+      { id:'suncheon-bakery-cafe', petFriendly:true, name:'순천만 베이커리 카페', region:'순천', category:'카페', rating:4.7, reviews:205, location:'순천만 국가정원 도보 5분', cover:'g-sand', tags:['베이커리','정원뷰','주차 가능','반려견동반'], partyDiscount:{excludeSingle:true,rate:10,limit:10000,startHour:null,endHour:null},
         items:[ {name:'시그니처 소금빵 세트', price:12000, desc:'소금빵 4개 + 아메리카노 2잔'}, {name:'버터 크루아상', price:4500, desc:'겉바속촉 프랑스 버터'}, {name:'바닐라 라떼', price:6000, desc:'수제 바닐라 빈 시럽'} ] }
     ],
     coupons: [
@@ -3630,7 +3779,8 @@ function seedData(){
     if(x.lodgingDiscount) st.lodgingDiscount = x.lodgingDiscount;
     d.stores.push(st);
   });
-  d.stores.forEach((st, i) => { st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); let c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; if(!STORE_COORDS[st.id]){ c = { lat: c.lat + ((i % 4) + 2) * 0.0028, lng: c.lng + (((i * 3) % 5) - 2) * 0.0028 }; } st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } });
+  d.stores.forEach((st, i) => { if(typeof st.petFriendly !== 'boolean') st.petFriendly = PET_TRUE_SEED_IDS.has(st.id) || st.category === '반려견동반' || hasPetTag(st); if(st.petFriendly && !(st.tags||[]).some(t=>String(t).replace(/\s+/g,'') === '반려견동반')) st.tags = (st.tags||[]).concat('반려견동반'); st.photos = makeSeedPhotos(st, i); st.coverPhotoIdx = 0; if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT); if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st); let c = STORE_COORDS[st.id] || REGION_COORDS[st.region] || DEMO_BASE; if(!STORE_COORDS[st.id]){ c = { lat: c.lat + ((i % 4) + 2) * 0.0028, lng: c.lng + (((i * 3) % 5) - 2) * 0.0028 }; } st.lat = c.lat; st.lng = c.lng; if(!st.profileComplete){ st.profileComplete = true; st.qrPin = st.qrPin || d.settings.qrPin || '1234'; st.profile = seedStoreProfile(st, i); } st.allowedDays = seedAllowedDaysFor(st); if(typeof st.couponEnabled !== 'boolean') st.couponEnabled = !COUPON_OFF_SEED_IDS.has(st.id); if(LODGING_CATS.includes(st.category)){ st.lodgingDiscount = Object.assign({}, st.lodgingDiscount || lodgingDiscountDefault(st), { days: st.allowedDays.slice() }); } });
+  d.coupons.forEach(c=>{ if(!Array.isArray(c.allowedDays)) c.allowedDays = ALL_DAYS.slice(); });
   d.reviews = buildSeedReviews(d.stores);
   return d;
 }
@@ -3663,6 +3813,7 @@ let ui = {
   adminTab:'overview',
   sim:{ stores:30, freeTrial:8, partnerStores:10, merchantRefStores:5, partnerRate:20, merchantRate:10, discountUse:3000000 },
   category:'호텔/리조트', categoryNearby:null, categorySort:'추천순', catQuery:'',
+  categoryPet:false, petSubCat:'전체',
   nearby:{ lat:null, lng:null, status:'idle', error:'' }, nearbyCat:'전체', nearbyQuery:'',
   catPromo:{ idx:0, paused:false, startedAt:Date.now() },
   search:{ region:'전체', date:'오늘', guests:2 },
@@ -3674,8 +3825,8 @@ let ui = {
   rvFormOpen:false, rvRating:0, rvPhoto:null, reviewReplyFor:null,
   rvReportFor:null, rvReportOwner:false, rvReportReason:'', rvReportNote:'',
   couponDelAsk:null,
-  regionPick:{ province:'서울' },
-  regionResult:{ province:'전체', area:'전체' },
+  regionPick:{ province:'서울', cat:'전체', pet:false },
+  regionResult:{ province:'전체', area:'전체', cat:'전체', pet:false },
   gateSlide:0,
   obDir:'',
   apply:{ walletUid:null, amount:60000, party:2 },
@@ -3703,7 +3854,7 @@ function loadData(){
     const base = seedData();
     const freshStores = base.stores;
     const freshBanners = base.banners;
-    const seedCoupons = base.coupons.map(c=>Object.assign({}, c));
+    const seedCoupons = base.coupons.map(c=>Object.assign({}, c, { allowedDays: Array.isArray(c.allowedDays) ? c.allowedDays.slice() : ALL_DAYS.slice() }));
     const merged = Object.assign(base, parsed, { settings: Object.assign(base.settings, parsed.settings||{}) });
     if(!merged.settings.freeTrialMonths || merged.settings.freeTrialMonths < 6) merged.settings.freeTrialMonths = 6;
     // 간편로그인 계정 필드 보강 (이전 버전 호환)
@@ -3718,6 +3869,11 @@ function loadData(){
     });
     // 이전 버전(SVG 데이터 URL) 사진 → 로컬 실사 사진으로 자동 교체
     (merged.stores||[]).forEach(st=>{
+      if(typeof st.petFriendly !== 'boolean'){
+        // 이전 저장분 호환: 시드에서 반려견동반 가능한 업체·전용 카테고리·반려견 태그 업체는 true, 나머지는 false 로 채움
+        st.petFriendly = PET_TRUE_SEED_IDS.has(st.id) || st.category === '반려견동반' || hasPetTag(st);
+        if(st.petFriendly && !(st.tags||[]).some(t=>String(t).replace(/\s+/g,'') === '반려견동반')) st.tags = (st.tags||[]).concat('반려견동반');
+      }
       if(PARTY_CATS.includes(st.category) && !st.partyDiscount) st.partyDiscount = Object.assign({}, PARTY_DEFAULT);
       if(LODGING_CATS.includes(st.category) && !st.lodgingDiscount) st.lodgingDiscount = lodgingDiscountDefault(st);
       const fs = freshStores.find(x=>x.id===st.id);
@@ -3726,6 +3882,13 @@ function loadData(){
         if(!st.profile) st.profile = fs.profile;
         if(!st.qrPin) st.qrPin = fs.qrPin;
       } else if(st.profileComplete === undefined){ st.profileComplete = false; }
+      if(!Array.isArray(st.allowedDays)){
+        if(LODGING_CATS.includes(st.category) && st.lodgingDiscount && Array.isArray(st.lodgingDiscount.days)) st.allowedDays = lodgingDaysNorm(st.lodgingDiscount.days);
+        else if(fs && Array.isArray(fs.allowedDays)) st.allowedDays = fs.allowedDays.slice();
+        else st.allowedDays = ALL_DAYS.slice();
+      } else { st.allowedDays = allowedDaysNorm(st.allowedDays); }
+      if(typeof st.couponEnabled !== 'boolean') st.couponEnabled = fs ? (fs.couponEnabled !== false) : true;
+      if(LODGING_CATS.includes(st.category) && st.lodgingDiscount){ st.lodgingDiscount.days = st.allowedDays.slice(); }
       const hasLocalPhotos = Array.isArray(st.photos) && st.photos.length && st.photos.every(x=>typeof x==='string' && x.startsWith('./assets/'));
       if(!hasLocalPhotos){
         st.photos = fs ? fs.photos.slice() : makeSeedPhotos(st, 0);
@@ -3742,7 +3905,8 @@ function loadData(){
     // 이전 저장분 호환: 식당·카페 타임세일 할인율을 새 시드(20%)로 동기화
     merged.coupons.forEach(c=>{ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC && (c.id === 'c-food-50' || c.id === 'c-cafe-50')) c.rate = freshC.rate; });
     (merged.stores||[]).forEach(st=>{ if(st && (st.id === 'suncheon-table' || st.id === 'yeosu-brunch-cafe') && st.partyDiscount){ const fs = freshStores.find(x=>x.id===st.id); if(fs && fs.partyDiscount) st.partyDiscount.rate = fs.partyDiscount.rate; } });
-    seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc)); });
+    merged.coupons.forEach(c=>{ if(!Array.isArray(c.allowedDays)){ const fc = seedCoupons.find(x=>x.id===c.id); c.allowedDays = (fc && Array.isArray(fc.allowedDays)) ? fc.allowedDays.slice() : ALL_DAYS.slice(); } });
+    seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc, { allowedDays: bc.allowedDays.slice() })); });
     merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
     merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
     // 실제 후기: 저장된 후기 유지 + 후기가 없는 업체에는 기본 예시 후기 시드 보충
@@ -3950,6 +4114,153 @@ const LODGING_DEFAULT = { '리조트': { mode:'percent', rate:10, limit:30000, a
 function isLodgingStore(st){ return !!st && LODGING_CATS.includes(st.category); }
 function lodgingDiscountDefault(st){ return Object.assign({ days: ALL_DAYS.slice() }, LODGING_DEFAULT[(st && st.category) || '호텔'] || LODGING_DEFAULT['호텔']); }
 
+/* ---------- v10: 쿠폰 사용 가능 요일(allowedDays, 0=일~6=토) · 주말 핵심 요일 우선 노출 ---------- */
+const DAY_MON_FIRST = [1,2,3,4,5,6,0];
+const WEEKEND_CORE_LODGING = [5,6];      // 숙박: 금·토
+const WEEKEND_CORE_FOOD = [0,5,6];       // 식당·카페(비숙박): 금·토·일
+const COUPON_OFF_SEED_IDS = new Set(['jeonju-hanok-stay','gyeryong-sky-hotel','cheonan-business-motel','hongcheon-forest-glamping','gwangju-mudeung-pension','gumi-geumo-hotel','seoul-ttukseom-glamping','andong-hahoe-pension']);
+const SEED_ALLOWED_DAYS = {
+  // 숙박 — 금·토 포함(주말 사용가능)
+  'yeosu-ocean-poolvilla':[5,6], 'jeju-aewol-ocean-pension':[5,6], 'suncheon-garden-pension':[5,6], 'suncheon-forest-glamping':[5,6],
+  'pyeongchang-starvilla-pension':[5,6], 'taean-beach-poolvilla':[5,6], 'gangwon-donghae-camp':[5,6], 'jinju-yudeung-pension':[5,6],
+  'wonju-chiak-pension':[5,6], 'hwacheon-pension':[5,6], 'jeju-pyoseon-beach-pension':[5,6], 'yeoju-river-pension':[5,6],
+  'busan-haeundae-dog-pension':[5,6], 'gangwon-yangyang-dog-park':[5,6],
+  // 식당·카페 — 금·토·일 포함(주말 사용가능)
+  'yeosu-bada-table':[0,5,6], 'suncheon-table':[0,5,6], 'yeosu-brunch-cafe':[0,5,6], 'jeju-bada-cafe':[0,5,6], 'suncheon-bakery-cafe':[0,5,6],
+  'suncheon-dog-cafe':[0,5,6], 'seoul-gangnam-sushi':[0,5,6], 'gangneung-chodang-tofu':[0,5,6], 'gyeongju-bomun-hanjeongsik':[0,5,6],
+  'seoul-sinsa-roastery':[0,5,6], 'gangneung-bada-cafe':[0,5,6], 'busan-gwangalli-rooftop-cafe':[0,5,6],
+  // 평일 전용(월~목/월~금) — 일반 노출
+  'yeosu-sunset':[1,2,3,4], 'busan-seomyeon-brown-motel':[1,2,3,4], 'incheon-yeongjong-ocean-pension':[1,2,3,4], 'seoul-station-city-hotel':[1,2,3,4,5],
+  'pocheon-mountain-camp':[1,2,3,4], 'pohang-yeongil-hotel':[1,2,3,4], 'boseong-green-pension':[1,2,3,4], 'incheon-bupyeong-luna-motel':[1,2,3,4],
+  'daegu-dongseongro-star-motel':[1,2,3,4], 'seoul-hongdae-gopchang':[1,2,3,4], 'daejeon-jungang-kalguksu':[1,2,3,4], 'incheon-sinpo-jjajang':[1,2,3,4,5],
+  'seoul-kondae-bakery':[1,2,3,4], 'suwon-haenggung-cafe':[1,2,3,4], 'daegu-dongseongro-cafe':[1,2,3,4,5],
+  'seoul-jamsil-dog-cafe':[1,2,3,4], 'gyeonggi-bundang-dog-cafe':[1,2,3,4], 'hanam-stay-pension':[1,2,3,4,5], 'cheongju-osong-hotel':[1,2,3,4,5],
+  'ulsan-taehwa-hotel':[1,2,3,4], 'gimhae-gaya-camp':[1,2,3,4],
+  // 주말 일부만(핵심 요일 누락 → 일반 노출)
+  'busan-haeundae-poem':[5,6]
+};
+function allowedDaysNorm(days){
+  if(!Array.isArray(days)) return ALL_DAYS.slice();
+  const set = new Set(days.map(Number).filter(d=>Number.isInteger(d) && d>=0 && d<=6));
+  return ALL_DAYS.filter(d=>set.has(d));
+}
+function allowedDaysFullText(days){
+  const ds = allowedDaysNorm(days);
+  return DAY_MON_FIRST.filter(d=>ds.includes(d)).map(d=>DAY_LABELS[d]).join('·');
+}
+function allowedDaysShortText(days){
+  const ds = allowedDaysNorm(days);
+  if(ds.length === 7) return '매일';
+  if(ds.length === 0) return '미선택';
+  const on = d=>ds.includes(d); const parts=[]; let i=0;
+  while(i < DAY_MON_FIRST.length){
+    if(!on(DAY_MON_FIRST[i])){ i++; continue; }
+    let j=i; while(j+1 < DAY_MON_FIRST.length && on(DAY_MON_FIRST[j+1])) j++;
+    const run = DAY_MON_FIRST.slice(i, j+1);
+    parts.push(run.length >= 3 ? (DAY_LABELS[run[0]] + '~' + DAY_LABELS[run[run.length-1]]) : run.map(d=>DAY_LABELS[d]).join('·'));
+    i = j+1;
+  }
+  return parts.join(' ');
+}
+function isLodgingTypeStore(st){
+  if(!st) return false;
+  const c = st.category;
+  if(c === '호텔' || c === '리조트' || c === '호텔/리조트' || c === '모텔' || c === '펜션/풀빌라' || c === '캠핑/글램핑') return true;
+  if(c === '반려견동반'){
+    const hay = String(st.name||'') + ' ' + (st.tags||[]).join(' ');
+    if(/카페/.test(hay)) return false;   // 도그카페는 비숙박
+    return true;
+  }
+  return false;
+}
+function weekendCoreDays(st){ return isLodgingTypeStore(st) ? WEEKEND_CORE_LODGING.slice() : WEEKEND_CORE_FOOD.slice(); }
+function storeAllowedDays(st){
+  if(!st) return ALL_DAYS.slice();
+  if(Array.isArray(st.allowedDays)) return allowedDaysNorm(st.allowedDays);
+  if(LODGING_CATS.includes(st.category)) return lodgingDaysNorm(lodgingDiscountOf(st).days);
+  return ALL_DAYS.slice();
+}
+function storeCouponEnabled(st){ return !!st && st.couponEnabled !== false && storeAllowedDays(st).length > 0; }
+function weekendBoostRank(st){
+  if(!storeCouponEnabled(st)) return 3;
+  const days = storeAllowedDays(st);
+  return weekendCoreDays(st).every(d=>days.includes(d)) ? 1 : 2;
+}
+function weekendBoostBadge(st){
+  const rank = weekendBoostRank(st);
+  const days = storeAllowedDays(st);
+  const full = allowedDaysFullText(days);
+  if(rank === 1) return { rank, cls:'wk', label:'주말 사용가능', full, title:'사용 가능 요일: ' + full };
+  if(rank === 3) return { rank, cls:'none', label:'쿠폰 미등록', full, title:'아직 쿠폰이 등록되지 않은 업체예요' };
+  const weekdayOnly = days.length > 0 && days.every(d=>d >= 1 && d <= 5);
+  const label = weekdayOnly ? ('평일 전용(' + allowedDaysShortText(days) + ')') : (allowedDaysShortText(days) + ' 사용가능');
+  return { rank, cls:'wd', label, full, title:'사용 가능 요일: ' + full };
+}
+function allowedBadgeHTML(st, extraCls){
+  const b = weekendBoostBadge(st);
+  return `<span class="badge-allowed ${b.cls}${extraCls ? ' ' + extraCls : ''}" title="${esc(b.title)}">${icon('calendar')} ${esc(b.label)}</span>`;
+}
+function sortWeekendBoost(list){ return list.slice().sort((a,b)=>weekendBoostRank(a)-weekendBoostRank(b)); }
+function seedAllowedDaysFor(st){
+  if(SEED_ALLOWED_DAYS[st.id]) return allowedDaysNorm(SEED_ALLOWED_DAYS[st.id]);
+  return ALL_DAYS.slice();
+}
+function syncStoreAllowedDays(st){
+  if(!st) return;
+  st.allowedDays = allowedDaysNorm(st.allowedDays);
+  if(LODGING_CATS.includes(st.category)){
+    const base = st.lodgingDiscount || lodgingDiscountDefault(st);
+    st.lodgingDiscount = Object.assign({}, base, { days: st.allowedDays.slice() });
+  }
+}
+function allowedPickerStateHTML(st, days){
+  const ds = allowedDaysNorm(days);
+  if(ds.length === 0) return '<b class="no">요일을 1개 이상 선택하세요</b>';
+  if(st.couponEnabled === false) return '쿠폰 미등록 상태 — 우선 노출 대상에서 제외';
+  const temp = Object.assign({}, st, { allowedDays: ds });
+  const rank = weekendBoostRank(temp);
+  const coreLbl = allowedDaysFullText(weekendCoreDays(st));
+  if(rank === 1) return `<b class="ok">상단 우선 노출</b> (${esc(coreLbl)} 포함)`;
+  return `<b class="no">일반 노출</b> (${esc(coreLbl)} 포함 시 상단 우선 노출)`;
+}
+function allowedDaysPickerHTML(prefix, st, days){
+  const sel = allowedDaysNorm(days==null ? ALL_DAYS : days);
+  const csv = sel.join(',');
+  const core = weekendCoreDays(st); const coreCsv = core.join(',');
+  const coreLbl = allowedDaysFullText(core);
+  const who = isLodgingTypeStore(st) ? '숙박은' : (isPartyStore(st) ? '식당·카페는' : '업체는');
+  return `<div class="allowed-picker" id="${prefix}-ad-days" data-store="${esc(st.id)}">
+    <div class="day-quick" role="group" aria-label="쿠폰 사용 가능 요일 빠른 선택">
+      <button type="button" class="day-chip ${sel.length===7?'active':''}" data-action="adDayQuick" data-prefix="${prefix}" data-val="all">매일</button>
+      <button type="button" class="day-chip ${csv==='1,2,3,4'?'active':''}" data-action="adDayQuick" data-prefix="${prefix}" data-val="weekday">평일(월~목)</button>
+      <button type="button" class="day-chip ${csv===coreCsv&&csv!==''?'active':''}" data-action="adDayQuick" data-prefix="${prefix}" data-val="weekendcore">주말 포함</button>
+    </div>
+    <div class="day-toggles" role="group" aria-label="쿠폰 사용 가능 요일 개별 선택">
+      ${DAY_MON_FIRST.map(d=>`<button type="button" class="day-btn ${sel.includes(d)?'on':''}" data-action="adDayToggle" data-prefix="${prefix}" data-day="${d}" aria-pressed="${sel.includes(d)?'true':'false'}">${DAY_LABELS[d]}</button>`).join('')}
+    </div>
+    <input type="hidden" id="${prefix}-ad-input" value="${csv}">
+    <p class="hint" id="${prefix}-ad-label" style="margin-top:6px">사용 가능 요일: <b>${esc(allowedDaysFullText(sel))}</b> · 최소 1개 선택</p>
+  </div>
+  <div class="days-boost-note" id="${prefix}-boost-note">${icon('top')}<span><b>${who} ${esc(coreLbl)} 포함 시 상단 우선 노출</b> — 현재: <span id="${prefix}-boost-state">${allowedPickerStateHTML(st, sel)}</span></span></div>`;
+}
+function refreshAllowedPickerUI(prefix, days){
+  const ds = allowedDaysNorm(days);
+  const root = document.getElementById(prefix+'-ad-days'); if(!root) return;
+  root.querySelectorAll('.day-btn').forEach(b=>{ const on = ds.includes(Number(b.dataset.day)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+  const csv = ds.join(',');
+  const st = storeById(root.dataset.store) || null;
+  const coreCsv = st ? weekendCoreDays(st).join(',') : '';
+  root.querySelectorAll('.day-chip').forEach(b=>{
+    const v = b.dataset.val;
+    const active = v==='all' ? ds.length===7 : (v==='weekday' ? csv==='1,2,3,4' : (v==='weekendcore' ? (csv===coreCsv && csv!=='') : false));
+    b.classList.toggle('active', active);
+  });
+  const lbl = document.getElementById(prefix+'-ad-label');
+  if(lbl) lbl.innerHTML = '사용 가능 요일: <b>' + esc(allowedDaysFullText(ds)) + '</b> · 최소 1개 선택' + (ds.length===0 ? ' <b style="color:#B91C1C">— 1개 이상 선택해야 저장할 수 있어요</b>' : '');
+  const stt = document.getElementById(prefix+'-boost-state');
+  if(stt && st) stt.innerHTML = allowedPickerStateHTML(st, ds);
+}
+
 /* ---------- 호텔·리조트(숙박형) 적용 요일 (0=일 ~ 6=토) ---------- */
 function lodgingDaysNorm(days){
   if(!Array.isArray(days)) return ALL_DAYS.slice();
@@ -3988,7 +4299,9 @@ function shortDateLabel(date){ return (date.getMonth()+1) + '/' + date.getDate()
 function lodgingEffectiveDays(def, store){
   const lists = [];
   if(def && Array.isArray(def.days)) lists.push(lodgingDaysNorm(def.days));
+  if(def && Array.isArray(def.allowedDays)) lists.push(lodgingDaysNorm(def.allowedDays));
   if(store && isLodgingStore(store) && store.lodgingDiscount && Array.isArray(store.lodgingDiscount.days)) lists.push(lodgingDaysNorm(store.lodgingDiscount.days));
+  else if(store && Array.isArray(store.allowedDays)) lists.push(allowedDaysNorm(store.allowedDays));
   if(!lists.length) return ALL_DAYS.slice();
   return lists.reduce((a,b)=>a.filter(d=>b.includes(d)));
 }
@@ -4337,6 +4650,7 @@ function qrEntryHTML(){
 }
 function packDefs(){ return data.coupons.filter(c=>c.pack); }
 function applicableCouponsForStore(store, walletOnly){
+  if(!store || store.couponEnabled === false) return [];
   const list = walletOnly ? activeWallet().map(w=>({def:walletDef(w), uid:w.uid})) : data.coupons.map(c=>({def:c, uid:null}));
   return list.filter(x=>{
     const d = x.def; if(!d) return false;
@@ -4524,9 +4838,32 @@ function modalSearch(){
 /* =========================================================
    지역 선택 (시/도 → 세부 권역) · 지역별 업체 리스트
    ========================================================= */
+function regionScopeChipsHTML(prefix, scope){
+  const sc = normRegionScope(scope);
+  if(prefix === 'regionPick'){
+    const totalCnt = regionScopeStores('전체','전체', sc).length;
+    return `<div class="rg-scope">
+      <button type="button" class="rg-pet ${sc.pet?'on':''}" data-action="regionPetToggle" aria-pressed="${sc.pet}">${icon('paw')} 반려견동반</button>
+      <span class="rg-scope-lbl"><b>${esc(regionScopeLabel(sc))}</b> · 전국 ${totalCnt}곳</span>
+    </div>
+    <div class="rg-cats" role="group" aria-label="업종 선택">
+      ${PET_SUBCATS.map(c=>`<button type="button" class="rg-cat ${sc.cat===c?'on':''}" data-action="regionPickCat" data-val="${esc(c)}">${esc(c)}</button>`).join('')}
+    </div>`;
+  }
+  return `<div class="rl-scope" role="group" aria-label="업종·반려견동반 필터">
+    <button type="button" class="pet-toggle ${sc.pet?'active':''}" data-action="regionResultPet" aria-pressed="${sc.pet}">${icon('paw')} 반려견동반</button>
+    ${PET_SUBCATS.map(c=>`<button type="button" class="chip ${sc.cat===c?'active':''}" data-action="regionResultCat" data-val="${esc(c)}">${esc(c)}</button>`).join('')}
+  </div>`;
+}
 function modalRegionSelect(){
-  const pick = ui.regionPick || { province:'서울' };
+  const pick = Object.assign({ province:'서울', cat:'전체', pet:false }, ui.regionPick || {});
+  const sc = normRegionScope({ cat:pick.cat, pet:pick.pet });
   const prov = REGION_TREE.find(p=>p.key === pick.province) || REGION_TREE[0];
+  const provCnt = regionScopeStores(prov.key, '전체', sc).length;
+  const rows = prov.areas.map(a=>{
+    const cnt = regionScopeStores(prov.key, a, sc).length;
+    return `<button class="rg-area" data-action="regionPickArea" data-val="${esc(a)}"><span class="rg-area-t">${esc(a)}</span><span class="rg-area-c ${cnt?'':'zero'}">${cnt}곳</span></button>`;
+  }).join('');
   return `<div class="rg-head">
       <button class="rg-close" data-action="closeModal" aria-label="지역 선택 닫기" data-autofocus>${icon('x')}</button>
       <b class="rg-title">지역 선택</b>
@@ -4536,22 +4873,26 @@ function modalRegionSelect(){
         ${REGION_TREE.map(p=>`<button class="rg-prov ${p.key===prov.key?'on':''}" role="tab" aria-selected="${p.key===prov.key}" data-action="regionProvince" data-val="${esc(p.key)}">${esc(p.key)}</button>`).join('')}
       </div>
       <div class="rg-main" id="region-area-list">
+        ${regionScopeChipsHTML('regionPick', sc)}
         <button class="rg-all" data-action="regionPickAll">
           <b>${esc(prov.key)}</b>
-          <span class="rg-all-r">전체 ${icon('chev-r')}</span>
+          <span class="rg-all-r"><em class="rg-cnt ${provCnt?'':'zero'}">${provCnt}곳</em> 전체 ${icon('chev-r')}</span>
         </button>
-        ${prov.areas.map(a=>`<button class="rg-area" data-action="regionPickArea" data-val="${esc(a)}">${esc(a)}</button>`).join('')}
+        ${rows}
       </div>
     </div>`;
 }
 
 function viewRegionList(){
-  const r = ui.regionResult || { province:'전체', area:'전체' };
+  const r = ui.regionResult || { province:'전체', area:'전체', cat:'전체', pet:false };
   const prov = r.province || '전체', area = r.area || '전체';
+  const sc = normRegionScope({ cat:r.cat || '전체', pet:r.pet });
+  const scopeFiltered = sc.pet || sc.cat !== '전체';
   const list = regionResultStores();
   const place = prov === '전체' ? '전체 지역' : prov;
   const title = prov === '전체' ? '전체 지역' : (area === '전체' ? prov + ' 전체' : prov + ' · ' + area);
   const sub = prov === '전체' ? '전국' : (area === '전체' ? prov + ' 전체' : prov + ' ' + area);
+  const scopeTxt = regionScopeLabel(sc);
   const rows = list.map(st => {
     const ad = storeIsAd(st);
     const grp = catGroupOf(st.category);
@@ -4562,19 +4903,24 @@ function viewRegionList(){
     return `<button class="reg-row" data-action="openStore" data-id="${st.id}">
       <span class="rr-thumb ${thumbCls}"><span class="rr-fallback" aria-hidden="true">${catArt(grp)}</span>${photo ? `<img class="rr-img" src="${esc(photo)}" alt="" draggable="false" onerror="this.remove()">` : ''}</span>
       <span class="rr-main">
-        <span class="rr-top">${ad?'<span class="rr-ad">AD</span>':''}<b class="rr-name">${esc(st.name)}</b></span>
-        <span class="rr-sub"><b class="rr-off">${esc(storeDiscountHeadline(st))}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
+        <span class="rr-top">${ad?'<span class="rr-ad">AD</span>':''}${isPetStore(st)?`<span class="rr-pet">${icon('paw')} 반려견동반</span>`:''}<b class="rr-name">${esc(st.name)}</b></span>
+        <span class="rr-sub"><b class="rr-off${st.couponEnabled===false?' none':''}">${esc(storeDiscountHeadline(st))}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
+        <span class="rr-allowed-row">${allowedBadgeHTML(st)}</span>
       </span>
       <span class="rr-chev">${icon('chev-r')}</span>
     </button>`;
   }).join('');
+  const emptyTitle = prov === '전체'
+    ? (scopeFiltered ? '조건에 맞는 업체가 없어요' : '등록된 업체가 없어요')
+    : (scopeFiltered ? esc(place) + ' 지역에는 조건에 맞는 업체가 없어요' : esc(place) + ' 지역에는 아직 등록된 업체가 없어요');
   const emptyBox = `<div class="empty rl-empty">
       <div class="em-ic">${icon('pin')}</div>
-      <b>${prov === '전체' ? '등록된 업체가 없어요' : esc(place) + ' 지역에는 아직 등록된 업체가 없어요'}</b>
-      <p>${area !== '전체' ? esc(area) + ' 권역에 아직 업체가 없어요. ' + esc(prov) + ' 전체를 보거나 다른 지역을 선택해 보세요.' : '다른 지역을 선택하거나 전체 지역에서 둘러보세요.'}</p>
+      <b>${emptyTitle}</b>
+      <p>${scopeFiltered ? '선택한 업종·반려견동반 조건을 바꾸거나 다른 지역을 선택해 보세요.' : (area !== '전체' ? esc(area) + ' 권역에 아직 업체가 없어요. ' + esc(prov) + ' 전체를 보거나 다른 지역을 선택해 보세요.' : '다른 지역을 선택하거나 전체 지역에서 둘러보세요.')}</p>
       <div class="rl-empty-btns">
+        ${scopeFiltered ? `<button class="btn btn-ghost btn-sm" data-action="regionResultScopeReset">조건 초기화</button>` : ''}
         ${area !== '전체' ? `<button class="btn btn-blue btn-sm" data-action="regionProvinceAll">${esc(prov)} 전체 보기</button>` : ''}
-        <button class="btn ${area !== '전체' ? 'btn-ghost' : 'btn-blue'} btn-sm" data-action="regionPickNational">전체 지역 보기</button>
+        <button class="btn ${(area !== '전체' || scopeFiltered) ? 'btn-ghost' : 'btn-blue'} btn-sm" data-action="regionPickNational">전체 지역 보기</button>
         <button class="btn btn-ghost btn-sm" data-action="openRegionSelect">다른 지역 선택</button>
       </div>
     </div>`;
@@ -4584,7 +4930,8 @@ function viewRegionList(){
     <div class="rl-ttl"><b>${esc(title)}</b><span>지역 선택 결과 · 업체를 누르면 상세·쿠폰 확인</span></div>
     <button class="rl-change" data-action="openRegionSelect">${icon('pin')} 지역 변경</button>
   </div>
-  <div class="rl-count">${list.length}곳 · ${esc(sub)}</div>
+  ${regionScopeChipsHTML('regionResult', sc)}
+  <div class="rl-count">${list.length}곳 · ${esc(sub)}${scopeFiltered ? ' · ' + esc(scopeTxt) : ''}</div>
   ${list.length ? `<div class="rl-list" id="region-results">${rows}</div>` : emptyBox}`;
 }
 
@@ -4609,6 +4956,7 @@ function timedealListParts(qRaw){
       <span class="rr-main">
         <span class="rr-top"><span class="rr-td">${icon('flame')} 타임특가</span><b class="rr-name">${esc(st.name)}</b></span>
         <span class="rr-sub"><b class="rr-off">${esc(d.offLabel)}</b><span class="rr-meta">${esc(metaTxt)}</span></span>
+        <span class="rr-allowed-row">${allowedBadgeHTML(st)}</span>
       </span>
       <span class="rr-chev">${icon('chev-r')}</span>
     </button>`;
@@ -4647,9 +4995,10 @@ function viewTimedealList(){
   <div id="td-list-body">${body}</div>`;
 }
 
-function chooseRegion(province, area){
+function chooseRegion(province, area, scope){
   const prov = province || '전체', ar = area || '전체';
-  ui.regionResult = { province: prov, area: ar };
+  const sc = scope ? normRegionScope(scope) : regionScopeFromView();
+  ui.regionResult = { province: prov, area: ar, cat: sc.cat, pet: !!sc.pet };
   if(prov !== '전체') ui.regionPick.province = prov;
   hideModal();
   ui.view = 'regionList';
@@ -4883,7 +5232,9 @@ function modalStore(){
       </button>
     </div>` : (entrySource === 'timedeal'
       ? `<div class="note-box">보유한 타임특가 쿠폰이 없어요. 위 <b>타임특가 쿠폰받기</b> 버튼으로 하나씩 받아보세요.${previewDef?' 아래 <b>정상가·쿠폰 적용가</b>는 받을 수 있는 타임특가 쿠폰 기준이에요.':''}</div>`
-      : `<div class="note-box">보유한 일반 쿠폰이 없어요. 위 <b>쿠폰받기</b> 버튼으로 이 업체의 일반 쿠폰을 받아보세요.${previewDef?' 아래 <b>정상가·쿠폰 적용가</b>는 받을 수 있는 대표 쿠폰 기준이에요.':''}</div>`);
+      : (st.couponEnabled === false
+        ? `<div class="note-box">이 업체는 아직 <b>쿠폰을 등록하지 않았어요</b>. 쿠폰이 등록되면 이곳에서 받아 적용할 수 있어요.</div>`
+        : `<div class="note-box">보유한 일반 쿠폰이 없어요. 위 <b>쿠폰받기</b> 버튼으로 이 업체의 일반 쿠폰을 받아보세요.${previewDef?' 아래 <b>정상가·쿠폰 적용가</b>는 받을 수 있는 대표 쿠폰 기준이에요.':''}</div>`));
   return `
   <div class="gallery">
     <div class="gallery-main" aria-label="${esc(st.name)} 사진 갤러리">
@@ -4905,11 +5256,12 @@ function modalStore(){
     <div class="sd-meta">
       <span class="st">${icon('star')} ${st.rating}</span><span>후기 ${fmt(st.reviews)}</span><span>${icon('pin')} ${esc(st.location)}</span>
     </div>
-    <div class="sd-tags">${(st.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <div class="sd-tags">${isPetStore(st)?`<span class="sd-pet">${icon('paw')} 반려견동반</span>`:''}${(st.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    <div class="sd-allowed" id="store-allowed-days"><span class="sd-allowed-lbl">${icon('calendar')} 사용 가능 요일: <b>${esc(allowedDaysFullText(storeAllowedDays(st)))}</b></span>${allowedBadgeHTML(st)}</div>
   </div>
   <div class="sd-top-actions">
     <button class="btn btn-line sd-wish" data-action="toggleWish" data-id="${st.id}" aria-label="찜">${icon('heart')}</button>
-    <button class="btn ${claimInfo.owned ? 'btn-ghost owned' : 'btn-mint'} sd-get" data-action="storeGetCoupon" data-id="${st.id}">${icon('coupon')} ${esc(claimInfo.text)}</button>
+    <button class="btn ${claimInfo.owned ? 'btn-ghost owned' : 'btn-mint'} sd-get" data-action="storeGetCoupon" data-id="${st.id}" ${claimInfo.disabled?'disabled':''}>${icon('coupon')} ${esc(claimInfo.text)}</button>
   </div>
   ${isParty ? `<div class="sd-sec" id="store-menu-select">
     <h4>${icon(st.category==='카페'?'coffee':'food')} 메뉴 선택</h4>
@@ -4948,7 +5300,7 @@ function modalStore(){
   </div>` : ''}
   <div class="sd-sec">
     <h4>${icon('coupon')} ${entrySource === 'timedeal' ? '보유 타임특가 쿠폰 적용' : '보유 일반 쿠폰 적용'}</h4>
-    ${isLodgingSt ? `<div class="day-row" id="store-day-row">
+    ${(isLodgingSt && st.couponEnabled !== false) ? `<div class="day-row" id="store-day-row">
       <span class="badge-days ${dayBlocked?'off':''}" id="store-days-badge">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(effDays))}</span>
       <label class="field-label" for="store-date-select" style="margin:0;flex:0 0 auto">적용 날짜</label>
       <select class="input" id="store-date-select" data-change="storeDayDate" aria-label="할인 적용 날짜 선택">${[0,1,2,3,4,5,6].map(o=>{const dt=activeDate(o); const lab = o===0 ? '오늘('+DAY_LABELS[dt.getDay()]+')' : (o===1 ? '내일('+DAY_LABELS[dt.getDay()]+')' : shortDateLabel(dt)); return `<option value="${o}" ${o===dayOffset?'selected':''}>${lab}</option>`;}).join('')}</select>
@@ -5289,7 +5641,8 @@ function modalMerchantProfile(){
         <div><label class="field-label" for="mpf-price">대표 가격 (원·선택)</label><input class="input num" id="mpf-price" name="price" type="number" inputmode="numeric" min="1000" step="1000" placeholder="예: 30000"></div>
       </div>
       <p class="hint" style="margin-bottom:10px">직원 확인 PIN은 매장 QR로 손님이 현장 할인을 받을 때 카운터 직원이 승인하는 4자리 번호예요. 사업자등록번호는 선택 입력이며 형식은 123-45-67890입니다.</p>
-      <button class="btn btn-mint btn-block" type="submit">${icon('check-circle')} 업체 상세정보 저장 · 업체 회원 가입 완료</button>
+      <label class="td-check ${false?'on':''}" for="mpf-pet"><input type="checkbox" id="mpf-pet" name="petFriendly" data-change="petCheckToggle"><span><b>${icon('paw')} 반려견동반 가능</b><small>반려견과 함께 방문할 수 있는 업체라면 체크하세요</small></span></label>
+      <button class="btn btn-mint btn-block" type="submit" style="margin-top:10px">${icon('check-circle')} 업체 상세정보 저장 · 업체 회원 가입 완료</button>
     </form>
   </div>`;
 }
@@ -5424,6 +5777,7 @@ function captureStoreForm(prefix){
   const sh = get(prefix+'-sh'); if(sh !== undefined) o.startHour = sh;
   const eh = get(prefix+'-eh'); if(eh !== undefined) o.endHour = eh;
   const ldMode = get(prefix+'-ld-mode'); if(ldMode !== undefined){ o.ldMode = ldMode; o.ldRate = get(prefix+'-ld-rate'); o.ldLimit = get(prefix+'-ld-limit'); o.ldAmount = get(prefix+'-ld-amount'); o.ldDays = get(prefix+'-ld-days-input'); }
+  const pet = document.getElementById(prefix+'-pet'); if(pet) o.petFriendly = pet.checked;
   return o;
 }
 function storeDiscountDraft(st, f){
@@ -5459,6 +5813,7 @@ function modalStoreCreate(){
         <div><label class="field-label" for="sc-cat">카테고리</label><select class="input" id="sc-cat" name="category" data-change="scCatChange">${storeCatOptions(cat)}</select></div>
       </div>
       ${isParty ? `<div class="party-set" id="sc-party-set">${partySettingsHTML('sc', pd)}</div>` : (isLodging ? `<div class="party-set" id="sc-lodging-set">${lodgingSettingsHTML('sc', ld)}</div>` : '')}
+      <label class="td-check ${f.petFriendly?'on':''}" for="sc-pet"><input type="checkbox" id="sc-pet" name="petFriendly" ${f.petFriendly?'checked':''} data-change="petCheckToggle"><span><b>${icon('paw')} 반려견동반 가능</b><small>모든 업종 · 체크하면 반려견동반 필터·지역 건수에 반영</small></span></label>
       <div class="form-row two">
         <div><label class="field-label" for="sc-item">대표 메뉴·객실명</label><input class="input" id="sc-item" name="itemName" type="text" placeholder="예: 스탠다드 더블" value="${esc(f.itemName||'')}" required></div>
         <div><label class="field-label" for="sc-price">정상가 (원)</label><input class="input num" id="sc-price" name="price" type="number" inputmode="numeric" min="1000" step="1000" value="${f.price||99000}" required></div>
@@ -5473,7 +5828,7 @@ function modalStoreEdit(){
   const storeId = ui.modalData && ui.modalData.storeId;
   const st = storeById(storeId);
   if(!st) return `${modalHead('업체 수정')}<div class="modal-body"><p class="hint">업체를 찾을 수 없어요.</p></div>`;
-  const f = ui.storeEditFields && ui.storeEditFields.storeId === st.id ? ui.storeEditFields : { name:st.name, region:st.region, category:st.category, location:st.location, itemName:(st.items[0]||{}).name||'', price:(st.items[0]||{}).price||0 };
+  const f = ui.storeEditFields && ui.storeEditFields.storeId === st.id ? ui.storeEditFields : { name:st.name, region:st.region, category:st.category, location:st.location, itemName:(st.items[0]||{}).name||'', price:(st.items[0]||{}).price||0, petFriendly: isPetStore(st) };
   const isParty = PARTY_CATS.includes(f.category);
   const isLodging = LODGING_CATS.includes(f.category);
   const pd = storeDiscountDraft({ category: f.category, partyDiscount: st.partyDiscount || null }, f);
@@ -5488,6 +5843,7 @@ function modalStoreEdit(){
         <div><label class="field-label" for="se-cat">카테고리</label><select class="input" id="se-cat" name="category" data-change="seCatChange">${storeCatOptions(f.category)}</select></div>
       </div>
       ${isParty ? `<div class="party-set" id="se-party-set">${partySettingsHTML('se', pd)}</div>` : (isLodging ? `<div class="party-set" id="se-lodging-set">${lodgingSettingsHTML('se', ld)}</div>` : '')}
+      <label class="td-check ${f.petFriendly?'on':''}" for="se-pet"><input type="checkbox" id="se-pet" name="petFriendly" ${f.petFriendly?'checked':''} data-change="petCheckToggle"><span><b>${icon('paw')} 반려견동반 가능</b><small>모든 업종 · 체크하면 반려견동반 필터·지역 건수에 반영</small></span></label>
       <div class="form-row two">
         <div><label class="field-label" for="se-item">대표 메뉴·객실명</label><input class="input" id="se-item" name="itemName" type="text" value="${esc(f.itemName||'')}" required></div>
         <div><label class="field-label" for="se-price">정상가 (원)</label><input class="input num" id="se-price" name="price" type="number" inputmode="numeric" min="1000" step="1000" value="${f.price||0}" required></div>
@@ -5859,6 +6215,7 @@ function storeCardHTML(st){
     <div class="cover ${st.cover} ${hasPhoto?'has-photo':''}">
       ${coverImgHTML(st)}
       <span class="cv-tag">${esc(st.category)} · ${esc(st.region)}</span>
+      ${isPetStore(st)?`<span class="cv-pet">${icon('paw')} 반려견동반</span>`:''}
       ${nearBadge}
       <span class="cv-heart ${wished?'on':''}" data-action="toggleWish" data-id="${st.id}" role="button" aria-label="찜">${icon('heart')}</span>
       ${icon(storeIcon(st),'cv-ic')}
@@ -5867,6 +6224,7 @@ function storeCardHTML(st){
       <div class="sc-top"><span class="sc-region">${icon('pin')} ${esc(st.region)} · ${esc(st.location)}</span><span class="sc-rate">${icon('star')} ${st.rating}</span></div>
       <h3>${esc(st.name)}</h3>
       <div class="sc-tags">${(st.tags||[]).slice(0,3).join(' · ')}</div>
+      <div class="card-allowed-row">${allowedBadgeHTML(st)}</div>
       ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(scToday))} · 할인 0원</div>`:''}` : ''}
       <div class="sc-foot">
         <div class="sc-price">${(bestDef && !dayBlocked)?`<span class="p-lbl">정상가</span> <s>${won(base)}</s>`:'<span class="p-lbl">정상가</span>'}<b>${(bestDef && !dayBlocked)?`<span class="p-lbl-c">${party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가':'할인가'):'쿠폰 적용가'}</span> `:''}<em>${won(couponPrice)}</em>~</b></div>
@@ -5916,7 +6274,7 @@ function viewHome(){
   const activeBanners = data.banners.filter(b=>b.active);
   const regionNames = ['여수','순천','부산','제주'];
   if(!regionNames.includes(ui.homeRegion)) ui.homeRegion = '여수';
-  const regionStores = data.stores.filter(s=>s.region===ui.homeRegion);
+  const regionStores = sortWeekendBoost(data.stores.filter(s=>s.region===ui.homeRegion));
   if(!TD_REGION_CHIPS.includes(ui.tdRegion)) ui.tdRegion = '전체';
   const tdDeals = timeDealEntries().filter(d=>ui.tdRegion === '전체' || d.prov === ui.tdRegion);
   const tdChips = TD_REGION_CHIPS.map(r=>`<button class="td-chip ${ui.tdRegion===r?'active':''}" data-action="setTdRegion" data-val="${r}" aria-pressed="${ui.tdRegion===r}">${r}</button>`).join('');
@@ -6186,11 +6544,13 @@ function prodCardHTML(st){
     <div class="prod-photo">
       <img src="${cover}" alt="${esc(st.name)}">
       <span class="cv-tag">${esc(st.category)} · ${esc(st.region)}</span>
+      ${isPetStore(st)?`<span class="cv-pet">${icon('paw')} 반려견동반</span>`:''}
       ${nearBadge}
     </div>
     <div class="prod-body">
       <div class="p-name">${esc(st.name)}</div>
       <div class="p-meta">${icon('star')} ${st.rating} · ${esc(st.location)}</div>
+      <div class="card-allowed-row">${allowedBadgeHTML(st)}</div>
       ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(pcToday))} · 할인 0원</div>`:''}` : ''}
       <div class="p-price">${(bestDef && !dayBlocked)?`<span class="p-lbl">정상가</span> <s>${won(base)}</s>`:'<span class="p-lbl">정상가</span>'}<b>${(bestDef && !dayBlocked)?`<span class="p-lbl-c">${party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가':'할인가'):'쿠폰 적용가'}</span> `:''}${won(couponPrice)}~</b></div>
     </div>
@@ -6198,7 +6558,16 @@ function prodCardHTML(st){
 }
 function categoryResults(){
   let list = data.stores.slice();
-  if(ui.category && ui.category !== '전체') list = list.filter(s=>catMatches(s.category, ui.category));
+  const cat = ui.category || '전체';
+  if(cat === '반려견동반'){
+    list = list.filter(isPetStore);
+    if(ui.petSubCat && ui.petSubCat !== '전체') list = list.filter(s=>catMatches(s.category, ui.petSubCat));
+    /* 전용 반려견동반 업체를 먼저, 그다음 각 카테고리에서 반려견동반 가능한 업체 */
+    list = list.filter(s=>s.category === '반려견동반').concat(list.filter(s=>s.category !== '반려견동반'));
+  } else if(cat !== '전체'){
+    list = list.filter(s=>catMatches(s.category, cat));
+    if(ui.categoryPet) list = list.filter(isPetStore);
+  }
   if(ui.categoryNearby === 'station') list = list.filter(s=>(s.location||'').includes('역'));
   if(ui.categoryNearby === 'nearby'){
     const rg = ui.search.region !== '전체' ? ui.search.region : ui.homeRegion;
@@ -6206,25 +6575,41 @@ function categoryResults(){
   }
   if(ui.filters.quick === '특가') list = list.filter(s=>sotkaCouponFor(s));
   if(ui.filters.quick === '시간대') list = list.filter(s=>applicableCouponsForStore(s,false).some(x=>x.def.startHour!=null));
-  if(ui.filters.quick === '반려견') list = list.filter(s=>s.category==='반려견동반' || (s.tags||[]).some(t=>t.includes('반려견')));
+  if(ui.filters.quick === '반려견') list = list.filter(isPetStore);
   if(ui.filters.quick === '평점') list = list.filter(s=>s.rating>=4.5);
   if(ui.filters.quick === '편의') list = list.filter(s=>(s.tags||[]).some(t=>/조식|주차/.test(t)));
   if(ui.catQuery) list = list.filter(s=>(s.name+' '+(s.tags||[]).join(' ')+' '+s.location).includes(ui.catQuery));
   if(ui.categorySort === '평점순') list.sort((a,b)=>b.rating-a.rating);
   else if(ui.categorySort === '할인순') list.sort((a,b)=>((bestPercentCoupon(b)||{}).rate||0)-((bestPercentCoupon(a)||{}).rate||0));
-  return list;
+  return sortWeekendBoost(list);
+}
+function categoryPetBarHTML(cat){
+  if(cat === '반려견동반'){
+    return `<div class="pet-subcats">
+      <div class="chips" role="group" aria-label="반려견동반 업종 선택">
+        ${PET_SUBCATS.map(c=>`<button type="button" class="chip ${ui.petSubCat===c?'active':''}" data-action="petSubCat" data-val="${esc(c)}" aria-pressed="${ui.petSubCat===c}">${esc(c)}</button>`).join('')}
+      </div>
+    </div>`;
+  }
+  const petCount = data.stores.filter(s=>catMatches(s.category, cat) && isPetStore(s)).length;
+  return `<div class="cat-pet-bar" id="cat-pet-bar">
+    <button type="button" class="pet-toggle ${ui.categoryPet?'active':''}" data-action="toggleCategoryPet" aria-pressed="${ui.categoryPet}">${icon('paw')} 반려견동반</button>
+    <span class="cat-pet-hint" id="cat-pet-hint">${ui.categoryPet ? `반려견동반 가능 <b>${petCount}곳</b>만 보는 중` : `반려견동반 가능 <b>${petCount}곳</b>`}</span>
+  </div>`;
 }
 function viewCategory(){
   const cat = ui.category || '호텔/리조트';
   const list = categoryResults();
   const nearLabel = ui.categoryNearby==='station' ? '역주변' : (ui.categoryNearby==='nearby' ? '내주변('+(ui.search.region!=='전체'?ui.search.region:ui.homeRegion)+')' : '');
-  const hasFilter = ui.filters.quick!=='전체' || !!ui.categoryNearby || !!ui.catQuery;
+  const petFiltered = cat === '반려견동반' ? ui.petSubCat !== '전체' : !!ui.categoryPet;
+  const hasFilter = ui.filters.quick!=='전체' || !!ui.categoryNearby || !!ui.catQuery || petFiltered;
   return `
   <div class="cat-head">
     <button class="back" data-action="go" data-view="home" aria-label="뒤로">${icon('arrow-left')}</button>
     <h1>${esc(cat)}</h1>
     <button class="icon-btn" data-action="openSearch" aria-label="검색">${icon('search')}</button>
   </div>
+  ${categoryPetBarHTML(cat)}
   ${whereToCardHTML(ui.categoryNearby)}
   ${photoChipsHTML()}
   ${promoBannerHTML()}
@@ -6235,6 +6620,7 @@ function viewCategory(){
     </div>
     <div class="cat-filter-row">
       <span class="pill pill-blue">${esc(cat)}</span>
+      ${cat==='반려견동반' ? (ui.petSubCat!=='전체'?`<span class="pill pill-coral">${esc(ui.petSubCat)}</span>`:'') : (ui.categoryPet?`<span class="pill pill-coral">${icon('paw')} 반려견동반</span>`:'')}
       ${ui.filters.quick!=='전체'?`<span class="pill pill-coral">${esc(ui.filters.quick)}</span>`:''}
       ${nearLabel?`<span class="pill pill-mint">${icon('pin')} ${esc(nearLabel)}</span>`:''}
       ${ui.catQuery?`<span class="pill pill-purple">${esc(ui.catQuery)}</span>`:''}
@@ -6251,10 +6637,10 @@ function viewCategory(){
 function nearbyResults(){
   const cat = ui.nearbyCat || '전체';
   let list = data.stores.slice();
-  if(cat !== '전체') list = list.filter(s=>catMatches(s.category, cat));
+  if(cat !== '전체') list = list.filter(s=>storeMatchesCatFilter(s, cat));
   if(ui.filters.quick === '특가') list = list.filter(s=>sotkaCouponFor(s));
   if(ui.filters.quick === '시간대') list = list.filter(s=>applicableCouponsForStore(s,false).some(x=>x.def.startHour!=null));
-  if(ui.filters.quick === '반려견') list = list.filter(s=>s.category==='반려견동반' || (s.tags||[]).some(t=>t.includes('반려견')));
+  if(ui.filters.quick === '반려견') list = list.filter(isPetStore);
   if(ui.nearbyQuery) list = list.filter(s=>(s.name+' '+(s.tags||[]).join(' ')+' '+s.location).includes(ui.nearbyQuery));
   return list.map(st=>({ st, km: storeDistKm(st) })).sort((a,b)=>a.km-b.km);
 }
@@ -6284,10 +6670,10 @@ function exploreResults(){
   let list = data.stores.slice();
   if(q.query.trim()){ const kw = q.query.trim().toLowerCase(); list = list.filter(s=>(s.name+' '+s.region+' '+s.category+' '+(s.tags||[]).join(' ')+' '+(s.location||'')).toLowerCase().includes(kw)); }
   if(q.region !== '전체') list = list.filter(s=>s.region===q.region);
-  if(q.category !== '전체') list = list.filter(s=>catMatches(s.category, q.category));
+  if(q.category !== '전체') list = list.filter(s=>storeMatchesCatFilter(s, q.category));
   if(ui.filters.quick === '시간대') list = list.filter(s=> applicableCouponsForStore(s,false).some(x=>x.def.startHour!=null));
   if(ui.filters.quick === '특가') list = list.filter(s=> sotkaCouponFor(s));
-  if(ui.filters.quick === '반려견') list = list.filter(s=> s.category==='반려견동반' || (s.tags||[]).some(t=>t.includes('반려견')));
+  if(ui.filters.quick === '반려견') list = list.filter(isPetStore);
   if(ui.filters.quick === '평점') list = list.filter(s=>s.rating>=4.5);
   if(ui.filters.quick === '편의') list = list.filter(s=>(s.tags||[]).some(t=>/조식|주차/.test(t)));
   if(q.sort==='평점순') list.sort((a,b)=>b.rating-a.rating);
@@ -6296,7 +6682,7 @@ function exploreResults(){
     const rb = Math.max(...applicableCouponsForStore(b,false).map(x=>x.def.rate||0),0);
     return rb-ra;
   });
-  return list;
+  return sortWeekendBoost(list);
 }
 function exploreResultsHTML(){
   const list = exploreResults();
@@ -6485,6 +6871,8 @@ function viewMerchant(){
   const topActive = m.adStatus.topUntil && new Date(m.adStatus.topUntil) > new Date();
   const bannerActive = m.adStatus.bannerUntil && new Date(m.adStatus.bannerUntil) > new Date();
   const fm = data.settings.freeTrialMonths || 6;
+  const mDaysBadge = weekendBoostBadge(store);
+  const mDaysRank = mDaysBadge.rank;
   return `
   <div class="view-head"><button class="back" data-action="go" data-view="my" aria-label="뒤로">${icon('arrow-left')}</button><h1>업체 사장님 모드</h1><button class="btn btn-ghost btn-xs" data-action="logoutMerchant" style="flex:0 0 auto">${icon('logout')} 로그아웃</button></div>
   <div class="criteria-box" id="merchant-signup-done" style="margin-bottom:10px"><b>${icon('check-circle')} 업체 회원 가입 완료</b> — ${esc(auth.name || store.name)} (${esc((SOCIAL_PROVIDERS[auth.provider] ? SOCIAL_PROVIDERS[auth.provider].label : '데모'))} 인증${auth.provider ? '' : '·가입 완료 업체'})가 업체 상세정보 입력까지 마쳐 쿠폰·타임특가·매장 QR 등록 권한이 활성화됐어요.<span class="cb-foot">업체 상세정보: ${esc(store.profile && store.profile.address ? store.profile.address : store.location)} · 대표자 ${esc(store.profile && store.profile.ownerName ? store.profile.ownerName : '-')} · 직원 PIN ${esc(storeQrPin(store))}</span></div>
@@ -6509,6 +6897,24 @@ function viewMerchant(){
     </div>
     <p class="hint">지역별 선착순 100곳 · ${fm}개월은 월정액 <b>0원</b>(무료) · 무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 <b>${won(fee)}</b> 전환) · ${fm+1}개월 차부터 월정액 <b>${won(fee)}</b>만 납부 · <b>수수료 0%</b></p>
   </div>
+
+  <section class="panel" id="merchant-pet-panel" style="margin-top:12px">
+    <h3>${icon('paw')} 반려견동반 설정 <span class="pill ${isPetStore(store)?'pill-mint':'pill-grey'}" id="merchant-pet-pill" style="margin-left:auto">${isPetStore(store)?'반려견동반 가능':'반려견동반 불가능'}</span></h3>
+    <p class="p-sub">반려견과 함께 방문할 수 있는 업체라면 켜세요. 모든 업종(호텔/리조트·모텔·펜션/풀빌라·캠핑/글램핑·식당·카페)에 적용되며, 켜고 끄면 각 카테고리의 <b>반려견동반</b> 필터·반려견동반 카테고리·지역 선택창 건수에 바로 반영됩니다.</p>
+    <form data-form="merchantPet" data-store="${store.id}">
+      <label class="td-check ${isPetStore(store)?'on':''}" for="merchant-pet-check"><input type="checkbox" id="merchant-pet-check" name="petFriendly" ${isPetStore(store)?'checked':''} data-change="petCheckToggle"><span><b>${icon('paw')} 반려견동반 가능</b><small>${isPetStore(store)?'현재 반려견동반 업체로 노출 중이에요':'체크 후 저장하면 반려견동반 업체로 노출됩니다'}</small></span></label>
+      <button class="btn btn-mint btn-block btn-sm" type="submit" style="margin-top:8px">${icon('check')} 반려견동반 설정 저장</button>
+    </form>
+  </section>
+
+  <section class="panel" id="merchant-days-panel" style="margin-top:12px">
+    <h3>${icon('calendar')} 쿠폰 사용 가능 요일 <span class="pill ${mDaysRank===1?'pill-mint':(mDaysRank===3?'pill-grey':'pill-gold')}" id="merchant-days-pill" style="margin-left:auto">${esc(mDaysBadge.label)}</span></h3>
+    <p class="p-sub">사장님이 <b>쿠폰을 사용할 수 있는 요일</b>을 <b>월·화·수·목·금·토·일</b> 각각 지정할 수 있어요. 저장하면 손님 화면 카드 배지와 목록 순서에 바로 반영됩니다.</p>
+    <form data-form="merchantDays" data-store="${store.id}">
+      ${allowedDaysPickerHTML('md', store, storeAllowedDays(store))}
+      <button class="btn btn-mint btn-block btn-sm" type="submit" style="margin-top:8px">${icon('check')} 쿠폰 사용 가능 요일 저장</button>
+    </form>
+  </section>
 
   <section class="panel" id="merchant-coupon-register" style="margin-top:12px">
     <h3>${icon('ticket')} 업체 쿠폰·타임특가 등록 <span class="pill pill-mint" style="margin-left:auto">가입 완료 · 등록 가능</span></h3>
@@ -6985,6 +7391,8 @@ function applyFiltersForCategory(cat){
   ui.categoryNearby = null;
   ui.catQuery = '';
   ui.categorySort = '추천순';
+  ui.categoryPet = false;
+  ui.petSubCat = '전체';
   ui.filters.quick = '전체';
   ui.catPromo.idx = 0; ui.catPromo.startedAt = Date.now();
   ui.view = 'category';
@@ -7038,17 +7446,25 @@ const actions = {
   navBackAction(){ if(!navBack()) closeModal(); },
   openRegionSelect(){
     const cur = ui.regionResult && ui.regionResult.province;
+    const sc = regionScopeFromView();
+    ui.regionPick = Object.assign({ province: REGION_TREE[0].key, cat:'전체', pet:false }, ui.regionPick || {}, { cat: sc.cat, pet: sc.pet });
     ui.regionPick.province = REGION_TREE.some(p=>p.key === cur) ? cur : REGION_TREE[0].key;
     openModal('regionSelect');
   },
   regionProvince(el){ ui.regionPick.province = el.dataset.val; renderModal(); navReplace(); },
-  regionPickAll(){ const prov = (ui.regionPick && ui.regionPick.province) || REGION_TREE[0].key; chooseRegion(prov, '전체'); },
-  regionPickArea(el){ const prov = (ui.regionPick && ui.regionPick.province) || REGION_TREE[0].key; chooseRegion(prov, el.dataset.val); },
-  regionProvinceAll(){ chooseRegion((ui.regionResult && ui.regionResult.province) || '전체', '전체'); },
-  regionPickNational(){ chooseRegion('전체', '전체'); },
+  regionPickCat(el){ ui.regionPick.cat = el.dataset.val || '전체'; renderModal(); },
+  regionPetToggle(){ ui.regionPick.pet = !ui.regionPick.pet; renderModal(); },
+  regionPickAll(){ const p = ui.regionPick || {}; const prov = p.province || REGION_TREE[0].key; chooseRegion(prov, '전체', p); },
+  regionPickArea(el){ const p = ui.regionPick || {}; const prov = p.province || REGION_TREE[0].key; chooseRegion(prov, el.dataset.val, p); },
+  regionProvinceAll(){ const r = ui.regionResult || {}; chooseRegion(r.province || '전체', '전체', r); },
+  regionPickNational(){ const r = (ui.view === 'regionList' && ui.regionResult) ? ui.regionResult : (ui.regionPick || {}); chooseRegion('전체', '전체', r); },
+  regionResultCat(el){ if(!ui.regionResult) return; ui.regionResult.cat = el.dataset.val || '전체'; render(); },
+  regionResultPet(){ if(!ui.regionResult) return; ui.regionResult.pet = !ui.regionResult.pet; render(); },
+  regionResultScopeReset(){ if(!ui.regionResult) return; ui.regionResult.cat = '전체'; ui.regionResult.pet = false; render(); },
   regionListBack(){ if(!navBack()){ ui.view = 'home'; render(); } },
   storeGetCoupon(el){
     const st = storeById(el.dataset.id); if(!st) return;
+    if(st.couponEnabled === false){ showToast('이 업체는 아직 쿠폰을 등록하지 않았어요.'); return; }
     const entry = (ui.storeModal && ui.storeModal.entrySource) === 'timedeal' ? 'timedeal' : 'normal';
     const def = storeClaimDefFor(st, entry);
     if(!def){ showToast(entry === 'timedeal' ? '받을 수 있는 타임특가 쿠폰이 없어요 · 쿠폰함에서 확인하세요.' : '이미 받은 쿠폰이에요 · 쿠폰함에서 확인하세요.'); return; }
@@ -7093,14 +7509,16 @@ const actions = {
       else if(kind==='query'){ ui.explore.query = (ui.explore.query===val ? '' : val); }
       render();
     } else if(ui.view==='category'){
-      if(kind==='cat'){ ui.category = val; ui.categoryNearby = null; ui.catQuery=''; }
+      if(kind==='cat'){ ui.category = val; ui.categoryNearby = null; ui.catQuery=''; ui.categoryPet = false; ui.petSubCat = '전체'; }
       else if(kind==='quick'){ ui.filters.quick = (ui.filters.quick===val ? '전체' : val); }
       else if(kind==='query'){ ui.catQuery = (ui.catQuery===val ? '' : val); }
       render();
     }
     window.scrollTo({top:0, behavior:'smooth'});
   },
-  categoryReset(){ ui.filters.quick='전체'; ui.categoryNearby=null; ui.catQuery=''; ui.categorySort='추천순'; render(); },
+  toggleCategoryPet(){ ui.categoryPet = !ui.categoryPet; render(); showToast(ui.categoryPet ? '반려견동반 가능한 업체만 모아 보여드려요.' : '반려견동반 필터를 해제했어요.'); },
+  petSubCat(el){ ui.petSubCat = el.dataset.val || '전체'; render(); },
+  categoryReset(){ ui.filters.quick='전체'; ui.categoryNearby=null; ui.catQuery=''; ui.categorySort='추천순'; ui.categoryPet=false; ui.petSubCat='전체'; render(); },
   promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack' || b.action==='timedeal') openTimedealList(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당'); } },
   catPromoToggle(){ ui.catPromo.paused = !ui.catPromo.paused; ui.catPromo.startedAt = Date.now(); render(); },
   setHomeRegion(el){ ui.homeRegion = el.dataset.val; render(); },
@@ -7501,6 +7919,25 @@ const actions = {
     refreshDayPickerUI(prefix, days);
     updateLodgingPreview(prefix);
   },
+  adDayToggle(el){
+    const prefix = el.dataset.prefix || 'md'; const day = Number(el.dataset.day);
+    const input = document.getElementById(prefix+'-ad-input'); if(!input) return;
+    let days = parseDaysCSV(input.value);
+    if(days.includes(day)) days = days.filter(d=>d!==day); else days.push(day);
+    days = allowedDaysNorm(days);
+    input.value = days.join(',');
+    refreshAllowedPickerUI(prefix, days);
+  },
+  adDayQuick(el){
+    const prefix = el.dataset.prefix || 'md'; const val = el.dataset.val;
+    const input = document.getElementById(prefix+'-ad-input'); if(!input) return;
+    const root = document.getElementById(prefix+'-ad-days');
+    const st = storeById(root && root.dataset.store);
+    const map = { all: ALL_DAYS, weekday: [1,2,3,4], weekendcore: st ? weekendCoreDays(st) : [5,6] };
+    const days = allowedDaysNorm(map[val] || ALL_DAYS);
+    input.value = days.join(',');
+    refreshAllowedPickerUI(prefix, days);
+  },
   couponTypeMode(el){
     const val = el.dataset.val === 'amount' ? 'amount' : 'percent';
     const hidden = $('#ce-type'); if(hidden) hidden.value = val;
@@ -7653,13 +8090,15 @@ const forms = {
     if(phoneDigits.length < 9 || phoneDigits.length > 11){ showToast('연락처를 확인해 주세요. (예: 010-1234-5678)'); return; }
     if(bizNo && !/^\d{3}-\d{2}-\d{5}$/.test(bizNo)){ showToast('사업자등록번호는 123-45-67890 형식으로 입력해 주세요. (선택 항목)'); return; }
     if(form.price.value !== '' && priceVal < 1000){ showToast('대표 가격은 1,000원 이상 입력해 주세요. (선택 항목)'); return; }
+    const petFriendly = !!(form.petFriendly && form.petFriendly.checked);
     const a = merchantAuthObj();
     const id = 'store-' + Date.now();
     const rc = REGION_COORDS[region] || DEMO_BASE;
     const cover = COVER_CLASSES[data.stores.length % COVER_CLASSES.length];
     const store = {
       id, name, region, category, rating: 4.5, reviews: 0, location: address, cover,
-      tags: [category, '신규 등록', '업체 상세등록 완료'],
+      petFriendly,
+      tags: [category, '신규 등록', '업체 상세등록 완료'].concat(petFriendly ? ['반려견동반'] : []),
       partyDiscount: PARTY_CATS.includes(category) ? Object.assign({}, PARTY_DEFAULT) : null,
       lodgingDiscount: lodgingDiscountDefault({ category }),
       items: [{ name: itemName || '대표 메뉴·상품', price: priceVal || 10000, desc: '대표 상품' }],
@@ -7756,6 +8195,7 @@ const forms = {
     const newDef = {
       id: 'c-'+Date.now(), name, storeName, category, storeId: mStore ? mStore.id : null, type:ctype,
       days: defDays,
+      allowedDays: ALL_DAYS.slice(),
       rate: ctype==='percent' ? Math.min(90, Math.max(1, rate)) : 0,
       amount: ctype==='amount' ? limit : 0,
       limit,
@@ -7782,7 +8222,8 @@ const forms = {
     const partyDiscount = PARTY_CATS.includes(category) ? readPartyInputs(form, 'sc') : null;
     const lodgingDiscount = LODGING_CATS.includes(category) ? readLodgingInputs(form, 'sc') : null;
     if(lodgingDiscount && (!lodgingDiscount.days || lodgingDiscount.days.length === 0)){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
-    data.stores.push({ id, name, region, category, rating:4.6, reviews:0, location: location || (region+' 중심가'), cover, tags:[category,'신규 등록','쿠폰 사용 가능'], partyDiscount, lodgingDiscount: LODGING_CATS.includes(category) ? lodgingDiscount : lodgingDiscountDefault({category:category}), items:[{ name:itemName, price, desc:'대표 상품' }], photos, coverPhotoIdx: coverIdx, lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02, profileComplete:true, qrPin: data.settings.qrPin || '1234', profile: seedStoreProfile({ region, location }, data.stores.length) });
+    const petFriendly = !!(form.petFriendly && form.petFriendly.checked);
+    data.stores.push({ id, name, region, category, rating:4.6, reviews:0, location: location || (region+' 중심가'), cover, petFriendly, allowedDays: lodgingDiscount ? allowedDaysNorm(lodgingDiscount.days) : ALL_DAYS.slice(), couponEnabled: true, tags:[category,'신규 등록','쿠폰 사용 가능'].concat(petFriendly?['반려견동반']:[]), partyDiscount, lodgingDiscount: LODGING_CATS.includes(category) ? lodgingDiscount : lodgingDiscountDefault({category:category}), items:[{ name:itemName, price, desc:'대표 상품' }], photos, coverPhotoIdx: coverIdx, lat: rc.lat + (Math.random()-0.5)*0.02, lng: rc.lng + (Math.random()-0.5)*0.02, profileComplete:true, qrPin: data.settings.qrPin || '1234', profile: seedStoreProfile({ region, location }, data.stores.length) });
     ui.photoDraft = []; ui.photoDraftCover = 0; ui.storeDraftFields = null;
     saveData(); closeModalSoft(); render(); showToast(`'${name}' 업체를 등록했어요. 사진 ${photos.length}장 · 홈·지역/검색에 노출됩니다.`);
   },
@@ -7794,10 +8235,11 @@ const forms = {
     st.name = name; st.region = region; st.category = category; st.location = location || st.location;
     if(PARTY_CATS.includes(category)) st.partyDiscount = readPartyInputs(form, 'se');
     else delete st.partyDiscount;
-    if(LODGING_CATS.includes(category)){ const nld = readLodgingInputs(form, 'se'); if(!nld.days || nld.days.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; } st.lodgingDiscount = nld; }
+    if(LODGING_CATS.includes(category)){ const nld = readLodgingInputs(form, 'se'); if(!nld.days || nld.days.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; } st.lodgingDiscount = nld; st.allowedDays = allowedDaysNorm(nld.days); }
     else delete st.lodgingDiscount;
     if(!st.items || !st.items.length) st.items = [{ name:itemName, price, desc:'대표 상품' }];
     else { st.items[0].name = itemName; st.items[0].price = price; }
+    applyStorePetFriendly(st, !!(form.petFriendly && form.petFriendly.checked));
     saveData(); ui.storeEditFields = null; closeModalSoft(); render();
     showToast('업체 정보와 사진을 저장했어요.');
   },
@@ -7813,8 +8255,26 @@ const forms = {
     const ld = readLodgingInputs(form, 'ml');
     if(!ld.days || ld.days.length === 0){ showToast('적용 요일을 1개 이상 선택해 주세요.'); return; }
     st.lodgingDiscount = ld;
+    st.allowedDays = allowedDaysNorm(ld.days);
     saveData(); render();
     showToast(`숙박 할인 방식을 저장했어요 · ${lodgingModeLabel(st)} · 적용 요일 ${lodgingDayLabel(ld.days)}`);
+  },
+  merchantPet(form){
+    const st = storeById(form.dataset.store) || storeById(data.merchant.storeId); if(!st) return;
+    applyStorePetFriendly(st, !!(form.petFriendly && form.petFriendly.checked));
+    saveData(); render();
+    showToast(st.petFriendly ? `'${st.name}' 반려견동반 가능으로 설정했어요 · 반려견동반 필터·지역 선택창 건수에 반영됩니다.` : `'${st.name}' 반려견동반 불가능으로 설정했어요 · 반려견동반 필터에서 빠집니다.`);
+  },
+  merchantDays(form){
+    const st = storeById(form.dataset.store) || storeById(data.merchant.storeId); if(!st) return;
+    const dEl = document.getElementById('md-ad-input');
+    const days = dEl ? allowedDaysNorm(parseDaysCSV(dEl.value)) : ALL_DAYS.slice();
+    if(days.length === 0){ showToast('사용 가능 요일을 1개 이상 선택해 주세요.'); return; }
+    st.allowedDays = days.slice();
+    syncStoreAllowedDays(st);
+    saveData(); render();
+    const b = weekendBoostBadge(st);
+    showToast(`쿠폰 사용 가능 요일을 저장했어요 · ${allowedDaysFullText(days)} · ${b.label}${weekendBoostRank(st)===1 ? ' (상단 우선 노출)' : ''}`);
   }
 };
 
@@ -7926,6 +8386,7 @@ document.addEventListener('change', (e)=>{
     const lab = t.closest('.td-check'); if(lab) lab.classList.toggle('on', !!t.checked);
     const er = document.getElementById('ce-timedeal-error'); if(er){ er.style.display = 'none'; er.textContent = ''; }
   }
+  else if(t.dataset && t.dataset.change === 'petCheckToggle'){ const lab = t.closest('.td-check'); if(lab) lab.classList.toggle('on', !!t.checked); }
   else if(t.dataset && t.dataset.change === 'rvPhotoPick'){
     const f = t.files && t.files[0]; if(!f) return;
     resizeReviewPhoto(f, (dataUrl)=>{
