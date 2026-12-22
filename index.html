@@ -3544,7 +3544,7 @@ function seedData(){
         items:[ {name:'디럭스 오션뷰', price:159000, desc:'기준 2인 · 최대 4인 · 테라스'}, {name:'패밀리 스위트', price:239000, desc:'기준 4인 · 최대 6인 · 주방'} ] },
       { id:'suncheon-eco', name:'순천만 에코스테이', region:'순천', category:'리조트', rating:4.6, reviews:412, location:'순천만 국가정원 2.1km', cover:'g-forest', tags:['정원뷰','조식 포함','주차 무료'],
         items:[ {name:'습지뷰 디럭스', price:139000, desc:'기준 2인 · 조식 2인 포함'}, {name:'패밀리 룸', price:179000, desc:'기준 4인 · 조식 4인 포함'} ] },
-      { id:'suncheon-table', name:'순천만 밥상', region:'순천', category:'식당', rating:4.7, reviews:318, location:'순천만 국가정원 도보 8분', cover:'g-sand', tags:['한정식','주차 가능','예약 가능'], partyDiscount:{excludeSingle:true,rate:50,limit:10000,startHour:14,endHour:16},
+      { id:'suncheon-table', name:'순천만 밥상', region:'순천', category:'식당', rating:4.7, reviews:318, location:'순천만 국가정원 도보 8분', cover:'g-sand', tags:['한정식','주차 가능','예약 가능'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
         items:[ {name:'순천만 꼬막정식', price:28000, desc:'꼬막 3종 + 계절 반찬'}, {name:'계절 생선구이', price:24000, desc:'생선구이 + 된장찌개'}, {name:'순천 한상차림', price:45000, desc:'2인 기준 · 제철 해산물'} ] },
       { id:'busan-avani', name:'아바니 센트럴 부산', region:'부산', category:'호텔', rating:4.6, reviews:2104, location:'부산역 도보 5분', cover:'g-city', tags:['도심','조식 가능','피트니스'],
         items:[ {name:'디럭스 더블', price:128000, desc:'기준 2인 · 도심 전망'}, {name:'이그제큐티브 트윈', price:189000, desc:'기준 2인 · 라운지 이용'} ] },
@@ -3558,7 +3558,7 @@ function seedData(){
         items:[ {name:'오징어 물회', price:22000, desc:'여수 산 오징어 + 채소'}, {name:'서대회', price:25000, desc:'제철 서대 + 초장'}, {name:'해산물 한상', price:45000, desc:'2인 기준 · 제철 해산물'} ] },
       { id:'yeosu-sunset', name:'여수 낭만포차', region:'여수', category:'식당', rating:4.5, reviews:190, location:'여수 종포해양공원 도보 3분', cover:'g-berry', tags:['야경','조개구이','포장 가능'], partyDiscount:{excludeSingle:true,rate:30,limit:8000,startHour:18,endHour:20},
         items:[ {name:'조개구이', price:30000, desc:'2인 기준 · 계절 조개'}, {name:'케이준 감자', price:8000, desc:'매콤 시즈닝'} ] },
-      { id:'yeosu-brunch-cafe', name:'여수 오션뷰 브런치 카페', region:'여수', category:'카페', rating:4.8, reviews:342, location:'여수 이순신광장 도보 7분', cover:'g-sunset', tags:['오션뷰','브런치','수제 디저트'], partyDiscount:{excludeSingle:true,rate:50,limit:10000,startHour:14,endHour:16},
+      { id:'yeosu-brunch-cafe', name:'여수 오션뷰 브런치 카페', region:'여수', category:'카페', rating:4.8, reviews:342, location:'여수 이순신광장 도보 7분', cover:'g-sunset', tags:['오션뷰','브런치','수제 디저트'], partyDiscount:{excludeSingle:true,rate:20,limit:10000,startHour:14,endHour:16},
         items:[ {name:'오션뷰 브런치 플레이트', price:18000, desc:'스크램블·베이컨·샐러드 + 아메리카노'}, {name:'수제 버거 세트', price:15000, desc:'소고기 패티 + 감자튀김'}, {name:'시그니처 아메리카노', price:5500, desc:'오션뷰 창가석 · 시그니처 원두'} ] },
       { id:'jeju-bada-cafe', name:'제주 함덕 바다카페', region:'제주', category:'카페', rating:4.8, reviews:508, location:'함덕 해변 도보 2분', cover:'g-sunset', tags:['오션뷰 카페','브런치','반려견 동반'], partyDiscount:{excludeSingle:true,rate:30,limit:5000,startHour:10,endHour:12},
         items:[ {name:'브런치 플레이트', price:18000, desc:'스크램블 + 베이컨 + 샐러드'}, {name:'수제 버거', price:15000, desc:'소고기 패티 + 감자튀김'}, {name:'아메리카노', price:5000, desc:'시그니처 원두'} ] },
@@ -3578,14 +3578,14 @@ function seedData(){
       { id:'c-pension-15', storeName:'펜션/풀빌라 전용', category:'펜션/풀빌라', type:'percent', rate:15, amount:0, limit:20000, startHour:null, endHour:null, validDays:30, pack:false, desc:'펜션·풀빌라 객실 결제 시 사용' },
       { id:'c-motel-10', storeName:'모텔 전용', category:'모텔', type:'percent', rate:10, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'모텔 객실 결제 시 사용' },
       { id:'c-camping-10', storeName:'캠핑/글램핑 전용', category:'캠핑/글램핑', type:'percent', rate:10, amount:0, limit:10000, startHour:null, endHour:null, validDays:30, pack:false, desc:'캠핑·글램핑 이용 시 사용' },
-      { id:'c-food-50', storeName:'식당 전용', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
-      { id:'c-cafe-50', storeName:'카페 전용', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
+      { id:'c-food-50', storeName:'식당 전용', category:'식당', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
+      { id:'c-cafe-50', storeName:'카페 전용', category:'카페', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:false, desc:'오후 2~4시 시간대 한정 · 최대 10,000원 · 인원별 할인(1인 제외)' },
       { id:'c-cafe-30', storeName:'제주 함덕 바다카페', storeId:'jeju-bada-cafe', category:'카페', type:'percent', rate:30, amount:0, limit:5000, startHour:10, endHour:12, validDays:14, pack:false, desc:'오전 10~12시 시간대 한정 · 최대 5,000원' },
       { id:'c-dinner-30', storeName:'여수 낭만포차', storeId:'yeosu-sunset', category:'식당', type:'percent', rate:30, amount:0, limit:8000, startHour:18, endHour:20, validDays:14, pack:false, desc:'저녁 6~8시 시간대 한정 · 최대 8,000원' },
       { id:'pack-resort', storeName:'리조트 타임특가', category:'리조트', type:'percent', rate:20, amount:0, limit:40000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 리조트 타임특가 20% · 최대 40,000원' },
       { id:'pack-hotel', storeName:'호텔 타임특가', category:'호텔', type:'percent', rate:20, amount:0, limit:30000, startHour:null, endHour:null, validDays:30, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 호텔 타임특가 20% · 최대 30,000원' },
-      { id:'pack-food', storeName:'식당 오후 2~4시 타임특가', category:'식당', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 식당 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' },
-      { id:'pack-cafe', storeName:'카페 오후 2~4시 타임특가', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 카페 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' }
+      { id:'pack-food', storeName:'식당 오후 2~4시 타임특가', category:'식당', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 식당 오후 2~4시 타임특가 20% · 인원별 할인(1인 제외)' },
+      { id:'pack-cafe', storeName:'카페 오후 2~4시 타임특가', category:'카페', type:'percent', rate:20, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 카페 오후 2~4시 타임특가 20% · 인원별 할인(1인 제외)' }
     ],
     wallet: [],
     reviewReports: [],
@@ -3593,7 +3593,7 @@ function seedData(){
     banners: [
       { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔/리조트 특가 보기', active:true, linkType:'category', linkValue:'호텔/리조트' },
       { id:'b2', theme:'b-coral', photo:'bakery-coffee', tag:'사장님 직접 등록', title:'오늘의 타임특가', sub:'지역별 타임특가 · 업체 상세에서 타임특가 쿠폰 하나씩 받기', cta:'타임특가 보기', active:true, linkType:'timedeal', linkValue:'' },
-      { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 50% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
+      { id:'b3', theme:'b-mint', photo:'food-mulhoe', tag:'동네 식당·카페', title:'오후 2~4시, 식당·카페 20% 타임세일', sub:'최대 10,000원 · 1인 제외 · 2인 이상 20%', cta:'식당·카페 보기', active:true, linkType:'category', linkValue:'식당' },
       { id:'b4', theme:'b-violet', photo:'cafe-seaside-interior', tag:'사장님', title:'지역별 선착순 100곳 · 6개월 무료', sub:'무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환) · 수수료 0원', cta:'사장님 모드', active:true, linkType:'view', linkValue:'merchant' }
     ],
     merchant: {
@@ -3733,12 +3733,15 @@ function loadData(){
       }
     });
     (merged.banners||[]).forEach(b=>{ if(!b.photo){ const baseB = freshBanners.find(x=>x.id===b.id); if(baseB) b.photo = baseB.photo; } });
-    (merged.banners||[]).forEach(b=>{ const freshB = freshBanners.find(x=>x.id===b.id); if(freshB && (b.linkType==='pack' || /한 번에|담기|모음/.test((b.cta||'')+' '+(b.title||'')))){ b.title = freshB.title; b.sub = freshB.sub; b.cta = freshB.cta; b.linkType = freshB.linkType; b.linkValue = freshB.linkValue; } });
+    (merged.banners||[]).forEach(b=>{ const freshB = freshBanners.find(x=>x.id===b.id); if(freshB && (b.linkType==='pack' || /한 번에|담기|모음/.test((b.cta||'')+' '+(b.title||'')) || /타임세일/.test(b.title||''))){ b.title = freshB.title; b.sub = freshB.sub; b.cta = freshB.cta; b.linkType = freshB.linkType; b.linkValue = freshB.linkValue; } });
     // 이전 버전 호환: 운영자 부담 웰컴 쿠폰 제거 · 업체 자체 타임특가 모음 명칭으로 갱신
     merged.coupons = (Array.isArray(merged.coupons) ? merged.coupons : []).filter(c=>c && c.id !== 'welcome-5000');
     merged.coupons.forEach(c=>{
       if(c.pack){ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC){ c.storeName = freshC.storeName; c.desc = freshC.desc; c.type = freshC.type; c.rate = freshC.rate; c.amount = freshC.amount; c.limit = freshC.limit; c.startHour = freshC.startHour; c.endHour = freshC.endHour; } }
     });
+    // 이전 저장분 호환: 식당·카페 타임세일 할인율을 새 시드(20%)로 동기화
+    merged.coupons.forEach(c=>{ const freshC = seedCoupons.find(x=>x.id===c.id); if(freshC && (c.id === 'c-food-50' || c.id === 'c-cafe-50')) c.rate = freshC.rate; });
+    (merged.stores||[]).forEach(st=>{ if(st && (st.id === 'suncheon-table' || st.id === 'yeosu-brunch-cafe') && st.partyDiscount){ const fs = freshStores.find(x=>x.id===st.id); if(fs && fs.partyDiscount) st.partyDiscount.rate = fs.partyDiscount.rate; } });
     seedCoupons.forEach(bc=>{ if(!merged.coupons.some(c=>c.id===bc.id)) merged.coupons.push(Object.assign({}, bc)); });
     merged.wallet = (Array.isArray(merged.wallet) ? merged.wallet : []).filter(w=>w && w.defId !== 'welcome-5000' && merged.coupons.some(c=>c.id===w.defId));
     merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
@@ -5518,12 +5521,12 @@ const OB_SLIDES = [
   {
     kicker:'STEP 2 · 시간대·한도',
     title:'시간대 타임특가,\n한도까지 투명하게',
-    desc:'오후 2~4시 50%처럼 시간대와 최대 할인 한도를 정해, 매장 사정에 맞게 쿠폰을 운영해요.',
+    desc:'오후 2~4시 20%처럼 시간대와 최대 할인 한도를 정해, 매장 사정에 맞게 쿠폰을 운영해요.',
     bullets:['쿠폰 카드에 시간대·한도 배지 표시','결제 금액을 넣으면 할인액 자동 계산','한도를 넘는 할인은 자동으로 제한'],
     visual:`<div class="mini-ticket">
       <div class="mt-k">TIME SALE COUPON</div>
-      <div class="mt-t">식당·카페 오후 2~4시 50%</div>
-      <div class="mini-badges"><span>오후 2~4시 50%</span><span>1인 제외 · 2인 이상 할인</span></div>
+      <div class="mt-t">식당·카페 오후 2~4시 20%</div>
+      <div class="mini-badges"><span>오후 2~4시 20%</span><span>1인 제외 · 2인 이상 할인</span></div>
       <div class="mini-timer"><b>02</b><b>15</b><b>30</b><small>오늘의 타임특가 마감까지</small></div>
     </div>`
   },
@@ -5535,8 +5538,8 @@ const OB_SLIDES = [
     visual:`<div class="mini-stack">
       <div class="ms-ticket">리조트 타임특가 20% <span>최대 40,000원</span></div>
       <div class="ms-ticket">호텔 타임특가 20% <span>최대 30,000원</span></div>
-      <div class="ms-ticket">식당 오후 2~4시 50% <span>최대 10,000원</span></div>
-      <div class="ms-ticket">카페 오후 2~4시 50% <span>1인 제외</span></div>
+      <div class="ms-ticket">식당 오후 2~4시 20% <span>최대 10,000원</span></div>
+      <div class="ms-ticket">카페 오후 2~4시 20% <span>1인 제외</span></div>
     </div>`
   },
   {
@@ -5669,7 +5672,7 @@ const GATE_SLIDES = [
     title:'씨사이드 인 여수 호텔 앤 리조트', desc:'스텐다드 오션뷰 · 호텔 타임특가 20% 적용 시',
     price:`<s>${won(77000)}</s><b>${won(61600)}</b><i>타임특가 20%</i>` },
   { tag:'시간대 타임특가', icon:'clock', right:'최대 10,000원', photo:'food-mulhoe',
-    title:'오후 2~4시, 식당·카페 50%', desc:'여수 바다식당 · 여수 오션뷰 브런치 카페 · 제주 함덕 바다카페',
+    title:'오후 2~4시, 식당·카페 20%', desc:'여수 바다식당 · 여수 오션뷰 브런치 카페 · 제주 함덕 바다카페',
     price:`<b style="font-size:22px">오후 2~4시</b><i>한도 10,000원</i>` },
   { tag:'반려견동반', icon:'paw', right:'여수 · 제주', photo:'pet-ocean-pension',
     title:'여수 도그비치 오션펜션', desc:'반려견 2마리 동반 · 바다 도보 3분 · 잔디 운동장',
@@ -5737,7 +5740,7 @@ function introHTML(){
             </div>
             <div class="gate-pack">
               <span class="gp-ic">${icon('gift')}</span>
-              <div><b>사장님 직접 등록 · 오늘의 타임특가</b><small>수수료 0원 · 업체 자체 할인 · 리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 50% (최대 10,000원)</small></div>
+              <div><b>사장님 직접 등록 · 오늘의 타임특가</b><small>수수료 0원 · 업체 자체 할인 · 리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 20% (최대 10,000원)</small></div>
             </div>
           </div>
           <div class="gate-cats" aria-label="빠른 카테고리 진입">
@@ -5757,7 +5760,7 @@ function introHTML(){
             <div class="gate-deal has-photo" style="background:linear-gradient(140deg,#4F46E5 0%,#6D5EF5 55%,#0EA5E9 100%)">
               <img class="gd-bg" src="./assets/food-mulhoe.webp" alt=""><span class="gd-shade"></span>
               <div class="gate-deal-top"><span class="gd-tag">${icon('clock')} 시간대 타임특가</span><span class="gd-tag">최대 10,000원</span></div>
-              <h2>오후 2~4시, 식당·카페 50%</h2>
+              <h2>오후 2~4시, 식당·카페 20%</h2>
               <p>여수 바다식당 · 여수 오션뷰 브런치 카페 · 제주 함덕 바다카페</p>
               <div class="gd-price"><b style="font-size:22px">오후 2~4시</b><i>한도 10,000원</i></div>
             </div>
@@ -5877,7 +5880,7 @@ function storeCardHTML(st){
 const TD_STATIC_DEALS = [
   { storeId:'yeosu-seaside', itemIdx:0, title:'스텐다드 오션뷰 · 오늘만 특가', defId:'pack-hotel' },
   { storeId:'yeosu-bada-table', itemIdx:0, title:'오징어 물회 · 2인 이상 20% 할인', defId:'pack-food' },
-  { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 50% 할인', defId:'pack-cafe' },
+  { storeId:'yeosu-brunch-cafe', itemIdx:0, title:'오션뷰 브런치 · 오후 2~4시 20% 할인', defId:'pack-cafe' },
   { storeId:'seoul-lumierre-gangnam', itemIdx:0, title:'디럭스 더블 · 상시 20% 할인 특가', defId:'pack-hotel' },
   { storeId:'busan-haeundae-resort', itemIdx:0, title:'디럭스 오션뷰 · 20% 할인 특가', defId:'pack-resort' },
   { storeId:'jeju-gloucester', itemIdx:0, title:'함덕 해변 · 20% 할인 특가', defId:'pack-hotel' },
@@ -6109,9 +6112,9 @@ const PHOTO_CHIPS = [
   { label:'카페', plain:'카페', photo:'cafe-ocean-brunch', kind:'cat', val:'카페' }
 ];
 const PROMO_BANNERS = [
-  { tag:'오늘의 타임특가', title:'지역별 타임특가 · 업체별로 하나씩 받기', sub:'리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 50% · 사장님 직접 등록', cta:'타임특가 보기', photo:'hotel-rooftop', action:'timedeal' },
+  { tag:'오늘의 타임특가', title:'지역별 타임특가 · 업체별로 하나씩 받기', sub:'리조트 20% · 호텔 20% · 식당·카페 오후 2~4시 20% · 사장님 직접 등록', cta:'타임특가 보기', photo:'hotel-rooftop', action:'timedeal' },
   { tag:'사장님', title:'지역별 선착순 100곳 · 6개월 무료', sub:'무료 종료 30일 전 안내 · 자동 결제 없음(동의 시 월 19,900원 전환) · 수수료 0원', cta:'사장님 모드', photo:'cafe-seaside-interior', action:'merchant' },
-  { tag:'타임세일', title:'오후 2~4시, 식당·카페 50% 할인', sub:'최대 10,000원 · 1인 제외 · 2인 이상 50%', cta:'식당·카페 보기', photo:'food-mulhoe', action:'food' }
+  { tag:'타임세일', title:'오후 2~4시, 식당·카페 20% 할인', sub:'최대 10,000원 · 1인 제외 · 2인 이상 20%', cta:'식당·카페 보기', photo:'food-mulhoe', action:'food' }
 ];
 function whereToCardHTML(active){
   return `<div class="where-card">
