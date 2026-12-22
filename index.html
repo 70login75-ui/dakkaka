@@ -526,6 +526,53 @@ button.td-strip:hover{filter:brightness(1.06)}
 .rv-empty .ic{width:22px; height:22px; color:#CBD5E1}
 .rv-empty b{font-size:12.5px; font-weight:800; color:#64748B}
 .rv-empty small{font-size:11px}
+/* ---------- 후기 신고 · 블라인드 · 정책 ---------- */
+.rv-policy-btn{display:inline-flex; align-items:center; gap:3px; height:26px; padding:0 8px; border-radius:8px; font-size:11px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border:1px solid #BFDBFE; margin-left:2px; flex:0 0 auto}
+.rv-policy-btn .ic{width:12px; height:12px}
+.rv-report{display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:800; border-radius:8px; padding:5px 8px; color:#64748B; background:#F8FAFC; border:1px solid #E2E8F0}
+.rv-report .ic{width:12px; height:12px}
+.rv-report.reported{color:#92400E; background:#FEF3C7; border-color:#FDE68A}
+.rv-card.blind{background:#F8FAFC; border-style:dashed}
+.rv-blind-badge{display:inline-flex; align-items:center; gap:3px; margin-left:auto; font-size:10.5px; font-weight:800; color:#475569; background:#E2E8F0; padding:3px 8px; border-radius:99px; flex:0 0 auto}
+.rv-blind-badge .ic{width:11px; height:11px}
+.rv-blind-box{display:flex; align-items:center; gap:6px; margin-top:8px; padding:10px 11px; border-radius:10px; background:#F1F5F9; border:1px solid #E2E8F0; font-size:12px; font-weight:800; color:#475569; line-height:1.45}
+.rv-blind-box .ic{width:14px; height:14px; flex:0 0 auto}
+.rv-report-box{margin-top:8px; padding:10px; border-radius:12px; background:#F8FAFC; border:1px solid #CBD5E1}
+.rv-report-box>b{display:block; font-size:11.5px; font-weight:800; color:var(--ink); margin-bottom:6px}
+.rv-reasons{display:flex; flex-wrap:wrap; gap:5px}
+.rv-reason{font-size:11.5px; font-weight:800; color:var(--ink-2); background:#fff; border:1px solid var(--line); border-radius:99px; padding:5px 9px}
+.rv-reason.on{color:#fff; background:var(--ink); border-color:var(--ink)}
+.rv-report-note{width:100%; margin-top:7px; min-height:48px; font-size:12px; line-height:1.45; resize:vertical}
+.rv-report-actions{display:flex; justify-content:flex-end; gap:5px; margin-top:7px}
+.rv-report-actions .btn{height:30px; padding:0 10px; border-radius:8px; font-size:11.5px}
+.ar-summary{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px}
+.ar-summary div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 8px; text-align:center}
+.ar-summary b{display:block; font-size:18px; font-weight:800}
+.ar-summary small{font-size:10.5px; font-weight:700; color:var(--muted)}
+.ar-row{border:1px solid var(--line); border-radius:12px; padding:10px 11px; background:#fff; margin-bottom:7px}
+.ar-row.blind{background:#F8FAFC; border-style:dashed}
+.ar-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.ar-top b{font-size:12.5px; font-weight:800; color:var(--ink)}
+.ar-reason{display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:#B91C1C; background:#FEF2F2; border:1px solid #FECACA; border-radius:7px; padding:2px 6px}
+.ar-reason .ic{width:11px; height:11px}
+.ar-state{margin-left:auto; font-size:10.5px; font-weight:800; border-radius:99px; padding:3px 8px; background:#E2E8F0; color:#475569; flex:0 0 auto}
+.ar-state.open{background:#FEF3C7; color:#92400E}
+.ar-state.blind{background:#E2E8F0; color:#334155}
+.ar-text{margin:5px 0 0; font-size:12px; line-height:1.5; color:var(--ink-2); font-weight:600; white-space:pre-wrap; word-break:break-word}
+.ar-text.masked{color:var(--muted)}
+.ar-meta{margin-top:4px; font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.45}
+.ar-acts{display:flex; gap:5px; margin-top:7px; flex-wrap:wrap}
+.ar-acts .btn{height:30px; padding:0 10px; border-radius:8px; font-size:11.5px}
+.ar-del{background:#FEF2F2; color:#B91C1C; border:1px solid #FECACA}
+.ar-blind{background:var(--ink); color:#fff}
+.ar-unblind{background:#fff; color:var(--ink); border:1.5px solid var(--ink)}
+.rv-policy-lead{margin:0 0 10px; font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.55; display:flex; align-items:flex-start; gap:6px}
+.rv-policy-lead .ic{width:15px; height:15px; flex:0 0 auto; margin-top:1px; color:var(--blue)}
+.rv-policy-sec{border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#fff}
+.rv-policy-sec h4{margin:0 0 5px; font-size:12.5px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:5px}
+.rv-policy-sec h4 .ic{width:14px; height:14px; color:var(--coral)}
+.rv-policy-sec ul{margin:0; padding-left:15px; display:grid; gap:3px}
+.rv-policy-sec li{font-size:12px; line-height:1.55; color:var(--ink-2); font-weight:600}
 .td-chips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 1px; margin:-6px -1px 0; scroll-snap-type:x proximity}
 .td-chips::-webkit-scrollbar{display:none}
 .td-chip{flex:0 0 auto; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font-size:12.5px; font-weight:700; white-space:nowrap; letter-spacing:-.02em; transition:all .15s}
@@ -561,7 +608,10 @@ button.td-strip:hover{filter:brightness(1.06)}
 .deal-card .dc-store{font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.03em; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
 .deal-card .dc-title{font-size:12px; font-weight:700; color:var(--ink-2); letter-spacing:-.02em; line-height:1.38; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all}
 .deal-card .dc-badges{display:flex; flex-wrap:wrap; gap:4px}
-.deal-card .dc-price{display:flex; align-items:baseline; gap:5px; margin-top:auto; padding-top:3px}
+.deal-card .dc-price{display:flex; align-items:center; flex-wrap:wrap; gap:2px 5px; margin-top:auto; padding-top:3px}
+.deal-card .dc-price .dc-orig{flex:0 0 100%; display:inline-flex; align-items:center; gap:4px}
+.deal-card .dc-price .dc-orig s{font-size:11.5px; color:var(--muted-2)}
+.deal-card .dc-price .dc-now{display:inline-flex; align-items:center; gap:4px; min-width:0}
 .deal-card .dc-price s{font-size:12px; color:var(--muted-2)}
 .deal-card .dc-price b{font-size:17px; font-weight:800; color:var(--coral-dark); letter-spacing:-.02em}
 .deal-card .dc-price b small{font-size:11px; font-weight:800}
@@ -606,6 +656,8 @@ button.td-strip:hover{filter:brightness(1.06)}
 .store-card .sc-price s{color:var(--muted-2)}
 .store-card .sc-price b{display:block; font-size:16px; color:var(--ink); font-weight:800; letter-spacing:-.02em}
 .store-card .sc-price b em{font-style:normal; color:var(--coral-dark)}
+.p-lbl{display:inline-block; font-size:10px; font-weight:800; line-height:1.45; color:var(--muted); background:var(--line-2); padding:1px 5px; border-radius:4px; letter-spacing:-.01em; vertical-align:1px; white-space:nowrap}
+.p-lbl-c{display:inline-block; font-size:10px; font-weight:800; line-height:1.45; color:var(--coral-dark); background:var(--coral-soft); padding:1px 5px; border-radius:4px; letter-spacing:-.01em; vertical-align:1px; white-space:nowrap}
 .store-card .sc-cta{font-size:11px; font-weight:600; color:var(--blue); background:var(--sky-soft); padding:6px 9px; border-radius:9px; flex:0 0 auto}
 @media(min-width:700px){.store-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:980px){
@@ -761,6 +813,21 @@ button.td-strip:hover{filter:brightness(1.06)}
 .coupon-info .ci-dday{font-size:11px; font-weight:800; color:var(--ink-2); background:var(--line-2); border-radius:7px; padding:3px 6px}
 .coupon-info .ci-dday.soon{background:var(--coral-soft); color:var(--coral-dark)}
 .used-stamp{position:absolute; right:12px; top:10px; font-size:11px; font-weight:800; color:var(--muted); background:var(--line-2); padding:3px 7px; border-radius:7px}
+/* 쿠폰 삭제(미사용·사용 완료) */
+.coupon-info .ci-actions{display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end; min-width:0}
+.coupon-card .ci-del-btn{height:30px; padding:0 8px; border-radius:8px; font-size:11.5px; font-weight:800; color:var(--muted); background:#fff; border:1px solid var(--line); box-shadow:none; gap:3px; flex:0 0 auto}
+.coupon-card .ci-del-btn .ic{width:12px; height:12px}
+.coupon-card .ci-del-btn:hover{color:#B91C1C; border-color:#FCA5A5; background:#FEF2F2}
+.ci-confirm{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px; padding:8px 10px; border-radius:11px; background:#FEF2F2; border:1px solid #FECACA}
+.ci-confirm>span{font-size:11.5px; font-weight:800; color:#991B1B; line-height:1.4; flex:1 1 auto; min-width:0}
+.ci-confirm-btns{display:flex; gap:5px; flex:0 0 auto; margin-left:auto}
+.ci-confirm .btn{height:30px; padding:0 10px; border-radius:8px; font-size:11.5px}
+.ci-confirm .btn-del{background:#DC2626; color:#fff; box-shadow:none}
+.ci-confirm .btn-del:hover{background:#B91C1C}
+.ci-confirm-all{margin:0 0 8px}
+.sec-head .used-head-right{display:flex; align-items:center; gap:4px; flex:0 0 auto}
+.used-clear{display:inline-flex; align-items:center; gap:3px; height:28px; padding:0 8px; border-radius:8px; font-size:11px; font-weight:800; color:#B91C1C; background:#FEF2F2; border:1px solid #FECACA; white-space:nowrap}
+.used-clear .ic{width:12px; height:12px}
 .coupon-empty{padding:30px 16px}
 
 /* ---------- Store detail modal & apply ---------- */
@@ -825,6 +892,10 @@ button.td-strip:hover{filter:brightness(1.06)}
 .pb-row.total span:last-child{font-size:20px; color:var(--ink); letter-spacing:-.02em}
 .pb-point{display:flex; justify-content:space-between; align-items:center; background:#E7F8F1; border-radius:10px; padding:7px 10px; margin-top:8px; font-size:11.5px; font-weight:800; color:var(--mint-dark)}
 .pb-point small{font-weight:700; color:#047857; opacity:.85}
+.pb-row.pb-row-orig .pb-lbl{color:var(--muted); font-weight:700}
+.pb-row.pb-row-orig .pb-amt{font-weight:800; color:var(--ink-2)}
+.pb-row.pb-row-orig .pb-amt.struck{color:var(--muted-2); text-decoration:line-through}
+.pb-row.total .pb-lbl-total{font-size:12.5px; font-weight:800; color:var(--coral-dark); background:var(--coral-soft); border-radius:7px; padding:2px 8px}
 .sd-actions{display:flex; gap:8px; padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .sd-actions .btn{flex:1; height:50px; border-radius:14px; font-size:15px}
 .sd-actions .btn-line{flex:0 0 52px; padding:0}
@@ -1354,10 +1425,16 @@ button.td-strip:hover{filter:brightness(1.06)}
 .rm-txt{flex:1 1 auto; min-width:0}
 .rm-txt b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.01em}
 .rm-txt small{display:block; font-size:11px; color:var(--muted); margin-top:2px}
-.rm-price{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:1px}
-.rm-orig{font-size:11px; font-weight:700; color:var(--muted-2); text-decoration:line-through}
-.rm-final{font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
-.rm-tag{font-style:normal; font-size:10px; font-weight:800; color:var(--coral-dark); background:var(--coral-soft); padding:1px 6px; border-radius:5px; margin-top:1px}
+.rm-price{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; text-align:right; gap:2px}
+.rm-price.plain{flex-direction:row; align-items:baseline; justify-content:flex-end; gap:5px}
+.rm-orig{display:inline-flex; align-items:baseline; gap:4px; font-size:11px; font-weight:700; color:var(--muted)}
+.rm-o-lbl{font-size:10.5px; font-weight:800; color:var(--muted); background:var(--line-2); border-radius:4px; padding:1px 5px; white-space:nowrap}
+.rm-o-num{font-size:11.5px; font-weight:700; color:var(--muted-2); text-decoration:line-through}
+.rm-now{display:inline-flex; align-items:center; gap:5px}
+.rm-final{font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.rm-now .rm-final{color:var(--coral-dark)}
+.rm-tag{font-style:normal; font-size:10.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#FF6A2B,#FF4D1C); padding:2px 6px; border-radius:5px; white-space:nowrap}
+.rm-only-lbl{font-size:11px; font-weight:800; color:var(--muted)}
 .sd-actions{display:flex; flex-direction:column; gap:8px; padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .sd-actions .btn{height:50px; border-radius:14px; font-size:15px}
 .sd-actions .btn-line{flex:0 0 52px; padding:0}
@@ -1408,6 +1485,7 @@ button.td-strip:hover{filter:brightness(1.06)}
   <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-3-5-.5S9.5 8 12 8Zm0 0c1.5-3 5-3 5-.5S14.5 8 12 8Z"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h12l-2 4 2 4H5"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -3462,6 +3540,7 @@ function seedData(){
       { id:'pack-cafe', storeName:'카페 오후 2~4시 타임특가', category:'카페', type:'percent', rate:50, amount:0, limit:10000, startHour:14, endHour:16, validDays:14, pack:true, desc:'업체 모드에서 사장님이 직접 등록한 카페 오후 2~4시 타임특가 50% · 인원별 할인(1인 제외)' }
     ],
     wallet: [],
+    reviewReports: [],
     pack: { userClaimed:false, claimedAt:null },
     banners: [
       { id:'b1', theme:'b-blue', photo:'hotel-ocean-room', tag:'겨울 호캉스', title:'여수·부산 오션뷰 호텔 최대 70%', sub:'쿠폰 할인 + 결제 할인까지', cta:'호텔/리조트 특가 보기', active:true, linkType:'category', linkValue:'호텔/리조트' },
@@ -3545,6 +3624,8 @@ let ui = {
   tdRegion:'전체',
   tdQuery:'',
   rvFormOpen:false, rvRating:0, rvPhoto:null, reviewReplyFor:null,
+  rvReportFor:null, rvReportOwner:false, rvReportReason:'', rvReportNote:'',
+  couponDelAsk:null,
   regionPick:{ province:'서울' },
   regionResult:{ province:'전체', area:'전체' },
   gateSlide:0,
@@ -3615,6 +3696,7 @@ function loadData(){
     merged.pack = { userClaimed: !!(parsed.pack && parsed.pack.userClaimed), claimedAt: (parsed.pack && parsed.pack.claimedAt) || null };
     // 실제 후기: 저장된 후기 유지 + 후기가 없는 업체에는 기본 예시 후기 시드 보충
     merged.reviews = Array.isArray(merged.reviews) ? merged.reviews.filter(r=>r && r.id && r.storeId) : [];
+    merged.reviewReports = Array.isArray(parsed.reviewReports) ? parsed.reviewReports.filter(x=>x && x.reviewId) : [];
     const seedRevAll = Array.isArray(base.reviews) ? base.reviews : [];
     (merged.stores || []).forEach(st=>{
       if(!merged.reviews.some(r=>r.storeId === st.id)){
@@ -3644,9 +3726,9 @@ const CAT_ART = {
   '할인쿠폰': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCpA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><ellipse cx="24" cy="42.3" rx="16" ry="2.5" fill="#0F172A" opacity=".08"/><g transform="rotate(-8 24 24)"><path d="M6 15.5a3.5 3.5 0 0 1 3.5-3.5h29A3.5 3.5 0 0 1 42 15.5v4.6a3.9 3.9 0 0 0 0 7.8v4.6a3.5 3.5 0 0 1-3.5 3.5h-29A3.5 3.5 0 0 1 6 32.5v-4.6a3.9 3.9 0 0 0 0-7.8v-4.6Z" fill="url(#cgCpA)"/><rect x="6.5" y="14.6" width="35" height="8.4" rx="4" fill="#FFFFFF" opacity=".18"/><path d="M30 13v22" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="2.4 3.2" stroke-linecap="round" opacity=".8"/><circle cx="18" cy="19.4" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="18" cy="29" r="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M15 31.5 21 17" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="36" cy="18" r="2.3" fill="#FDE68A"/><circle cx="36" cy="24" r="1.5" fill="#FDE68A" opacity=".75"/><circle cx="36" cy="29.5" r="2.3" fill="#FDE68A"/></g></svg>`
 
   ,'호텔/리조트': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgHtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B794F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="cgHtB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="7" y="14" width="15" height="26.5" rx="3.6" fill="url(#cgHtB)"/><rect x="24" y="10" width="16.5" height="30.5" rx="3.8" fill="url(#cgHtA)"/><rect x="24" y="10" width="16.5" height="4" rx="2" fill="#FFFFFF" opacity=".22"/><rect x="7" y="14" width="7" height="26.5" rx="3.5" fill="#FFFFFF" opacity=".14"/><g fill="#EDE9FE"><rect x="11" y="19" width="3.2" height="3.6" rx="1"/><rect x="16" y="19" width="3.2" height="3.6" rx="1"/><rect x="11" y="25.4" width="3.2" height="3.6" rx="1"/><rect x="16" y="25.4" width="3.2" height="3.6" rx="1"/><rect x="28.4" y="17" width="3.4" height="3.8" rx="1"/><rect x="34.4" y="17" width="3.4" height="3.8" rx="1"/><rect x="28.4" y="23.8" width="3.4" height="3.8" rx="1"/><rect x="34.4" y="23.8" width="3.4" height="3.8" rx="1"/><rect x="28.4" y="30.6" width="3.4" height="3.8" rx="1"/></g><rect x="33.6" y="31.6" width="6" height="8.6" rx="1.6" fill="#4C1D95"/></svg>`,
-  '모텔': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgMtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="15" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="10" y="9" width="28" height="31.5" rx="5" fill="url(#cgMtA)"/><rect x="10" y="9" width="28" height="5.5" rx="2.8" fill="#FFFFFF" opacity=".28"/><rect x="10" y="9" width="9" height="31.5" rx="4.5" fill="#FFFFFF" opacity=".12"/><rect x="15" y="18" width="7" height="4.6" rx="1.4" fill="#FFF7ED"/><rect x="26" y="18" width="7" height="4.6" rx="1.4" fill="#FFF7ED"/><rect x="15" y="26" width="7" height="4.6" rx="1.4" fill="#FFF7ED" opacity=".85"/><rect x="26" y="26" width="7" height="4.6" rx="1.4" fill="#FFF7ED" opacity=".85"/><rect x="20.5" y="33" width="7" height="7.5" rx="1.6" fill="#C2410C"/></svg>`,
+  '모텔': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgMtA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8A99"/><stop offset="1" stop-color="#14304C"/></linearGradient><linearGradient id="cgMtB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3C7"/><stop offset="1" stop-color="#F43F72"/></linearGradient><linearGradient id="cgMtD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E7"/><stop offset="1" stop-color="#FFD9A0"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><path d="M12.37 5.41A4.6 4.6 0 1 0 16.69 11.89 3.9 3.9 0 0 1 12.37 5.41Z" fill="#FCD34D"/><path d="M37.7 6.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z" fill="#FCD34D"/><path d="M9.5 40.3V25.4C9.5 17.6 16 11.4 24 11.4s14.5 6.2 14.5 14v14.9Z" fill="url(#cgMtA)"/><path d="M12.6 23.2C14 17.4 18.5 13.6 24 13.6s10 3.8 11.4 9.6" fill="none" stroke="#7FE3E8" stroke-width="1.5" stroke-linecap="round" opacity=".38"/><path d="M12.8 25.6c.7-5.6 4.9-9.9 10.1-10.9" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".22"/><rect x="9.5" y="38.4" width="29" height="1.9" fill="#0B1F33" opacity=".28"/><rect x="12.6" y="33.4" width="4.2" height="4.7" rx="1.3" fill="#FDE68A"/><rect x="31.2" y="33.4" width="4.2" height="4.7" rx="1.3" fill="#FDE68A"/><path d="M19.6 40.3v-4.4c0-2.5 1.9-4.5 4.4-4.5s4.4 2 4.4 4.5v4.4Z" fill="url(#cgMtD)"/><path d="M21.5 40.3v-3.9c0-1.6 1.1-2.8 2.5-2.8s2.5 1.2 2.5 2.8v3.9Z" fill="#FFB65C"/><path transform="translate(16.5 14.6) scale(.625)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#FF8FAB" stroke-width="3.4" stroke-linejoin="round" opacity=".35"/><path transform="translate(16.5 14.6) scale(.625)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#cgMtB)"/><ellipse cx="19.6" cy="21.2" rx="2.4" ry="1.4" transform="rotate(-35 19.6 21.2)" fill="#fff" opacity=".5"/></svg>`,
   '펜션/풀빌라': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgPnA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="cgPnB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><rect x="9" y="21" width="20.5" height="19.5" rx="3.2" fill="url(#cgPnA)"/><path d="M6.4 22.8 19.2 12.6 32 22.8a1.2 1.2 0 0 0-.75 2.2H7.15a1.2 1.2 0 0 0-.75-2.2Z" fill="#99F6E4"/><rect x="12.4" y="26" width="5" height="4.6" rx="1.3" fill="#ECFEFF"/><rect x="21" y="26" width="5" height="4.6" rx="1.3" fill="#ECFEFF"/><rect x="16" y="34" width="6.4" height="6.5" rx="1.6" fill="#0F766E"/><path d="M40 15v18" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><path d="M29.4 22.4c1-5.2 4.4-8.3 10.2-8.3 5 0 8.2 3.1 9.2 8.3-1.6-1.3-3.2-1.3-4.8 0-1.2-1.1-2.5-1.1-3.7 0-1.2-1.1-2.5-1.1-3.7 0-1.2-1.1-2.5-1.1-3.7 0-1.1-1.1-2.2-1.1-3.5 0Z" fill="url(#cgPnB)"/><path d="M34 13.6c1.6 1.9 2.4 4.7 2.4 8.2M39.6 13.8c0 3.5-.6 6.2-1.7 8.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".55"/></svg>`,
-  '캠핑/글램핑': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs><ellipse cx="24" cy="42.4" rx="16" ry="2.4" fill="#0F172A" opacity=".08"/><path d="M24 8.6 43.5 40.4H4.5L24 8.6Z" fill="url(#cgCmB)"/><path d="M24 19.6 31.4 40.4H16.6L24 19.6Z" fill="#F0FDF4" opacity=".9"/><path d="M24 24.5 28.6 40.4h-9.2L24 24.5Z" fill="#166534"/><rect x="2.6" y="38.6" width="7.2" height="4.2" rx="1.8" fill="#B45309"/><rect x="38.2" y="38.6" width="7.2" height="4.2" rx="1.8" fill="#B45309"/><path d="M21 8.6h6" stroke="#065F46" stroke-width="2" stroke-linecap="round"/></svg>`
+  '캠핑/글램핑': `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cgCmTen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EC"/><stop offset=".52" stop-color="#FFDCA8"/><stop offset="1" stop-color="#F7A24B"/></linearGradient><linearGradient id="cgCmDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A3412"/><stop offset="1" stop-color="#5B1E07"/></linearGradient><linearGradient id="cgCmFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE047"/><stop offset=".6" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs><ellipse cx="24" cy="42.3" rx="17" ry="2.4" fill="#0F172A" opacity=".08"/><g transform="translate(0 1.6)"><circle cx="40.2" cy="33.4" r="7.4" fill="#FDE68A" opacity=".42"/><circle cx="19" cy="6.4" r="1.6" fill="#EA580C"/><path d="M19 8C11.4 13.4 4.6 26.6 4.2 36.2 4.1 37.6 5.2 38.6 6.6 38.6H31.4C32.8 38.6 33.9 37.6 33.8 36.2 33.4 26.6 26.6 13.4 19 8Z" fill="url(#cgCmTen)"/><path d="M19 8C11.4 13.4 4.6 26.6 4.2 36.2 4.1 37.6 5.2 38.6 6.6 38.6H13.2C13.4 26.6 15.4 15.6 19 8Z" fill="#FFFFFF" opacity=".3"/><path d="M19 8C13.8 15.4 10.4 26.2 9.8 38.2M19 8C24.2 15.4 27.6 26.2 28.2 38.2" fill="none" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity=".55"/><path d="M19 20.6C23.4 24 25.7 30.4 26.2 38.6H11.8C12.3 30.4 14.6 24 19 20.6Z" fill="url(#cgCmDoor)"/><path d="M19 26C21.3 28.3 22.7 32.7 23.1 38.6H14.9C15.3 32.7 16.7 28.3 19 26Z" fill="#FDBA74"/><path d="M19 26C18.4 30 18 34.4 17.9 38.6H14.9C15.3 32.7 16.7 28.3 19 26ZM19 26C19.6 30 20 34.4 20.1 38.6H23.1C22.7 32.7 21.3 28.3 19 26Z" fill="#FFE7C2"/><path d="M11.8 38.6C12.1 32.8 13.7 27.2 16.5 22.9 15.2 28.2 14.7 33.4 15 38.6ZM26.2 38.6C25.9 32.8 24.3 27.2 21.5 22.9 22.8 28.2 23.3 33.4 23 38.6Z" fill="#FFF3DC"/><rect x="4.2" y="36.6" width="29.6" height="3.2" rx="1.6" fill="#F97316"/><path d="M35.2 39.4 45.2 37.4M35.2 37.4 45.2 39.4" fill="none" stroke="#7C2D12" stroke-width="2.4" stroke-linecap="round"/><path d="M40.2 25.4C43.6 29.4 45.4 32.4 45 35.2 44.7 37.5 42.6 39.2 40.2 39.2 37.8 39.2 35.7 37.5 35.4 35.2 35 32.4 36.8 29.4 40.2 25.4Z" fill="url(#cgCmFire)"/><path d="M40.2 31C41.9 33 42.6 34.6 42.4 36 42.2 37.1 41.3 38 40.2 38 39.1 38 38.2 37.1 38 36 37.8 34.6 38.5 33 40.2 31Z" fill="#FEF9C3"/><circle cx="36" cy="23.4" r=".9" fill="#FBBF24"/><circle cx="43.8" cy="21.8" r=".7" fill="#F97316"/></g></svg>`
 };
 function catArt(cat){ return CAT_ART[cat] || CAT_ART[catGroupOf(cat)] || CAT_ART['호텔/리조트'] || CAT_ART['호텔'] || ''; }
 const nowStr = () => { const d = new Date(); const p = v => String(v).padStart(2,'0'); return `${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
@@ -4355,6 +4437,7 @@ function renderModal(){
   else if(ui.modal === 'qrPoster') inner = modalQrPoster();
   else if(ui.modal === 'lightbox') inner = modalLightbox();
   else if(ui.modal === 'fullPhotos') inner = modalFullPhotos();
+  else if(ui.modal === 'reviewPolicy') inner = modalReviewPolicy();
   else if(ui.modal === 'info') inner = modalInfo();
   const lb = ui.modal === 'lightbox';
   const fp = ui.modal === 'fullPhotos';
@@ -4533,7 +4616,12 @@ function chooseRegion(province, area){
 function reviewDateLabel(ts){ const d = new Date(ts || Date.now()); return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0'); }
 function reviewStarsHTML(rating, cls){ const r = Math.round(Number(rating)||0); let h = ''; for(let i=1;i<=5;i++) h += `<span class="rv-star ${i<=r?'on':''}${cls?' '+cls:''}">★</span>`; return h; }
 function storeReviewsFor(st){ return (data.reviews||[]).filter(r=>r.storeId===st.id).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); }
-function reviewStats(list){ const n = list.length; const avg = n ? list.reduce((a,r)=>a+(Number(r.rating)||0),0)/n : 0; return { n, avg, avgTxt: avg.toFixed(1) }; }
+const REVIEW_REPORT_REASONS = ['허위·조작 의심','욕설·비방','광고·홍보','개인정보 노출','기타'];
+const REVIEW_BLIND_TEXT = '운영 정책에 따라 블라인드 처리된 후기입니다.';
+function reviewReportsFor(reviewId){ return (data.reviewReports||[]).filter(x=>x.reviewId===reviewId); }
+function reviewReporterKey(r, owner){ if(owner) return 'owner:' + (r ? r.storeId : ''); return (data.user && data.user.loggedIn) ? ('user:' + data.user.name) : 'guest'; }
+/* 블라인드 처리된 후기는 평균 별점·후기 수에서 제외 */
+function reviewStats(list){ const vis = (list||[]).filter(r=>!r.blind); const n = vis.length; const avg = n ? vis.reduce((a,r)=>a+(Number(r.rating)||0),0)/n : 0; return { n, avg, avgTxt: avg.toFixed(1), hidden: (list||[]).length - n }; }
 function couponUsedForStore(st){ if(!st) return false; return (data.wallet||[]).some(w=>{ if(w.status!=='used') return false; const d = walletDef(w); if(!d) return false; return d.storeId ? d.storeId === st.id : (!d.category || d.category === st.category); }); }
 function renderModalKeepScroll(){ const m = document.querySelector('#modal-root .modal'); const sc = m ? m.scrollTop : 0; renderModal(); const m2 = document.querySelector('#modal-root .modal'); if(m2) m2.scrollTop = sc; }
 function reviewReplyFormHTML(r, ctx){
@@ -4549,7 +4637,21 @@ function reviewReplyFormHTML(r, ctx){
 function reviewCardHTML(st, r, opts){
   const owner = !!(opts && opts.owner);
   const ctx = (opts && opts.ctx) || 'page';
+  if(r.blind){
+    return `<article class="rv-card blind" data-review-id="${esc(r.id)}">
+      <div class="rv-top">
+        <span class="rv-avatar" aria-hidden="true">${icon('eye')}</span>
+        <div class="rv-who"><b class="rv-author">블라인드 처리된 후기</b><span class="rv-date">${esc(reviewDateLabel(r.createdAt))}</span></div>
+        <span class="rv-blind-badge">${icon('eye')} 블라인드</span>
+      </div>
+      <div class="rv-blind-box">${icon('info')} ${esc(REVIEW_BLIND_TEXT)}</div>
+    </article>`;
+  }
   const editing = ui.reviewReplyFor === r.id;
+  const reportOpen = ui.rvReportFor === r.id;
+  const reports = reviewReportsFor(r.id);
+  const myKey = reviewReporterKey(r, owner);
+  const reportedByMe = reports.some(x=>x.reporterKey === myKey);
   return `<article class="rv-card${r.mine ? ' mine' : ''}" data-review-id="${esc(r.id)}">
     <div class="rv-top">
       <span class="rv-avatar" aria-hidden="true">${esc(String(r.author || '고').slice(0,1))}</span>
@@ -4561,8 +4663,18 @@ function reviewCardHTML(st, r, opts){
     ${r.photo ? `<img class="rv-photo" src="${esc(r.photo)}" alt="후기 사진">` : ''}
     <div class="rv-tools">
       ${r.mine ? `<button type="button" class="rv-del" data-action="rvDelete" data-id="${esc(r.id)}">${icon('trash')} 삭제</button>` : ''}
+      <button type="button" class="rv-report${reportedByMe ? ' reported' : ''}" data-action="rvReportOpen" data-id="${esc(r.id)}" data-owner="${owner?1:0}" data-ctx="${ctx}" aria-label="후기 신고">${icon('flag')} ${reportedByMe ? '신고 접수됨' : '신고'}${reports.length ? ' ' + reports.length : ''}</button>
       ${owner && !editing ? `<button type="button" class="rv-reply-btn" data-action="rvReplyOpen" data-id="${esc(r.id)}">${icon('edit')} ${r.reply ? '답글 수정' : '답글 달기'}</button>` : ''}
     </div>
+    ${reportOpen ? `<div class="rv-report-box" data-review-id="${esc(r.id)}">
+      <b>신고 사유를 선택해 주세요</b>
+      <div class="rv-reasons" role="group" aria-label="신고 사유">${REVIEW_REPORT_REASONS.map(rs=>`<button type="button" class="rv-reason${ui.rvReportReason===rs?' on':''}" data-action="rvReportPick" data-val="${esc(rs)}" aria-pressed="${ui.rvReportReason===rs}">${esc(rs)}</button>`).join('')}</div>
+      <textarea class="input rv-report-note" data-input="rvReportNote" rows="2" maxlength="200" placeholder="상세 내용 (선택)">${esc(ui.rvReportNote||'')}</textarea>
+      <div class="rv-report-actions">
+        <button type="button" class="btn btn-ghost" data-action="rvReportCancel">취소</button>
+        <button type="button" class="btn btn-coral" data-action="rvReportSubmit" data-id="${esc(r.id)}">${icon('flag')} 신고 접수</button>
+      </div>
+    </div>` : ''}
     ${editing ? reviewReplyFormHTML(r, ctx) : (r.reply ? `<div class="rv-reply"><b>${icon('store')} ${esc(r.reply.author || '사장님')}</b><span class="rv-reply-date">${esc(reviewDateLabel(r.reply.createdAt))}</span><p>${esc(r.reply.text)}</p></div>` : '')}
   </article>`;
 }
@@ -4577,7 +4689,7 @@ function reviewsSectionHTML(st, opts){
   return `
   <div class="sd-sec rv-sec" id="store-reviews">
     <div class="rv-head">
-      <h4>${icon('star')} 후기 <span class="rv-head-count" id="rv-count">${stats.n}개</span></h4>
+      <h4>${icon('star')} 후기 <span class="rv-head-count" id="rv-count">${stats.n}개</span><button type="button" class="rv-policy-btn" data-action="openReviewPolicy" aria-label="후기 운영 정책 보기">${icon('shield')} 후기 정책</button></h4>
       <button type="button" class="btn btn-coral btn-xs rv-write-btn" id="rv-write-btn" data-action="rvToggleForm">${icon('edit')} ${open ? '작성 닫기' : '후기 작성'}</button>
     </div>
     <div class="rv-summary" id="rv-summary">
@@ -4609,6 +4721,43 @@ function reviewsSectionHTML(st, opts){
     <div class="rv-list" id="rv-list">
       ${list.length ? list.map(r=>reviewCardHTML(st, r, { owner, ctx:'modal' })).join('') : `<div class="rv-empty">${icon('star')}<b>아직 작성된 후기가 없어요</b><small>첫 후기를 남겨 주세요.</small></div>`}
     </div>
+  </div>`;
+}
+function modalReviewPolicy(){
+  return `${modalHead('후기 운영 정책')}
+  <div class="modal-body rv-policy" id="review-policy">
+    <p class="rv-policy-lead">${icon('shield')} <span>다까까 후기는 실제 이용 경험을 바탕으로 믿고 볼 수 있게 운영됩니다.</span></p>
+    <section class="rv-policy-sec">
+      <h4>${icon('edit')} 1. 작성 자격</h4>
+      <ul>
+        <li>로그인한 회원은 <b>닉네임</b>으로 후기를 작성해요. 실명은 표시되지 않고 닉네임은 직접 바꿀 수 있어요.</li>
+        <li>이 업체 쿠폰을 사용한 고객의 후기에는 <b>쿠폰 사용</b> 배지가 붙어요.</li>
+        <li>별점(1~5점)과 내용을 입력해야 등록되고, 사진은 선택 첨부예요.</li>
+      </ul>
+    </section>
+    <section class="rv-policy-sec">
+      <h4>${icon('trash')} 2. 수정·삭제 안내</h4>
+      <ul>
+        <li>본인이 작성한 후기만 <b>삭제</b>할 수 있고, 다른 사람의 후기는 삭제할 수 없어요.</li>
+        <li>업체 사장님은 고객 후기를 직접 삭제하거나 블라인드할 수 없고, <b>답글 달기</b>와 <b>신고</b>만 할 수 있어요.</li>
+      </ul>
+    </section>
+    <section class="rv-policy-sec">
+      <h4>${icon('flag')} 3. 신고·블라인드 기준</h4>
+      <ul>
+        <li><b>허위·조작 의심</b>, <b>욕설·비방</b>, <b>광고·홍보</b>, <b>개인정보 노출</b>, <b>기타</b> 사유로 이용자와 사장님이 신고할 수 있어요.</li>
+        <li>접수된 신고는 <b>관리자</b>가 검토한 뒤 <b>블라인드(비공개)</b> 또는 삭제 처리해요.</li>
+        <li>블라인드 처리된 후기는 본문·사진 대신 "${esc(REVIEW_BLIND_TEXT)}"로 가려지고, 평균 별점과 후기 수에서 제외돼요.</li>
+      </ul>
+    </section>
+    <section class="rv-policy-sec">
+      <h4>${icon('store')} 4. 사장님 답글 기준</h4>
+      <ul>
+        <li>사장님은 우리 업체 후기에만 <b>답글</b>을 달 수 있고, 답글은 후기 아래에 바로 표시돼요.</li>
+        <li>답글에도 같은 운영 정책이 적용되며, 욕설·비방·광고성 답글은 신고·블라인드될 수 있어요.</li>
+      </ul>
+    </section>
+    <div class="note-box">${icon('info')} 신고는 같은 후기에 중복 접수되지 않으며, 접수된 내용은 <b>관리자 화면의 후기 신고·블라인드</b>에서 처리돼요.</div>
   </div>`;
 }
 function resizeReviewPhoto(file, cb){
@@ -4647,14 +4796,19 @@ function modalStore(){
   const party = isParty ? (Number(m.party)||2) : 0;
   const pd = partyDiscountOf(st);
   const entrySource = (m.entrySource === 'timedeal') ? 'timedeal' : 'normal';
+  const claimInfo = storeCouponBtnInfo(st, entrySource);
   const cands = applicableCouponsForEntry(st, true, entrySource).map(x=>({...x, discount: couponDiscountFor(x.def, st, price, party, viewDate)}));
   let selected = null;
   if(m.csel === 'none') selected = null;
   else if(m.csel === 'auto'){ selected = cands.slice().sort((a,b)=>b.discount-a.discount)[0] || null; }
   else { selected = cands.find(c=>c.uid===m.csel) || null; }
-  const effDays = isLodgingSt ? lodgingEffectiveDays(selected ? selected.def : null, st) : ALL_DAYS.slice();
-  const dayBlocked = isLodgingSt && !!selected && !daysAllowDate(effDays, viewDate);
-  const couponDisc = selected ? couponDiscountFor(selected.def, st, price, party, viewDate) : 0;
+  // 보유 쿠폰이 없을 때: 진입 경로의 대표 쿠폰(상단 '쿠폰받기' 버튼의 쿠폰) 기준으로 정상가·쿠폰 적용가를 미리 표시 (숙박 업종)
+  const previewDef = (!isParty && !selected && cands.length === 0 && m.csel !== 'none' && claimInfo && !claimInfo.owned && claimInfo.def) ? claimInfo.def : null;
+  const priceDef = selected ? selected.def : previewDef;
+  const previewOnly = !selected && !!previewDef;
+  const effDays = (isLodgingSt && priceDef) ? lodgingEffectiveDays(priceDef, st) : ALL_DAYS.slice();
+  const dayBlocked = isLodgingSt && !!priceDef && !daysAllowDate(effDays, viewDate);
+  const couponDisc = priceDef ? couponDiscountFor(priceDef, st, price, party, viewDate) : 0;
   const partyWarn = isParty && partyWarnNeeded(st, party);
   const pRate = isParty ? partyRate(st) : 0;
   const pAmt = isParty ? partyDiscountFor(st, party, price) : 0;
@@ -4682,9 +4836,8 @@ function modalStore(){
         <span class="cs-val">0원</span>
       </button>
     </div>` : (entrySource === 'timedeal'
-      ? `<div class="note-box">보유한 타임특가 쿠폰이 없어요. 위 <b>타임특가 쿠폰받기</b> 버튼으로 하나씩 받아보세요.</div>`
-      : `<div class="note-box">보유한 일반 쿠폰이 없어요. 위 <b>쿠폰받기</b> 버튼으로 이 업체의 일반 쿠폰을 받아보세요.</div>`);
-  const claimInfo = storeCouponBtnInfo(st, entrySource);
+      ? `<div class="note-box">보유한 타임특가 쿠폰이 없어요. 위 <b>타임특가 쿠폰받기</b> 버튼으로 하나씩 받아보세요.${previewDef?' 아래 <b>정상가·쿠폰 적용가</b>는 받을 수 있는 타임특가 쿠폰 기준이에요.':''}</div>`
+      : `<div class="note-box">보유한 일반 쿠폰이 없어요. 위 <b>쿠폰받기</b> 버튼으로 이 업체의 일반 쿠폰을 받아보세요.${previewDef?' 아래 <b>정상가·쿠폰 적용가</b>는 받을 수 있는 대표 쿠폰 기준이에요.':''}</div>`);
   return `
   <div class="gallery">
     <div class="gallery-main" aria-label="${esc(st.name)} 사진 갤러리">
@@ -4725,11 +4878,12 @@ function modalStore(){
     <h4>${icon(st.category==='반려견동반'?'paw':'bed')} 객실 가격</h4>
     <div class="room-list">
       ${st.items.map((it, idx)=>{
-        const d = (!dayBlocked && selected) ? couponDiscountFor(selected.def, st, it.price, 0, viewDate) : 0;
+        const d = (!dayBlocked && priceDef) ? couponDiscountFor(priceDef, st, it.price, 0, viewDate) : 0;
+        const after = Math.max(0, it.price - d);
         return `<div class="rm-row">
           <div class="rm-txt"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></div>
-          <div class="rm-price">
-            ${d>0 ? `<span class="rm-orig">${won(it.price)}</span><b class="rm-final">${won(it.price - d)}</b><em class="rm-tag">쿠폰가</em>` : `<b class="rm-final">${won(it.price)}</b>`}
+          <div class="rm-price${d>0?'':' plain'}">
+            ${d>0 ? `<span class="rm-orig"><span class="rm-o-lbl">정상가</span><span class="rm-o-num">${won(it.price)}</span></span><span class="rm-now"><em class="rm-tag">쿠폰 적용가</em><b class="rm-final">${won(after)}</b></span>` : `<span class="rm-only-lbl">정상가</span><b class="rm-final">${won(after)}</b>`}
           </div>
         </div>`;
       }).join('')}
@@ -4743,7 +4897,7 @@ function modalStore(){
     ${partyWarn
       ? `<div class="party-warn" id="party-warn">${icon('info')} 1인 방문은 할인 제외 대상입니다</div>`
       : (selected
-        ? `<p class="party-hint">2인 이상 방문 할인 ${pRate}%${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))} = ${won(pAmt)} 적용 · 할인액의 30%(${fmt(adPointFor(discount))}P)가 업체 광고 포인트로 적립됩니다.</p>`
+        ? `<p class="party-hint">2인 이상 방문 할인 ${pRate}%${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))} = ${won(pAmt)} 할인 적용 → 결제 금액 ${won(finalPrice)}</p>`
         : `<p class="party-hint">보유 쿠폰을 선택하면 2인 이상 ${pd.rate}% 할인이 적용됩니다.${pd.limit>0?' (최대 '+won(pd.limit)+')':''} · ${esc(partyTimeLabel(pd))}</p>`)}
   </div>` : ''}
   <div class="sd-sec">
@@ -4756,15 +4910,14 @@ function modalStore(){
     ${dayBlocked ? `<div class="day-warn" id="store-day-warn">${icon('info')}<span>${dayBlockedText(viewDate)} — 할인가 0원 · 쿠폰 사용 불가</span></div>` : ''}` : ''}
     ${cselHtml}
     <div class="price-box" id="store-price-box">
-      <div class="pb-row"><span>정상가</span><span>${won(price)}</span></div>
-      <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 ${partyWarn ? '· 1인 제외' : (selected ? `· ${pRate}%${pAmt>0?' = '+won(pAmt):''}` : '· 적용 쿠폰 없음')}` : (dayBlocked ? '쿠폰 할인 · 선택한 날짜(요일) 미적용' : `쿠폰 할인 ${selected?`· ${esc(selected.def.storeName)} (${esc(timeBadgeLabel(selected.def))}, 한도 ${won(selected.def.limit)})`:''}`)}</span><span>${discount>0?'-'+won(discount):'0원'}</span></div>
-      <div class="pb-row total"><span>쿠폰 적용가</span><span>${won(finalPrice)}</span></div>
-      <div class="pb-point"><span>업체 광고 포인트 적립 예정 (할인액 30%)</span><span>${fmt(point)}P</span></div>
-      <div class="sd-inline-note">광고 포인트는 현금 환급이 아닌 앱 내 광고 전용 포인트이며, 결제 금액에서 차감되지 않습니다. ${(isParty && pd.startHour!=null && !inTimeSlot(pd)) ? '<br><b style="color:#B45309">⏰ '+esc(partyTimeLabel(pd))+' 시간대 전용 할인입니다. (시안에서는 데모 계산을 위해 적용 가능)</b>' : (!isParty && selected && !inTimeSlot(selected.def) ? '<br><b style="color:#B45309">⏰ '+esc(rangeLabel(selected.def.startHour, selected.def.endHour))+' 시간대 전용 쿠폰입니다. (시안에서는 데모 계산을 위해 적용 가능)</b>' : '')}</div>
+      <div class="pb-row pb-row-orig"><span class="pb-lbl">정상가</span><span class="pb-amt${discount>0?' struck':''}">${won(price)}</span></div>
+      <div class="pb-row disc"><span>${isParty ? `2인 이상 할인 ${partyWarn ? '· 1인 제외' : (selected ? `· ${pRate}%${pAmt>0?' = '+won(pAmt):''}` : '· 적용 쿠폰 없음')}` : (dayBlocked ? '쿠폰 할인 · 선택한 날짜(요일) 미적용' : `쿠폰 할인 ${priceDef?`· ${esc(priceDef.storeName)} (${esc(timeBadgeLabel(priceDef))}, 한도 ${won(priceDef.limit)})`:''}${previewOnly?' · 쿠폰 받으면 적용':''}`)}</span><span>${discount>0?'-'+won(discount):'0원'}</span></div>
+      <div class="pb-row total"><span class="pb-lbl pb-lbl-total">쿠폰 적용가</span><span>${won(finalPrice)}</span></div>
+      ${(isParty && pd.startHour!=null && !inTimeSlot(pd)) ? `<div class="sd-inline-note"><b style="color:#B45309">⏰ ${esc(partyTimeLabel(pd))} 시간대 전용 할인입니다. (시안에서는 데모 계산을 위해 적용 가능)</b></div>` : (!isParty && priceDef && !inTimeSlot(priceDef) ? `<div class="sd-inline-note"><b style="color:#B45309">⏰ ${esc(rangeLabel(priceDef.startHour, priceDef.endHour))} 시간대 전용 쿠폰입니다. (시안에서는 데모 계산을 위해 적용 가능)</b></div>` : '')}
     </div>
   </div>
   <div class="sd-actions">
-    <button class="btn btn-coral sd-apply" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${discount>0 ? '쿠폰 적용하고 결제하기 (데모)' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요'))}</button>
+    <button class="btn btn-coral sd-apply" data-action="storeApplyConfirm" data-id="${st.id}" ${selected && discount>0 ? '' : 'disabled'}>${icon('check-circle')} ${(selected && discount>0) ? '쿠폰 적용하고 결제하기 (데모)' : ((previewOnly && discount>0) ? '쿠폰 받은 뒤 결제할 수 있어요' : (dayBlocked ? dayBlockedText(viewDate) : (partyWarn ? '1인 방문은 할인 제외 대상입니다' : '적용 가능한 쿠폰이 없어요')))}</button>
   </div>
   ${reviewsSectionHTML(st, { owner: !!(merchantRegisteredStore() && merchantRegisteredStore().id === st.id) })}
   `;
@@ -5674,7 +5827,7 @@ function storeCardHTML(st){
       <div class="sc-tags">${(st.tags||[]).slice(0,3).join(' · ')}</div>
       ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(scToday))} · 할인 0원</div>`:''}` : ''}
       <div class="sc-foot">
-        <div class="sc-price">${(bestDef && !dayBlocked)?`<s>${won(base)}</s>`:'<span>객실 · 메뉴</span>'}<b>${(bestDef && !dayBlocked)?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}<em>${won(couponPrice)}</em>~</b></div>
+        <div class="sc-price">${(bestDef && !dayBlocked)?`<span class="p-lbl">정상가</span> <s>${won(base)}</s>`:'<span class="p-lbl">정상가</span>'}<b>${(bestDef && !dayBlocked)?`<span class="p-lbl-c">${party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가':'할인가'):'쿠폰 적용가'}</span> `:''}<em>${won(couponPrice)}</em>~</b></div>
         <span class="sc-cta">${bestDef?(dayBlocked?`오늘(${DAY_LABELS[scToday.getDay()]}) 미적용`:(party ? `2인 이상 ${partyRate(st)}%` : `${bestDef.rate}% 쿠폰`)):'상세보기'}</span>
       </div>
     </div>
@@ -5736,7 +5889,7 @@ function viewHome(){
         <div class="dc-badges">${partyDeal
           ? `<span class="badge-time">${icon('clock')} ${esc(partyTimeLabel(partyDiscountOf(st)))} ${partyRate(st)}% 할인</span><span class="badge-limit">${icon('users')} 2인 이상 · 최대 ${won(partyDiscountOf(st).limit)}</span>`
           : `<span class="badge-time">${icon('clock')} ${esc(timeBadgeLabel(def))}</span><span class="badge-limit">${icon('shield')} 최대 ${won(def.limit)}</span>`}</div>
-        <div class="dc-price"><s>${won(price)}</s><b>${won(finalP)}<small>~</small></b><span class="dc-off">${off}%</span></div>
+        <div class="dc-price"><span class="dc-orig"><span class="p-lbl">정상가</span><s>${won(price)}</s></span><span class="dc-now"><span class="p-lbl-c">${partyDeal ? (partyDiscountOf(st).excludeSingle ? '2인 이상 할인가' : '할인가') : '쿠폰 적용가'}</span><b>${won(finalP)}<small>~</small></b></span><span class="dc-off">${off}%</span></div>
       </div>
     </button>`;
   }).join('');
@@ -5996,7 +6149,7 @@ function prodCardHTML(st){
       <div class="p-name">${esc(st.name)}</div>
       <div class="p-meta">${icon('star')} ${st.rating} · ${esc(st.location)}</div>
       ${isLodgingSt ? `<div class="card-day-badge"><span class="badge-days ${dayBlocked?'off':''}">${icon('calendar')} 적용 요일: ${esc(lodgingDayLabel(ldDays))}</span></div>${dayBlocked?`<div class="sc-day-note">${esc(dayBlockedText(pcToday))} · 할인 0원</div>`:''}` : ''}
-      <div class="p-price">${(bestDef && !dayBlocked)?`<s>${won(base)}</s>`:''}<b>${(bestDef && !dayBlocked)?(party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가 ':'할인가 '):'쿠폰가 '):''}${won(couponPrice)}~</b></div>
+      <div class="p-price">${(bestDef && !dayBlocked)?`<span class="p-lbl">정상가</span> <s>${won(base)}</s>`:'<span class="p-lbl">정상가</span>'}<b>${(bestDef && !dayBlocked)?`<span class="p-lbl-c">${party?(partyDiscountOf(st).excludeSingle?'2인 이상 할인가':'할인가'):'쿠폰 적용가'}</span> `:''}${won(couponPrice)}~</b></div>
     </div>
   </button>`;
 }
@@ -6163,9 +6316,16 @@ function couponCardHTML(w){
       <div class="ci-cond">${esc(def.desc||'')}${def.startHour!=null?` · <b style="color:${usableNow?'#047857':'#B45309'}">${usableNow?'지금 사용 가능':'사용 시간대 '+esc(rangeLabel(def.startHour,def.endHour))}</b>`:''}${isLodgingCoupon?` · <b style="color:${dayBlocked?'#B91C1C':'#047857'}">${dayBlocked?esc(dayBlockedText(ccToday)):'오늘('+DAY_LABELS[ccToday.getDay()]+'요일) 할인 적용'}</b>`:''}</div>
       <div class="ci-foot">
         <span class="ci-dday ${soon?'soon':''}">${isUsed?'사용 완료':dday}</span>
-        ${isUsed?`<span class="pill pill-grey">${w.usedAt? new Date(w.usedAt).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' 사용':''}</span>`
-          :(dayBlocked?`<button class="btn btn-ghost btn-xs" disabled title="${esc(dayBlockedText(ccToday))}">${icon('calendar')} 요일 아님 · 사용 불가</button>`:`<button class="btn btn-coral btn-xs" data-action="useCoupon" data-uid="${w.uid}">${icon('check-circle')} 사용하기</button>`)}
+        <span class="ci-actions">
+          ${isUsed?`<span class="pill pill-grey">${w.usedAt? new Date(w.usedAt).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' 사용':''}</span>`
+            :(dayBlocked?`<button class="btn btn-ghost btn-xs" disabled title="${esc(dayBlockedText(ccToday))}">${icon('calendar')} 요일 아님 · 사용 불가</button>`:`<button class="btn btn-coral btn-xs" data-action="useCoupon" data-uid="${w.uid}">${icon('check-circle')} 사용하기</button>`)}
+          <button type="button" class="btn ci-del-btn" data-action="couponDeleteAsk" data-uid="${w.uid}" aria-label="${isUsed?'사용 완료 쿠폰 삭제':'쿠폰 삭제'}">${icon('trash')} 삭제</button>
+        </span>
       </div>
+      ${ui.couponDelAsk===w.uid?`<div class="ci-confirm" role="alertdialog" aria-label="쿠폰 삭제 확인">
+        <span>${isUsed ? '사용 완료 기록에서 이 쿠폰을 삭제할까요?' : '이 쿠폰을 삭제할까요?'}</span>
+        <div class="ci-confirm-btns"><button type="button" class="btn btn-ghost" data-action="couponDeleteCancel">취소</button><button type="button" class="btn btn-del" data-action="couponDeleteConfirm" data-uid="${w.uid}">${icon('trash')} 삭제</button></div>
+      </div>`:''}
     </div>
     ${isUsed?`<span class="used-stamp">사용 완료</span>`:''}
   </article>`;
@@ -6185,7 +6345,12 @@ function viewCoupons(){
   <div class="note-box" style="margin-bottom:12px">${icon('info')} <b>타임특가·일반 쿠폰</b>은 업체 상세 화면에서 하나씩 받을 수 있어요. <button class="link-more" data-action="openTimedealList" style="color:var(--blue);font-weight:800">오늘의 타임특가 보기 ${icon('chev-r')}</button></div>
   <div class="sec-head" style="margin-top:4px"><h2 class="sec-title" style="font-size:16px">${icon('coupon')} 사용 가능한 쿠폰</h2><span class="link-more">${actives.length}장</span></div>
   <div class="coupon-list">${actives.length?actives.map(couponCardHTML).join(''):`<div class="empty"><div class="em-ic">${icon('coupon')}</div><b>사용 가능한 쿠폰이 없어요</b><p>오늘의 타임특가에서 업체를 골라 상세 화면에서 쿠폰을 하나씩 받아보세요.</p><button class="btn btn-coral btn-sm" data-action="openTimedealList">${icon('flame')} 오늘의 타임특가 보기</button></div>`}</div>
-  ${useds.length?`<div class="sec-head" style="margin-top:18px"><h2 class="sec-title" style="font-size:16px">${icon('check-circle')} 사용 완료</h2><span class="link-more">${useds.length}장</span></div><div class="coupon-list">${useds.map(couponCardHTML).join('')}</div>`:''}`;
+  ${useds.length?`<div class="sec-head" style="margin-top:18px"><h2 class="sec-title" style="font-size:16px">${icon('check-circle')} 사용 완료</h2><div class="used-head-right"><span class="link-more" style="padding:0">${useds.length}장</span><button type="button" class="used-clear" data-action="couponDeleteAsk" data-uid="__used_all__" aria-label="사용 완료 쿠폰 전체 삭제">${icon('trash')} 전체 삭제</button></div></div>
+  ${ui.couponDelAsk==='__used_all__'?`<div class="ci-confirm ci-confirm-all" role="alertdialog" aria-label="사용 완료 쿠폰 전체 삭제 확인">
+    <span>사용 완료 쿠폰 ${useds.length}장을 모두 삭제할까요?</span>
+    <div class="ci-confirm-btns"><button type="button" class="btn btn-ghost" data-action="couponDeleteCancel">취소</button><button type="button" class="btn btn-del" data-action="couponDeleteConfirm" data-uid="__used_all__">${icon('trash')} 전체 삭제</button></div>
+  </div>`:''}
+  <div class="coupon-list">${useds.map(couponCardHTML).join('')}</div>`:''}`;
 }
 
 /* ---------- Wishlist ---------- */
@@ -6288,9 +6453,9 @@ function viewMerchant(){
   </div>
   <div class="sub-hero mint">
     <div class="sh-top"><span class="sh-chip">${icon('store')} ${esc(store.name)} · ${esc(store.region)}</span><span class="sh-chip">첫 가입 3개월 무료 · ${fm+1}개월 차부터 월정액 ${won(fee)}/월 · 수수료 0원</span></div>
-    <h2>광고 전용 포인트 잔액</h2>
-    <div class="sh-bal"><b class="num" id="merchant-balance">${fmt(m.balance)}</b><small>P</small></div>
-    <p>현금 환급 불가 · 앱 안에서 우리 업체 상단 노출·배너 광고에만 사용하는 비현금 포인트</p>
+    <h2>${icon('coins')} 내 광고 포인트 적립 현황</h2>
+    <div class="sh-bal"><b class="num" id="merchant-balance">${fmt(m.balance)}</b><small>P 보유 잔액</small></div>
+    <p>쿠폰 사용 시 <b>할인액의 30%</b>가 자동 적립 · 현금 환급 불가 · 앱 안에서 우리 업체 상단 노출·배너 광고에만 사용하는 비현금 포인트</p>
   </div>
 
   <div class="trial-box" id="merchant-trial">
@@ -6414,8 +6579,8 @@ function viewMerchant(){
 
     <div>
       <section class="panel">
-        <h3>${icon('coins')} 광고 포인트 적립·사용 내역</h3>
-        <p class="p-sub">쿠폰 사용 적립(할인액 30%)과 광고 집행 차감 내역입니다.</p>
+        <h3>${icon('coins')} 내 광고 포인트 적립·사용 내역</h3>
+        <p class="p-sub">쿠폰 사용 적립(할인액 30%)과 광고 집행 차감 내역이에요. 고객 상세 화면에는 표시되지 않고 사장님만 여기서 확인해요.</p>
         <div class="hist-list">
           ${m.history.slice(0,10).map(h=>`<div class="hist-row ${h.type}">
             <span class="hi-ic">${icon(h.type==='earn'?'trend':'mega')}</span>
@@ -6604,7 +6769,7 @@ function viewAdmin(){
     </div>`;
   }
   const r = simCompute();
-  const tabs = [['overview','현황'],['manage','월정액·쿠폰'],['stores','업체·배너'],['sim','수익 시뮬레이터']];
+  const tabs = [['overview','현황'],['manage','월정액·쿠폰'],['stores','업체·배너'],['reviews','후기 신고·블라인드'],['sim','수익 시뮬레이터']];
   let body = '';
   if(ui.adminTab==='overview'){
     body = `
@@ -6672,6 +6837,47 @@ function viewAdmin(){
         <span class="pill ${b.active?'pill-mint':'pill-grey'}">${b.active?'노출':'숨김'}</span>
       </div>`).join('')}
     </div>`;
+  } else if(ui.adminTab==='reviews'){
+    const allRev = (data.reviews||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const reps = (data.reviewReports||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const blindN = allRev.filter(r=>r.blind).length;
+    const findRev = id => allRev.find(r=>r.id===id);
+    const rowActs = (r) => `<button type="button" class="btn ${r.blind?'ar-unblind':'ar-blind'}" data-action="${r.blind?'adminReviewUnblind':'adminReviewBlind'}" data-id="${esc(r.id)}">${icon(r.blind?'eye':'lock')} ${r.blind?'블라인드 해제':'블라인드'}</button><button type="button" class="btn ar-del" data-action="adminReviewDelete" data-id="${esc(r.id)}">${icon('trash')} 삭제</button>`;
+    body = `
+    <div class="ar-summary">
+      <div><b>${allRev.length}</b><small>전체 후기</small></div>
+      <div><b style="color:#B45309">${reps.length}</b><small>신고 접수</small></div>
+      <div><b style="color:#475569">${blindN}</b><small>블라인드</small></div>
+    </div>
+    <div class="panel" id="admin-review-reports">
+      <h3>${icon('bell')} 신고 접수된 후기 <span class="pill pill-coral" style="margin-left:auto">${reps.length}건</span></h3>
+      <p class="p-sub">이용자·사장님이 <b>신고</b>한 후기예요. 관리자만 <b>블라인드(비공개)</b> 처리·해제·삭제를 할 수 있어요.</p>
+      ${reps.length ? reps.map(rp=>{
+        const r = findRev(rp.reviewId); const st = storeById(rp.storeId) || (r ? storeById(r.storeId) : null);
+        if(!r) return `<div class="ar-row" data-report-id="${esc(rp.id)}"><div class="ar-top"><b>${esc(st?st.name:'업체')}</b><span class="ar-reason">${icon('flag')} ${esc(rp.reason)}</span><span class="ar-state">후기 삭제됨</span></div><div class="ar-meta">신고자 ${esc(rp.reporter)} · ${esc(reviewDateLabel(rp.createdAt))} 접수</div></div>`;
+        return `<div class="ar-row${r.blind?' blind':''}" data-report-id="${esc(rp.id)}" data-review-id="${esc(r.id)}">
+          <div class="ar-top"><b>${esc(st?st.name:'업체')}</b><span class="ar-reason">${icon('flag')} ${esc(rp.reason)}</span><span class="ar-state ${r.blind?'blind':'open'}">${r.blind?'블라인드':'검토 중'}</span></div>
+          <div class="ar-meta">후기: ${esc(r.author||'고객')} · ★${r.rating} · ${esc(reviewDateLabel(r.createdAt))} · 신고자 ${esc(rp.reporter)} (${rp.reporterRole==='owner'?'사장님':'이용자'}) · ${esc(reviewDateLabel(rp.createdAt))} 접수</div>
+          <p class="ar-text${r.blind?' masked':''}">${r.blind ? esc(REVIEW_BLIND_TEXT) : esc(r.text||'')}${rp.note?' · 신고 내용: '+esc(rp.note):''}</p>
+          <div class="ar-acts">${rowActs(r)}</div>
+        </div>`;
+      }).join('') : `<div class="rv-empty">${icon('bell')}<b>접수된 신고가 없어요</b><small>후기 카드의 신고 버튼으로 접수된 신고가 여기에 표시됩니다.</small></div>`}
+    </div>
+    <div class="panel" id="admin-review-all">
+      <h3>${icon('star')} 전체 후기 <span class="pill pill-grey" style="margin-left:auto">${allRev.length}건</span></h3>
+      <p class="p-sub">블라인드한 후기는 일반 업체 상세에서 본문·사진 대신 안내 문구로 가려지고, 평균 별점·후기 수에서 제외돼요. 최근 20건까지 표시합니다.</p>
+      <div class="ar-list">
+        ${allRev.length ? allRev.slice(0,20).map(r=>{
+          const st = storeById(r.storeId); const rc = reviewReportsFor(r.id).length;
+          return `<div class="ar-row${r.blind?' blind':''}" data-review-id="${esc(r.id)}">
+            <div class="ar-top"><b>${esc(st?st.name:'업체')}</b><span class="ar-state ${r.blind?'blind':'open'}">${r.blind?'블라인드':'공개'}</span></div>
+            <div class="ar-meta">${esc(r.author||'고객')} · ★${r.rating} · ${esc(reviewDateLabel(r.createdAt))}${r.mine?' · 내 후기':''}${rc?` · 신고 ${rc}건`:''}</div>
+            <p class="ar-text">${esc(r.text||'')}</p>
+            <div class="ar-acts">${rowActs(r)}</div>
+          </div>`;
+        }).join('') : `<div class="rv-empty">${icon('star')}<b>후기가 없어요</b></div>`}
+      </div>
+    </div>`;
   } else {
     const sim = ui.sim;
     body = `
@@ -6719,6 +6925,7 @@ function go(view){
   const prevView = ui.view;
   hideModal();
   if(view === 'merchant' && !ensureMerchantAccess('view')) return;
+  if(view !== prevView){ ui.couponDelAsk = null; ui.rvReportFor = null; ui.rvReportReason = ''; ui.rvReportNote = ''; }
   ui.view = view;
   if(view==='admin'){ ui.adminError=''; }
   if(view==='nearby'){ ui.nearbyCat = '전체'; ui.nearbyQuery=''; ui.filters.quick='전체'; }
@@ -6865,6 +7072,88 @@ const actions = {
   rvDelete(el){ const id = el.dataset.id; const r = (data.reviews||[]).find(x=>x.id===id); if(!r || !r.mine) return; data.reviews = data.reviews.filter(x=>x.id!==id); saveData(); if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); showToast('후기를 삭제했어요.'); },
   rvReplyOpen(el){ ui.reviewReplyFor = el.dataset.id; if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); const ta = document.getElementById('rv-reply-text'); if(ta){ try{ ta.focus(); }catch(e){} } },
   rvReplyCancel(){ ui.reviewReplyFor = null; if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); },
+  openReviewPolicy(){ openModal('reviewPolicy'); },
+  rvReportOpen(el){
+    const id = el.dataset.id; const r = (data.reviews||[]).find(x=>x.id===id); if(!r || r.blind) return;
+    const opening = ui.rvReportFor !== id;
+    ui.rvReportFor = opening ? id : null; ui.rvReportOwner = el.dataset.owner === '1'; ui.rvReportReason = ''; ui.rvReportNote = '';
+    if(ui.modal === 'store'){ renderModalKeepScroll(); } else render();
+  },
+  rvReportPick(el){
+    const ta = document.querySelector('.rv-report-note'); if(ta) ui.rvReportNote = ta.value;
+    ui.rvReportReason = el.dataset.val;
+    if(ui.modal === 'store'){ renderModalKeepScroll(); } else render();
+  },
+  rvReportCancel(){ ui.rvReportFor = null; ui.rvReportReason = ''; ui.rvReportNote = ''; if(ui.modal === 'store'){ renderModalKeepScroll(); } else render(); },
+  rvReportSubmit(el){
+    const id = el.dataset.id || ui.rvReportFor; const r = (data.reviews||[]).find(x=>x.id===id); if(!r || r.blind) return;
+    const ta = document.querySelector('.rv-report-note'); if(ta) ui.rvReportNote = ta.value;
+    if(!ui.rvReportReason){ showToast('신고 사유를 선택해 주세요.'); return; }
+    const st = storeById(r.storeId); const owner = !!ui.rvReportOwner;
+    const reporterKey = reviewReporterKey(r, owner);
+    if(!Array.isArray(data.reviewReports)) data.reviewReports = [];
+    if(data.reviewReports.some(x=>x.reviewId===id && x.reporterKey===reporterKey)){
+      ui.rvReportFor = null; ui.rvReportReason = ''; ui.rvReportNote = '';
+      if(ui.modal === 'store'){ renderModalKeepScroll(); } else render();
+      showToast('이미 신고한 후기예요. 관리자 확인 후 처리됩니다.'); return;
+    }
+    const reporter = owner ? ((st ? st.name : '업체') + ' 사장님') : ((data.user && data.user.loggedIn) ? data.user.name : '일반 이용자');
+    data.reviewReports.unshift({ id:'rp-'+Date.now(), reviewId:id, storeId:r.storeId, reason:ui.rvReportReason, note:(ui.rvReportNote||'').trim().slice(0,200), reporter, reporterKey, reporterRole: owner ? 'owner' : 'customer', createdAt: Date.now() });
+    saveData();
+    ui.rvReportFor = null; ui.rvReportReason = ''; ui.rvReportNote = '';
+    if(ui.modal === 'store'){ renderModalKeepScroll(); } else render();
+    showToast('신고가 접수됐어요. 관리자 확인 후 처리됩니다.');
+  },
+  adminReviewBlind(el){
+    if(!data.admin.loggedIn) return;
+    const r = (data.reviews||[]).find(x=>x.id===el.dataset.id); if(!r) return;
+    r.blind = true; r.blindAt = Date.now();
+    saveData(); render();
+    showToast('후기를 블라인드 처리했어요. 일반 상세에서 본문·사진이 가려지고 별점·후기 수에서 제외돼요.');
+  },
+  adminReviewUnblind(el){
+    if(!data.admin.loggedIn) return;
+    const r = (data.reviews||[]).find(x=>x.id===el.dataset.id); if(!r) return;
+    r.blind = false; delete r.blindAt;
+    saveData(); render();
+    showToast('블라인드 처리를 해제했어요. 후기가 다시 표시돼요.');
+  },
+  adminReviewDelete(el){
+    if(!data.admin.loggedIn) return;
+    const id = el.dataset.id;
+    data.reviews = (data.reviews||[]).filter(x=>x.id!==id);
+    data.reviewReports = (data.reviewReports||[]).filter(x=>x.reviewId!==id);
+    saveData(); render();
+    showToast('후기를 삭제했어요.');
+  },
+  couponDeleteAsk(el){
+    const uid = el.dataset.uid;
+    if(uid === '__used_all__'){ if(!data.wallet.some(w=>w.status==='used' && walletDef(w))) return; }
+    else { const w = data.wallet.find(x=>x.uid===uid && walletDef(x)); if(!w) return; }
+    const y = window.scrollY;
+    ui.couponDelAsk = (ui.couponDelAsk === uid) ? null : uid;
+    render(); window.scrollTo(0, y);
+  },
+  couponDeleteCancel(){ const y = window.scrollY; ui.couponDelAsk = null; render(); window.scrollTo(0, y); },
+  couponDeleteConfirm(el){
+    const uid = el.dataset.uid; const y = window.scrollY;
+    if(uid === '__used_all__'){
+      const before = data.wallet.length;
+      data.wallet = data.wallet.filter(w=>!(w.status==='used' && walletDef(w)));
+      const n = before - data.wallet.length;
+      ui.couponDelAsk = null;
+      if(n > 0){ saveData(); render(); window.scrollTo(0, y); showToast(`사용 완료 쿠폰 ${n}장을 모두 삭제했어요.`); }
+      else { render(); }
+      return;
+    }
+    const w = data.wallet.find(x=>x.uid===uid && walletDef(x));
+    if(!w){ ui.couponDelAsk = null; render(); return; }
+    const wasUsed = w.status === 'used';
+    data.wallet = data.wallet.filter(x=>x.uid!==uid);
+    ui.couponDelAsk = null;
+    saveData(); render(); window.scrollTo(0, y);
+    showToast(wasUsed ? '사용 완료 쿠폰을 삭제했어요.' : '쿠폰을 삭제했어요.');
+  },
   bannerPrev(){ scrollBanner(-1); },
   bannerNext(){ scrollBanner(1); },
   bannerClick(el){ const b = data.banners.find(x=>x.id===el.dataset.id); if(!b) return; if(b.linkType==='category') applyFiltersForCategory(b.linkValue); else if(b.linkType==='view') go(b.linkValue); else if(b.linkType==='pack' || b.linkType==='timedeal'){ openTimedealList(); } },
@@ -6954,7 +7243,7 @@ const actions = {
     if(!res) return;
     closeModal();
     render();
-    showToast(`쿠폰 적용 완료 · 최종 결제가 ${won(res.finalPrice)} · 업체 광고 포인트 ${fmt(res.point)}P 적립`);
+    showToast(`쿠폰 적용 완료 · 최종 결제가 ${won(res.finalPrice)}`);
   },
   toggleWish(el){
     const id = el.dataset.id; const was = data.wishlist.includes(id);
@@ -7563,6 +7852,7 @@ document.addEventListener('input', (e)=>{
   else if(t.dataset && t.dataset.input === 'qrPin'){ ui.qr.pin = t.value; if(ui.qr.error){ ui.qr.error=''; const er = $('#qr-error'); if(er){ er.style.display='none'; er.textContent=''; } } }
   else if(t.dataset && t.dataset.input === 'restCalc'){ updateRestPreview(t.dataset.prefix); }
   else if(t.dataset && t.dataset.input === 'ldCalc'){ updateLodgingPreview(t.dataset.prefix); }
+  else if(t.dataset && t.dataset.input === 'rvReportNote'){ ui.rvReportNote = t.value; }
   else if(t.dataset && t.dataset.sim){
     const k = t.dataset.sim;
     if(k==='fee'){
