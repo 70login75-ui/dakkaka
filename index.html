@@ -3231,6 +3231,9 @@ const SESSION_ONBOARDED = 'allstay_onboarding_session_v1';
 
 const CATS = ['호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','식당','카페','반려견동반'];
 const HOME_CATS = ['호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑','식당','카페','반려견동반','할인쿠폰'];
+/* v11: 홈 8칸 라벨 표기 전용 (내부 키 '할인쿠폰'는 그대로 두고 화면 라벨만 '할인쿠폰함') */
+const HOME_CAT_LABELS = { '할인쿠폰': '할인쿠폰함' };
+function homeCatLabel(c){ return HOME_CAT_LABELS[c] || c; }
 const CAT_MEMBERS = {
   '호텔/리조트': ['호텔','리조트'],
   '모텔': ['모텔'],
@@ -3284,7 +3287,7 @@ function normRegionScope(scope){
 function regionScopeFromView(){
   if(ui.view === 'category'){
     const c = ui.category || '전체';
-    if(c === '반려견동반') return { cat:'전체', pet:true };
+    if(c === '반려견동반') return normRegionScope({ cat: ui.petSubCat || '전체', pet:true });
     return { cat:c, pet:!!ui.categoryPet };
   }
   if(ui.view === 'explore'){
@@ -3813,7 +3816,7 @@ let ui = {
   adminTab:'overview',
   sim:{ stores:30, freeTrial:8, partnerStores:10, merchantRefStores:5, partnerRate:20, merchantRate:10, discountUse:3000000 },
   category:'호텔/리조트', categoryNearby:null, categorySort:'추천순', catQuery:'',
-  categoryPet:false, petSubCat:'전체',
+  categoryPet:false, petSubCat:'전체', petMode:false,
   nearby:{ lat:null, lng:null, status:'idle', error:'' }, nearbyCat:'전체', nearbyQuery:'',
   catPromo:{ idx:0, paused:false, startedAt:Date.now() },
   search:{ region:'전체', date:'오늘', guests:2 },
@@ -6314,12 +6317,8 @@ function viewHome(){
   </div>
 
   <div class="cat-grid" aria-label="카테고리">
-    ${HOME_CATS.map(c=>`<button class="cat-btn" data-action="goCategory" data-cat="${c}"><span class="cat-tile">${catArt(c)}</span><b>${c}</b></button>`).join('')}
+    ${HOME_CATS.map(c=>`<button class="cat-btn" data-action="goCategory" data-cat="${c}" aria-label="${homeCatLabel(c)}"><span class="cat-tile">${catArt(c)}</span><b>${homeCatLabel(c)}</b></button>`).join('')}
   </div>
-  </div>
-
-  <div class="chips" style="margin-top:10px" aria-label="퀵 필터">
-    ${[['전체','전체'],['오늘의 특가','특가'],['시간대 할인','시간대'],['카페','카페'],['반려견동반','반려견'],['내주변','내주변'],['4.5+','평점'],['조식·주차','편의']].map(([label,val])=>`<button class="chip ${ui.filters.quick===val?'active':''}" data-action="quickFilter" data-val="${val}">${label}</button>`).join('')}
   </div>
 
   <div class="banner-wrap">
@@ -6485,7 +6484,10 @@ function whereToCardHTML(active){
   </div>`;
 }
 function chipActive(ch){
-  if(ui.view==='category') return (ch.kind==='cat' && ui.category===ch.val) || (ch.kind==='quick' && ui.filters.quick===ch.val) || (ch.kind==='query' && ui.catQuery===ch.val);
+  if(ui.view==='category'){
+    if(ui.category==='반려견동반' && ch.kind==='cat') return ch.val === ((ui.petSubCat && ui.petSubCat !== '전체') ? ui.petSubCat : '반려견동반');
+    return (ch.kind==='cat' && ui.category===ch.val) || (ch.kind==='quick' && ui.filters.quick===ch.val) || (ch.kind==='query' && ui.catQuery===ch.val);
+  }
   if(ui.view==='explore') return (ch.kind==='cat' && ui.explore.category===ch.val) || (ch.kind==='quick' && ui.filters.quick===ch.val) || (ch.kind==='query' && ui.explore.query===ch.val);
   if(ui.view==='nearby') return (ch.kind==='cat' && ui.nearbyCat===ch.val) || (ch.kind==='quick' && ui.filters.quick===ch.val) || (ch.kind==='query' && ui.nearbyQuery===ch.val);
   return false;
@@ -6583,9 +6585,15 @@ function categoryResults(){
   else if(ui.categorySort === '할인순') list.sort((a,b)=>((bestPercentCoupon(b)||{}).rate||0)-((bestPercentCoupon(a)||{}).rate||0));
   return sortWeekendBoost(list);
 }
-function categoryPetBarHTML(cat){
+function categoryPetBarHTML(cat, list){
   if(cat === '반려견동반'){
+    const sub = ui.petSubCat || '전체';
+    const petCount = Array.isArray(list) ? list.length : data.stores.filter(s=>isPetStore(s) && (sub==='전체' || catMatches(s.category, sub))).length;
     return `<div class="pet-subcats">
+      <div class="cat-pet-bar pet-on" id="cat-pet-bar">
+        <span class="pet-toggle active" role="status" aria-label="반려견동반 선택됨">${icon('paw')} 반려견동반</span>
+        <span class="cat-pet-hint" id="cat-pet-hint">${sub==='전체' ? '전체 업종' : esc(sub)} · 반려견동반 가능 <b>${petCount}곳</b>만 보는 중</span>
+      </div>
       <div class="chips" role="group" aria-label="반려견동반 업종 선택">
         ${PET_SUBCATS.map(c=>`<button type="button" class="chip ${ui.petSubCat===c?'active':''}" data-action="petSubCat" data-val="${esc(c)}" aria-pressed="${ui.petSubCat===c}">${esc(c)}</button>`).join('')}
       </div>
@@ -6609,7 +6617,7 @@ function viewCategory(){
     <h1>${esc(cat)}</h1>
     <button class="icon-btn" data-action="openSearch" aria-label="검색">${icon('search')}</button>
   </div>
-  ${categoryPetBarHTML(cat)}
+  ${categoryPetBarHTML(cat, list)}
   ${whereToCardHTML(ui.categoryNearby)}
   ${photoChipsHTML()}
   ${promoBannerHTML()}
@@ -7370,29 +7378,35 @@ function enterMain(category){
   window.scrollTo(0,0);
   navReplace();
 }
-function go(view){
+function go(view, opts){
+  opts = opts || {};
   const prevView = ui.view;
   hideModal();
   if(view === 'merchant' && !ensureMerchantAccess('view')) return;
   if(view !== prevView){ ui.couponDelAsk = null; ui.rvReportFor = null; ui.rvReportReason = ''; ui.rvReportNote = ''; }
+  const keepPet = (opts.keepPet !== undefined) ? !!opts.keepPet : (!!ui.petMode && prevView !== 'home');
   ui.view = view;
   if(view==='admin'){ ui.adminError=''; }
-  if(view==='nearby'){ ui.nearbyCat = '전체'; ui.nearbyQuery=''; ui.filters.quick='전체'; }
+  if(view==='nearby'){ ui.nearbyCat = keepPet ? '반려견동반' : '전체'; ui.nearbyQuery=''; ui.filters.quick='전체'; }
+  if(view==='home' || view==='coupons' || view==='wishlist' || view==='my'){ ui.petMode = false; ui.categoryPet = false; }
   if(view==='explore' || view==='category' || view==='nearby'){ ui.catPromo.startedAt = Date.now(); }
   render();
   window.scrollTo(0,0);
   if(view==='nearby'){ requestNearbyLocation(); }
   if(view !== prevView) navPush(); else navReplace();
 }
-function applyFiltersForCategory(cat){
-  if(cat === '할인쿠폰'){ go('coupons'); return; }
+function applyFiltersForCategory(cat, opts){
+  opts = opts || {};
+  if(cat === '할인쿠폰'){ ui.petMode = false; ui.categoryPet = false; go('coupons'); return; }
   hideModal();
+  const keepPet = cat !== '반려견동반' && !!opts.keepPet;
   ui.category = cat;
   ui.categoryNearby = null;
   ui.catQuery = '';
   ui.categorySort = '추천순';
-  ui.categoryPet = false;
+  ui.categoryPet = keepPet;
   ui.petSubCat = '전체';
+  ui.petMode = (cat === '반려견동반') || keepPet;
   ui.filters.quick = '전체';
   ui.catPromo.idx = 0; ui.catPromo.startedAt = Date.now();
   ui.view = 'category';
@@ -7476,7 +7490,7 @@ const actions = {
   },
   gateDot(el){ gateSwipeGo(Number(el.dataset.val)||0); },
   go(el){ go(el.dataset.view); },
-  enterMain(){ hideModal(); ui.autoDeadline = 0; ui.view='home'; render(); window.scrollTo(0,0); navReplace(); },
+  enterMain(){ hideModal(); ui.autoDeadline = 0; ui.petMode = false; ui.categoryPet = false; ui.view='home'; render(); window.scrollTo(0,0); navReplace(); },
   enterFromIntro(el){ const cat = el.dataset.cat; applyFiltersForCategory(cat); },
   toggleAutoEnter(){ ui.autoEnter = !ui.autoEnter; ui.autoDeadline = Date.now() + 6000; render(); },
   obDot(el){ ui.obSlide = Number(el.dataset.val); ui.obDir = ''; render(); },
@@ -7486,12 +7500,15 @@ const actions = {
   setSearchRegion(el){ ui.search.region = el.dataset.val; renderModal(); },
   setSearchDate(el){ ui.search.date = el.dataset.val; renderModal(); },
   setGuests(el){ ui.search.guests = Number(el.dataset.val); renderModal(); },
-  submitSearch(){ hideModal(); ui.explore.region = ui.search.region; ui.explore.category = '전체'; ui.explore.query=''; ui.filters.quick='전체'; go('explore'); showToast(`'${ui.search.region==='전체'?'전국':ui.search.region} · ${ui.search.date} · ${ui.search.guests}명' 조건으로 검색했어요.`); },
+  submitSearch(){
+    const keepPet = !!ui.petMode || (ui.view==='category' && ui.category==='반려견동반');
+    hideModal(); ui.explore.region = ui.search.region; ui.explore.category = keepPet ? '반려견동반' : '전체'; ui.explore.query=''; ui.filters.quick='전체'; go('explore', {keepPet}); showToast(`'${ui.search.region==='전체'?'전국':ui.search.region} · ${ui.search.date} · ${ui.search.guests}명' 조건으로 검색했어요.`);
+  },
   goCategory(el){ applyFiltersForCategory(el.dataset.cat); },
   quickFilter(el){ const v = el.dataset.val; if(v==='내주변'){ go('nearby'); return; } if(v==='카페'){ ui.filters.quick='전체'; ui.filters.category='카페'; ui.explore.region = ui.search.region; ui.explore.category='카페'; ui.explore.query=''; go('explore'); return; } ui.filters.quick = v; if(v==='전체') ui.filters.category='전체'; if(ui.view==='home'){ ui.explore.region = ui.search.region; ui.explore.category = ui.filters.quick==='전체'?'전체':ui.filters.category; go('explore'); } else { render(); } },
   whereStation(){
     if(ui.view==='category'){ ui.categoryNearby = ui.categoryNearby==='station' ? null : 'station'; render(); showToast(ui.categoryNearby==='station' ? '역주변 업체만 모아 보여드려요.' : '역주변 필터를 해제했어요.'); }
-    else { ui.explore.query = '역'; ui.explore.region = '전체'; ui.explore.category = '전체'; ui.filters.quick = '전체'; go('explore'); showToast('역주변 업체를 찾았어요 · 부산역 도보 5분'); }
+    else { const keepPet = !!ui.petMode || ui.explore.category === '반려견동반'; ui.explore.query = '역'; ui.explore.region = '전체'; ui.explore.category = keepPet ? '반려견동반' : '전체'; ui.filters.quick = '전체'; go('explore', {keepPet}); showToast('역주변 업체를 찾았어요 · 부산역 도보 5분'); }
   },
   whereNearby(){ go('nearby'); },
   nearbyCat(el){ ui.nearbyCat = el.dataset.val; render(); },
@@ -7509,7 +7526,14 @@ const actions = {
       else if(kind==='query'){ ui.explore.query = (ui.explore.query===val ? '' : val); }
       render();
     } else if(ui.view==='category'){
-      if(kind==='cat'){ ui.category = val; ui.categoryNearby = null; ui.catQuery=''; ui.categoryPet = false; ui.petSubCat = '전체'; }
+      const inPet = ui.category === '반려견동반' || !!ui.petMode;
+      if(kind==='cat'){
+        if(inPet){
+          /* v11: 반려견동반 카테고리 안에서는 어떤 업종 사진 칩을 눌러도 반려견동반 선택 유지(해당 업종의 반려견동반 업체만) */
+          ui.category = '반려견동반'; ui.petMode = true; ui.categoryPet = false; ui.categoryNearby = null; ui.catQuery = '';
+          ui.petSubCat = (val === '반려견동반' ? '전체' : val);
+        } else { ui.category = val; ui.categoryNearby = null; ui.catQuery=''; ui.categoryPet = false; ui.petSubCat = '전체'; ui.petMode = false; }
+      }
       else if(kind==='quick'){ ui.filters.quick = (ui.filters.quick===val ? '전체' : val); }
       else if(kind==='query'){ ui.catQuery = (ui.catQuery===val ? '' : val); }
       render();
@@ -7519,7 +7543,7 @@ const actions = {
   toggleCategoryPet(){ ui.categoryPet = !ui.categoryPet; render(); showToast(ui.categoryPet ? '반려견동반 가능한 업체만 모아 보여드려요.' : '반려견동반 필터를 해제했어요.'); },
   petSubCat(el){ ui.petSubCat = el.dataset.val || '전체'; render(); },
   categoryReset(){ ui.filters.quick='전체'; ui.categoryNearby=null; ui.catQuery=''; ui.categorySort='추천순'; ui.categoryPet=false; ui.petSubCat='전체'; render(); },
-  promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack' || b.action==='timedeal') openTimedealList(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당'); } },
+  promoClick(el){ const i = Number(el.dataset.idx)||0; const b = PROMO_BANNERS[i]; if(!b) return; if(b.action==='claimPack' || b.action==='timedeal') openTimedealList(); else if(b.action==='merchant') go('merchant'); else if(b.action==='food'){ applyFiltersForCategory('식당', { keepPet: !!ui.petMode }); } },
   catPromoToggle(){ ui.catPromo.paused = !ui.catPromo.paused; ui.catPromo.startedAt = Date.now(); render(); },
   setHomeRegion(el){ ui.homeRegion = el.dataset.val; render(); },
   setTdRegion(el){ const y = window.scrollY; const row = document.querySelector('.td-chips'); const sx = row ? row.scrollLeft : 0; ui.tdRegion = el.dataset.val || '전체'; render(); const row2 = document.querySelector('.td-chips'); if(row2) row2.scrollLeft = sx; window.scrollTo(0, y); },
