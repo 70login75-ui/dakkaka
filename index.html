@@ -58,6 +58,12 @@ svg.ic{fill:none}
 .desk-nav button:hover{background:var(--line-2); color:var(--ink)}
 .desk-nav button.active{color:var(--blue); background:var(--sky-soft)}
 .nav-count{min-width:18px; height:18px; padding:0 5px; border-radius:99px; background:var(--coral); color:#fff; font-size:10.5px; font-weight:900; display:inline-grid; place-items:center}
+.auth-btn{flex:0 0 auto; height:36px; padding:0 12px 0 10px; border-radius:99px; background:var(--blue); color:#fff; font-size:13px; font-weight:800; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; box-shadow:0 4px 10px rgba(37,99,235,.25); transition:background .15s; max-width:150px}
+.auth-btn:hover{background:var(--blue-dark)}
+.auth-btn .auth-ic{width:18px; height:18px; display:grid; place-items:center; flex:0 0 auto}
+.auth-btn .auth-ic .ic{width:16px; height:16px}
+.auth-btn > span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.auth-btn.logged{background:var(--sky-soft); color:var(--blue-dark); box-shadow:none; border:1px solid #BFDBFE; padding:0 11px 0 9px}
 
 /* ---------- Layout ---------- */
 .page{width:100%; max-width:1180px; margin:0 auto; padding:14px 16px calc(92px + env(safe-area-inset-bottom))}
@@ -86,6 +92,8 @@ svg.ic{fill:none}
 .region-btn{flex:0 0 auto; height:48px; padding:0 12px; border-radius:99px; background:#fff; border:1.5px solid var(--line); box-shadow:var(--shadow); display:inline-flex; align-items:center; gap:4px; font-weight:800; font-size:14px; color:var(--ink)}
 .region-btn .ic:first-child{color:var(--coral); width:17px; height:17px}
 .region-btn .ic:last-child{width:15px; height:15px; color:var(--muted)}
+.cat-search{margin-bottom:10px}
+.cat-search .region-btn span{max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
 /* ---------- Category grid ---------- */
 .cat-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 0; background:#fff; border-radius:22px; padding:15px 6px 11px; box-shadow:var(--shadow); border:1px solid var(--line-2); margin-bottom:6px}
@@ -665,7 +673,7 @@ function activeWalletCount(){ return S.wallet.filter(w => w.status === 'active')
 function walletByUid(uid){ return S.wallet.find(w => w.uid === uid) || null; }
 
 const ui = {
-  view:'home', cat:'호텔/리조트', pet:false, subcat:'전체', sort:'reco', query:'',
+  view:'home', cat:'호텔/리조트', pet:false, subcat:'전체', sort:'reco', query:'', catRegion:'전체',
   detail:null, modal:null, couponTab:'active', nearbyCat:'전체',
   nearby:{ coords:null, status:'idle' },
   use:null, reviewStars:5, reviewDraft:'', reviewError:'', owner:null
@@ -829,6 +837,9 @@ function topbarHTML(){
     <button type="button" class="brand" data-action="tab" data-view="home" aria-label="다까까 홈"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></button>
     <nav class="desk-nav" aria-label="주요 메뉴">${TABS.map(t => `<button type="button" data-action="tab" data-view="${t[0]}" class="${active === t[0] ? 'active' : ''}" ${active === t[0] ? 'aria-current="page"' : ''}>${t[1]}${t[0] === 'coupons' && activeWalletCount() ? ` <span class="nav-count">${activeWalletCount()}</span>` : ''}</button>`).join('')}</nav>
     <span class="top-spacer"></span>
+    ${S.user
+      ? `<button type="button" class="auth-btn logged" data-action="tab" data-view="my" aria-label="${esc(S.user.name)}님 마이페이지"><span class="auth-ic">${icon('user')}</span><span>${esc(S.user.name)}님</span></button>`
+      : `<button type="button" class="auth-btn" id="topbar-login" data-action="openLogin" aria-label="로그인 또는 회원가입"><span class="auth-ic">${icon('user')}</span><span>로그인/가입</span></button>`}
   </div></header>`;
 }
 function bottomNavHTML(){
@@ -932,13 +943,40 @@ function searchResultsHTML(q){
 }
 
 /* ---------- Category view ---------- */
-function viewCat(){
+function catFilteredList(){
   const cat = ui.cat, sub = ui.subcat;
   let base = STORES.filter(st => catMatch(st, cat));
   if(cat === '반려견동반'){ if(sub !== '전체') base = base.filter(st => catMatch(st, sub)); }
   else if(ui.pet){ base = base.filter(st => !!st.petFriendly); }
-  const list = sortStores(base, ui.sort);
-  return `<div class="sub-head"><button type="button" class="back-btn" data-action="goBack" aria-label="뒤로">${icon('arrow-left')}</button><div><h1>${esc(cat)}</h1><p class="sec-sub">${list.length}곳 · 쿠폰 적용 업체</p></div></div>
+  const reg = ui.catRegion || '전체';
+  if(reg !== '전체') base = base.filter(st => st.prov === reg);
+  const q = (ui.query || '').trim().toLowerCase().replace(/\s+/g, '');
+  if(q) base = base.filter(st => {
+    const hay = [st.name, st.prov, st.region, st.area, st.location, st.address, (st.tags || []).join(' ')].join(' ').toLowerCase().replace(/\s+/g, '');
+    return hay.includes(q);
+  });
+  return sortStores(base, ui.sort);
+}
+function catBodyHTML(){
+  const list = catFilteredList();
+  if(list.length) return `<div class="store-grid">${list.map(st => storeCardHTML(st)).join('')}</div>`;
+  return `<div class="empty">${icon('search')}<b>조건에 맞는 업체가 없어요</b><span>검색어나 지역을 바꿔서 다시 찾아보세요.</span><button type="button" class="btn btn-blue btn-sm" data-action="resetCatFilter">${icon('refresh')} 필터 초기화</button></div>`;
+}
+function renderCatBody(){
+  if(ui.view !== 'cat') return;
+  const el = $('#cat-body'); if(el) el.innerHTML = catBodyHTML();
+  const c = $('#cat-count'); if(c) c.textContent = catFilteredList().length + '곳 · 쿠폰 적용 업체';
+  const cc = $('#cat-search-clear'); if(cc) cc.style.display = ui.query ? '' : 'none';
+  const rb = $('#cat-region-btn span'); if(rb) rb.textContent = (ui.catRegion === '전체' || !ui.catRegion) ? '전체' : ui.catRegion;
+}
+function viewCat(){
+  const cat = ui.cat, sub = ui.subcat;
+  const region = ui.catRegion || '전체';
+  return `<div class="sub-head"><button type="button" class="back-btn" data-action="goBack" aria-label="뒤로">${icon('arrow-left')}</button><div><h1>${esc(cat)}</h1><p class="sec-sub" id="cat-count">${catFilteredList().length}곳 · 쿠폰 적용 업체</p></div></div>
+  <div class="search-row cat-search">
+    <div class="search-box">${icon('search')}<input id="cat-search-input" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(cat)} 내 검색" aria-label="${esc(cat)} 내 검색" value="${esc(ui.query)}"><button type="button" class="sb-clear" id="cat-search-clear" data-action="clearCatSearch" aria-label="검색어 지우기" style="${ui.query ? '' : 'display:none'}">${icon('x')}</button></div>
+    <button type="button" class="region-btn" id="cat-region-btn" data-action="openRegion" aria-label="지역 선택">${icon('pin')}<span>${esc(region === '전체' ? '전체' : region)}</span>${icon('chev-d')}</button>
+  </div>
   <div class="filter-panel">
     <div class="filter-row">
       <button type="button" class="pet-toggle ${cat === '반려견동반' || ui.pet ? 'on' : ''}" data-action="togglePet" aria-pressed="${cat === '반려견동반' || ui.pet}" ${cat === '반려견동반' ? 'disabled' : ''}>${icon('paw')} 반려견동반 <span class="switch"><i></i></span></button>
@@ -946,8 +984,7 @@ function viewCat(){
     </div>
     ${cat === '반려견동반' ? `<div class="chips" role="group" aria-label="반려견동반 하위 업종">${PET_SUBCATS.map(sc => `<button type="button" class="chip ${sub === sc ? 'active' : ''}" data-action="setSubcat" data-val="${sc}" aria-pressed="${sub === sc}">${sc}</button>`).join('')}</div>` : ''}
   </div>
-  ${list.length ? `<div class="store-grid">${list.map(st => storeCardHTML(st)).join('')}</div>`
-    : `<div class="empty">${icon('search')}<b>조건에 맞는 업체가 없어요</b><span>필터를 바꿔서 다시 찾아보세요.</span></div>`}`;
+  <div id="cat-body">${catBodyHTML()}</div>`;
 }
 
 /* ---------- Timedeal list view ---------- */
@@ -1153,12 +1190,24 @@ function viewMy(){
 /* =========================================================
    Modals
    ========================================================= */
+function loginModalHTML(){
+  const socials = SOCIAL_ORDER.map(k => { const p = SOCIAL[k]; return `<button type="button" class="login-btn ${p.cls}" data-action="login" data-provider="${k}"><span class="soc-mark">${p.mark}</span>${p.label}로 시작하기</button>`; }).join('');
+  return `<div class="overlay" data-overlay="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="로그인 / 회원가입">
+    <div class="sheet-head"><h3>${icon('user')} 로그인 / 회원가입</h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
+    <p class="sheet-sub">카카오·네이버·구글 간편로그인으로 쿠폰과 찜한 업체를 내 계정에 보관하세요.</p>
+    <div class="login-grid">${socials}</div>
+    <p class="demo-note">${icon('info')} <span>간편로그인은 시안용 데모로, 실제 인증 없이 바로 체험됩니다.</span></p>
+  </div></div>`;
+}
 function regionModalHTML(){
   const opts = ['전체'].concat(TD_PROVINCES);
+  const inCat = ui.view === 'cat';
+  const cur = inCat ? (ui.catRegion || '전체') : S.region;
+  const sub = inCat ? `${esc(ui.cat)} 화면에서 고른 지역 업체만 바로 보여드려요.` : '전국 17개 시·도를 고르면 홈 업체 목록이 바로 바뀌어요.';
   return `<div class="overlay" data-overlay="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="지역 선택">
     <div class="sheet-head"><h3>${icon('pin')} 지역 선택</h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
-    <p class="sheet-sub">전국 17개 시·도를 고르면 홈 업체 목록이 바로 바뀌어요.</p>
-    <div class="region-grid">${opts.map(r => `<button type="button" class="region-opt ${S.region === r ? 'active' : ''}" data-action="pickRegion" data-val="${r}">${r === '전체' ? '전체 지역' : r}</button>`).join('')}</div>
+    <p class="sheet-sub">${sub}</p>
+    <div class="region-grid">${opts.map(r => `<button type="button" class="region-opt ${cur === r ? 'active' : ''}" data-action="pickRegion" data-val="${r}">${r === '전체' ? '전체 지역' : r}</button>`).join('')}</div>
   </div></div>`;
 }
 function useCalcHTML(eff, amount, party){
@@ -1291,6 +1340,7 @@ function renderModal(){
   const root = $('#modal-root'); if(!root) return;
   let html = '';
   if(ui.detail) html = `<div class="overlay detail-ov" id="detail-overlay">${detailHTML()}</div>`;
+  else if(ui.modal === 'login') html = loginModalHTML();
   else if(ui.modal === 'region') html = regionModalHTML();
   else if(ui.modal === 'use') html = useModalHTML();
   else if(ui.modal === 'wishlist') html = wishlistModalHTML();
@@ -1340,6 +1390,7 @@ function switchView(v){
 }
 function openCat(cat){
   ui.view = 'cat'; ui.cat = cat; ui.pet = (cat === '반려견동반'); ui.subcat = '전체'; ui.sort = 'reco'; ui.query = '';
+  ui.catRegion = S.region || '전체';
   ui.detail = null; ui.modal = null; ui.use = null; ui.owner = null;
   pushState(); refresh(); window.scrollTo(0,0);
 }
@@ -1374,6 +1425,7 @@ function dismissModal(){
 }
 function openModal(name){ ui.modal = name; ui.detail = null; pushState(); renderModal(); }
 function openRegion(){ openModal('region'); }
+function openLogin(){ openModal('login'); }
 function openWishlist(){ openModal('wishlist'); }
 function openOwner(){
   const defStore = storeById('yeosu-bada-table') || STORES[0];
@@ -1454,7 +1506,9 @@ function deleteCoupon(uid){
 function login(provider){
   const p = SOCIAL[provider]; if(!p) return;
   S.user = { provider, name:p.name };
-  save(); render();
+  save();
+  if(ui.modal === 'login') dismissModal();
+  render();
   toast(p.label + ' 간편로그인 완료 (데모)');
 }
 function logout(){ S.user = null; save(); render(); toast('로그아웃했어요'); }
@@ -1535,12 +1589,32 @@ document.addEventListener('click', e => {
     case 'openTd': openTd(); break;
     case 'goBack': goBack(); break;
     case 'openRegion': openRegion(); break;
+    case 'openLogin': openLogin(); break;
     case 'pickRegion': {
-      const r = t.dataset.val || '전체'; S.region = r; save();
+      const r = t.dataset.val || '전체';
+      if(ui.view === 'cat'){
+        ui.catRegion = r;
+        dismissModal();
+        render();
+        toast((r === '전체' ? '전국' : r) + ' 업체를 보여드려요');
+        break;
+      }
+      S.region = r; save();
       ui.view = 'home'; ui.query = '';
       dismissModal();
       render(); window.scrollTo(0,0);
       toast((r === '전체' ? '전국' : r) + ' 업체를 보여드려요');
+      break;
+    }
+    case 'clearCatSearch': {
+      ui.query = '';
+      const inp = $('#cat-search-input'); if(inp){ inp.value = ''; inp.focus(); }
+      renderCatBody();
+      break;
+    }
+    case 'resetCatFilter': {
+      ui.query = ''; ui.catRegion = '전체';
+      render();
       break;
     }
     case 'clearSearch': {
@@ -1614,6 +1688,7 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const el = e.target;
   if(el.id === 'search-input'){ ui.query = el.value; renderHomeBody(); return; }
+  if(el.id === 'cat-search-input'){ ui.query = el.value; renderCatBody(); return; }
   if(el.id === 'review-text'){ ui.reviewDraft = el.value; if(ui.reviewError){ ui.reviewError = ''; const er = document.querySelector('.rv-error'); if(er) er.remove(); } return; }
   if(el.id === 'use-amount'){
     if(!ui.use) return;
