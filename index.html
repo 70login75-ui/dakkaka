@@ -2894,7 +2894,6 @@ function openLogin(){
   ui.auth = defaultAuth();
   ui.auth.loginId = '';
   openModal('login');
-  const el = document.querySelector('#auth-login-id'); if(el){ try{ el.focus({ preventScroll:true }); }catch(e){} }
 }
 function openWishlist(){ openModal('wishlist'); }
 function openOwner(){
@@ -3173,7 +3172,6 @@ document.addEventListener('click', e => {
       ui.auth.tab = t.dataset.tab === 'signup' ? 'signup' : 'login';
       ui.auth.screen = 'main'; ui.auth.error = ''; ui.auth.notice = '';
       renderModal();
-      const el = document.querySelector(ui.auth.tab === 'signup' ? '#auth-su-id' : '#auth-login-id'); if(el){ try{ el.focus({ preventScroll:true }); }catch(e){} }
       break;
     }
     case 'authScreen': {
