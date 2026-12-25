@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#2563EB">
 <meta name="description" content="다까까 · 리조트·호텔·모텔·펜션·캠핑·식당·카페·반려견동반 할인쿠폰을 한 곳에서.">
 <title>다까까 · 할인쿠폰</title>
@@ -2922,8 +2925,8 @@ function renderModalKeepScroll(){
    - 비로그인 방문자: 2장 손가락 스와이프 (1장 일반회원 혜택 · 2장 업체회원 안내)
    - 로그인 회원: 손가락 슬라이드 없이 1장 일반회원 혜택 카드 → 약 2.5초 뒤 자동으로 메인
    ========================================================= */
-const INTRO_SEEN_KEY = 'dakkaka_intro_v1_seen';
-const INTRO_MEMBER_SESSION_KEY = 'dakkaka_intro_member_session_v1';
+const INTRO_SEEN_KEY = 'dakkaka_intro_v16b_seen';
+const INTRO_MEMBER_SESSION_KEY = 'dakkaka_intro_member_session_v16b';
 const INTRO_MEMBER_MS = 2500;
 const INTRO_SWIPE_THRESHOLD = 50;
 const INTRO_SLIDES = [
@@ -3185,9 +3188,13 @@ function openIntroMember(opts){
   if(mc){ mc.hidden = false; mc.innerHTML = introMemberHTML(ms); }
   document.body.classList.add('intro-on');
   introSetInert(true);
-  intro.timer = setTimeout(() => {
-    if(intro.open && intro.mode === 'member' && intro.token === tok) introClose({ goHome:true });
-  }, ms);
+  /* [v16b] 화면에 그려진 뒤(2프레임) 타이머 시작 — 카드가 보이는 순간부터 온전히 ms 흐르게 */
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if(!(intro.open && intro.mode === 'member' && intro.token === tok)) return;
+    intro.timer = setTimeout(() => {
+      if(intro.open && intro.mode === 'member' && intro.token === tok) introClose({ goHome:true });
+    }, ms);
+  }));
 }
 
 function introClose(opts){
