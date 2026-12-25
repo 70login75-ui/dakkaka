@@ -795,28 +795,66 @@ svg.ic{fill:none}
 .mp-form .btn{flex:0 0 auto; height:44px; padding:0 16px}
 #owner-staff-sec .mp-form .auth-input{text-transform:uppercase}
 
-/* ========== v16: 메인 화면 전 인트로 — 비로그인 2장 스와이프 / 로그인 회원 1장 자동 전환 카드 ========== */
+/* ========== v17: NOL 스타일 메인 위 팝업 + 자세히 보기 2장 스와이프 상세 ========== */
 #intro-root[hidden]{display:none !important}
 body.intro-on{overflow:hidden}
-.intro{position:fixed; inset:0; z-index:220; display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  background:radial-gradient(120% 80% at 88% -8%, #D6E8FF 0%, rgba(214,232,255,0) 58%), radial-gradient(95% 75% at -12% 112%, #FFE6D8 0%, rgba(255,230,216,0) 58%), #F4F7FB;
+.intro{position:fixed; inset:0; z-index:220; height:100vh; height:100dvh; overflow:hidden;
   --ia:#2563EB; --ia-dark:#1D4ED8; --ia-soft:#E8F1FF; }
 .intro[data-slide="1"]{ --ia:#FF5A1F; --ia-dark:#EA4708; --ia-soft:#FFF1EB; }
-.intro[data-mode="member"]{ --ia:#2563EB; --ia-dark:#1D4ED8; --ia-soft:#E8F1FF; }
+.intro[data-mode="popup"]{display:flex; align-items:center; justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  background:rgba(15,23,42,.58); }
+.intro[data-mode="detail"]{display:flex; flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:radial-gradient(120% 80% at 88% -8%, #D6E8FF 0%, rgba(214,232,255,0) 58%), radial-gradient(95% 75% at -12% 112%, #FFE6D8 0%, rgba(255,230,216,0) 58%), #F4F7FB; }
 .intro[hidden]{display:none !important}
 .intro [hidden]{display:none !important}
 .intro.is-closing{opacity:0; transition:opacity .28s ease; pointer-events:none}
+/* NOL 스타일 팝업 카드 */
+.np-wrap{width:100%; min-height:0; display:flex; justify-content:center}
+.np-card{width:100%; max-width:340px; max-height:calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display:flex; flex-direction:column; background:#fff; border-radius:22px; overflow:hidden;
+  box-shadow:0 26px 64px rgba(2,6,23,.38), 0 2px 10px rgba(2,6,23,.18); animation:npIn .24s cubic-bezier(.22,.9,.3,1.06)}
+@keyframes npIn{from{opacity:0; transform:translateY(12px) scale(.965)} to{opacity:1; transform:none}}
+.np-body{position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding:24px 20px 20px; text-align:center;
+  background:radial-gradient(115% 62% at 50% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, #D6E6FF 0%, #EAF3FF 48%, #F8FBFF 100%);}
+.np-body::before{content:''; position:absolute; right:-56px; top:-64px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, rgba(37,99,235,.16) 0%, rgba(37,99,235,0) 70%); pointer-events:none}
+.np-body::after{content:''; position:absolute; left:-60px; top:132px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle, rgba(14,165,233,.12) 0%, rgba(14,165,233,0) 70%); pointer-events:none}
+.np-body > *{position:relative; z-index:1}
+.np-brand{display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px 0 5px; border-radius:99px; background:#fff; border:1px solid rgba(37,99,235,.16); box-shadow:0 4px 14px rgba(37,99,235,.12)}
+.np-brand .brand-mark{width:24px; height:24px; border-radius:8px; box-shadow:0 2px 6px rgba(37,99,235,.24)}
+.np-brand .brand-mark .ic{width:14px; height:14px}
+.np-brand .brand-name{font-size:14px; letter-spacing:-.02em}
+.np-sub{margin-top:14px; font-size:13px; font-weight:800; color:#5B6B85; letter-spacing:-.02em}
+.np-title{margin-top:7px; font-size:26px; line-height:1.28; font-weight:900; letter-spacing:-.04em; color:#2151DA; word-break:keep-all}
+.np-title em{font-style:normal; color:#2563EB}
+.np-feats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:18px; text-align:left}
+.np-feat{display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:66px; padding:10px 11px; border-radius:14px; background:rgba(255,255,255,.9); border:1px solid rgba(191,219,254,.85); box-shadow:0 3px 10px rgba(37,99,235,.06)}
+.np-ico{width:26px; height:26px; border-radius:8px; background:#E8F1FF; color:#2563EB; display:grid; place-items:center}
+.np-ico .ic{width:15px; height:15px}
+.np-feat-t{font-size:12.3px; line-height:1.32; font-weight:800; color:var(--ink-2); letter-spacing:-.025em; word-break:keep-all}
+.np-chip{display:inline-flex; align-items:center; gap:4px; max-width:100%; min-height:28px; margin-top:13px; padding:4px 11px; border-radius:99px; background:rgba(37,99,235,.08); color:#2F55C8; font-size:11.5px; font-weight:800; letter-spacing:-.015em; word-break:keep-all}
+.np-chip .ic{width:13px; height:13px}
+.np-more{width:100%; height:52px; margin-top:14px; border-radius:14px; background:#2563EB; color:#fff; font-size:15.5px; font-weight:900; letter-spacing:-.02em; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 10px 20px rgba(37,99,235,.28); transition:background .15s}
+.np-more:hover{background:#1D4ED8}
+.np-more:active{transform:translateY(1px)}
+.np-bar{flex:0 0 auto; display:flex; align-items:stretch; height:54px; background:#fff; border-top:1px solid #E9EDF4}
+.np-bar button{flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:4px; font-size:14.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; white-space:nowrap}
+.np-today{justify-content:flex-start !important; padding-left:20px}
+.np-close{justify-content:flex-end !important; padding-right:18px}
+.np-close .ic{width:17px; height:17px; color:#94A3B8}
+.np-today:hover, .np-close:hover{color:#2563EB}
+.np-close:hover .ic{color:#2563EB}
+/* 자세히 보기: 2장 손가락 스와이프 상세 */
 .intro-swipe{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
-.intro-member{flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:18px; overflow-y:auto; cursor:pointer}
 .intro-shell{position:relative; flex:1 1 auto; min-height:0; width:100%; max-width:1080px; margin:0 auto; padding:12px 18px 14px; display:flex; flex-direction:column}
 .intro-top{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:42px}
 .intro-brand{display:inline-flex; align-items:center; gap:8px}
 .intro-brand .brand-mark{width:34px; height:34px; border-radius:11px}
 .intro-brand .brand-mark .ic{width:20px; height:20px}
 .intro-brand .brand-name{font-size:19px}
-.intro-skip{flex:0 0 auto; height:36px; padding:0 14px; border-radius:99px; background:rgba(255,255,255,.86); border:1px solid var(--line); color:var(--muted); font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:2px}
+.intro-skip{flex:0 0 auto; height:36px; padding:0 13px 0 14px; border-radius:99px; background:rgba(255,255,255,.86); border:1px solid var(--line); color:var(--muted); font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:3px}
 .intro-skip:hover{background:#fff; color:var(--ink)}
+.intro-skip .ic{width:15px; height:15px; color:#94A3B8}
 .intro-viewport{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; margin:6px -2px 2px; border-radius:24px; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab}
 .intro-viewport:active{cursor:grabbing}
 .intro-track{display:flex; width:100%; height:100%; will-change:transform; transition:transform .34s cubic-bezier(.22,.8,.24,1)}
@@ -859,37 +897,23 @@ body.intro-on{overflow:hidden}
 .intro-arrow:hover{color:var(--blue); border-color:#BFDBFE}
 .intro-arrow.prev{left:-12px}
 .intro-arrow.next{right:-12px}
-/* 로그인 회원: 1장 자동 전환 카드 */
-.mc-wrap{width:100%; max-width:400px; margin:auto}
-.mc-card{position:relative; background:#fff; border:1px solid rgba(191,219,254,.9); border-radius:28px; box-shadow:0 24px 60px rgba(15,27,51,.16); padding:18px 20px 16px; overflow:hidden}
-.mc-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
-.mc-brand{display:inline-flex; align-items:center; gap:8px}
-.mc-brand .brand-mark{width:30px; height:30px; border-radius:10px}
-.mc-brand .brand-mark .ic{width:18px; height:18px}
-.mc-brand .brand-name{font-size:17px}
-.mc-x{width:34px; height:34px; border-radius:50%; background:#F1F5F9; color:#475569; display:grid; place-items:center; flex:0 0 auto}
-.mc-x .ic{width:17px; height:17px}
-.mc-kicker{display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:99px; background:#E8F1FF; color:var(--blue-dark); font-size:11.5px; font-weight:900}
-.mc-kicker .ic{width:13px; height:13px}
-.mc-title{font-size:21px; font-weight:900; letter-spacing:-.03em; line-height:1.3; margin-top:9px; word-break:keep-all; color:var(--ink)}
-.mc-title em{font-style:normal; color:var(--blue-dark); background:linear-gradient(transparent 66%, #CFE1FF 66%); padding:0 2px; border-radius:3px}
-.mc-list{display:flex; flex-direction:column; gap:8px; margin:14px 0 0; padding:0; list-style:none}
-.mc-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:#F8FAFC; border:1px solid var(--line-2); font-size:12.8px; font-weight:800; color:var(--ink-2); line-height:1.35; word-break:keep-all}
-.mc-ic{width:28px; height:28px; border-radius:9px; background:#E8F1FF; color:var(--blue); display:grid; place-items:center; flex:0 0 auto}
-.mc-ic .ic{width:16px; height:16px}
-.mc-start{width:100%; height:48px; margin-top:14px; border-radius:14px; background:var(--blue); color:#fff; font-size:14.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 8px 18px rgba(37,99,235,.22)}
-.mc-start:hover{background:var(--blue-dark)}
-.mc-start .ic{width:17px; height:17px}
-.mc-progress{height:4px; border-radius:99px; background:#E8EEF6; overflow:hidden; margin-top:14px}
-.mc-progress i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#2563EB,#0EA5E9); animation:mcBar var(--mc-ms,2500ms) linear forwards}
-@keyframes mcBar{from{width:0} to{width:100%}}
-.mc-hint{font-size:11px; color:var(--muted-2); font-weight:700; text-align:center; margin-top:8px; line-height:1.4; word-break:keep-all}
 /* 마이 화면 맨 아래 서비스 안내 다시 보기 */
 .intro-replay{display:flex; justify-content:center; margin-top:4px}
 .intro-replay-btn{display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px; font-size:11.5px; font-weight:700; color:var(--muted-2); text-decoration:underline; text-underline-offset:3px}
 .intro-replay-btn .ic{width:13px; height:13px}
 @media (min-width:900px){
-  .intro-shell{padding:18px 44px 20px; max-width:1060px}
+  .intro[data-mode="popup"]{padding:32px}
+  .np-card{max-width:380px}
+  .np-body{padding:28px 26px 22px}
+  .np-brand{height:36px; padding:0 15px 0 6px}
+  .np-brand .brand-mark{width:26px; height:26px}
+  .np-sub{font-size:14px; margin-top:16px}
+  .np-title{font-size:29px; margin-top:8px}
+  .np-feats{gap:9px; margin-top:20px}
+  .np-feat{min-height:70px; padding:11px 12px}
+  .np-feat-t{font-size:13px}
+  .np-more{height:54px; font-size:16px; margin-top:16px}
+  .intro-shell{padding:18px 76px 20px; max-width:1080px}
   .intro-slide{padding:8px 0 6px}
   .intro-slide-in{display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:46px; align-items:center}
   .intro-title{font-size:38px; line-height:1.24; margin-top:14px}
@@ -904,15 +928,11 @@ body.intro-on{overflow:hidden}
   .intro-foot{gap:8px}
   .intro-cta{max-width:430px}
   .intro-arrow{display:grid}
+  .intro-arrow.prev{left:10px}
+  .intro-arrow.next{right:10px}
   .intro-dot{width:34px; height:24px}
-  .mc-wrap{max-width:450px}
-  .mc-card{padding:22px 24px 18px}
-  .mc-title{font-size:24px}
-  .mc-item{font-size:14px; padding:12px 14px}
-  .mc-start{height:50px}
   .intro-replay{max-width:760px}
 }
-@media (min-width:900px) and (max-width:1120px){ .intro-arrow.prev{left:2px} .intro-arrow.next{right:2px} }
 </style>
 </head>
 <body>
@@ -2921,13 +2941,14 @@ function renderModalKeepScroll(){
 }
 
 /* =========================================================
-   [v16] 메인 화면 전 인트로
-   - 비로그인 방문자: 2장 손가락 스와이프 (1장 일반회원 혜택 · 2장 업체회원 안내)
-   - 로그인 회원: 손가락 슬라이드 없이 1장 일반회원 혜택 카드 → 약 2.5초 뒤 자동으로 메인
+   [v17] 메인 화면 위 NOL 스타일 팝업 + 자세히 보기 2장 스와이프 상세
+   - 비로그인 방문자: 앱을 열 때마다 메인 위에 팝업 카드
+     · 오늘 하루 보지 않기(localStorage 오늘 날짜 YYYY-MM-DD) 누른 당일만 숨김, 내일 다시 노출
+     · 닫기 × 는 이번만 닫기(새로고침하면 다시 노출)
+   - 로그인 회원: 팝업 자동 노출 없음 → 바로 메인, 마이 > 서비스 안내 다시 보기로 언제든 열기
+   - 자세히 보기: 1장 일반회원 혜택 · 2장 업체회원 안내 (손가락 스와이프/화살표/점/키보드)
    ========================================================= */
-const INTRO_SEEN_KEY = 'dakkaka_intro_v16b_seen';
-const INTRO_MEMBER_SESSION_KEY = 'dakkaka_intro_member_session_v16b';
-const INTRO_MEMBER_MS = 2500;
+const INTRO_HIDE_DATE_KEY = 'dakkaka_intro_v17_hide_date';
 const INTRO_SWIPE_THRESHOLD = 50;
 const INTRO_SLIDES = [
   {
@@ -2958,12 +2979,14 @@ const INTRO_SLIDES = [
   }
 ];
 
-const intro = { open:false, mode:'swipe', idx:0, from:'', drag:null, token:0, timer:null };
+const intro = { open:false, mode:'popup', idx:0, from:'', drag:null, token:0, timer:null };
 
-function introSeen(){ try{ return localStorage.getItem(INTRO_SEEN_KEY) === '1'; }catch(e){ return false; } }
-function markIntroSeen(){ try{ localStorage.setItem(INTRO_SEEN_KEY, '1'); }catch(e){} }
-function introMemberSessionSeen(){ try{ return sessionStorage.getItem(INTRO_MEMBER_SESSION_KEY) === '1'; }catch(e){ return false; } }
-function markIntroMemberSessionSeen(){ try{ sessionStorage.setItem(INTRO_MEMBER_SESSION_KEY, '1'); }catch(e){} }
+function introTodayKey(){
+  const d = new Date(); const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function introHiddenToday(){ try{ return localStorage.getItem(INTRO_HIDE_DATE_KEY) === introTodayKey(); }catch(e){ return false; } }
+function introHideToday(){ try{ localStorage.setItem(INTRO_HIDE_DATE_KEY, introTodayKey()); }catch(e){} }
 
 function introSetInert(on){
   ['#app', '#modal-root'].forEach(sel => {
@@ -2971,6 +2994,33 @@ function introSetInert(on){
     if('inert' in el) el.inert = !!on;
     if(on) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
   });
+}
+
+function introPopupHTML(){
+  const feats = [
+    { icon:'eye', text:'비로그인 둘러보기' },
+    { icon:'download', text:'터치 한 번 쿠폰 다운로드' },
+    { icon:'pin', text:'내주변 · 2단 지역선택' },
+    { icon:'qr', text:'QR · 4자리 PIN 현장 사용' }
+  ];
+  return `<div class="np-wrap" id="intro-popup">
+    <div class="np-card" role="dialog" aria-modal="true" aria-labelledby="np-title" aria-describedby="np-sub">
+      <div class="np-body">
+        <div class="np-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></div>
+        <p class="np-sub" id="np-sub">다까까 할인쿠폰 이용 안내</p>
+        <h2 class="np-title" id="np-title">전국 숙박·맛집·카페<br><em>할인쿠폰</em> 한곳에서</h2>
+        <ul class="np-feats">
+          ${feats.map(f => `<li class="np-feat"><span class="np-ico">${icon(f.icon)}</span><span class="np-feat-t">${esc(f.text)}</span></li>`).join('')}
+        </ul>
+        <div class="np-chip">${icon('store')} 업체 입점 · 직원 초대코드 지원</div>
+        <button type="button" class="np-more" id="intro-more" data-action="introMore">자세히 보기</button>
+      </div>
+      <div class="np-bar">
+        <button type="button" class="np-today" id="intro-today" data-action="introToday">오늘 하루 보지 않기</button>
+        <button type="button" class="np-close" id="intro-close" data-action="introDismiss" aria-label="닫기">닫기 ${icon('x')}</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 function introSwipeHTML(){
@@ -2986,11 +3036,11 @@ function introSwipeHTML(){
         <ul class="intro-list">${s.items.map(it => `<li class="intro-item"><span class="intro-ico">${icon(it.icon)}</span><div class="intro-item-body"><b class="intro-item-t">${esc(it.title)}</b><p class="intro-item-d">${it.descHtml || esc(it.desc)}</p></div></li>`).join('')}</ul>
       </div>
     </section>`).join('');
-  return `<div class="intro-swipe" id="intro-swipe">
+  return `<div class="intro-swipe" id="intro-swipe" hidden>
     <div class="intro-shell">
       <header class="intro-top">
         <div class="intro-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></div>
-        <button type="button" class="intro-skip" id="intro-skip" data-action="introSkip">건너뛰기</button>
+        <button type="button" class="intro-skip" id="intro-skip" data-action="introSkip" aria-label="상세 설명 닫기">닫기 ${icon('x')}</button>
       </header>
       <div class="intro-viewport" id="intro-viewport" aria-label="다까까 서비스 안내 · 좌우로 밀어 넘기기">
         <div class="intro-track" id="intro-track">${slides}</div>
@@ -2998,7 +3048,7 @@ function introSwipeHTML(){
       <footer class="intro-foot">
         <div class="intro-dots" role="tablist" aria-label="서비스 안내 장">${dots}</div>
         <div class="intro-cta">
-          <button type="button" class="intro-next" id="intro-next" data-action="introNext">다음 (업체회원 혜택) ${icon('arrow-right')}</button>
+          <button type="button" class="intro-next" id="intro-next" data-action="introNext">다음 (업체회원 안내) ${icon('arrow-right')}</button>
           <div class="intro-finish-wrap" id="intro-finish-wrap" hidden>
             <button type="button" class="intro-finish" id="intro-start" data-action="introFinish">${icon('check-circle')} 다까까 시작하기</button>
             <button type="button" class="intro-owner-link" id="intro-owner-link" data-action="introOwnerStart">업체 입점 바로가기 ${icon('arrow-right')}</button>
@@ -3011,32 +3061,9 @@ function introSwipeHTML(){
   </div>`;
 }
 
-function introMemberHTML(ms){
-  const lines = [
-    { icon:'eye', text:'비로그인 둘러보기 · 2단 지역검색' },
-    { icon:'download', text:'터치 한 번으로 쿠폰 다운로드' },
-    { icon:'pin', text:'내주변 거리순 탐색' },
-    { icon:'ticket', text:'쿠폰함 할인 계산 · QR/PIN 현장 사용' }
-  ];
-  return `<div class="mc-wrap" id="intro-member-wrap">
-    <div class="mc-card" role="dialog" aria-modal="true" aria-label="일반회원 혜택 안내">
-      <div class="mc-head">
-        <span class="mc-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></span>
-        <button type="button" class="mc-x" id="intro-member-x" data-action="introMemberClose" aria-label="닫기">${icon('x')}</button>
-      </div>
-      <span class="mc-kicker">${icon('sparkles')} 일반회원 혜택</span>
-      <h2 class="mc-title">로그인하고 바로 쓰는<br><em>다까까 회원 혜택</em></h2>
-      <ul class="mc-list">${lines.map(l => `<li class="mc-item"><span class="mc-ic">${icon(l.icon)}</span><span>${esc(l.text)}</span></li>`).join('')}</ul>
-      <button type="button" class="mc-start" id="intro-member-start" data-action="introMemberClose">바로 시작 ${icon('arrow-right')}</button>
-      <div class="mc-progress" aria-hidden="true"><i style="--mc-ms:${Number(ms) || INTRO_MEMBER_MS}ms"></i></div>
-      <p class="mc-hint">잠시 후 자동으로 메인 화면으로 넘어가요 · 화면을 누르면 바로 시작</p>
-    </div>
-  </div>`;
-}
-
 function introBuild(){
   const root = $('#intro-root'); if(!root) return;
-  root.innerHTML = introSwipeHTML() + `<div class="intro-member" id="intro-member" data-action="introMemberClose" hidden></div>`;
+  root.innerHTML = introPopupHTML() + introSwipeHTML();
   attachIntroSwipe();
 }
 
@@ -3075,7 +3102,7 @@ function introApplyDrag(px, animate){
 }
 
 function introDragStart(kind, id, x, y){
-  if(!intro.open || intro.mode !== 'swipe') return;
+  if(!intro.open || intro.mode !== 'detail') return;
   intro.drag = { kind, id, x, y, dx:0, dy:0, lock:null, t:nowMs() };
 }
 function introDragMove(x, y, ev){
@@ -3159,53 +3186,39 @@ function introCleanParam(){
   }catch(e){}
 }
 
-function openIntroSwipe(opts){
+function openIntroPopup(opts){
   const root = $('#intro-root'); if(!root) return;
   clearTimeout(intro.timer); intro.timer = null;
-  intro.open = true; intro.mode = 'swipe'; intro.idx = 0; intro.from = (opts && opts.from) || 'auto'; intro.drag = null;
-  root.dataset.mode = 'swipe'; root.dataset.slide = '0';
+  intro.open = true; intro.mode = 'popup'; intro.idx = 0; intro.from = (opts && opts.from) || 'auto'; intro.drag = null;
+  root.dataset.mode = 'popup'; root.dataset.slide = '0';
   root.classList.remove('is-closing');
   root.hidden = false;
-  const sw = $('#intro-swipe'), mc = $('#intro-member');
-  if(sw) sw.hidden = false;
-  if(mc){ mc.hidden = true; mc.innerHTML = ''; }
+  const pop = $('#intro-popup'); if(pop) pop.hidden = false;
+  const sw = $('#intro-swipe'); if(sw) sw.hidden = true;
+  document.body.classList.add('intro-on');
+  introSetInert(true);
+}
+
+function openIntroDetail(opts){
+  const root = $('#intro-root'); if(!root) return;
+  clearTimeout(intro.timer); intro.timer = null;
+  intro.open = true; intro.mode = 'detail'; intro.idx = 0; intro.from = (opts && opts.from) || 'more'; intro.drag = null;
+  root.dataset.mode = 'detail'; root.dataset.slide = '0';
+  root.classList.remove('is-closing');
+  root.hidden = false;
+  const pop = $('#intro-popup'); if(pop) pop.hidden = true;
+  const sw = $('#intro-swipe'); if(sw) sw.hidden = false;
   document.body.classList.add('intro-on');
   introSetInert(true);
   introGo(0, { animate:false, resetScroll:true });
-}
-
-function openIntroMember(opts){
-  const root = $('#intro-root'); if(!root) return;
-  clearTimeout(intro.timer); intro.timer = null;
-  const tok = ++intro.token;
-  const ms = (opts && opts.ms != null) ? Number(opts.ms) : INTRO_MEMBER_MS;
-  intro.open = true; intro.mode = 'member'; intro.from = (opts && opts.from) || 'auto'; intro.drag = null;
-  root.dataset.mode = 'member'; root.dataset.slide = '0';
-  root.classList.remove('is-closing');
-  root.hidden = false;
-  const sw = $('#intro-swipe'), mc = $('#intro-member');
-  if(sw) sw.hidden = true;
-  if(mc){ mc.hidden = false; mc.innerHTML = introMemberHTML(ms); }
-  document.body.classList.add('intro-on');
-  introSetInert(true);
-  /* [v16b] 화면에 그려진 뒤(2프레임) 타이머 시작 — 카드가 보이는 순간부터 온전히 ms 흐르게 */
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    if(!(intro.open && intro.mode === 'member' && intro.token === tok)) return;
-    intro.timer = setTimeout(() => {
-      if(intro.open && intro.mode === 'member' && intro.token === tok) introClose({ goHome:true });
-    }, ms);
-  }));
 }
 
 function introClose(opts){
   if(!intro.open) return;
   const o = opts || {};
   const goHome = !!o.goHome;
-  const mode = intro.mode;
   intro.open = false; intro.drag = null;
   clearTimeout(intro.timer); intro.timer = null;
-  if(mode === 'swipe') markIntroSeen();
-  else if(mode === 'member' && S.user) markIntroMemberSessionSeen();
   const root = $('#intro-root');
   document.body.classList.remove('intro-on');
   introSetInert(false);
@@ -3214,13 +3227,10 @@ function introClose(opts){
     ui.view = 'home'; ui.detail = null; ui.modal = null; ui.query = ''; ui.use = null; ui.owner = null; ui.bizPhoto = null; ui.admin = null; ui.pendingOwnerAfterLogin = false;
     try{ history.replaceState({ dk:1, view:'home' }, ''); }catch(e){}
     refresh(); window.scrollTo(0,0);
-  }
-  if(mode === 'member'){
-    if(root) root.classList.add('is-closing');
-    setTimeout(() => { if(!intro.open && root){ root.hidden = true; root.classList.remove('is-closing'); } }, 280);
   } else {
-    if(root){ root.hidden = true; root.classList.remove('is-closing'); }
+    document.body.classList.toggle('locked', !!(ui.detail || ui.modal));
   }
+  if(root){ root.hidden = true; root.classList.remove('is-closing'); }
 }
 
 function introOwnerStart(){
@@ -3232,20 +3242,17 @@ function introOwnerStart(){
 }
 
 function introReplay(){
-  if(S.user) openIntroMember({ from:'replay' });
-  else openIntroSwipe({ from:'replay' });
+  openIntroPopup({ from:'replay' });
 }
 
 function bootIntro(){
   let q = null;
   try{ q = new URLSearchParams(location.search).get('intro'); }catch(e){}
-  const loggedIn = !!S.user;
-  if(q === 'member'){ openIntroMember({ from:'query' }); return; }
-  if(loggedIn){
-    if(q === '1' || !introMemberSessionSeen()) openIntroMember({ from: q === '1' ? 'query' : 'auto' });
-    return;
-  }
-  if(q === '1' || !introSeen()) openIntroSwipe({ from:'auto' });
+  if(q === 'detail'){ openIntroPopup({ from:'query' }); openIntroDetail({ from:'query' }); return; }
+  if(q === '1' || q === 'popup'){ openIntroPopup({ from:'query' }); return; }
+  if(S.user) return;
+  if(introHiddenToday()) return;
+  openIntroPopup({ from:'auto' });
 }
 
 /* =========================================================
@@ -3544,14 +3551,16 @@ document.addEventListener('click', e => {
   if(t.disabled) return;
   const a = t.dataset.action;
   switch(a){
-    case 'introSkip': introClose({ goHome:false }); break;
+    case 'introSkip': introClose({ goHome:true }); break;
     case 'introNext': introGo(intro.idx + 1); break;
     case 'introPrev': introGo(intro.idx - 1); break;
     case 'introDot': introGo(Number(t.dataset.val) || 0); break;
     case 'introFinish': introClose({ goHome:true }); break;
     case 'introOwnerStart': introOwnerStart(); break;
     case 'introReplay': introReplay(); break;
-    case 'introMemberClose': introClose({ goHome:true }); break;
+    case 'introMore': openIntroDetail({ from: intro.from }); break;
+    case 'introToday': introHideToday(); introClose({}); break;
+    case 'introDismiss': introClose({}); break;
     case 'tab': switchView(t.dataset.view); break;
     case 'openCat': openCat(t.dataset.cat); break;
     case 'openTd': openTd(); break;
@@ -3773,9 +3782,9 @@ document.addEventListener('change', e => {
 
 document.addEventListener('keydown', e => {
   if(intro.open){
-    if(intro.mode === 'swipe' && e.key === 'ArrowRight'){ e.preventDefault(); introGo(intro.idx + 1); return; }
-    if(intro.mode === 'swipe' && e.key === 'ArrowLeft'){ e.preventDefault(); introGo(intro.idx - 1); return; }
-    if(e.key === 'Escape'){ e.preventDefault(); introClose({ goHome: intro.mode === 'member' }); return; }
+    if(intro.mode === 'detail' && e.key === 'ArrowRight'){ e.preventDefault(); introGo(intro.idx + 1); return; }
+    if(intro.mode === 'detail' && e.key === 'ArrowLeft'){ e.preventDefault(); introGo(intro.idx - 1); return; }
+    if(e.key === 'Escape'){ e.preventDefault(); introClose({ goHome: intro.mode === 'detail' }); return; }
     return;
   }
   if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'my-phone-input' && ui.view === 'my' && S.user){ e.preventDefault(); saveMyPhone(); return; }
