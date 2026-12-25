@@ -828,10 +828,20 @@ body.intro-on{overflow:hidden}
 .np-title{margin-top:7px; font-size:26px; line-height:1.28; font-weight:900; letter-spacing:-.04em; color:#2151DA; word-break:keep-all}
 .np-title em{font-style:normal; color:#2563EB}
 .np-feats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:18px; text-align:left}
-.np-feat{display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:66px; padding:10px 11px; border-radius:14px; background:rgba(255,255,255,.9); border:1px solid rgba(191,219,254,.85); box-shadow:0 3px 10px rgba(37,99,235,.06)}
+.np-feat{display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:86px; padding:10px 11px; border-radius:14px; background:rgba(255,255,255,.9); border:1px solid rgba(191,219,254,.85); box-shadow:0 3px 10px rgba(37,99,235,.06)}
 .np-ico{width:26px; height:26px; border-radius:8px; background:#E8F1FF; color:#2563EB; display:grid; place-items:center}
 .np-ico .ic{width:15px; height:15px}
 .np-feat-t{font-size:12.3px; line-height:1.32; font-weight:800; color:var(--ink-2); letter-spacing:-.025em; word-break:keep-all}
+/* v17c: 아랫줄 '업체' 섹션 라벨 + 수수료 무료 주황 포인트 (박스 크기·모양은 윗줄과 동일) */
+.np-sec{display:flex; align-items:center; gap:8px; margin:14px 0 8px; font-size:11.5px; font-weight:900; color:#B45309; letter-spacing:-.01em}
+.np-sec::before,.np-sec::after{content:''; flex:1 1 0; height:1px; background:linear-gradient(90deg, rgba(249,115,22,.05), rgba(249,115,22,.38))}
+.np-sec::after{background:linear-gradient(90deg, rgba(249,115,22,.38), rgba(249,115,22,.05))}
+.np-sec span{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px}
+.np-sec .ic{width:12px; height:12px; color:#F97316}
+.np-feat.fee{background:linear-gradient(180deg,#FFF9F3 0%,#FFF1E3 100%); border-color:#FDBA74; box-shadow:0 3px 10px rgba(249,115,22,.14)}
+.np-feat.fee .np-ico{background:#FFE3C9; color:#F97316}
+.np-feat.fee .np-feat-t{color:#C2410C; font-weight:900}
+.np-feats-biz{margin-top:0}
 .np-chip{display:inline-flex; align-items:center; gap:4px; max-width:100%; min-height:28px; margin-top:13px; padding:4px 11px; border-radius:99px; background:rgba(37,99,235,.08); color:#2F55C8; font-size:11.5px; font-weight:800; letter-spacing:-.015em; word-break:keep-all}
 .np-chip .ic{width:13px; height:13px}
 .np-more{width:100%; height:52px; margin-top:14px; border-radius:14px; background:#2563EB; color:#fff; font-size:15.5px; font-weight:900; letter-spacing:-.02em; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 10px 20px rgba(37,99,235,.28); transition:background .15s}
@@ -910,7 +920,7 @@ body.intro-on{overflow:hidden}
   .np-sub{font-size:14px; margin-top:16px}
   .np-title{font-size:29px; margin-top:8px}
   .np-feats{gap:9px; margin-top:20px}
-  .np-feat{min-height:70px; padding:11px 12px}
+  .np-feat{min-height:88px; padding:11px 12px}
   .np-feat-t{font-size:13px}
   .np-more{height:54px; font-size:16px; margin-top:16px}
   .intro-shell{padding:18px 76px 20px; max-width:1080px}
@@ -3017,20 +3027,27 @@ function introSetInert(on){
 function introPopupHTML(){
   const feats = [
     { icon:'eye', text:'비로그인 둘러보기' },
-    { icon:'download', text:'터치 한 번 쿠폰 다운로드' },
-    { icon:'pin', text:'내주변 · 2단 지역선택' },
-    { icon:'qr', text:'QR · 4자리 PIN 현장 사용' }
+    { icon:'download', text:'터치 한 번 쿠폰 다운로드' }
   ];
+  const bizFeats = [
+    { icon:'store', text:'업체 입점 · 쿠폰 등록' },
+    { icon:'coins', text:'수수료 무료', cls:'fee' }
+  ];
+  const featHTML = f => `<li class="np-feat${f.cls ? ' ' + f.cls : ''}"><span class="np-ico">${icon(f.icon)}</span><span class="np-feat-t">${esc(f.text)}</span></li>`;
   return `<div class="np-wrap" id="intro-popup">
     <div class="np-card" role="dialog" aria-modal="true" aria-labelledby="np-title" aria-describedby="np-sub">
       <div class="np-body">
         <div class="np-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></div>
         <p class="np-sub" id="np-sub">다까까 할인쿠폰 이용 안내</p>
         <h2 class="np-title" id="np-title">전국 숙박·맛집·카페<br><em>할인쿠폰</em> 한곳에서</h2>
-        <ul class="np-feats">
-          ${feats.map(f => `<li class="np-feat"><span class="np-ico">${icon(f.icon)}</span><span class="np-feat-t">${esc(f.text)}</span></li>`).join('')}
+        <ul class="np-feats" id="np-feats-user">
+          ${feats.map(featHTML).join('')}
         </ul>
-        <div class="np-chip">${icon('store')} 업체 입점 · 직원 초대코드 지원</div>
+        <div class="np-sec" role="separator" aria-label="업체"><span>${icon('store')} 업체</span></div>
+        <ul class="np-feats np-feats-biz" id="np-feats-biz">
+          ${bizFeats.map(featHTML).join('')}
+        </ul>
+        <div class="np-chip">${icon('qr')} 직원 초대코드 · QR 현장 사용</div>
         <button type="button" class="np-more" id="intro-more" data-action="introMore">자세히 보기</button>
       </div>
       <div class="np-bar">
