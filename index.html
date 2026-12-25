@@ -791,6 +791,125 @@ svg.ic{fill:none}
 .biz-edit-badge{display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:900; color:var(--blue-dark); background:#EFF5FF; border-radius:99px; padding:2px 7px; white-space:nowrap}
 .mp-form .btn{flex:0 0 auto; height:44px; padding:0 16px}
 #owner-staff-sec .mp-form .auth-input{text-transform:uppercase}
+
+/* ========== v16: 메인 화면 전 인트로 — 비로그인 2장 스와이프 / 로그인 회원 1장 자동 전환 카드 ========== */
+#intro-root[hidden]{display:none !important}
+body.intro-on{overflow:hidden}
+.intro{position:fixed; inset:0; z-index:220; display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:radial-gradient(120% 80% at 88% -8%, #D6E8FF 0%, rgba(214,232,255,0) 58%), radial-gradient(95% 75% at -12% 112%, #FFE6D8 0%, rgba(255,230,216,0) 58%), #F4F7FB;
+  --ia:#2563EB; --ia-dark:#1D4ED8; --ia-soft:#E8F1FF; }
+.intro[data-slide="1"]{ --ia:#FF5A1F; --ia-dark:#EA4708; --ia-soft:#FFF1EB; }
+.intro[data-mode="member"]{ --ia:#2563EB; --ia-dark:#1D4ED8; --ia-soft:#E8F1FF; }
+.intro[hidden]{display:none !important}
+.intro [hidden]{display:none !important}
+.intro.is-closing{opacity:0; transition:opacity .28s ease; pointer-events:none}
+.intro-swipe{flex:1 1 auto; min-height:0; display:flex; flex-direction:column}
+.intro-member{flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:18px; overflow-y:auto; cursor:pointer}
+.intro-shell{position:relative; flex:1 1 auto; min-height:0; width:100%; max-width:1080px; margin:0 auto; padding:12px 18px 14px; display:flex; flex-direction:column}
+.intro-top{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:42px}
+.intro-brand{display:inline-flex; align-items:center; gap:8px}
+.intro-brand .brand-mark{width:34px; height:34px; border-radius:11px}
+.intro-brand .brand-mark .ic{width:20px; height:20px}
+.intro-brand .brand-name{font-size:19px}
+.intro-skip{flex:0 0 auto; height:36px; padding:0 14px; border-radius:99px; background:rgba(255,255,255,.86); border:1px solid var(--line); color:var(--muted); font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; gap:2px}
+.intro-skip:hover{background:#fff; color:var(--ink)}
+.intro-viewport{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; margin:6px -2px 2px; border-radius:24px; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab}
+.intro-viewport:active{cursor:grabbing}
+.intro-track{display:flex; width:100%; height:100%; will-change:transform; transition:transform .34s cubic-bezier(.22,.8,.24,1)}
+.intro-slide{flex:0 0 100%; width:100%; height:100%; min-width:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:6px 2px 8px; display:flex; flex-direction:column; scrollbar-width:thin}
+.intro-slide-in{flex:1 1 auto; min-height:0; width:100%; max-width:980px; margin:0 auto; display:flex; flex-direction:column; justify-content:center; gap:12px}
+.intro-hero{min-width:0}
+.intro-kicker{display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 11px; border-radius:99px; background:var(--ia-soft); color:var(--ia-dark); font-size:12px; font-weight:900; width:max-content; max-width:100%}
+.intro-kicker .ic{width:14px; height:14px}
+.intro-title{font-size:25px; line-height:1.28; font-weight:900; letter-spacing:-.035em; color:var(--ink); margin-top:10px; word-break:keep-all}
+.intro-title em{font-style:normal; color:var(--ia-dark); background:linear-gradient(transparent 68%, var(--ia-soft) 68%); padding:0 2px; border-radius:3px}
+.intro-desc{font-size:13px; line-height:1.55; color:var(--muted); font-weight:600; margin-top:6px; word-break:keep-all}
+.intro-chips{display:none; flex-wrap:wrap; gap:6px; margin-top:14px}
+.intro-chip{display:inline-flex; align-items:center; height:30px; padding:0 11px; border-radius:99px; background:#fff; border:1px solid var(--line); font-size:12px; font-weight:800; color:var(--ink-2); box-shadow:0 2px 8px rgba(15,27,51,.04); white-space:nowrap}
+.intro-list{list-style:none; margin:0; padding:4px 12px; background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.intro-item{display:grid; grid-template-columns:40px minmax(0,1fr); gap:11px; align-items:start; padding:8px 2px}
+.intro-item + .intro-item{border-top:1px solid var(--line-2)}
+.intro-ico{width:40px; height:40px; border-radius:13px; background:var(--ia-soft); color:var(--ia-dark); display:grid; place-items:center}
+.intro-ico .ic{width:21px; height:21px}
+.intro-item-body{min-width:0}
+.intro-item-t{display:block; font-size:14px; font-weight:900; letter-spacing:-.02em; color:var(--ink); line-height:1.35}
+.intro-item-d{font-size:11.8px; line-height:1.46; color:var(--muted); font-weight:600; margin-top:2px; word-break:keep-all}
+.intro-code{font-family:inherit; font-weight:900; font-size:.95em; color:var(--ia-dark); background:var(--ia-soft); border-radius:5px; padding:1px 4px; white-space:nowrap}
+.intro-foot{flex:0 0 auto; display:flex; flex-direction:column; gap:7px}
+.intro-dots{display:flex; align-items:center; justify-content:center}
+.intro-dot{width:30px; height:22px; display:flex; align-items:center; justify-content:center; background:none}
+.intro-dot::before{content:''; width:8px; height:8px; border-radius:99px; background:#CBD5E1; transition:width .22s,background .22s}
+.intro-dot[aria-selected="true"]::before{width:24px; background:var(--ia)}
+.intro-cta{width:100%; max-width:520px; margin:0 auto; display:flex; flex-direction:column}
+.intro-next,.intro-finish{width:100%; height:52px; border-radius:16px; font-size:15.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:#fff}
+.intro-next{background:var(--blue); box-shadow:0 10px 22px rgba(37,99,235,.26)}
+.intro-next:hover{background:var(--blue-dark)}
+.intro-finish{background:var(--coral); box-shadow:0 10px 22px rgba(255,90,31,.26)}
+.intro-finish:hover{background:var(--coral-dark)}
+.intro-finish .ic,.intro-next .ic,.intro-owner-link .ic{width:18px; height:18px}
+.intro-finish-wrap{display:flex; flex-direction:column; gap:2px}
+.intro-owner-link{width:100%; height:38px; border-radius:12px; color:var(--blue-dark); font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:3px; text-decoration:underline; text-underline-offset:3px}
+.intro-owner-link:hover{background:rgba(37,99,235,.06)}
+.intro-arrow{display:none; position:absolute; top:50%; transform:translateY(-50%); z-index:5; width:46px; height:46px; border-radius:50%; background:#fff; border:1px solid var(--line); box-shadow:0 8px 22px rgba(15,27,51,.12); color:var(--ink-2); place-items:center}
+.intro-arrow .ic{width:22px; height:22px}
+.intro-arrow:hover{color:var(--blue); border-color:#BFDBFE}
+.intro-arrow.prev{left:-12px}
+.intro-arrow.next{right:-12px}
+/* 로그인 회원: 1장 자동 전환 카드 */
+.mc-wrap{width:100%; max-width:400px; margin:auto}
+.mc-card{position:relative; background:#fff; border:1px solid rgba(191,219,254,.9); border-radius:28px; box-shadow:0 24px 60px rgba(15,27,51,.16); padding:18px 20px 16px; overflow:hidden}
+.mc-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
+.mc-brand{display:inline-flex; align-items:center; gap:8px}
+.mc-brand .brand-mark{width:30px; height:30px; border-radius:10px}
+.mc-brand .brand-mark .ic{width:18px; height:18px}
+.mc-brand .brand-name{font-size:17px}
+.mc-x{width:34px; height:34px; border-radius:50%; background:#F1F5F9; color:#475569; display:grid; place-items:center; flex:0 0 auto}
+.mc-x .ic{width:17px; height:17px}
+.mc-kicker{display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px; border-radius:99px; background:#E8F1FF; color:var(--blue-dark); font-size:11.5px; font-weight:900}
+.mc-kicker .ic{width:13px; height:13px}
+.mc-title{font-size:21px; font-weight:900; letter-spacing:-.03em; line-height:1.3; margin-top:9px; word-break:keep-all; color:var(--ink)}
+.mc-title em{font-style:normal; color:var(--blue-dark); background:linear-gradient(transparent 66%, #CFE1FF 66%); padding:0 2px; border-radius:3px}
+.mc-list{display:flex; flex-direction:column; gap:8px; margin:14px 0 0; padding:0; list-style:none}
+.mc-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:#F8FAFC; border:1px solid var(--line-2); font-size:12.8px; font-weight:800; color:var(--ink-2); line-height:1.35; word-break:keep-all}
+.mc-ic{width:28px; height:28px; border-radius:9px; background:#E8F1FF; color:var(--blue); display:grid; place-items:center; flex:0 0 auto}
+.mc-ic .ic{width:16px; height:16px}
+.mc-start{width:100%; height:48px; margin-top:14px; border-radius:14px; background:var(--blue); color:#fff; font-size:14.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; gap:6px; box-shadow:0 8px 18px rgba(37,99,235,.22)}
+.mc-start:hover{background:var(--blue-dark)}
+.mc-start .ic{width:17px; height:17px}
+.mc-progress{height:4px; border-radius:99px; background:#E8EEF6; overflow:hidden; margin-top:14px}
+.mc-progress i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#2563EB,#0EA5E9); animation:mcBar var(--mc-ms,2500ms) linear forwards}
+@keyframes mcBar{from{width:0} to{width:100%}}
+.mc-hint{font-size:11px; color:var(--muted-2); font-weight:700; text-align:center; margin-top:8px; line-height:1.4; word-break:keep-all}
+/* 마이 화면 맨 아래 서비스 안내 다시 보기 */
+.intro-replay{display:flex; justify-content:center; margin-top:4px}
+.intro-replay-btn{display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px; font-size:11.5px; font-weight:700; color:var(--muted-2); text-decoration:underline; text-underline-offset:3px}
+.intro-replay-btn .ic{width:13px; height:13px}
+@media (min-width:900px){
+  .intro-shell{padding:18px 44px 20px; max-width:1060px}
+  .intro-slide{padding:8px 0 6px}
+  .intro-slide-in{display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:46px; align-items:center}
+  .intro-title{font-size:38px; line-height:1.24; margin-top:14px}
+  .intro-desc{font-size:15px; margin-top:10px}
+  .intro-chips{display:flex; margin-top:18px}
+  .intro-list{padding:8px 16px; border-radius:24px}
+  .intro-item{grid-template-columns:44px minmax(0,1fr); gap:13px; padding:11px 2px}
+  .intro-ico{width:44px; height:44px; border-radius:14px}
+  .intro-ico .ic{width:23px; height:23px}
+  .intro-item-t{font-size:15.5px}
+  .intro-item-d{font-size:12.8px}
+  .intro-foot{gap:8px}
+  .intro-cta{max-width:430px}
+  .intro-arrow{display:grid}
+  .intro-dot{width:34px; height:24px}
+  .mc-wrap{max-width:450px}
+  .mc-card{padding:22px 24px 18px}
+  .mc-title{font-size:24px}
+  .mc-item{font-size:14px; padding:12px 14px}
+  .mc-start{height:50px}
+  .intro-replay{max-width:760px}
+}
+@media (min-width:900px) and (max-width:1120px){ .intro-arrow.prev{left:2px} .intro-arrow.next{right:2px} }
 </style>
 </head>
 <body>
@@ -859,6 +978,7 @@ svg.ic{fill:none}
 </svg>
 <div id="app"></div>
 <div id="modal-root"></div>
+<div id="intro-root" class="intro" hidden></div>
 <div id="toast-root" aria-live="polite"></div>
 <script>
 /* =========================================================
@@ -1059,7 +1179,7 @@ const ui = {
   nearby:{ coords:null, status:'idle' },
   use:null, reviewStars:5, reviewDraft:'', reviewError:'', owner:null,
   regionPick:null, fpTab:null, lbDir:'', auth:null, pendingClaim:null, loginReason:'',
-  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null
+  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null, pendingOwnerAfterLogin:false
 };
 
 /* ---------- toast ---------- */
@@ -1602,7 +1722,8 @@ function viewMy(){
     <button type="button" class="stat-btn stat-wish" data-action="openWishlist"><span class="stat-label">찜한 업체</span><span class="stat-val">${S.wishlist.length}<small>곳</small></span><span class="stat-go">찜 목록 보기 ${icon('chev-r')}</span></button>
   </div>
   <div class="owner-link"><button type="button" class="owner-link-btn" data-action="openOwner">사장님 전용 (쿠폰 등록 · QR) ${icon('chev-r')}</button></div>
-  <div class="admin-link"><button type="button" class="admin-link-btn" id="admin-menu-link" data-action="openAdmin">관리자 메뉴</button></div>`;
+  <div class="admin-link"><button type="button" class="admin-link-btn" id="admin-menu-link" data-action="openAdmin">관리자 메뉴</button></div>
+  <div class="intro-replay"><button type="button" class="intro-replay-btn" id="intro-replay-btn" data-action="introReplay">${icon('info')} 서비스 안내 다시 보기</button></div>`;
 }
 
 /* =========================================================
@@ -2201,6 +2322,15 @@ function doResetPw(){
   renderModal();
 }
 function completePendingClaim(){
+  if(ui.pendingOwnerAfterLogin){
+    if(!S.user) return;
+    /* dismissModal()이 부른 history.back()의 popstate가 끝난 뒤에 마이 → 사장님 전용으로 이동 */
+    if(history.state && history.state.dk && history.state.modal){ ui.pendingOwnerAfterLogin = 'wait'; return; }
+    ui.pendingOwnerAfterLogin = false; ui.loginReason = '';
+    switchView('my'); openOwner();
+    toast('마이 → 사장님 전용에서 업체 입점을 신청할 수 있어요');
+    return;
+  }
   const pc = ui.pendingClaim; if(!pc || !S.user) return;
   ui.pendingClaim = null; ui.loginReason = '';
   claimCoupon(pc.storeId, pc.defId);
@@ -2776,7 +2906,7 @@ function renderModal(){
   if(ui.bizPhoto && (ui.modal === 'owner' || ui.modal === 'admin')) html += bizPhotoOverlayHTML();
   root.innerHTML = html;
   if(prevScroll != null){ const el = root.querySelector('.detail-in'); if(el) el.scrollTop = prevScroll; }
-  document.body.classList.toggle('locked', !!(ui.detail || ui.modal));
+  document.body.classList.toggle('locked', !!(ui.detail || ui.modal || intro.open));
   if(ui.detail && ui.modal === 'lightbox') attachLightboxSwipe();
 }
 function renderModalKeepScroll(){
@@ -2785,6 +2915,330 @@ function renderModalKeepScroll(){
   renderModal();
   const next = (document.querySelector('.detail-in') || document.querySelector('.sheet'));
   if(next) next.scrollTop = top;
+}
+
+/* =========================================================
+   [v16] 메인 화면 전 인트로
+   - 비로그인 방문자: 2장 손가락 스와이프 (1장 일반회원 혜택 · 2장 업체회원 안내)
+   - 로그인 회원: 손가락 슬라이드 없이 1장 일반회원 혜택 카드 → 약 2.5초 뒤 자동으로 메인
+   ========================================================= */
+const INTRO_SEEN_KEY = 'dakkaka_intro_v1_seen';
+const INTRO_MEMBER_SESSION_KEY = 'dakkaka_intro_member_session_v1';
+const INTRO_MEMBER_MS = 2500;
+const INTRO_SWIPE_THRESHOLD = 50;
+const INTRO_SLIDES = [
+  {
+    accent:'blue', icon:'sparkles', kicker:'일반회원 혜택',
+    title:'전국 숙박·맛집·카페,<br><em>할인쿠폰</em> 한곳에서',
+    desc:'회원가입 전에도 둘러보고, 로그인하면 쿠폰을 터치 한 번에 받아 바로 사용할 수 있어요.',
+    chips: HOME_CATS.slice(),
+    items: [
+      { icon:'eye', title:'비로그인 둘러보기', desc:'회원가입 없이 업종별·지역별 업체와 쿠폰을 바로 확인' },
+      { icon:'download', title:'간편 쿠폰 다운로드', desc:'로그인 후 터치 한 번으로 쿠폰함에 저장' },
+      { icon:'pin', title:'내주변 · 2단 지역선택', desc:'전국 17개 시·도 → 시·군·구, 내주변은 거리순으로 탐색' },
+      { icon:'ticket', title:'쿠폰함 · 현장 사용', desc:'사용 가능·사용 완료 구분, 할인·최종 결제액 계산, 매장 QR·4자리 PIN으로 간편 사용' },
+      { icon:'user', title:'간편 회원가입', desc:'아이디·비밀번호 또는 카카오·네이버·구글로 빠르게 시작, 휴대폰 번호 등록 가능' }
+    ]
+  },
+  {
+    accent:'coral', icon:'store', kicker:'업체회원 안내',
+    title:'우리 가게 할인쿠폰,<br>직접 올리고 <em>손님 모으세요</em>',
+    desc:'사업자등록증을 한 번 올려 승인받으면 쿠폰을 직접 등록하고, 직원과 함께 관리할 수 있어요.',
+    chips: ['사업자등록증 승인', 'DK-XXXXXX 초대코드', '대표·직원 함께 관리', '7개 업종 노출'],
+    items: [
+      { icon:'store', title:'간편 입점 신청', desc:'사업자등록증을 첨부해 신청, 첫 1회 관리자 승인으로 허위 업체 차단' },
+      { icon:'check-circle', title:'첫 승인 후 자동 승인', desc:'같은 사업자번호의 추가 등록·수정은 대기 없이 바로 노출' },
+      { icon:'users', title:'직원 초대코드 공유', desc:'DK-XXXXXX 코드로 직원을 초대해 등록·수정·삭제를 함께 관리', descHtml:'<code class="intro-code">DK-XXXXXX</code> 코드로 직원을 초대해 등록·수정·삭제를 함께 관리' },
+      { icon:'chart', title:'업체·쿠폰 현황 관리', desc:'업체 정보 수정, 쿠폰 등록·삭제, 승인 상태와 매장 QR을 사장님 화면에서 직접 관리' },
+      { icon:'mega', title:'7개 업종 홍보', desc:'호텔/리조트·모텔·펜션/풀빌라·캠핑/글램핑·식당·카페·반려견동반 7개 업종에 함께 노출' }
+    ]
+  }
+];
+
+const intro = { open:false, mode:'swipe', idx:0, from:'', drag:null, token:0, timer:null };
+
+function introSeen(){ try{ return localStorage.getItem(INTRO_SEEN_KEY) === '1'; }catch(e){ return false; } }
+function markIntroSeen(){ try{ localStorage.setItem(INTRO_SEEN_KEY, '1'); }catch(e){} }
+function introMemberSessionSeen(){ try{ return sessionStorage.getItem(INTRO_MEMBER_SESSION_KEY) === '1'; }catch(e){ return false; } }
+function markIntroMemberSessionSeen(){ try{ sessionStorage.setItem(INTRO_MEMBER_SESSION_KEY, '1'); }catch(e){} }
+
+function introSetInert(on){
+  ['#app', '#modal-root'].forEach(sel => {
+    const el = $(sel); if(!el) return;
+    if('inert' in el) el.inert = !!on;
+    if(on) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
+  });
+}
+
+function introSwipeHTML(){
+  const dots = INTRO_SLIDES.map((s, i) => `<button type="button" class="intro-dot" role="tab" data-action="introDot" data-val="${i}" aria-label="${i + 1}장 · ${esc(s.kicker)}" aria-selected="${i === 0}"></button>`).join('');
+  const slides = INTRO_SLIDES.map((s, i) => `<section class="intro-slide" data-slide="${i}" data-accent="${s.accent}" role="tabpanel" aria-label="${esc(s.kicker)}" aria-hidden="${i === 0 ? 'false' : 'true'}">
+      <div class="intro-slide-in">
+        <div class="intro-hero">
+          <span class="intro-kicker">${icon(s.icon)} ${esc(s.kicker)}</span>
+          <h2 class="intro-title">${s.title}</h2>
+          <p class="intro-desc">${esc(s.desc)}</p>
+          <div class="intro-chips">${s.chips.map(c => `<span class="intro-chip">${esc(c)}</span>`).join('')}</div>
+        </div>
+        <ul class="intro-list">${s.items.map(it => `<li class="intro-item"><span class="intro-ico">${icon(it.icon)}</span><div class="intro-item-body"><b class="intro-item-t">${esc(it.title)}</b><p class="intro-item-d">${it.descHtml || esc(it.desc)}</p></div></li>`).join('')}</ul>
+      </div>
+    </section>`).join('');
+  return `<div class="intro-swipe" id="intro-swipe">
+    <div class="intro-shell">
+      <header class="intro-top">
+        <div class="intro-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></div>
+        <button type="button" class="intro-skip" id="intro-skip" data-action="introSkip">건너뛰기</button>
+      </header>
+      <div class="intro-viewport" id="intro-viewport" aria-label="다까까 서비스 안내 · 좌우로 밀어 넘기기">
+        <div class="intro-track" id="intro-track">${slides}</div>
+      </div>
+      <footer class="intro-foot">
+        <div class="intro-dots" role="tablist" aria-label="서비스 안내 장">${dots}</div>
+        <div class="intro-cta">
+          <button type="button" class="intro-next" id="intro-next" data-action="introNext">다음 (업체회원 혜택) ${icon('arrow-right')}</button>
+          <div class="intro-finish-wrap" id="intro-finish-wrap" hidden>
+            <button type="button" class="intro-finish" id="intro-start" data-action="introFinish">${icon('check-circle')} 다까까 시작하기</button>
+            <button type="button" class="intro-owner-link" id="intro-owner-link" data-action="introOwnerStart">업체 입점 바로가기 ${icon('arrow-right')}</button>
+          </div>
+        </div>
+      </footer>
+      <button type="button" class="intro-arrow prev" id="intro-arrow-prev" data-action="introPrev" aria-label="이전 장" hidden>${icon('chev-l')}</button>
+      <button type="button" class="intro-arrow next" id="intro-arrow-next" data-action="introNext" aria-label="다음 장">${icon('chev-r')}</button>
+    </div>
+  </div>`;
+}
+
+function introMemberHTML(ms){
+  const lines = [
+    { icon:'eye', text:'비로그인 둘러보기 · 2단 지역검색' },
+    { icon:'download', text:'터치 한 번으로 쿠폰 다운로드' },
+    { icon:'pin', text:'내주변 거리순 탐색' },
+    { icon:'ticket', text:'쿠폰함 할인 계산 · QR/PIN 현장 사용' }
+  ];
+  return `<div class="mc-wrap" id="intro-member-wrap">
+    <div class="mc-card" role="dialog" aria-modal="true" aria-label="일반회원 혜택 안내">
+      <div class="mc-head">
+        <span class="mc-brand"><span class="brand-mark">${icon('ticket')}</span><span class="brand-name">다까까</span></span>
+        <button type="button" class="mc-x" id="intro-member-x" data-action="introMemberClose" aria-label="닫기">${icon('x')}</button>
+      </div>
+      <span class="mc-kicker">${icon('sparkles')} 일반회원 혜택</span>
+      <h2 class="mc-title">로그인하고 바로 쓰는<br><em>다까까 회원 혜택</em></h2>
+      <ul class="mc-list">${lines.map(l => `<li class="mc-item"><span class="mc-ic">${icon(l.icon)}</span><span>${esc(l.text)}</span></li>`).join('')}</ul>
+      <button type="button" class="mc-start" id="intro-member-start" data-action="introMemberClose">바로 시작 ${icon('arrow-right')}</button>
+      <div class="mc-progress" aria-hidden="true"><i style="--mc-ms:${Number(ms) || INTRO_MEMBER_MS}ms"></i></div>
+      <p class="mc-hint">잠시 후 자동으로 메인 화면으로 넘어가요 · 화면을 누르면 바로 시작</p>
+    </div>
+  </div>`;
+}
+
+function introBuild(){
+  const root = $('#intro-root'); if(!root) return;
+  root.innerHTML = introSwipeHTML() + `<div class="intro-member" id="intro-member" data-action="introMemberClose" hidden></div>`;
+  attachIntroSwipe();
+}
+
+function introGo(idx, opts){
+  const o = opts || {};
+  const n = INTRO_SLIDES.length;
+  const prev = intro.idx;
+  idx = Math.max(0, Math.min(n - 1, Number(idx) || 0));
+  intro.idx = idx;
+  const root = $('#intro-root'); if(!root) return;
+  root.dataset.slide = String(idx);
+  const track = $('#intro-track');
+  if(track){
+    track.style.transition = o.animate === false ? 'none' : 'transform .34s cubic-bezier(.22,.8,.24,1)';
+    track.style.transform = 'translate3d(calc(' + (-idx * 100) + '% + 0px), 0, 0)';
+  }
+  root.querySelectorAll('.intro-slide').forEach((el, i) => {
+    const on = i === idx;
+    el.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if('inert' in el) el.inert = !on;
+    if(on && (o.resetScroll || idx !== prev)) el.scrollTop = 0;
+  });
+  root.querySelectorAll('.intro-dot').forEach((b, i) => {
+    b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+  });
+  const next = $('#intro-next'); if(next) next.hidden = idx !== 0;
+  const fw = $('#intro-finish-wrap'); if(fw) fw.hidden = idx !== n - 1;
+  const pa = $('#intro-arrow-prev'); if(pa) pa.hidden = idx === 0;
+  const na = $('#intro-arrow-next'); if(na) na.hidden = idx === n - 1;
+}
+
+function introApplyDrag(px, animate){
+  const track = $('#intro-track'); if(!track) return;
+  track.style.transition = animate ? 'transform .34s cubic-bezier(.22,.8,.24,1)' : 'none';
+  track.style.transform = 'translate3d(calc(' + (-intro.idx * 100) + '% + ' + px + 'px), 0, 0)';
+}
+
+function introDragStart(kind, id, x, y){
+  if(!intro.open || intro.mode !== 'swipe') return;
+  intro.drag = { kind, id, x, y, dx:0, dy:0, lock:null, t:nowMs() };
+}
+function introDragMove(x, y, ev){
+  const d = intro.drag; if(!d) return false;
+  const dx = x - d.x, dy = y - d.y;
+  if(d.lock === null){
+    if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return false;
+    d.lock = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+    if(d.lock === 'y'){ intro.drag = null; return false; }
+  }
+  if(d.lock !== 'x') return false;
+  if(ev && ev.cancelable) ev.preventDefault();
+  d.dx = dx; d.dy = dy;
+  let vx = dx;
+  const last = INTRO_SLIDES.length - 1;
+  if((intro.idx <= 0 && vx > 0) || (intro.idx >= last && vx < 0)) vx = vx * 0.32;
+  introApplyDrag(vx, false);
+  return true;
+}
+function introDragEnd(){
+  const d = intro.drag; if(!d) return;
+  intro.drag = null;
+  if(d.lock !== 'x') return;
+  const dx = d.dx;
+  if(dx <= -INTRO_SWIPE_THRESHOLD){
+    if(intro.idx < INTRO_SLIDES.length - 1){ introGo(intro.idx + 1); return; }
+  } else if(dx >= INTRO_SWIPE_THRESHOLD){
+    if(intro.idx > 0){ introGo(intro.idx - 1); return; }
+  }
+  introGo(intro.idx, { animate:true });
+}
+function attachIntroSwipe(){
+  const vp = $('#intro-viewport'); if(!vp) return;
+  vp.addEventListener('touchstart', e => {
+    if(e.touches.length !== 1) return;
+    const t = e.touches[0];
+    introDragStart('touch', t.identifier, t.clientX, t.clientY);
+  }, { passive:true });
+  vp.addEventListener('touchmove', e => {
+    const d = intro.drag; if(!d || d.kind !== 'touch') return;
+    let t = null;
+    for(let i = 0; i < e.touches.length; i++){ if(e.touches[i].identifier === d.id){ t = e.touches[i]; break; } }
+    if(!t) t = e.touches[0];
+    if(!t) return;
+    introDragMove(t.clientX, t.clientY, e);
+  }, { passive:false });
+  vp.addEventListener('touchend', e => {
+    const d = intro.drag; if(!d || d.kind !== 'touch') return;
+    introDragEnd();
+  }, { passive:true });
+  vp.addEventListener('touchcancel', e => {
+    const d = intro.drag; if(!d || d.kind !== 'touch') return;
+    intro.drag = null; introGo(intro.idx, { animate:true });
+  }, { passive:true });
+  vp.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    introDragStart('mouse', e.pointerId, e.clientX, e.clientY);
+  });
+}
+document.addEventListener('pointermove', e => {
+  const d = intro.drag; if(!d || d.kind !== 'mouse' || e.pointerId !== d.id) return;
+  introDragMove(e.clientX, e.clientY, e);
+});
+document.addEventListener('pointerup', e => {
+  const d = intro.drag; if(!d || d.kind !== 'mouse' || e.pointerId !== d.id) return;
+  introDragEnd();
+});
+document.addEventListener('pointercancel', e => {
+  const d = intro.drag; if(!d || d.kind !== 'mouse' || e.pointerId !== d.id) return;
+  intro.drag = null; introGo(intro.idx, { animate:true });
+});
+
+function introCleanParam(){
+  try{
+    const u = new URL(location.href);
+    if(u.searchParams.has('intro')){
+      u.searchParams.delete('intro');
+      const qs = u.searchParams.toString();
+      history.replaceState({ dk:1, view: ui.view }, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+    }
+  }catch(e){}
+}
+
+function openIntroSwipe(opts){
+  const root = $('#intro-root'); if(!root) return;
+  clearTimeout(intro.timer); intro.timer = null;
+  intro.open = true; intro.mode = 'swipe'; intro.idx = 0; intro.from = (opts && opts.from) || 'auto'; intro.drag = null;
+  root.dataset.mode = 'swipe'; root.dataset.slide = '0';
+  root.classList.remove('is-closing');
+  root.hidden = false;
+  const sw = $('#intro-swipe'), mc = $('#intro-member');
+  if(sw) sw.hidden = false;
+  if(mc){ mc.hidden = true; mc.innerHTML = ''; }
+  document.body.classList.add('intro-on');
+  introSetInert(true);
+  introGo(0, { animate:false, resetScroll:true });
+}
+
+function openIntroMember(opts){
+  const root = $('#intro-root'); if(!root) return;
+  clearTimeout(intro.timer); intro.timer = null;
+  const tok = ++intro.token;
+  const ms = (opts && opts.ms != null) ? Number(opts.ms) : INTRO_MEMBER_MS;
+  intro.open = true; intro.mode = 'member'; intro.from = (opts && opts.from) || 'auto'; intro.drag = null;
+  root.dataset.mode = 'member'; root.dataset.slide = '0';
+  root.classList.remove('is-closing');
+  root.hidden = false;
+  const sw = $('#intro-swipe'), mc = $('#intro-member');
+  if(sw) sw.hidden = true;
+  if(mc){ mc.hidden = false; mc.innerHTML = introMemberHTML(ms); }
+  document.body.classList.add('intro-on');
+  introSetInert(true);
+  intro.timer = setTimeout(() => {
+    if(intro.open && intro.mode === 'member' && intro.token === tok) introClose({ goHome:true });
+  }, ms);
+}
+
+function introClose(opts){
+  if(!intro.open) return;
+  const o = opts || {};
+  const goHome = !!o.goHome;
+  const mode = intro.mode;
+  intro.open = false; intro.drag = null;
+  clearTimeout(intro.timer); intro.timer = null;
+  if(mode === 'swipe') markIntroSeen();
+  else if(mode === 'member' && S.user) markIntroMemberSessionSeen();
+  const root = $('#intro-root');
+  document.body.classList.remove('intro-on');
+  introSetInert(false);
+  introCleanParam();
+  if(goHome){
+    ui.view = 'home'; ui.detail = null; ui.modal = null; ui.query = ''; ui.use = null; ui.owner = null; ui.bizPhoto = null; ui.admin = null; ui.pendingOwnerAfterLogin = false;
+    try{ history.replaceState({ dk:1, view:'home' }, ''); }catch(e){}
+    refresh(); window.scrollTo(0,0);
+  }
+  if(mode === 'member'){
+    if(root) root.classList.add('is-closing');
+    setTimeout(() => { if(!intro.open && root){ root.hidden = true; root.classList.remove('is-closing'); } }, 280);
+  } else {
+    if(root){ root.hidden = true; root.classList.remove('is-closing'); }
+  }
+}
+
+function introOwnerStart(){
+  introClose({ goHome:true });
+  if(S.user){ switchView('my'); openOwner(); return; }
+  ui.pendingOwnerAfterLogin = true;
+  ui.loginReason = '업체 입점은 로그인 후 마이 → 사장님 전용에서 사업자등록증을 올려 신청할 수 있어요.';
+  openLogin();
+}
+
+function introReplay(){
+  if(S.user) openIntroMember({ from:'replay' });
+  else openIntroSwipe({ from:'replay' });
+}
+
+function bootIntro(){
+  let q = null;
+  try{ q = new URLSearchParams(location.search).get('intro'); }catch(e){}
+  const loggedIn = !!S.user;
+  if(q === 'member'){ openIntroMember({ from:'query' }); return; }
+  if(loggedIn){
+    if(q === '1' || !introMemberSessionSeen()) openIntroMember({ from: q === '1' ? 'query' : 'auto' });
+    return;
+  }
+  if(q === '1' || !introSeen()) openIntroSwipe({ from:'auto' });
 }
 
 /* =========================================================
@@ -2815,7 +3269,7 @@ function pushState(){
 function switchView(v){
   if(ui.view === v && !ui.detail && !ui.modal){ window.scrollTo(0,0); return; }
   ui.view = v; ui.detail = null; ui.modal = null; ui.use = null; ui.owner = null; ui.query = ''; ui.reviewDraft = ''; ui.reviewError = '';
-  ui.fpTab = null; ui.lbDir = ''; ui.pendingClaim = null; ui.loginReason = ''; ui.bizPhoto = null; ui.ownerBiz = null; ui.ownerStaff = null; ui.admin = null;
+  ui.fpTab = null; ui.lbDir = ''; ui.pendingClaim = null; ui.loginReason = ''; ui.bizPhoto = null; ui.ownerBiz = null; ui.ownerStaff = null; ui.admin = null; ui.pendingOwnerAfterLogin = false;
   resetMyPhone();
   pushState();
   refresh();
@@ -2851,7 +3305,7 @@ function closeDetail(){
 }
 function closeModal(){
   if(ui.bizPhoto){ closeBizPhoto(); return; }
-  if(ui.modal === 'login'){ ui.pendingClaim = null; ui.loginReason = ''; }
+  if(ui.modal === 'login'){ ui.pendingClaim = null; ui.loginReason = ''; ui.pendingOwnerAfterLogin = false; }
   if(history.state && history.state.dk && history.state.modal){ history.back(); return; }
   ui.modal = null; ui.use = null; ui.owner = null; renderModal();
 }
@@ -3083,6 +3537,14 @@ document.addEventListener('click', e => {
   if(t.disabled) return;
   const a = t.dataset.action;
   switch(a){
+    case 'introSkip': introClose({ goHome:false }); break;
+    case 'introNext': introGo(intro.idx + 1); break;
+    case 'introPrev': introGo(intro.idx - 1); break;
+    case 'introDot': introGo(Number(t.dataset.val) || 0); break;
+    case 'introFinish': introClose({ goHome:true }); break;
+    case 'introOwnerStart': introOwnerStart(); break;
+    case 'introReplay': introReplay(); break;
+    case 'introMemberClose': introClose({ goHome:true }); break;
     case 'tab': switchView(t.dataset.view); break;
     case 'openCat': openCat(t.dataset.cat); break;
     case 'openTd': openTd(); break;
@@ -3303,6 +3765,12 @@ document.addEventListener('change', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if(intro.open){
+    if(intro.mode === 'swipe' && e.key === 'ArrowRight'){ e.preventDefault(); introGo(intro.idx + 1); return; }
+    if(intro.mode === 'swipe' && e.key === 'ArrowLeft'){ e.preventDefault(); introGo(intro.idx - 1); return; }
+    if(e.key === 'Escape'){ e.preventDefault(); introClose({ goHome: intro.mode === 'member' }); return; }
+    return;
+  }
   if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'my-phone-input' && ui.view === 'my' && S.user){ e.preventDefault(); saveMyPhone(); return; }
   if(e.key === 'Enter' && document.activeElement && document.activeElement.id === 'staff-join-code'){ e.preventDefault(); joinStaffByCode(); return; }
   if(e.key === 'Enter' && ui.modal === 'login' && ui.auth){
@@ -3329,6 +3797,12 @@ document.addEventListener('keydown', e => {
 });
 
 window.addEventListener('popstate', e => {
+  if(ui.pendingOwnerAfterLogin === 'wait' && S.user){
+    ui.pendingOwnerAfterLogin = false; ui.loginReason = '';
+    switchView('my'); openOwner();
+    toast('마이 → 사장님 전용에서 업체 입점을 신청할 수 있어요');
+    return;
+  }
   const stt = e.state || {};
   const wasModal = ui.modal;
   ui.bizPhoto = null;
@@ -3359,6 +3833,8 @@ window.addEventListener('popstate', e => {
 /* ---------- boot ---------- */
 try{ history.replaceState({ dk:1, view:'home' }, ''); }catch(e){}
 refresh();
+introBuild();
+bootIntro();
 if(ui.view === 'nearby' && ui.nearby.status === 'idle') setTimeout(tryLocate, 30);
 </script>
 </body>
