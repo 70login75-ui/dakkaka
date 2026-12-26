@@ -138,7 +138,9 @@ svg.ic{fill:none}
 .pill .ic{width:11px; height:11px}
 .pill-time{background:var(--coral-soft); color:var(--coral-dark)}
 .pill-limit{background:#F1F5F9; color:#475569}
+.pill-pet{background:#FFEAF1; color:#BE185D}
 .dc-price{display:flex; align-items:baseline; gap:6px; margin-top:8px; flex-wrap:wrap}
+.dc-price.solo .dc-off{margin-left:0}
 .dc-orig{font-size:11px; color:var(--muted-2)}
 .dc-orig s{text-decoration:line-through}
 .dc-now{font-size:17px; font-weight:900; color:var(--coral-dark); letter-spacing:-.02em}
@@ -228,7 +230,8 @@ svg.ic{fill:none}
 .cc-badge{display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:6px; background:var(--sky-soft); color:#0369A1; flex:0 0 auto}
 .cc-badge.td{background:var(--coral-soft); color:var(--coral-dark)}
 .cc-badge .ic{width:11px; height:11px}
-.cc-store{font-size:12.5px; font-weight:800; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cc-store{flex:1; min-width:0; font-size:12.5px; font-weight:800; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cc-pet{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:900; color:#BE185D; background:#FFEAF1; border-radius:6px; padding:3px 7px; white-space:nowrap}
 .cc-main{display:flex; gap:10px; margin-top:8px; align-items:stretch}
 .cc-left{flex:1; min-width:0}
 .cc-value{font-size:21px; font-weight:900; color:var(--ink); letter-spacing:-.03em; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
@@ -236,6 +239,7 @@ svg.ic{fill:none}
 .cc-conds{margin-top:5px; display:flex; flex-direction:column; gap:3px}
 .cc-conds li{font-size:12px; color:#475569; display:flex; align-items:flex-start; gap:4px; line-height:1.4}
 .cc-conds .ic{width:13px; height:13px; margin-top:2px; color:var(--muted-2)}
+.cc-conds li.cc-region{color:#1D4ED8; font-weight:800}
 .cc-stub{flex:0 0 72px; border-radius:14px; background:linear-gradient(150deg,#EFF5FF,#DCEBFF); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 4px; border:1px dashed #B8D0F7}
 .coupon-card.used .cc-stub{background:#EEF2F7; border-color:#CBD5E1}
 .cc-stub b{font-size:24px; font-weight:900; color:var(--blue); line-height:1.05; letter-spacing:-.03em}
@@ -348,6 +352,7 @@ svg.ic{fill:none}
 .co-badge{display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:6px; background:var(--sky-soft); color:#0369A1}
 .coupon-offer.td .co-badge{background:var(--coral); color:#fff}
 .co-badge .ic{width:11px; height:11px}
+.co-pet{display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:6px; background:#FFEAF1; color:#BE185D; margin-left:4px; white-space:nowrap}
 .co-title{font-size:17px; font-weight:900; letter-spacing:-.02em; margin-top:5px; line-height:1.2}
 .co-title small{font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:0}
 .coupon-offer.td .co-title{color:var(--coral-dark)}
@@ -400,6 +405,10 @@ svg.ic{fill:none}
 .uc-store{font-size:12.5px; font-weight:800; color:var(--muted)}
 .uc-title{font-size:19px; font-weight:900; color:var(--ink); margin-top:2px; letter-spacing:-.02em}
 .uc-cond{font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45}
+.uc-badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.uc-pet,.uc-region{display:inline-flex; align-items:center; gap:2px; font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:6px; white-space:nowrap}
+.uc-pet{background:#FFEAF1; color:#BE185D}
+.uc-region{background:#EFF5FF; color:#1D4ED8}
 .field-label{display:block; font-size:12.5px; font-weight:800; color:#475569; margin:14px 0 6px}
 .money-input{display:flex; align-items:center; gap:6px; height:50px; border:1.5px solid var(--line); border-radius:14px; padding:0 13px; background:#fff}
 .money-input:focus-within{border-color:var(--blue)}
@@ -455,6 +464,17 @@ svg.ic{fill:none}
 .party-chip{flex:1; min-width:0; height:36px; padding:0 2px; border-radius:10px; background:#F1F5F9; font-weight:800; font-size:12.5px; color:#475569; white-space:nowrap}
 .party-chip.on{background:var(--blue); color:#fff}
 .owner-minparty-hint{margin-top:7px}
+.owner-region-badge{margin:4px 0 6px; display:flex; align-items:flex-start; gap:4px; flex-wrap:wrap; font-size:12px; font-weight:700; color:#1D4ED8; background:#EFF5FF; border:1px solid #C7DAFF; border-radius:10px; padding:8px 10px; line-height:1.45}
+.owner-region-badge b{font-weight:900}
+.owner-auto-region{margin:7px 0 0; font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF5FF; border-radius:8px; padding:6px 9px; line-height:1.4}
+.owner-pet-toggle{width:100%; height:auto; min-height:48px; padding:8px 11px; gap:8px; white-space:normal; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:12px}
+.owner-pet-toggle .pet-opt-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.owner-pet-toggle .pet-opt-txt b{font-size:13px; font-weight:900; color:var(--ink-2)}
+.owner-pet-toggle .pet-opt-txt small{font-size:11px; font-weight:700; color:var(--muted); line-height:1.35}
+.owner-pet-toggle .switch{flex:0 0 auto}
+.owner-pet-toggle.on{border-color:#F9A8C8; background:#FFF5F9}
+.owner-pet-toggle.on .pet-opt-txt b{color:#BE185D}
+.owner-pet-toggle.on .pet-opt-txt small{color:#BE185D}
 .owner-preview{font-size:12px; font-weight:700; color:#1D4ED8; background:#EFF5FF; border-radius:10px; padding:9px 10px; margin-top:10px; line-height:1.45}
 .owner-registered{margin-top:10px; background:#F8FAFC; border-radius:12px; padding:10px 11px; font-size:12px}
 .owner-registered > b{display:block; font-size:12px; color:#475569; margin-bottom:4px}
@@ -462,6 +482,7 @@ svg.ic{fill:none}
 .or-info{display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-width:0}
 .or-td-badge{display:inline-flex; align-items:center; gap:2px; background:#F97316; color:#fff; font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; white-space:nowrap; flex:0 0 auto}
 .or-td-badge .ic{width:10px; height:10px}
+.or-pet-badge{display:inline-flex; align-items:center; gap:2px; background:#FFEAF1; color:#BE185D; font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; white-space:nowrap; flex:0 0 auto}
 .owner-kind-seg button{font-size:12px; letter-spacing:-.02em}
 .req-pill{display:inline-flex; align-items:center; margin-left:4px; font-size:10px; font-weight:900; color:#fff; background:var(--coral); border-radius:99px; padding:1px 6px; line-height:1.5; vertical-align:1px}
 .owner-td-hint{display:flex; align-items:flex-start; gap:5px; font-size:11.5px; font-weight:700; color:#B45309; background:#FFF7ED; border-radius:10px; padding:8px 10px; margin-top:8px; line-height:1.45}
@@ -690,6 +711,8 @@ svg.ic{fill:none}
 .biz-form .auth-input, .biz-form .select{height:44px; font-size:13.5px}
 .biz-grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 8px}
 .biz-grid2 > div{min-width:0}
+.biz-region-grid .select:disabled{background:#F8FAFC; color:var(--muted-2)}
+.biz-region-picked{margin:6px 0 0; font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF5FF; border-radius:8px; padding:6px 9px; line-height:1.4}
 .biz-photo-btn{margin-top:0; cursor:pointer; gap:6px}
 .biz-photo-btn .ic{width:16px; height:16px}
 .biz-photo-thumb{margin-top:9px; display:flex; align-items:center; gap:10px; background:#F8FAFC; border:1px solid var(--line-2); border-radius:12px; padding:8px}
@@ -1143,8 +1166,7 @@ const BIZ_TYPES = [
   { key:'펜션', label:'펜션', cat:'펜션/풀빌라' },
   { key:'캠핑', label:'캠핑', cat:'캠핑/글램핑' },
   { key:'식당', label:'식당', cat:'식당' },
-  { key:'카페', label:'카페', cat:'카페' },
-  { key:'반려견동반', label:'반려견동반', cat:'반려견동반' }
+  { key:'카페', label:'카페', cat:'카페' }
 ];
 const BIZ_PHOTO = { '호텔':'hotel-city-room', '모텔':'hotel-city-room', '펜션/풀빌라':'resort-ocean-terrace', '캠핑/글램핑':'resort-eco-forest', '식당':'food-korean-table', '카페':'cafe-ocean-brunch', '반려견동반':'pet-dog-cafe' };
 const BIZ_STATUS = { pending:'승인 대기', approved:'승인 완료', rejected:'반려' };
@@ -1168,10 +1190,41 @@ function isLodging(st){ return !!st && LODGING_CATS.includes(st.category); }
 function catMatch(st, cat){
   if(!cat || cat === '전체') return true;
   if(cat === '호텔/리조트') return st.category === '호텔' || st.category === '리조트';
-  if(cat === '반려견동반') return !!st.petFriendly;
+  if(cat === '반려견동반') return storePetFriendly(st);
   return st.category === cat;
 }
 function storeById(id){ return STORES.find(s => s.id === id) || null; }
+/* ---------- 반려견동반 쿠폰 · 업체 등록 지역 helpers ---------- */
+/* 업체 자체가 반려견동반이거나, 그 업체에 반려견동반 가능 쿠폰이 등록돼 있으면 반려견동반 업체로 본다 */
+function storePetFriendly(st){
+  if(!st) return false;
+  if(st.petFriendly) return true;
+  return (S.customCoupons || []).some(c => c && c.storeId === st.id && c.petFriendly === true);
+}
+function couponPetFriendly(def, st){
+  if(def && def.petFriendly === true) return true;
+  if(def && def.petFriendly === false) return false;
+  return isCustomDef(def) ? false : storePetFriendly(st);
+}
+function areaShortName(prov, area){
+  const toks = String(area || '').split('/').map(x => x.trim()).filter(Boolean);
+  if(!toks.length) return '';
+  if(toks[0] === prov && toks[1]) return toks[1];
+  return toks[0];
+}
+function regionLabelOf(sido, sigungu){ return (sido && sigungu) ? (sido + '·' + sigungu) : (sido || sigungu || ''); }
+function regionTreeFor(prov){ const node = REGION_TREE.find(p => p.key === prov); return node ? node.areas : []; }
+function regionAreaFor(prov, sigungu){
+  const areas = regionTreeFor(prov);
+  return areas.find(a => areaShortName(prov, a) === sigungu) || areas.find(a => a.split('/').includes(sigungu)) || '';
+}
+function storeRegionInfo(st){
+  if(!st) return { sido:'', sigungu:'', regionLabel:'' };
+  const sido = st.sido || st.prov || '';
+  const sigungu = st.sigungu || st.area || st.region || '';
+  const regionLabel = st.regionLabel || regionLabelOf(sido, sigungu);
+  return { sido, sigungu, regionLabel };
+}
 /* ---------- v14: 지역 선택 트리(시/도 → 시·군·구) 범위 계산 ---------- */
 function normRegionScope(scope){
   const s = scope || {};
@@ -1181,7 +1234,7 @@ function normRegionScope(scope){
 }
 function storeInRegionScope(st, scope){
   const sc = normRegionScope(scope);
-  if(sc.pet && !st.petFriendly) return false;
+  if(sc.pet && !storePetFriendly(st)) return false;
   if(sc.cat !== '전체' && !catMatch(st, sc.cat)) return false;
   return true;
 }
@@ -1497,13 +1550,19 @@ function catGridHTML(){
 }
 function dealCardHTML(d){
   const st = d.st, info = d.info, eff = info.eff;
+  const petOn = couponPetFriendly(d.def, st);
+  const regLabel = (d.def && d.def.regionLabel) || '';
+  const regionBadge = regLabel ? `📍 ${esc(regLabel)}` : `${icon('pin')} ${esc(st.prov)} · ${esc(st.area)}`;
+  const priceHTML = info.price > 0
+    ? `<span class="dc-price"><span class="dc-orig">정상가 <s>${won(info.price)}</s></span><span class="dc-now">${won(info.finalP)}<small>~</small></span><span class="dc-off">${won(info.disc)} 할인</span></span>`
+    : `<span class="dc-price solo"><span class="dc-off">${won(eff.amount)} 할인</span></span>`;
   return `<button type="button" class="deal-card" data-action="openStore" data-id="${st.id}" data-entry="timedeal" aria-label="${esc(st.name)} 타임특가">
-    <span class="deal-cover"><img src="${photoSrc(st.photos[0])}" alt="" loading="lazy"><span class="chip-region">${icon('pin')} ${esc(st.prov)} · ${esc(st.area)}</span><span class="chip-td">${icon('flame')} 타임특가</span></span>
+    <span class="deal-cover"><img src="${photoSrc(st.photos[0])}" alt="" loading="lazy"><span class="chip-region">${regionBadge}</span><span class="chip-td">${icon('flame')} 타임특가</span></span>
     <span class="dc-body">
       <span class="dc-store">${esc(st.category)} · ${esc(st.name)}</span>
       <span class="dc-title">${esc(d.title)}</span>
-      <span class="dc-badges"><span class="pill pill-time">${icon('clock')} ${esc(info.timeTxt)}</span>${info.party ? `<span class="pill pill-limit">${icon('users')} ${partyLabel(eff)}</span>` : ''}<span class="pill pill-limit">${icon('shield')} ${won(eff.amount)} 할인</span></span>
-      <span class="dc-price"><span class="dc-orig">정상가 <s>${won(info.price)}</s></span><span class="dc-now">${won(info.finalP)}<small>~</small></span><span class="dc-off">${won(info.disc)} 할인</span></span>
+      <span class="dc-badges"><span class="pill pill-time">${icon('clock')} ${esc(info.timeTxt)}</span>${info.party ? `<span class="pill pill-limit">${icon('users')} ${partyLabel(eff)}</span>` : ''}<span class="pill pill-limit">${icon('shield')} ${won(eff.amount)} 할인</span>${petOn ? `<span class="pill pill-pet">🐾 반려견동반</span>` : ''}</span>
+      ${priceHTML}
     </span>
   </button>`;
 }
@@ -1544,12 +1603,14 @@ function storeCardHTML(st, opts){
       ${opts.km != null ? `<span class="chip-dist">${icon('nav')} ${fmtDist(opts.km)}</span>` : ''}
     </span>
     <span class="sc-body">
-      <span class="sc-catline"><span class="sc-cat">${esc(st.category)}</span>${st.petFriendly ? `<span class="sc-pet">${icon('paw')} 반려견</span>` : ''}${Number(st.reviews) > 0 ? `<span class="sc-rate">${icon('star')} ${st.rating} <em>(${st.reviews.toLocaleString()})</em></span>` : `<span class="sc-rate new">${icon('sparkles')} 신규 승인</span>`}</span>
+      <span class="sc-catline"><span class="sc-cat">${esc(st.category)}</span>${storePetFriendly(st) ? `<span class="sc-pet">${icon('paw')} 반려견</span>` : ''}${Number(st.reviews) > 0 ? `<span class="sc-rate">${icon('star')} ${st.rating} <em>(${st.reviews.toLocaleString()})</em></span>` : `<span class="sc-rate new">${icon('sparkles')} 신규 승인</span>`}</span>
       <span class="sc-name">${esc(st.name)}</span>
       <span class="sc-loc">${esc(st.location)}</span>
       <span class="sc-coupon">${s.none
         ? `<span class="sc-nocoupon">쿠폰 준비 중인 업체</span>`
-        : `<span class="sc-orig">정상가 <s>${won(s.price)}</s></span><span class="sc-now"><small>${s.eff.kind === 'party' ? partyLabel(s.eff) + ' 할인가' : '쿠폰 적용가'}</small>${won(s.finalP)}~</span>`}</span>
+        : (s.price > 0
+          ? `<span class="sc-orig">정상가 <s>${won(s.price)}</s></span><span class="sc-now"><small>${s.eff.kind === 'party' ? partyLabel(s.eff) + ' 할인가' : '쿠폰 적용가'}</small>${won(s.finalP)}~</span>`
+          : `<span class="sc-now"><small>쿠폰 할인</small>${won(s.eff.amount)}~</span>`)}</span>
     </span>
   </button>`;
 }
@@ -1574,7 +1635,7 @@ function catFilteredList(){
   const cat = ui.cat, sub = ui.subcat;
   let base = STORES.filter(st => catMatch(st, cat));
   if(cat === '반려견동반'){ if(sub !== '전체') base = base.filter(st => catMatch(st, sub)); }
-  else if(ui.pet){ base = base.filter(st => !!st.petFriendly); }
+  else if(ui.pet){ base = base.filter(st => storePetFriendly(st)); }
   const reg = ui.catRegion || '전체';
   if(reg !== '전체'){
     base = base.filter(st => st.prov === reg);
@@ -1673,7 +1734,7 @@ function offerHTML(st, def, opts){
   const conds = effConditions(st, eff);
   return `<div class="coupon-offer ${opts.td ? 'td' : ''} ${opts.highlight ? 'highlight' : ''}">
     <div class="co-left">
-      <span class="co-badge">${opts.td ? icon('flame') + ' 타임특가' : '일반 쿠폰'}</span>
+      <span class="co-badge">${opts.td ? icon('flame') + ' 타임특가' : '일반 쿠폰'}</span>${couponPetFriendly(def, st) ? `<span class="co-pet">🐾 반려견동반</span>` : ''}
       <div class="co-title">${esc(effHeadline(eff))}</div>
       <div class="co-cond">${conds.map(esc).join(' · ')}</div>
     </div>
@@ -1748,7 +1809,7 @@ function detailHTML(){
       <span class="g-count">${idx + 1} / ${photos.length}</span>
     </div>
     <div class="d-body">
-      <div class="d-chips"><span class="d-cat">${esc(st.category)}</span>${st.petFriendly ? `<span class="d-pet">${icon('paw')} 반려견동반</span>` : ''}${reviewTotal > 0 ? `<span class="d-rate">${icon('star')} ${st.rating} <em>후기 ${reviewTotal.toLocaleString()}</em></span>` : `<span class="d-rate new">${icon('sparkles')} 신규 승인 업체 <em>후기 0</em></span>`}</div>
+      <div class="d-chips"><span class="d-cat">${esc(st.category)}</span>${storePetFriendly(st) ? `<span class="d-pet">🐾 반려견동반</span>` : ''}${reviewTotal > 0 ? `<span class="d-rate">${icon('star')} ${st.rating} <em>후기 ${reviewTotal.toLocaleString()}</em></span>` : `<span class="d-rate new">${icon('sparkles')} 신규 승인 업체 <em>후기 0</em></span>`}</div>
       <h2>${esc(st.name)}</h2>
       <div class="d-meta">
         <span>${icon('pin')} ${esc(st.prov)} · ${esc(st.area)}</span>
@@ -1771,12 +1832,14 @@ function walletCardHTML(w){
   const isTd = !!(def.pack || def.timeDeal);
   const conds = effConditions(st, eff);
   const isUsed = w.status === 'used';
+  const petOn = couponPetFriendly(def, st);
+  const regLabel = def.regionLabel || '';
   return `<article class="coupon-card ${isUsed ? 'used' : ''}" data-uid="${w.uid}">
-    <div class="cc-top"><span class="cc-badge ${isTd ? 'td' : ''}">${isTd ? icon('flame') + ' 타임특가' : '일반 쿠폰'}</span><span class="cc-store">${esc(st.name)}</span></div>
+    <div class="cc-top"><span class="cc-badge ${isTd ? 'td' : ''}">${isTd ? icon('flame') + ' 타임특가' : '일반 쿠폰'}</span><span class="cc-store">${esc(st.name)}</span>${petOn ? `<span class="cc-pet">🐾 반려견동반</span>` : ''}</div>
     <div class="cc-main">
       <div class="cc-left">
         <div class="cc-value">${esc(effHeadline(eff))}</div>
-        <ul class="cc-conds">${conds.map(c => `<li>${icon('check')} ${esc(c)}</li>`).join('')}<li>${icon('calendar')} ${esc(isUsed ? dateLabel(w.usedAt) + ' 사용' : expiryLabel(w))}</li></ul>
+        <ul class="cc-conds">${conds.map(c => `<li>${icon('check')} ${esc(c)}</li>`).join('')}${regLabel ? `<li class="cc-region">📍 ${esc(regLabel)}</li>` : ''}<li>${icon('calendar')} ${esc(isUsed ? dateLabel(w.usedAt) + ' 사용' : expiryLabel(w))}</li></ul>
       </div>
       <div class="cc-stub"><b${fmt(eff.amount).length >= 5 ? ' class="long"' : ''}>${fmt(eff.amount)}</b><small>원 할인</small></div>
     </div>
@@ -2050,6 +2113,7 @@ function useModalHTML(){
       <div class="uc-store">${esc(st.name)}</div>
       <div class="uc-title">${esc(effHeadline(eff))}</div>
       <div class="uc-cond">${conds.map(esc).join(' · ')}</div>
+      ${(couponPetFriendly(def, st) || def.regionLabel) ? `<div class="uc-badges">${couponPetFriendly(def, st) ? `<span class="uc-pet">🐾 반려견동반</span>` : ''}${def.regionLabel ? `<span class="uc-region">📍 ${esc(def.regionLabel)}</span>` : ''}</div>` : ''}
     </div>
     <label class="field-label" for="use-amount">결제 금액</label>
     <div class="money-input"><input id="use-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="결제 금액을 입력하세요" value="${esc(amount ? fmt(amount) : '')}"><span>원</span></div>
@@ -2115,6 +2179,7 @@ function qrSvg(text){
 function ownerModalHTML(){
   const o = ui.owner; if(!o) return '';
   const st = storeById(o.storeId) || STORES[0];
+  const rg = storeRegionInfo(st);
   const registered = (S.customCoupons || []).filter(c => c.storeId === st.id);
   const curMin = Math.max(2, Math.floor(Number(o.minParty) || 2));
   return `<div class="overlay" data-overlay="1"><div class="sheet wide" role="dialog" aria-modal="true" aria-label="사장님 전용">
@@ -2127,10 +2192,12 @@ function ownerModalHTML(){
       <h4>${icon('store')} 업체 정보</h4>
       <label class="field-label" for="owner-store" style="margin-top:4px">관리할 매장</label>
       <select id="owner-store" class="select">${STORES.map(s => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${esc(s.name)} (${esc(s.prov)} · ${esc(s.area)})</option>`).join('')}</select>
-      <dl class="info-grid"><dt>상호명</dt><dd>${esc(st.name)}</dd><dt>업종</dt><dd>${esc(st.category)}</dd><dt>지역</dt><dd>${esc(st.prov)} · ${esc(st.area)}</dd><dt>주소</dt><dd>${esc(st.prov + ' ' + st.location)}</dd><dt>영업시간</dt><dd>${esc(st.hours || '-')}</dd><dt>연락처</dt><dd>${esc(st.phone || '-')}</dd></dl>
+      <p class="owner-auto-region" id="owner-store-region">📍 자동 적용 지역: <b>${esc(rg.regionLabel || '-')}</b></p>
+      <dl class="info-grid"><dt>상호명</dt><dd>${esc(st.name)}</dd><dt>업종</dt><dd>${esc(st.category)}</dd><dt>지역</dt><dd>${esc(rg.regionLabel || '-')}</dd><dt>주소</dt><dd>${esc(st.prov + ' ' + st.location)}</dd><dt>영업시간</dt><dd>${esc(st.hours || '-')}</dd><dt>연락처</dt><dd>${esc(st.phone || '-')}</dd>${st.ownerPhone ? `<dt>대표자 휴대폰</dt><dd>${esc(formatTelInput(st.ownerPhone))}</dd>` : ''}</dl>
     </section>
-    <section class="owner-sec">
+    <section class="owner-sec" id="owner-form">
       <h4>${icon('ticket')} 쿠폰 등록</h4>
+      <p class="owner-region-badge" id="owner-region-badge" data-sido="${esc(rg.sido)}" data-sigungu="${esc(rg.sigungu)}" data-region-label="${esc(rg.regionLabel)}">📍 쿠폰 적용 지역: <b>${esc(rg.regionLabel || '-')}</b> (업체 등록 정보 자동 적용)</p>
       <label class="field-label">쿠폰 종류</label>
       <div class="seg owner-kind-seg" role="group" aria-label="쿠폰 종류"><button type="button" id="owner-kind-normal" class="${!o.timeDeal ? 'active' : ''}" data-action="ownerKind" data-val="normal" aria-pressed="${!o.timeDeal}">일반 쿠폰 (상시)</button><button type="button" id="owner-kind-timedeal" class="${o.timeDeal ? 'active' : ''}" data-action="ownerKind" data-val="timedeal" aria-pressed="${o.timeDeal}">타임특가 (시간대 지정)</button></div>
       ${isPartyStore(st) ? `<label class="field-label" id="owner-minparty-label">최소 인원수 <span class="req-pill">1인 제외</span></label>
@@ -2142,12 +2209,14 @@ function ownerModalHTML(){
       ${o.timeDeal ? `<label class="field-label" for="owner-sh">타임특가 시간대 <span class="req-pill">필수</span></label>
       <div class="owner-time-row"><select id="owner-sh" class="select" aria-label="시작 시간">${hoursOptions(o.sh)}</select><span>~</span><select id="owner-eh" class="select" aria-label="종료 시간">${hoursOptions(o.eh, true)}</select></div>
       <p class="owner-td-hint" id="owner-td-hint">${icon('info')} <span>10,000원 이상 할인 + 시간대를 지정하면 홈 상단 오늘의 타임특가에 노출돼요.</span></p>` : `<p class="owner-td-hint normal" id="owner-td-hint">${icon('info')} <span>일반 쿠폰은 시간대 없이 상시 사용할 수 있어요.</span></p>`}
+      <label class="field-label">반려견동반 옵션</label>
+      <button type="button" class="pet-toggle owner-pet-toggle ${o.petFriendly ? 'on' : ''}" id="owner-pet-toggle" data-action="ownerPetToggle" aria-pressed="${!!o.petFriendly}">${icon('paw')}<span class="pet-opt-txt"><b>반려견동반 가능</b><small>${o.petFriendly ? '켜짐 · 반려견과 함께 사용할 수 있어요' : '꺼짐 · 반려견동반 쿠폰으로 표시하지 않아요'}</small></span><span class="switch"><i></i></span></button>
       <label class="field-label">쿠폰 사용 가능 요일</label>
       <div class="day-toggles" role="group" aria-label="쿠폰 사용 가능 요일">${DAY_MON_FIRST.map(d => `<button type="button" class="day-chip ${o.days.includes(d) ? 'on' : ''}" data-action="ownerDay" data-day="${d}" aria-pressed="${o.days.includes(d)}">${DAY_LABELS[d]}</button>`).join('')}</div>
       <p class="owner-preview" id="owner-preview">${esc(ownerPreviewText(o, st))}</p>
       ${o.error ? `<p class="rv-error" id="owner-error">${esc(o.error)}</p>` : ''}
       <button type="button" class="btn btn-blue btn-block" data-action="registerCoupon" style="margin-top:10px">${icon('plus')} 이 매장에 쿠폰 등록</button>
-      ${registered.length ? `<div class="owner-registered"><b>등록된 쿠폰 ${registered.length}개</b>${registered.map(c => `<div class="or-item"><span class="or-info">${c.timeDeal ? `<span class="or-td-badge">${icon('flame')} 타임특가</span>` : ''}<span>${esc(ownerCouponLabel(c))}</span></span><button type="button" class="tiny-link danger" data-action="removeCustomCoupon" data-id="${c.id}">삭제</button></div>`).join('')}</div>` : ''}
+      ${registered.length ? `<div class="owner-registered"><b>등록된 쿠폰 ${registered.length}개</b>${registered.map(c => `<div class="or-item"><span class="or-info">${c.timeDeal ? `<span class="or-td-badge">${icon('flame')} 타임특가</span>` : ''}${c.petFriendly ? `<span class="or-pet-badge">🐾 반려견동반</span>` : ''}<span>${esc(ownerCouponLabel(c))}</span></span><button type="button" class="tiny-link danger" data-action="removeCustomCoupon" data-id="${c.id}">삭제</button></div>`).join('')}</div>` : ''}
     </section>
     <section class="owner-sec">
       <h4>${icon('qr')} 매장 QR 확인</h4>
@@ -2525,7 +2594,7 @@ function formatTelInput(v){
   if(d.length <= 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
   return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
 }
-function defaultOwnerBiz(){ return { editId:'', confirmDeleteId:'', name:'', rep:'', bizNo:'', tel:'', address:'', bizType:'호텔', photo:'', photoName:'', error:'', info:'' }; }
+function defaultOwnerBiz(){ return { editId:'', confirmDeleteId:'', name:'', rep:'', ownerPhone:'', bizNo:'', tel:'', address:'', sido:'', sigungu:'', regionArea:'', regionLabel:'', bizType:'호텔', photo:'', photoName:'', error:'', info:'' }; }
 function defaultOwnerStaff(){ return { regId:'', name:'', account:'', error:'', notice:'' }; }
 function makeInviteCode(){ const cs = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 6; i++) s += cs[Math.floor(Math.random() * cs.length)]; return 'DK-' + s; }
 function defaultAdmin(){ return { tab:'biz', filter:'pending', query:'', rejectFor:null, rejectReason:'', rejectError:'', transferFor:null, transferTarget:'', transferManual:'', transferKeep:true, transferReason:'', transferError:'' }; }
@@ -2552,15 +2621,20 @@ function parseAddressRegion(addr){
   return { prov: prov || '기타', area: area || '지역', loc: loc || raw };
 }
 function bizStoreFromReg(r){
-  const t = BIZ_TYPES.find(b => b.key === r.bizType) || BIZ_TYPES[0];
-  const cat = t.cat || '호텔';
+  const t = BIZ_TYPES.find(b => b.key === r.bizType);
+  const cat = r.category || (t ? t.cat : '') || '호텔';
+  const typeLabel = (t ? t.label : r.bizType) || cat;
   const rg = parseAddressRegion(r.address);
+  /* 업체 등록 때 고른 시·도 / 시·군·구를 우선 쓰고, 옛 등록 건은 주소로 보완 */
+  const sido = r.sido || rg.prov;
+  const sigungu = r.sigungu || rg.area;
+  const regionLabel = r.regionLabel || regionLabelOf(sido, sigungu);
   const photo = BIZ_PHOTO[cat] || 'hotel-city-room';
-  return { id:'biz-' + r.id, name:r.name, region:rg.area, prov:rg.prov, area:rg.area, category:cat,
-    rating:0, reviews:0, location:rg.loc, cover:'g-teal', tags:[t.label + ' · 신규 승인 업체'],
+  return { id:'biz-' + r.id, name:r.name, region:sigungu, prov:sido, area:sigungu, regionArea:r.regionArea || '', regionLabel, category:cat,
+    rating:0, reviews:0, location:rg.loc, cover:'g-teal', tags:[typeLabel + ' · 신규 승인 업체'],
     items:[], photos:[photo], partyDiscount:null, lodgingDiscount:null, allowedDays:ALL_DAYS.slice(), couponEnabled:false,
     petFriendly: cat === '반려견동반', lat:DEMO_BASE.lat, lng:DEMO_BASE.lng,
-    phone:formatTelInput(r.tel), address:r.address, hours:'영업시간 미등록', fromBizReg:r.id, bizNo:r.bizNo, rep:r.rep };
+    phone:formatTelInput(r.tel), address:r.address, hours:'영업시간 미등록', fromBizReg:r.id, bizNo:r.bizNo, rep:r.rep, ownerPhone:r.ownerPhone || '' };
 }
 function hydrateBizStores(){
   if(!Array.isArray(S.bizRegs)) S.bizRegs = [];
@@ -2569,6 +2643,7 @@ function hydrateBizStores(){
 }
 function ownerBizFormHTML(){
   const f = ui.ownerBiz || (ui.ownerBiz = defaultOwnerBiz());
+  const sigunguAreas = f.sido ? regionTreeFor(f.sido) : [];
   const thumb = f.photo
     ? `<div class="biz-photo-thumb" id="biz-photo-thumb"><img src="${f.photo}" alt="사업자등록증 썸네일 미리보기"><div class="biz-photo-meta"><b>${esc(f.photoName || '사업자등록증')}</b><span>첨부됨 · 시안용 데모(이 기기 저장)</span><div class="biz-photo-actions"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="form" id="biz-photo-open">${icon('search')} 큰 이미지 보기</button><button type="button" class="btn btn-ghost btn-sm" data-action="removeBizPhoto" id="biz-photo-remove">삭제</button></div></div></div>`
     : `<p class="demo-note" id="biz-photo-empty">${icon('image')} <span>사업자등록증 사진(JPG·PNG)을 첨부해 주세요. 썸네일로 미리 보여 드려요.</span></p>`;
@@ -2582,12 +2657,20 @@ function ownerBizFormHTML(){
       <input id="biz-name" class="auth-input" type="text" autocomplete="organization" placeholder="예: 여수 바다식당" value="${esc(f.name)}">
       <div class="biz-grid2">
         <div><label class="field-label" for="biz-rep">대표자명 <em class="req">필수</em></label><input id="biz-rep" class="auth-input" type="text" autocomplete="name" placeholder="예: 홍길동" value="${esc(f.rep)}"></div>
-        <div><label class="field-label" for="biz-no">사업자등록번호 <em class="req">필수</em></label><input id="biz-no" class="auth-input" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="000-00-00000" value="${esc(bizNoFormat(f.bizNo))}"></div>
+        <div><label class="field-label" for="biz-owner-phone">대표자 휴대폰번호 <em class="req">필수</em></label><input id="biz-owner-phone" class="auth-input" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678" value="${esc(formatTelInput(f.ownerPhone))}"></div>
       </div>
       <div class="biz-grid2">
+        <div><label class="field-label" for="biz-no">사업자등록번호 <em class="req">필수</em></label><input id="biz-no" class="auth-input" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="000-00-00000" value="${esc(bizNoFormat(f.bizNo))}"></div>
         <div><label class="field-label" for="biz-tel">매장 전화번호 <em class="req">필수</em></label><input id="biz-tel" class="auth-input" type="tel" inputmode="tel" maxlength="13" autocomplete="off" placeholder="061-123-4567" value="${esc(formatTelInput(f.tel))}"></div>
-        <div><label class="field-label" for="biz-type">업종 <em class="req">필수</em></label><select id="biz-type" class="select">${BIZ_TYPES.map(b => `<option value="${b.key}" ${f.bizType === b.key ? 'selected' : ''}>${b.label}</option>`).join('')}</select></div>
       </div>
+      <label class="field-label" for="biz-type">업종 선택 <em class="req">필수</em></label>
+      <select id="biz-type" class="select">${BIZ_TYPES.map(b => `<option value="${b.key}" ${f.bizType === b.key ? 'selected' : ''}>${b.label}</option>`).join('')}</select>
+      <label class="field-label" for="biz-sido">지역 선택 <em class="req">필수</em></label>
+      <div class="biz-grid2 biz-region-grid">
+        <div><select id="biz-sido" class="select" aria-label="시·도 선택"><option value="">시·도 선택</option>${REGION_TREE.map(p => `<option value="${esc(p.key)}" ${f.sido === p.key ? 'selected' : ''}>${esc(p.key)}</option>`).join('')}</select></div>
+        <div><select id="biz-sigungu" class="select" aria-label="시·군·구 선택" ${sigunguAreas.length ? '' : 'disabled'}>${sigunguAreas.length ? `<option value="">시·군·구 선택</option>` + sigunguAreas.map(a => `<option value="${esc(a)}" ${f.regionArea === a ? 'selected' : ''}>${esc(areaShortName(f.sido, a))}</option>`).join('') : `<option value="">시·도 먼저 선택</option>`}</select></div>
+      </div>
+      ${f.sido && f.sigungu ? `<p class="biz-region-picked" id="biz-region-picked">📍 선택 지역: ${esc(f.regionLabel || regionLabelOf(f.sido, f.sigungu))}</p>` : ''}
       <label class="field-label" for="biz-address">매장 주소 <em class="req">필수</em></label>
       <input id="biz-address" class="auth-input" type="text" autocomplete="street-address" placeholder="예: 전남 여수시 이순신광장로 10" value="${esc(f.address)}">
       <label class="field-label" for="biz-photo-input">사업자등록증 사진 첨부 <em class="req">필수</em></label>
@@ -2610,7 +2693,7 @@ function ownerBizListHTML(){
   const editingId = (ui.ownerBiz && ui.ownerBiz.editId) || '';
   return `<div class="biz-list" id="owner-biz-list">${regs.map(r => `<div class="biz-item" data-reg-id="${r.id}" id="owner-biz-item-${r.id}">
     <div class="biz-item-top"><b>${esc(r.name)}</b>${bizStatusBadge(r.status)}</div>
-    <dl class="biz-dl"><dt>대표자명</dt><dd>${esc(r.rep)}</dd><dt>사업자번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd><dt>업종</dt><dd>${esc(r.bizType)}</dd><dt>신청일</dt><dd>${dateLabel(r.createdAt)}</dd></dl>
+    <dl class="biz-dl"><dt>대표자명</dt><dd>${esc(r.rep)}</dd><dt>대표자 휴대폰</dt><dd>${esc(formatTelInput(r.ownerPhone) || '-')}</dd><dt>사업자번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd><dt>업종</dt><dd>${esc(r.bizType)}</dd><dt>지역</dt><dd>${esc(r.regionLabel || regionLabelOf(r.sido || '', r.sigungu || '') || '-')}</dd><dt>신청일</dt><dd>${dateLabel(r.createdAt)}</dd></dl>
     ${r.status === 'rejected' ? `<div class="biz-reason">반려 사유: ${esc(r.rejectReason || '사유 미입력')}</div>` : ''}
     ${r.status === 'approved' ? `<p class="biz-ok-note">${icon('check-circle')} 승인 완료 — 손님 화면(홈·업종·검색)에 노출 중</p>` : (r.status === 'pending' ? `<p class="biz-wait-note">${icon('clock')} 관리자 확인 중 · 승인 전에는 손님 화면에 보이지 않아요</p>` : '')}
     ${transferHistoryLineHTML(r, 'owner-transfer-history')}
@@ -2631,7 +2714,11 @@ function ownerBizListHTML(){
 }
 function editBiz(id){
   const r = (S.bizRegs || []).find(x => x.id === id); if(!r) return;
-  ui.ownerBiz = Object.assign(defaultOwnerBiz(), { editId:r.id, name:r.name, rep:r.rep, bizNo:r.bizNo, tel:r.tel, address:r.address, bizType:r.bizType, photo:r.photo, photoName:r.photoName || '사업자등록증', info:'' });
+  const rg = parseAddressRegion(r.address || '');
+  const esido = r.sido || (REGION_TREE.some(p => p.key === rg.prov) ? rg.prov : '');
+  const esigungu = r.sigungu || (esido ? rg.area : '');
+  const earea = r.regionArea || (esido && esigungu ? regionAreaFor(esido, esigungu) : '');
+  ui.ownerBiz = Object.assign(defaultOwnerBiz(), { editId:r.id, name:r.name, rep:r.rep, ownerPhone:r.ownerPhone || '', bizNo:r.bizNo, tel:r.tel, address:r.address, sido:esido, sigungu:esigungu, regionArea:earea, regionLabel:r.regionLabel || (esido && esigungu ? regionLabelOf(esido, esigungu) : ''), bizType:(BIZ_TYPES.some(b => b.key === r.bizType) ? r.bizType : '호텔'), photo:r.photo, photoName:r.photoName || '사업자등록증', info:'' });
   renderModalKeepScroll();
   const el = document.getElementById('owner-biz-sec'); const sh = document.querySelector('#modal-root .sheet');
   if(el && sh){ try{ const sr = sh.getBoundingClientRect(), er = el.getBoundingClientRect(); sh.scrollTop += (er.top - sr.top) - 4; }catch(e){} }
@@ -2780,10 +2867,14 @@ function ownerBizSubmit(){
   f.error = ''; f.info = '';
   const name = String(f.name || '').trim(), rep = String(f.rep || '').trim(), address = String(f.address || '').trim();
   const bizNo = String(f.bizNo || '').replace(/[^0-9]/g, ''), tel = String(f.tel || '').replace(/[^0-9]/g, '');
+  const ownerPhone = String(f.ownerPhone || '').replace(/[^0-9]/g, '');
   if(!name){ f.error = '상호를 입력해 주세요.'; renderModalKeepScroll(); return; }
   if(!rep){ f.error = '대표자명을 입력해 주세요.'; renderModalKeepScroll(); return; }
+  if(!(ownerPhone.length === 10 || ownerPhone.length === 11)){ f.error = '대표자 휴대폰번호를 정확히 입력해 주세요.'; renderModalKeepScroll(); return; }
   if(bizNo.length !== 10){ f.error = '사업자등록번호 10자리를 입력해 주세요. (예: 123-45-67890)'; renderModalKeepScroll(); return; }
   if(tel.length < 9 || tel.length > 11){ f.error = '매장 전화번호를 정확히 입력해 주세요. (예: 061-123-4567)'; renderModalKeepScroll(); return; }
+  if(!f.sido){ f.error = '시·도를 선택해 주세요.'; renderModalKeepScroll(); return; }
+  if(!f.sigungu || !f.regionArea){ f.error = '시·군·구를 선택해 주세요.'; renderModalKeepScroll(); return; }
   if(address.length < 5){ f.error = '매장 주소를 입력해 주세요. (예: 전남 여수시 이순신광장로 10)'; renderModalKeepScroll(); return; }
   if(!BIZ_TYPES.some(b => b.key === f.bizType)){ f.error = '업종을 선택해 주세요.'; renderModalKeepScroll(); return; }
   if(!f.photo){ f.error = '사업자등록증 사진을 첨부해 주세요.'; renderModalKeepScroll(); return; }
@@ -2791,13 +2882,15 @@ function ownerBizSubmit(){
   /* [v15b] 같은 사업자등록번호로 추가 지점 등록은, 그 번호가 이미 승인 완료된 경우에만 허용(자동 승인) */
   if(dup && !(dup.status === 'approved' && isAutoApproveBizNo(bizNo))){ f.error = '같은 사업자등록번호로 이미 신청된 업체가 있어요. (상태: ' + (BIZ_STATUS[dup.status] || dup.status) + ')'; renderModalKeepScroll(); return; }
   const bt = BIZ_TYPES.find(b => b.key === f.bizType) || BIZ_TYPES[0];
+  const regionLabel = f.regionLabel || regionLabelOf(f.sido, f.sigungu);
   if(f.editId){
     const reg = S.bizRegs.find(r => r.id === f.editId);
     if(!reg){ f.error = '수정할 업체를 찾지 못했어요.'; renderModalKeepScroll(); return; }
     const wasRejected = reg.status === 'rejected';
     const wasApproved = reg.status === 'approved';
     const bizChanged = bizNo !== reg.bizNo;
-    reg.name = name; reg.rep = rep; reg.bizNo = bizNo; reg.tel = tel; reg.address = address; reg.bizType = bt.key; reg.category = bt.cat;
+    reg.name = name; reg.rep = rep; reg.ownerPhone = ownerPhone; reg.bizNo = bizNo; reg.tel = tel; reg.address = address; reg.bizType = bt.key; reg.category = bt.cat;
+    reg.sido = f.sido; reg.sigungu = f.sigungu; reg.regionArea = f.regionArea; reg.regionLabel = regionLabel;
     reg.photo = f.photo; reg.photoName = f.photoName || '사업자등록증'; reg.updatedAt = Date.now();
     let switchedToPending = false, autoApproved = false;
     if(wasRejected){ reg.status = 'pending'; reg.rejectReason = ''; reg.reviewedAt = 0; }
@@ -2819,7 +2912,7 @@ function ownerBizSubmit(){
   }
   /* [v15b] 첫 등록은 승인 대기, 첫 승인 뒤 같은 사업자등록번호 추가 등록은 자동 승인 */
   const auto = isAutoApproveBizNo(bizNo);
-  S.bizRegs.unshift({ id:'b' + Date.now(), name, rep, bizNo, tel, address, bizType:bt.key, category:bt.cat, status: auto ? 'approved' : 'pending', rejectReason:'', photo:f.photo, photoName:f.photoName || '사업자등록증', createdAt: Date.now(), reviewedAt: auto ? Date.now() : 0, autoApproved: auto, ownerKey: userKeyOf(S.user), inviteCode: makeInviteCode(), staff: [] });
+  S.bizRegs.unshift({ id:'b' + Date.now(), name, rep, ownerPhone, bizNo, tel, address, sido:f.sido, sigungu:f.sigungu, regionArea:f.regionArea, regionLabel, bizType:bt.key, category:bt.cat, status: auto ? 'approved' : 'pending', rejectReason:'', photo:f.photo, photoName:f.photoName || '사업자등록증', createdAt: Date.now(), reviewedAt: auto ? Date.now() : 0, autoApproved: auto, ownerKey: userKeyOf(S.user), inviteCode: makeInviteCode(), staff: [] });
   save(); hydrateBizStores();
   const keepInfo = auto ? '인증된 업체 · 승인 없이 바로 등록됐어요. 지금부터 손님 화면에 노출돼요.'
     : (isVerifiedBizOwner(bizNo) ? '사업자등록번호가 기존 승인 번호와 달라서 관리자 재승인이 필요해요. 승인 전에는 손님 화면에 보이지 않아요.' : '업체 등록을 신청했어요. 지금은 승인 대기 상태라 손님 화면에는 보이지 않아요.');
@@ -2987,9 +3080,11 @@ function adminBizCardHTML(r){
     <div class="biz-item-top"><b>${esc(r.name)}</b><span id="admin-biz-status-${r.id}">${bizStatusBadge(r.status)}</span></div>
     <dl class="biz-dl">
       <dt>대표자명</dt><dd>${esc(r.rep)}</dd>
+      <dt>대표자 휴대폰</dt><dd id="admin-biz-owner-phone-${r.id}">${esc(formatTelInput(r.ownerPhone) || '-')}</dd>
       <dt>사업자등록번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd>
       <dt>업종</dt><dd>${esc(r.bizType)}</dd>
       <dt>매장 전화</dt><dd>${esc(formatTelInput(r.tel))}</dd>
+      <dt>지역</dt><dd id="admin-biz-region-${r.id}">${esc(r.regionLabel || regionLabelOf(r.sido || '', r.sigungu || '') || '-')}</dd>
       <dt>매장 주소</dt><dd>${esc(r.address)}</dd>
       <dt>신청일</dt><dd>${dateLabel(r.createdAt)} · 시안용 데모(이 기기 저장)</dd>
     </dl>
@@ -3636,7 +3731,7 @@ function openLogin(){
 function openWishlist(){ openModal('wishlist'); }
 function openOwner(){
   const defStore = storeById('yeosu-bada-table') || STORES[0];
-  ui.owner = { storeId: defStore.id, value:'', timeDeal:false, sh:14, eh:16, days:ALL_DAYS.slice(), minParty:2, error:'' };
+  ui.owner = { storeId: defStore.id, value:'', timeDeal:false, sh:14, eh:16, days:ALL_DAYS.slice(), minParty:2, petFriendly:false, error:'' };
   ui.ownerBiz = defaultOwnerBiz();
   ui.ownerStaff = defaultOwnerStaff();
   ui.bizPhoto = null;
@@ -3792,16 +3887,19 @@ function registerCoupon(){
   const partyStore = isPartyStore(st);
   const minRaw = o.minParty == null ? 2 : Number(o.minParty);
   if(partyStore && !(minRaw >= 2)){ o.error = '1인은 제외돼요. 2명 이상으로 선택해 주세요.'; renderModalKeepScroll(); return; }
+  const rg = storeRegionInfo(st);
   const c = { id:'custom-' + Date.now(), storeId:st.id, storeName:st.name, category:st.category, type:'amount',
     rate: 0, amount: val, limit: 0,
     startHour: isTd ? Number(o.sh) : null, endHour: isTd ? Number(o.eh) : null,
     minParty: partyStore ? Math.max(2, Number(o.minParty) || 2) : null,
     excludeSingle: partyStore,
+    petFriendly: !!o.petFriendly,
+    sido: rg.sido, sigungu: rg.sigungu, regionLabel: rg.regionLabel,
     validDays:14, pack:false, timeDeal: isTd, desc: isTd ? '사장님 등록 타임특가' : '사장님 등록 쿠폰', allowedDays:o.days.slice().sort((a,b) => a - b) };
   S.customCoupons = S.customCoupons || [];
   S.customCoupons.push(c);
   save();
-  o.error = ''; o.value = '';
+  o.error = ''; o.value = ''; o.petFriendly = false;
   render(); renderModalKeepScroll();
   toast(isTd ? '타임특가가 등록되었어요. 홈 오늘의 타임특가에 바로 보여요.' : '쿠폰이 등록되었어요. 손님 화면에 바로 보여요.');
 }
@@ -3985,6 +4083,7 @@ document.addEventListener('click', e => {
     }
     case 'submitReview': submitReview(); break;
     case 'ownerKind': syncOwnerInputs(); if(ui.owner){ ui.owner.timeDeal = t.dataset.val === 'timedeal'; ui.owner.error = ''; } renderModalKeepScroll(); break;
+    case 'ownerPetToggle': syncOwnerInputs(); if(ui.owner){ ui.owner.petFriendly = !ui.owner.petFriendly; ui.owner.error = ''; } renderModalKeepScroll(); break;
     case 'ownerMinParty': syncOwnerInputs(); if(!ui.owner) break; { const mp = Math.floor(Number(t.dataset.val)); ui.owner.minParty = (mp >= 2) ? Math.min(6, mp) : 2; ui.owner.error = ''; } renderModalKeepScroll(); break;
     case 'ownerDay': {
       syncOwnerInputs(); if(!ui.owner) break;
@@ -4015,6 +4114,7 @@ document.addEventListener('input', e => {
     if(el.id === 'biz-name' || el.id === 'biz-rep' || el.id === 'biz-address'){ f[el.id === 'biz-name' ? 'name' : (el.id === 'biz-rep' ? 'rep' : 'address')] = el.value; return; }
     if(el.id === 'biz-no'){ const d = el.value.replace(/[^0-9]/g, '').slice(0, 10); f.bizNo = d; el.value = bizNoFormat(d); if(el.value.replace(/[^0-9]/g, '').length === 10 || el.value === '') syncOwnerVerifyBanner(); return; }
     if(el.id === 'biz-tel'){ const d = el.value.replace(/[^0-9]/g, '').slice(0, 11); f.tel = d; el.value = formatTelInput(d); return; }
+    if(el.id === 'biz-owner-phone'){ const d = el.value.replace(/[^0-9]/g, '').slice(0, 11); f.ownerPhone = d; el.value = formatTelInput(d); return; }
     return;
   }
   if(el.id === 'staff-join-code'){ if(ui.ownerStaff){ ui.ownerStaff.joinCode = el.value; if(ui.ownerStaff.error){ ui.ownerStaff.error = ''; const er = document.getElementById('staff-error'); if(er) er.remove(); } } return; }
@@ -4055,6 +4155,8 @@ document.addEventListener('change', e => {
   const el = e.target;
   if(el.id === 'auth-su-privacy'){ if(!ui.auth) ui.auth = defaultAuth(); ui.auth.suPrivacy = !!el.checked; if(el.checked && ui.auth.error){ ui.auth.error = ''; const er = document.getElementById('auth-error'); if(er) er.remove(); } return; }
   if(el.id === 'biz-type'){ if(ui.ownerBiz){ ui.ownerBiz.bizType = el.value; ui.ownerBiz.error = ''; } return; }
+  if(el.id === 'biz-sido'){ const f = ui.ownerBiz; if(!f) return; f.sido = el.value; f.sigungu = ''; f.regionArea = ''; f.regionLabel = ''; f.error = ''; f.info = ''; renderModalKeepScroll(); return; }
+  if(el.id === 'biz-sigungu'){ const f = ui.ownerBiz; if(!f) return; f.regionArea = el.value; f.sigungu = el.value ? areaShortName(f.sido, el.value) : ''; f.regionLabel = regionLabelOf(f.sido, f.sigungu); f.error = ''; f.info = ''; renderModalKeepScroll(); return; }
   if(el.id === 'staff-reg'){ const st = ui.ownerStaff || (ui.ownerStaff = defaultOwnerStaff()); st.regId = el.value; st.error = ''; st.notice = ''; renderModalKeepScroll(); return; }
   if(el.id === 'admin-transfer-target'){ const adm = setAdminState(); adm.transferTarget = el.value; adm.transferError = ''; renderModalKeepScroll(); return; }
   if(el.id === 'admin-transfer-keep'){ const adm = setAdminState(); adm.transferKeep = !!el.checked; return; }
