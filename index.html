@@ -718,6 +718,24 @@ svg.ic{fill:none}
 .reject-box textarea{width:100%; min-height:64px; border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; font-weight:600; resize:vertical; outline:none}
 .reject-box textarea:focus{border-color:var(--coral)}
 .reject-box .biz-actions{margin-top:7px}
+.biz-rep-warn{margin:8px 0 4px; display:flex; align-items:flex-start; gap:6px; background:#FFF7E6; border:1px solid #FCD79A; border-radius:11px; padding:9px 11px; font-size:12px; font-weight:800; color:#92400E; line-height:1.5}
+.biz-rep-warn .ic{width:15px; height:15px; margin-top:2px; flex:0 0 auto}
+.biz-rep-warn b{font-weight:900; color:#7C2D12}
+.transfer-box{margin-top:8px; background:#fff; border:1px solid #BFDBFE; border-radius:10px; padding:9px 10px}
+.transfer-box label{display:block; font-size:12px; font-weight:800; color:var(--blue-dark); margin-bottom:5px}
+.transfer-box .tf-cur{margin:0 0 8px; font-size:11.5px; font-weight:700; color:var(--ink-2); line-height:1.5; overflow-wrap:anywhere}
+.transfer-box .tf-cur span{color:var(--muted); margin-right:4px}
+.transfer-box .tf-cur b{font-weight:900; color:var(--ink)}
+.transfer-box select,.transfer-box input[type="text"]{width:100%; height:40px; border:1.5px solid var(--line); border-radius:10px; padding:0 10px; font-size:13px; font-weight:600; outline:none; background:#fff}
+.transfer-box select:focus,.transfer-box input[type="text"]:focus{border-color:var(--blue)}
+.transfer-box .tf-gap{margin-top:8px}
+.transfer-box .tf-keep{display:flex; align-items:flex-start; gap:7px; margin:9px 0 0; font-size:12px; font-weight:800; color:var(--ink-2); line-height:1.45; cursor:pointer}
+.transfer-box .tf-keep input{width:17px; height:17px; margin:1px 0 0; flex:0 0 auto; accent-color:var(--blue)}
+.transfer-box .tf-keep small{display:block; font-size:11px; font-weight:600; color:var(--muted)}
+.transfer-box .biz-actions{margin-top:8px}
+.transfer-box .tf-note{margin:6px 0 0; font-size:10.5px; font-weight:700; color:var(--muted-2)}
+.transfer-history{margin:7px 0 0; background:#EFF5FF; border:1px solid #BFDBFE; color:var(--blue-dark); border-radius:9px; padding:6px 9px; font-size:11.5px; font-weight:700; line-height:1.45; overflow-wrap:anywhere}
+.transfer-history .ic{width:12px; height:12px; vertical-align:-2px; margin-right:2px}
 .overlay.bpv-ov{z-index:230; background:rgba(8,14,30,.9); align-items:center; justify-content:center; padding:16px}
 .bpv-box{width:100%; max-width:680px; display:flex; flex-direction:column; gap:10px}
 .bpv-head{display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff}
@@ -2453,7 +2471,7 @@ function formatTelInput(v){
 function defaultOwnerBiz(){ return { editId:'', confirmDeleteId:'', name:'', rep:'', bizNo:'', tel:'', address:'', bizType:'호텔', photo:'', photoName:'', error:'', info:'' }; }
 function defaultOwnerStaff(){ return { regId:'', name:'', account:'', error:'', notice:'' }; }
 function makeInviteCode(){ const cs = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 6; i++) s += cs[Math.floor(Math.random() * cs.length)]; return 'DK-' + s; }
-function defaultAdmin(){ return { tab:'biz', filter:'pending', query:'', rejectFor:null, rejectReason:'', rejectError:'' }; }
+function defaultAdmin(){ return { tab:'biz', filter:'pending', query:'', rejectFor:null, rejectReason:'', rejectError:'', transferFor:null, transferTarget:'', transferManual:'', transferKeep:true, transferReason:'', transferError:'' }; }
 function normProvinceToken(tok){
   const map = { '서울특별시':'서울','서울시':'서울','서울':'서울','부산광역시':'부산','부산시':'부산','부산':'부산','대구광역시':'대구','대구시':'대구','대구':'대구','인천광역시':'인천','인천시':'인천','인천':'인천','광주광역시':'광주','광주시':'광주','광주':'광주','대전광역시':'대전','대전시':'대전','대전':'대전','울산광역시':'울산','울산시':'울산','울산':'울산','세종특별자치시':'세종','세종시':'세종','세종':'세종','경기도':'경기','경기':'경기','강원특별자치도':'강원','강원도':'강원','강원':'강원','충청북도':'충북','충북':'충북','충청남도':'충남','충남':'충남','전북특별자치도':'전북','전라북도':'전북','전북':'전북','전라남도':'전남','전남':'전남','경상북도':'경북','경북':'경북','경상남도':'경남','경남':'경남','제주특별자치도':'제주','제주도':'제주','제주시':'제주','제주':'제주' };
   return map[String(tok || '').trim()] || '';
@@ -2500,6 +2518,7 @@ function ownerBizFormHTML(){
   const editing = !!f.editId;
   return `<section class="owner-sec" id="owner-biz-sec" style="border-top:none; margin-top:4px; padding-top:0">
     <div class="biz-sec-head"><h4>${icon('store')} ${editing ? '업체 정보 수정' : '업체 등록 · 승인 신청'}</h4><span>${editing ? `<span class="biz-edit-badge" id="biz-edit-badge">${icon('edit')} 수정 중</span> ` : ''}<span class="biz-demo-chip">시안용 데모(이 기기 저장)</span></span></div>
+    ${editing ? '' : `<div class="biz-rep-warn" id="biz-rep-warn" role="note">${icon('info')}<span><b>대표자 또는 매장 관리자가 등록할 수 있으며, 추후 대표 권한 이관도 가능합니다.</b> 반드시 대표자의 허락을 받고 등록해 주세요.</span></div>`}
     <p class="biz-sec-note">${icon('info')} <span>사업자등록증을 첨부해 신청하면 <b>승인 대기</b>로 저장되고, 관리자가 <b>승인</b>하기 전에는 손님 화면(홈·업종·검색)에 보이지 않아요. 국세청 사업자 상태는 <b>API 연동 예정</b>이라 지금은 관리자가 수동 확인해요.</span></p>
     <div class="biz-form" id="owner-biz-form">
       <label class="field-label" for="biz-name">상호 <em class="req">필수</em></label>
@@ -2537,6 +2556,7 @@ function ownerBizListHTML(){
     <dl class="biz-dl"><dt>대표자명</dt><dd>${esc(r.rep)}</dd><dt>사업자번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd><dt>업종</dt><dd>${esc(r.bizType)}</dd><dt>신청일</dt><dd>${dateLabel(r.createdAt)}</dd></dl>
     ${r.status === 'rejected' ? `<div class="biz-reason">반려 사유: ${esc(r.rejectReason || '사유 미입력')}</div>` : ''}
     ${r.status === 'approved' ? `<p class="biz-ok-note">${icon('check-circle')} 승인 완료 — 손님 화면(홈·업종·검색)에 노출 중</p>` : (r.status === 'pending' ? `<p class="biz-wait-note">${icon('clock')} 관리자 확인 중 · 승인 전에는 손님 화면에 보이지 않아요</p>` : '')}
+    ${transferHistoryLineHTML(r, 'owner-transfer-history')}
     <div class="biz-photo-card"><img src="${r.photo}" alt="${esc(r.name)} 사업자등록증"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="reg" data-id="${r.id}">${icon('search')} 사업자등록증 보기</button></div>
     ${editingId === r.id ? `<p class="biz-edit-badge" id="biz-edit-mark-${r.id}" style="margin-top:7px">${icon('edit')} 위 입력창에서 수정 중이에요</p>` : ''}
     <div class="biz-actions biz-owner-actions">
@@ -2772,6 +2792,124 @@ function bizPhotoOverlayHTML(){
 function setAdminState(){ if(!ui.admin) ui.admin = defaultAdmin(); return ui.admin; }
 function openAdmin(){ ui.admin = defaultAdmin(); ui.bizPhoto = null; openModal('admin'); }
 function bizStatusBadge(st){ return `<span class="v15-badge ${st}">${BIZ_STATUS[st] || st}</span>`; }
+/* [v17e] 대표 권한 이관 (관리자 · localStorage 데모) */
+function memberKeyLabel(key){
+  const k = String(key || ''); if(!k) return '-';
+  if(k.indexOf('local:') === 0) return k.slice(6);
+  if(k.indexOf('social:') === 0){ const pr = k.slice(7); return ((SOCIAL[pr] && SOCIAL[pr].label) || pr) + ' 간편로그인'; }
+  return k;
+}
+function transferHistoryLineHTML(r, idPrefix){
+  const list = (r && Array.isArray(r.transferHistory)) ? r.transferHistory : [];
+  if(!list.length) return '';
+  const h = list[list.length - 1];
+  return `<p class="transfer-history" id="${idPrefix}-${r.id}">${icon('refresh')} 이관됨 · ${esc(dateLabel(h.at))} · ${esc(memberKeyLabel(h.fromKey))} → ${esc(h.toName || memberKeyLabel(h.toKey))}${h.keepPrevAsStaff ? ' (기존 대표 직원 유지)' : ' (기존 대표 권한 해제)'}${h.reason ? ' · ' + esc(h.reason) : ''}</p>`;
+}
+function adminMemberByKey(key){
+  const k = String(key || ''); if(!k) return null;
+  return adminMembers().find(m => m.key === k) || null;
+}
+function transferTargetInfo(reg, key){
+  const m = adminMemberByKey(key);
+  if(m) return { name: m.name || m.loginId || key, account: m.loginId || key };
+  const st = (reg && Array.isArray(reg.staff)) ? reg.staff.find(x => x && x.memberKey === key) : null;
+  if(st) return { name: st.name || key, account: st.account || key };
+  return { name: memberKeyLabel(key), account: key };
+}
+function adminTransferCandidates(reg){
+  const out = []; const seen = {};
+  const prev = (reg && reg.ownerKey) || '';
+  ((reg && Array.isArray(reg.staff)) ? reg.staff : []).forEach(s => {
+    const k = s && s.memberKey; if(!k || k === prev || seen[k]) return; seen[k] = 1;
+    out.push({ key:k, name:s.name || k, sub:'직원 · ' + (s.account || k) });
+  });
+  adminMembers().filter(m => !m.sample).forEach(m => {
+    if(!m.key || m.key === prev || seen[m.key]) return; seen[m.key] = 1;
+    out.push({ key:m.key, name:m.name || m.loginId || m.key, sub:(m.loginId || '-') + ' · ' + (m.providerLabel || '회원') });
+  });
+  return out;
+}
+function normalizeTransferKey(raw){
+  let v = String(raw || '').trim().toLowerCase();
+  if(!v) return '';
+  if(v.indexOf(':') < 0) v = 'local:' + v.replace(/^@/, '');
+  return v;
+}
+function adminTransferBoxHTML(reg){
+  const adm = setAdminState();
+  const cur = reg.ownerKey ? transferTargetInfo(reg, reg.ownerKey) : null;
+  const curLabel = cur ? (cur.name + ' (' + memberKeyLabel(reg.ownerKey) + ')') : '대표 계정 없음';
+  const cands = adminTransferCandidates(reg);
+  const manual = adm.transferTarget === '__manual__';
+  const opts = cands.map(c => `<option value="${esc(c.key)}" ${adm.transferTarget === c.key ? 'selected' : ''}>${esc(c.name)} — ${esc(c.sub)}</option>`).join('');
+  return `<div class="transfer-box" id="admin-transfer-box" data-reg-id="${reg.id}">
+      <p class="tf-cur" id="admin-transfer-cur"><span>현재 대표 계정</span><b>${esc(curLabel)}</b><span>· 대표자명 ${esc(reg.rep || '-')}</span></p>
+      <label for="admin-transfer-target">새 대표 계정</label>
+      <select id="admin-transfer-target" aria-label="새 대표 계정 선택">
+        <option value="" ${adm.transferTarget ? '' : 'selected'}>새 대표 계정을 선택해 주세요</option>
+        ${opts}
+        <option value="__manual__" ${manual ? 'selected' : ''}>직접 입력 (아이디 또는 계정 키)</option>
+      </select>
+      ${manual ? `<input id="admin-transfer-manual" class="tf-gap" type="text" autocomplete="off" placeholder="아이디 (예: newowner) 또는 local:아이디 · social:kakao" value="${esc(adm.transferManual || '')}" aria-label="새 대표 계정 직접 입력">` : ''}
+      <label class="tf-keep" for="admin-transfer-keep"><input id="admin-transfer-keep" type="checkbox" ${adm.transferKeep ? 'checked' : ''}><span>기존 대표를 직원으로 유지<small>체크를 풀면 기존 대표의 사장님 권한을 해제합니다.</small></span></label>
+      <label class="tf-gap" for="admin-transfer-reason">이관 사유 (선택)</label>
+      <input id="admin-transfer-reason" type="text" maxlength="80" autocomplete="off" placeholder="예: 실제 대표자 확인 완료" value="${esc(adm.transferReason || '')}">
+      ${adm.transferError ? `<p class="rv-error" id="admin-transfer-error" role="alert">${esc(adm.transferError)}</p>` : ''}
+      <div class="biz-actions">
+        <button type="button" class="btn btn-blue" data-action="adminTransferSubmit" data-id="${reg.id}" id="admin-transfer-submit-${reg.id}">${icon('check')} 이관 확정</button>
+        <button type="button" class="btn btn-ghost" data-action="adminTransferCancel" id="admin-transfer-cancel">취소</button>
+      </div>
+      <p class="tf-note">시안용 데모 · 이 기기 저장</p>
+    </div>`;
+}
+function startTransfer(id){
+  const adm = setAdminState();
+  const r = (S.bizRegs || []).find(x => x.id === id); if(!r) return;
+  if(adm.transferFor !== id){
+    adm.transferFor = id; adm.transferTarget = ''; adm.transferManual = ''; adm.transferKeep = true; adm.transferReason = ''; adm.transferError = '';
+    adm.rejectFor = null; adm.rejectError = '';
+  }
+  renderModalKeepScroll();
+  const box = document.getElementById('admin-transfer-box');
+  if(box && box.scrollIntoView){ try{ box.scrollIntoView({ block:'nearest' }); }catch(e){} }
+}
+function cancelTransfer(){
+  const adm = setAdminState();
+  adm.transferFor = null; adm.transferTarget = ''; adm.transferManual = ''; adm.transferKeep = true; adm.transferReason = ''; adm.transferError = '';
+  renderModalKeepScroll();
+}
+function doTransfer(id){
+  const adm = setAdminState();
+  const r = (S.bizRegs || []).find(x => x.id === id); if(!r) return;
+  const prevKey = r.ownerKey || '';
+  let newKey = '';
+  if(adm.transferTarget === '__manual__'){
+    newKey = normalizeTransferKey(adm.transferManual);
+    if(!newKey){ adm.transferError = '새 대표 계정을 입력해 주세요.'; renderModalKeepScroll(); return; }
+    if(!/^(local:[a-z0-9_.@-]{2,30}|social:(kakao|naver|google))$/.test(newKey)){ adm.transferError = '계정 형식이 올바르지 않아요. 아이디 또는 local:아이디 · social:kakao 형식으로 입력해 주세요.'; renderModalKeepScroll(); return; }
+  } else {
+    newKey = String(adm.transferTarget || '').trim().toLowerCase();
+    if(!newKey){ adm.transferError = '새 대표 계정을 선택해 주세요.'; renderModalKeepScroll(); return; }
+  }
+  if(newKey === prevKey){ adm.transferError = '이미 현재 대표로 등록된 계정이에요.'; renderModalKeepScroll(); return; }
+  const keepPrev = !!adm.transferKeep;
+  const reason = String(adm.transferReason || '').trim().slice(0, 80);
+  const toInfo = transferTargetInfo(r, newKey);
+  const prevInfo = prevKey ? transferTargetInfo(r, prevKey) : null;
+  r.staff = Array.isArray(r.staff) ? r.staff : [];
+  r.staff = r.staff.filter(x => !(x && x.memberKey === newKey));
+  if(keepPrev && prevKey){
+    const exists = r.staff.some(x => x && x.memberKey === prevKey);
+    if(!exists) r.staff.push({ id:'st' + Date.now() + Math.floor(Math.random() * 100), name:(prevInfo && prevInfo.name) || r.rep || '이전 대표', account:(prevInfo && prevInfo.account) || prevKey, role:'staff', memberKey: prevKey, addedAt: Date.now(), transferredFromOwner:true });
+  }
+  r.ownerKey = newKey;
+  r.transferHistory = Array.isArray(r.transferHistory) ? r.transferHistory : [];
+  r.transferHistory.push({ at: Date.now(), fromKey: prevKey, toKey: newKey, toName: toInfo.name || newKey, keepPrevAsStaff: keepPrev, reason: reason });
+  save(); hydrateBizStores();
+  adm.transferFor = null; adm.transferTarget = ''; adm.transferManual = ''; adm.transferKeep = true; adm.transferReason = ''; adm.transferError = '';
+  render(); renderModalKeepScroll();
+  toast(r.name + ' 대표 권한을 ' + (toInfo.name || newKey) + '님으로 이관했어요');
+}
 function adminBizTabHTML(){
   const adm = setAdminState();
   const regs = S.bizRegs || [];
@@ -2802,6 +2940,7 @@ function adminBizCardHTML(r){
     ${r.status === 'rejected' ? `<div class="biz-reason">반려 사유: ${esc(r.rejectReason || '사유 미입력')}</div>` : ''}
     ${r.status === 'approved' ? `<p class="biz-ok-note">${icon('check-circle')} 승인 완료 — 손님 화면(홈·업종·검색)에 바로 노출 중</p>` : ''}
     ${photo}
+    ${transferHistoryLineHTML(r, 'admin-transfer-history')}
     ${rejecting ? `<div class="reject-box" id="admin-reject-box">
       <label for="admin-reject-reason">반려 사유를 입력해 주세요</label>
       <textarea id="admin-reject-reason" maxlength="200" placeholder="예: 사업자등록증 사진이 흐려 확인할 수 없어요">${esc(adm.rejectReason || '')}</textarea>
@@ -2811,9 +2950,11 @@ function adminBizCardHTML(r){
         <button type="button" class="btn btn-ghost" data-action="adminRejectCancel" id="admin-reject-cancel">취소</button>
       </div>
     </div>` : ''}
+    ${adm.transferFor === r.id ? adminTransferBoxHTML(r) : ''}
     <div class="biz-actions">
       ${r.status !== 'approved' ? `<button type="button" class="btn btn-blue" data-action="adminApprove" data-id="${r.id}" id="admin-approve-${r.id}">${icon('check')} 승인</button>` : ''}
       ${r.status !== 'rejected' && !rejecting ? `<button type="button" class="btn btn-line" data-action="adminRejectStart" data-id="${r.id}" id="admin-reject-${r.id}">${icon('x')} 반려</button>` : ''}
+      <button type="button" class="btn btn-line" data-action="adminTransferStart" data-id="${r.id}" id="admin-transfer-${r.id}">${icon('refresh')} 대표 이관</button>
     </div>
   </div>`;
 }
@@ -2827,6 +2968,7 @@ function approveBiz(id){
 }
 function startReject(id){
   const adm = setAdminState(); adm.rejectFor = id; adm.rejectReason = ''; adm.rejectError = '';
+  adm.transferFor = null; adm.transferError = '';
   renderModalKeepScroll();
   const ta = document.getElementById('admin-reject-reason'); if(ta){ try{ ta.focus({ preventScroll:true }); }catch(e){} }
 }
@@ -3759,12 +3901,15 @@ document.addEventListener('click', e => {
       if(ui.ownerBiz){ ui.ownerBiz.photo = ''; ui.ownerBiz.photoName = ''; ui.ownerBiz.error = ''; ui.ownerBiz.info = ''; renderModalKeepScroll(); toast('첨부한 사진을 삭제했어요'); }
       break;
     }
-    case 'adminTab': { const adm = setAdminState(); adm.tab = t.dataset.tab === 'users' ? 'users' : 'biz'; adm.rejectFor = null; adm.rejectError = ''; renderModal(); break; }
-    case 'adminFilter': { const adm = setAdminState(); adm.filter = t.dataset.val || 'pending'; adm.rejectFor = null; adm.rejectError = ''; renderModal(); break; }
+    case 'adminTab': { const adm = setAdminState(); adm.tab = t.dataset.tab === 'users' ? 'users' : 'biz'; adm.rejectFor = null; adm.rejectError = ''; adm.transferFor = null; adm.transferError = ''; renderModal(); break; }
+    case 'adminFilter': { const adm = setAdminState(); adm.filter = t.dataset.val || 'pending'; adm.rejectFor = null; adm.rejectError = ''; adm.transferFor = null; adm.transferError = ''; renderModal(); break; }
     case 'adminApprove': approveBiz(t.dataset.id); break;
     case 'adminRejectStart': startReject(t.dataset.id); break;
     case 'adminRejectCancel': cancelReject(); break;
     case 'adminRejectSubmit': doReject(t.dataset.id); break;
+    case 'adminTransferStart': startTransfer(t.dataset.id); break;
+    case 'adminTransferCancel': cancelTransfer(); break;
+    case 'adminTransferSubmit': doTransfer(t.dataset.id); break;
     case 'adminCsv': downloadAdminCsv(); break;
     case 'adminUserClear': { const adm = setAdminState(); adm.query = ''; const inp = document.getElementById('admin-user-search'); if(inp){ inp.value = ''; inp.focus(); } renderAdminUsersList(); break; }
     case 'setReviewStar': {
@@ -3807,6 +3952,8 @@ document.addEventListener('input', e => {
   if(el.id === 'staff-join-code'){ if(ui.ownerStaff){ ui.ownerStaff.joinCode = el.value; if(ui.ownerStaff.error){ ui.ownerStaff.error = ''; const er = document.getElementById('staff-error'); if(er) er.remove(); } } return; }
   if(el.id === 'admin-user-search'){ const adm = setAdminState(); adm.query = el.value; renderAdminUsersList(); return; }
   if(el.id === 'admin-reject-reason'){ if(ui.admin){ ui.admin.rejectReason = el.value; if(ui.admin.rejectError){ ui.admin.rejectError = ''; const er = document.getElementById('admin-reject-error'); if(er) er.remove(); } } return; }
+  if(el.id === 'admin-transfer-manual'){ const adm = setAdminState(); adm.transferManual = el.value; if(adm.transferError){ adm.transferError = ''; const er = document.getElementById('admin-transfer-error'); if(er) er.remove(); } return; }
+  if(el.id === 'admin-transfer-reason'){ const adm = setAdminState(); adm.transferReason = el.value; return; }
   if(el.id === 'my-phone-input'){
     const pe = ui.myPhone || (ui.myPhone = { editing:true, value:'', error:'' });
     const digits = phoneDigits(el.value).slice(0, 11);
@@ -3845,6 +3992,8 @@ document.addEventListener('change', e => {
   if(el.id === 'auth-su-privacy'){ if(!ui.auth) ui.auth = defaultAuth(); ui.auth.suPrivacy = !!el.checked; if(el.checked && ui.auth.error){ ui.auth.error = ''; const er = document.getElementById('auth-error'); if(er) er.remove(); } return; }
   if(el.id === 'biz-type'){ if(ui.ownerBiz){ ui.ownerBiz.bizType = el.value; ui.ownerBiz.error = ''; } return; }
   if(el.id === 'staff-reg'){ const st = ui.ownerStaff || (ui.ownerStaff = defaultOwnerStaff()); st.regId = el.value; st.error = ''; st.notice = ''; renderModalKeepScroll(); return; }
+  if(el.id === 'admin-transfer-target'){ const adm = setAdminState(); adm.transferTarget = el.value; adm.transferError = ''; renderModalKeepScroll(); return; }
+  if(el.id === 'admin-transfer-keep'){ const adm = setAdminState(); adm.transferKeep = !!el.checked; return; }
   if(el.id === 'biz-photo-input'){ const file = el.files && el.files[0]; if(file) setBizPhotoFromFile(file); return; }
   if(el.id === 'owner-store'){ syncOwnerInputs(); if(ui.owner){ ui.owner.storeId = el.value; ui.owner.error = ''; } renderModalKeepScroll(); return; }
   if(el.id === 'owner-sh'){ if(ui.owner){ ui.owner.sh = Number(el.value); } updateOwnerPreview(); return; }
