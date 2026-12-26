@@ -833,11 +833,12 @@ body.intro-on{overflow:hidden}
 .np-ico .ic{width:15px; height:15px}
 .np-feat-t{font-size:12.3px; line-height:1.32; font-weight:800; color:var(--ink-2); letter-spacing:-.025em; word-break:keep-all}
 /* v17c: 아랫줄 '업체' 섹션 라벨 + 수수료 무료 주황 포인트 (박스 크기·모양은 윗줄과 동일) */
-.np-sec{display:flex; align-items:center; gap:8px; margin:14px 0 8px; font-size:11.5px; font-weight:900; color:#B45309; letter-spacing:-.01em}
-.np-sec::before,.np-sec::after{content:''; flex:1 1 0; height:1px; background:linear-gradient(90deg, rgba(249,115,22,.05), rgba(249,115,22,.38))}
+/* v17d: 구분 라벨 문구를 '업체 회원 무료 입점 안내'로 한 줄 확대 (14px·800, 아이콘 14px) */
+.np-sec{display:flex; align-items:center; gap:8px; margin:14px 0 8px; font-size:14px; font-weight:800; line-height:1.2; color:#B45309; letter-spacing:-.01em; white-space:nowrap}
+.np-sec::before,.np-sec::after{content:''; flex:1 1 0; min-width:0; height:1px; background:linear-gradient(90deg, rgba(249,115,22,.05), rgba(249,115,22,.38))}
 .np-sec::after{background:linear-gradient(90deg, rgba(249,115,22,.38), rgba(249,115,22,.05))}
-.np-sec span{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px}
-.np-sec .ic{width:12px; height:12px; color:#F97316}
+.np-sec span{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.np-sec .ic{width:14px; height:14px; flex:0 0 auto; color:#F97316}
 .np-feat.fee{background:linear-gradient(180deg,#FFF9F3 0%,#FFF1E3 100%); border-color:#FDBA74; box-shadow:0 3px 10px rgba(249,115,22,.14)}
 .np-feat.fee .np-ico{background:#FFE3C9; color:#F97316}
 .np-feat.fee .np-feat-t{color:#C2410C; font-weight:900}
@@ -3043,7 +3044,7 @@ function introPopupHTML(){
         <ul class="np-feats" id="np-feats-user">
           ${feats.map(featHTML).join('')}
         </ul>
-        <div class="np-sec" role="separator" aria-label="업체"><span>${icon('store')} 업체</span></div>
+        <div class="np-sec" role="separator" aria-label="업체 회원 무료 입점 안내"><span>${icon('store')} 업체 회원 무료 입점 안내</span></div>
         <ul class="np-feats np-feats-biz" id="np-feats-biz">
           ${bizFeats.map(featHTML).join('')}
         </ul>
