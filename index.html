@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="theme-color" content="#2563EB">
+<meta name="theme-color" content="#0B1533">
 <meta name="description" content="다까까 · 리조트·호텔·모텔·펜션·캠핑·식당·카페·반려견동반 할인쿠폰을 한 곳에서.">
 <title>다까까 · 할인쿠폰</title>
 <meta name="application-name" content="다까까">
@@ -1019,6 +1019,14 @@ body.intro-on{overflow:hidden}
   .intro[data-mode="detail"] .intro-next, .intro[data-mode="detail"] .intro-finish{height:calc(46 * var(--u))}
   .intro[data-mode="detail"] .intro-owner-link{height:calc(32 * var(--u))}
 }
+/* [v17k] 회원 탈퇴 · 확인 모달 */
+.my-withdraw{display:flex; justify-content:center; margin-top:6px}
+.my-withdraw-btn{display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 12px; font-size:11.5px; font-weight:700; color:var(--muted-2); text-decoration:underline; text-underline-offset:3px}
+.my-withdraw-btn .ic{width:13px; height:13px}
+.wd-list{margin:8px 0 4px; padding:10px 12px 10px 26px; background:#fff; border:1px solid var(--line-2); border-radius:10px; font-size:12px; color:var(--ink-2); line-height:1.6; list-style:disc}
+.wd-list li{font-weight:600}
+.wd-actions{margin-top:10px; display:flex; flex-direction:column; gap:8px}
+@media (min-width:900px){ .my-withdraw{max-width:760px} }
 </style>
 </head>
 <body>
@@ -1338,8 +1346,8 @@ function storeDocFromReg(r){
   return { bizRegId: r.id, ownerUid: r.ownerUid || fbUserUid() || '', ownerKey: r.ownerKey || userKeyOf(S.user),
     name: r.name, cat: r.category, category: r.category, prov: st.prov, area: st.area, sgg: st.sgg || st.area, dong: st.dong || '', regionLabel: st.regionLabel || '', regionArea: r.regionArea || '',
     location: st.location || st.address || '', address: r.address || '', petFriendly: !!st.petFriendly, active: true,
-    bizType: r.bizType || '', bizNo: r.bizNo || '', tel: r.tel || '', phone: st.phone || '', hours: st.hours || '',
-    rep: r.rep || '', ownerPhone: r.ownerPhone || '', cover: st.cover || 'g-teal', tags: st.tags || [], photos: st.photos || [], items: [],
+    bizType: r.bizType || '', tel: r.tel || '', phone: st.phone || '', hours: st.hours || '',
+    cover: st.cover || 'g-teal', tags: st.tags || [], photos: st.photos || [], items: [],
     allowedDays: ALL_DAYS.slice(), couponEnabled: false, rating: 0, reviews: 0, createdAt: r.createdAt || Date.now(), updatedAt: Date.now() };
 }
 function fbSet(col, id, data, tag, msg){
@@ -1563,12 +1571,20 @@ function fbAuthStateHandle(user){
 }
 function fbInitAuth(){
   if(!FB.ready) return;
+  /* [v17k] 자동 로그인 유지 방식 명시: 기기(local) 저장 */
+  let persistP = null;
   try{
-    FB.auth.onAuthStateChanged(user => {
-      if(FB._authBusy > 0){ setTimeout(() => { if(FB._authBusy <= 0) fbAuthStateHandle(user); }, 700); return; }
-      fbAuthStateHandle(user);
-    });
-  }catch(e){ fbWarn('auth-init', e, 'Firebase 로그인 연결에 실패했어요.'); }
+    const persistMode = (firebase.auth && firebase.auth.Auth && firebase.auth.Auth.Persistence) ? firebase.auth.Auth.Persistence.LOCAL : 'local';
+    persistP = FB.auth.setPersistence(persistMode);
+  }catch(e){}
+  Promise.resolve(persistP).catch(() => {}).then(() => {
+    try{
+      FB.auth.onAuthStateChanged(user => {
+        if(FB._authBusy > 0){ setTimeout(() => { if(FB._authBusy <= 0) fbAuthStateHandle(user); }, 700); return; }
+        fbAuthStateHandle(user);
+      });
+    }catch(e){ fbWarn('auth-init', e, 'Firebase 로그인 연결에 실패했어요.'); }
+  });
 }
 
 /* ---------- utils ---------- */
@@ -1578,7 +1594,16 @@ const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp
 const fmt = n => Math.round(Number(n) || 0).toLocaleString('ko-KR');
 const won = n => fmt(n) + '원';
 function icon(name, cls){ return `<svg class="ic ${cls || ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`; }
-function photoSrc(id){ return './assets/' + id + '.webp'; }
+/* 이미지 주소 화이트리스트: 사업자등록증(data:image 래스터) · https · 로컬 assets 만 허용 (속성 주입 차단) */
+function safeImgSrc(v){
+  const s = String(v == null ? '' : v).trim();
+  if(!s) return '';
+  if(/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+  if(/^https:\/\/[^\s"'<>\\]+$/i.test(s)) return s;
+  if(/^(?:\.\/|\/)?assets\/[A-Za-z0-9._\/-]+$/.test(s)) return s;
+  return '';
+}
+function photoSrc(id){ return './assets/' + String(id == null ? '' : id).replace(/[^A-Za-z0-9_-]/g, '') + '.webp'; }
 function dateLabel(ts){ const d = new Date(ts); const p = n => String(n).padStart(2,'0'); return d.getFullYear() + '.' + p(d.getMonth()+1) + '.' + p(d.getDate()); }
 function catGroupOf(c){ return c; }
 function isPartyStore(st){ return !!st && PARTY_CATS.includes(st.category); }
@@ -1780,7 +1805,7 @@ const ui = {
   nearby:{ coords:null, status:'idle' },
   use:null, reviewStars:5, reviewDraft:'', reviewError:'', owner:null,
   regionPick:null, fpTab:null, lbDir:'', auth:null, pendingClaim:null, loginReason:'',
-  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null, pendingOwnerAfterLogin:false
+  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null, pendingOwnerAfterLogin:false, withdrawError:'', withdrawBusy:false
 };
 
 /* ---------- toast ---------- */
@@ -2015,8 +2040,8 @@ function dealCardHTML(d){
   const priceHTML = info.price > 0
     ? `<span class="dc-price"><span class="dc-orig">정상가 <s>${won(info.price)}</s></span><span class="dc-now">${won(info.finalP)}<small>~</small></span><span class="dc-off">${won(info.disc)} 할인</span></span>`
     : `<span class="dc-price solo"><span class="dc-off">${won(eff.amount)} 할인</span></span>`;
-  return `<button type="button" class="deal-card" data-action="openStore" data-id="${st.id}" data-entry="timedeal" aria-label="${esc(st.name)} 타임특가">
-    <span class="deal-cover"><img src="${photoSrc(st.photos[0])}" alt="" loading="lazy"><span class="chip-region">${regionBadge}</span><span class="chip-td">${icon('flame')} 타임특가</span></span>
+  return `<button type="button" class="deal-card" data-action="openStore" data-id="${esc(st.id)}" data-entry="timedeal" aria-label="${esc(st.name)} 타임특가">
+    <span class="deal-cover"><img src="${esc(safeImgSrc(photoSrc(st.photos[0])))}" alt="" loading="lazy"><span class="chip-region">${regionBadge}</span><span class="chip-td">${icon('flame')} 타임특가</span></span>
     <span class="dc-body">
       <span class="dc-store">${esc(st.category)} · ${esc(st.name)}</span>
       <span class="dc-title">${esc(d.title)}</span>
@@ -2055,9 +2080,9 @@ function storeCardHTML(st, opts){
   const s = cardSummary(st);
   const td = storeTimedeal(st);
   const lp = storeLocParts(st);
-  return `<button type="button" class="store-card" data-action="openStore" data-id="${st.id}" data-entry="normal" aria-label="${esc(st.name)} 상세 보기">
+  return `<button type="button" class="store-card" data-action="openStore" data-id="${esc(st.id)}" data-entry="normal" aria-label="${esc(st.name)} 상세 보기">
     <span class="sc-img">
-      <img src="${photoSrc(st.photos[0])}" alt="" loading="lazy">
+      <img src="${esc(safeImgSrc(photoSrc(st.photos[0])))}" alt="" loading="lazy">
       <span class="chip-region">${icon('pin')} ${esc(st.prov)} · ${esc(st.area)}</span>
       ${td ? `<span class="chip-td">${icon('flame')} 타임특가</span>` : ''}
       ${opts.km != null ? `<span class="chip-dist">${icon('nav')} ${fmtDist(opts.km)}</span>` : ''}
@@ -2193,7 +2218,7 @@ function offerHTML(st, def, opts){
     </div>
     ${owned
       ? `<div class="claim-wrap"><button type="button" class="claim-btn done" disabled>${icon('check')} 받음</button><button type="button" class="tiny-link" data-action="goCoupons">쿠폰함 가기</button></div>`
-      : `<button type="button" class="claim-btn" data-action="claimCoupon" data-id="${st.id}" data-def="${def.id}">${icon('ticket')} 쿠폰 받기</button>`}
+      : `<button type="button" class="claim-btn" data-action="claimCoupon" data-id="${esc(st.id)}" data-def="${esc(def.id)}">${icon('ticket')} 쿠폰 받기</button>`}
   </div>`;
 }
 function priceSectionHTML(st, eff, isTd){
@@ -2254,9 +2279,9 @@ function detailHTML(){
   const offersHTML = offers.length ? offers.join('') : `<div class="notice-box">${icon('info')} <span>아직 쿠폰이 등록되지 않은 업체예요.</span></div>`;
   return `<div class="detail-in" role="dialog" aria-modal="true" aria-label="${esc(st.name)} 상세">
     <div class="gallery">
-      <button type="button" class="g-main" data-action="openFullPhotos" aria-label="${esc(st.name)} 사진 전체 보기"><img src="${photoSrc(photos[idx])}" alt="${esc(st.name)} 사진 ${idx + 1}" draggable="false"></button>
+      <button type="button" class="g-main" data-action="openFullPhotos" aria-label="${esc(st.name)} 사진 전체 보기"><img src="${esc(safeImgSrc(photoSrc(photos[idx])))}" alt="${esc(st.name)} 사진 ${idx + 1}" draggable="false"></button>
       <button type="button" class="g-back" data-action="closeDetail" aria-label="뒤로가기">${icon('arrow-left')}</button>
-      <button type="button" class="g-wish ${wished ? 'on' : ''}" data-action="toggleWish" data-id="${st.id}" data-wish-id="${st.id}" aria-label="${wished ? '찜 해제' : '찜하기'}" aria-pressed="${wished}">${icon('heart')}</button>
+      <button type="button" class="g-wish ${wished ? 'on' : ''}" data-action="toggleWish" data-id="${esc(st.id)}" data-wish-id="${esc(st.id)}" aria-label="${wished ? '찜 해제' : '찜하기'}" aria-pressed="${wished}">${icon('heart')}</button>
       <button type="button" class="g-all" data-action="openFullPhotos" aria-label="전체 사진 열기">${icon('image')} 사진 전체 보기</button>
       ${photos.length > 1 ? `<button type="button" class="g-nav left" data-action="photoPrev" aria-label="이전 사진">${icon('chev-l')}</button><button type="button" class="g-nav right" data-action="photoNext" aria-label="다음 사진">${icon('chev-r')}</button>` : ''}
       <span class="g-count">${idx + 1} / ${photos.length}</span>
@@ -2287,7 +2312,7 @@ function walletCardHTML(w){
   const isUsed = w.status === 'used';
   const petOn = couponPetFriendly(def, st);
   const regLabel = def.regionLabel || '';
-  return `<article class="coupon-card ${isUsed ? 'used' : ''}" data-uid="${w.uid}">
+  return `<article class="coupon-card ${isUsed ? 'used' : ''}" data-uid="${esc(w.uid)}">
     <div class="cc-top"><span class="cc-badge ${isTd ? 'td' : ''}">${isTd ? icon('flame') + ' 타임특가' : '일반 쿠폰'}</span><span class="cc-store">${esc(st.name)}</span>${petOn ? `<span class="cc-pet">🐾 반려견동반</span>` : ''}</div>
     <div class="cc-main">
       <div class="cc-left">
@@ -2298,8 +2323,8 @@ function walletCardHTML(w){
     </div>
     ${isUsed ? `<div class="cc-used">${icon('check-circle')} ${dateLabel(w.usedAt)} 사용 완료 · 결제 ${won(w.payAmount)} · ${won(w.discount)} 할인 · 최종 결제 ${won(w.finalAmount)}</div>` : ''}
     <div class="cc-actions">
-      ${isUsed ? '' : `<button type="button" class="btn btn-coral cc-use use-btn" data-action="openUse" data-uid="${w.uid}">${icon('ticket')} 사용하기</button>`}
-      <button type="button" class="btn btn-ghost cc-del del-btn" data-action="deleteCoupon" data-uid="${w.uid}">${icon('trash')} 삭제</button>
+      ${isUsed ? '' : `<button type="button" class="btn btn-coral cc-use use-btn" data-action="openUse" data-uid="${esc(w.uid)}">${icon('ticket')} 사용하기</button>`}
+      <button type="button" class="btn btn-ghost cc-del del-btn" data-action="deleteCoupon" data-uid="${esc(w.uid)}">${icon('trash')} 삭제</button>
     </div>
   </article>`;
 }
@@ -2361,7 +2386,8 @@ function viewMy(){
   </div>
   <div class="owner-link"><button type="button" class="owner-link-btn" data-action="openOwner">사장님 전용 (쿠폰 등록 · QR) ${icon('chev-r')}</button></div>
   ${isAdminUser() ? `<div class="admin-link"><button type="button" class="admin-link-btn" id="admin-menu-link" data-action="openAdmin">관리자 메뉴</button></div>` : ''}
-  <div class="intro-replay"><button type="button" class="intro-replay-btn" id="intro-replay-btn" data-action="introReplay">${icon('info')} 서비스 안내 다시 보기</button></div>`;
+  <div class="intro-replay"><button type="button" class="intro-replay-btn" id="intro-replay-btn" data-action="introReplay">${icon('info')} 서비스 안내 다시 보기</button></div>
+  ${u ? `<div class="my-withdraw"><button type="button" class="my-withdraw-btn" id="my-withdraw-btn" data-action="askWithdraw">${icon('logout')} 회원 탈퇴</button></div>` : ''}`;
 }
 
 /* =========================================================
@@ -2430,7 +2456,7 @@ function loginModalHTML(){
     body = a.pwStep === 2 ? `<div class="auth-form" id="auth-form-findpw2">
       <p class="auth-desc"><b>${esc(a.foundId)}</b> 계정 확인 완료! 새로 사용할 비밀번호를 입력해 주세요.</p>
       <label class="field-label" for="auth-new-pw">새 비밀번호</label>
-      <input id="auth-new-pw" class="auth-input" type="password" autocomplete="new-password" placeholder="새 비밀번호 (4자 이상)" value="${esc(a.newPw)}">
+      <input id="auth-new-pw" class="auth-input" type="password" autocomplete="new-password" placeholder="새 비밀번호 (6자 이상)" value="${esc(a.newPw)}">
       <label class="field-label" for="auth-new-pw2">새 비밀번호 확인</label>
       <input id="auth-new-pw2" class="auth-input" type="password" autocomplete="new-password" placeholder="새 비밀번호를 한 번 더" value="${esc(a.newPw2)}">
       ${authMsgHTML(a)}
@@ -2468,7 +2494,7 @@ function loginModalHTML(){
       <input id="auth-su-id" class="auth-input" type="email" inputmode="email" autocomplete="email" placeholder="예: name@example.com" value="${esc(a.suId)}">
       <p class="auth-example">이메일 주소로 가입해요. 아이디만 입력하면 가입할 수 없어요.</p>
       <label class="field-label" for="auth-su-pw">비밀번호</label>
-      <input id="auth-su-pw" class="auth-input" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" value="${esc(a.suPw)}">
+      <input id="auth-su-pw" class="auth-input" type="password" autocomplete="new-password" placeholder="비밀번호 (6자 이상)" value="${esc(a.suPw)}">
       <label class="field-label" for="auth-su-pw2">비밀번호 확인</label>
       <input id="auth-su-pw2" class="auth-input" type="password" autocomplete="new-password" placeholder="비밀번호를 한 번 더" value="${esc(a.suPw2)}">
       <label class="field-label" for="auth-su-name">이름(닉네임)</label>
@@ -2589,7 +2615,7 @@ function wishlistModalHTML(){
     <div class="sheet-head"><h3>${icon('heart')} 찜한 업체 <small>${list.length}곳</small></h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
     ${list.length ? `<div class="wish-list">${list.map(st => {
       const s = cardSummary(st);
-      return `<div class="wish-item"><button type="button" class="wish-main" data-action="openStoreFromModal" data-id="${st.id}"><img src="${photoSrc(st.photos[0])}" alt=""><span class="wi-info"><b>${esc(st.name)}</b><small>${esc(st.category)} · ${esc(st.prov)} · ${esc(st.area)} · ★ ${st.rating}</small><em>${s.none ? '쿠폰 준비 중' : ('쿠폰 적용가 ' + won(s.finalP) + '~')}</em></span></button><button type="button" class="wi-heart on" data-action="toggleWish" data-id="${st.id}" data-wish-id="${st.id}" aria-label="찜 해제">${icon('heart')}</button></div>`;
+      return `<div class="wish-item"><button type="button" class="wish-main" data-action="openStoreFromModal" data-id="${esc(st.id)}"><img src="${esc(safeImgSrc(photoSrc(st.photos[0])))}" alt=""><span class="wi-info"><b>${esc(st.name)}</b><small>${esc(st.category)} · ${esc(st.prov)} · ${esc(st.area)} · ★ ${st.rating}</small><em>${s.none ? '쿠폰 준비 중' : ('쿠폰 적용가 ' + won(s.finalP) + '~')}</em></span></button><button type="button" class="wi-heart on" data-action="toggleWish" data-id="${esc(st.id)}" data-wish-id="${esc(st.id)}" aria-label="찜 해제">${icon('heart')}</button></div>`;
     }).join('')}</div>` : `<div class="empty">${icon('heart')}<b>찜한 업체가 없어요</b><span>업체 상세에서 하트를 누르면 여기에 모여요.</span><button type="button" class="btn btn-blue btn-sm" data-action="closeModal">둘러보기</button></div>`}
   </div></div>`;
 }
@@ -2635,7 +2661,22 @@ function qrSvg(text){
 }
 function ownerModalHTML(){
   const o = ui.owner; if(!o) return '';
-  const st = storeById(o.storeId) || STORES[0];
+  const mine = myApprovedStores();
+  const st = mine.find(s => s.id === o.storeId) || mine[0] || null;
+  if(!st){
+    return `<div class="overlay" data-overlay="1"><div class="sheet wide" role="dialog" aria-modal="true" aria-label="사장님 전용">
+    <div class="sheet-head"><h3>${icon('store')} 사장님 전용</h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
+    <p class="sheet-sub">매장 정보 확인 · 쿠폰 등록 · 매장 QR을 한곳에서 관리해요.</p>
+    <div id="owner-verify-wrap">${ownerVerifyBannerHTML()}</div>
+    ${ownerBizFormHTML()}
+    ${ownerStaffHTML()}
+    <section class="owner-sec" id="owner-store-empty">
+      <h4>${icon('store')} 업체 정보</h4>
+      <p class="biz-empty" id="owner-no-store">승인 완료된 본인 매장이 아직 없어요. 위에서 사업자등록증을 첨부해 업체를 등록하면, 관리자 승인 후 이곳에서 쿠폰을 등록하고 매장 QR을 확인할 수 있어요.</p>
+    </section>
+  </div></div>`;
+  }
+  if(o.storeId !== st.id) o.storeId = st.id;
   const rg = storeRegionInfo(st);
   const registered = (S.customCoupons || []).filter(c => c.storeId === st.id);
   const curMin = Math.max(2, Math.floor(Number(o.minParty) || 2));
@@ -2648,7 +2689,7 @@ function ownerModalHTML(){
     <section class="owner-sec" style="border-top:none; margin-top:4px; padding-top:0">
       <h4>${icon('store')} 업체 정보</h4>
       <label class="field-label" for="owner-store" style="margin-top:4px">관리할 매장</label>
-      <select id="owner-store" class="select">${STORES.map(s => `<option value="${s.id}" ${s.id === st.id ? 'selected' : ''}>${esc(s.name)} (${esc(s.prov)} · ${esc(s.area)})</option>`).join('')}</select>
+      <select id="owner-store" class="select">${mine.map(s => `<option value="${esc(s.id)}" ${s.id === st.id ? 'selected' : ''}>${esc(s.name)} (${esc(s.prov)} · ${esc(s.area)})</option>`).join('')}</select>
       <p class="owner-auto-region" id="owner-store-region">📍 자동 적용 지역: <b>${esc(rg.regionLabel || '-')}</b></p>
       <dl class="info-grid"><dt>상호명</dt><dd>${esc(st.name)}</dd><dt>업종</dt><dd>${esc(st.category)}</dd><dt>지역</dt><dd>${esc(rg.regionLabel || '-')}</dd><dt>주소</dt><dd>${esc(st.prov + ' ' + storeLocText(st))}</dd><dt>영업시간</dt><dd>${esc(st.hours || '-')}</dd><dt>연락처</dt><dd>${esc(st.phone || '-')}</dd>${st.ownerPhone ? `<dt>대표자 휴대폰</dt><dd>${esc(formatTelInput(st.ownerPhone))}</dd>` : ''}</dl>
     </section>
@@ -2673,7 +2714,7 @@ function ownerModalHTML(){
       <p class="owner-preview" id="owner-preview">${esc(ownerPreviewText(o, st))}</p>
       ${o.error ? `<p class="rv-error" id="owner-error">${esc(o.error)}</p>` : ''}
       <button type="button" class="btn btn-blue btn-block" data-action="registerCoupon" style="margin-top:10px">${icon('plus')} 이 매장에 쿠폰 등록</button>
-      ${registered.length ? `<div class="owner-registered"><b>등록된 쿠폰 ${registered.length}개</b>${registered.map(c => `<div class="or-item"><span class="or-info">${c.timeDeal ? `<span class="or-td-badge">${icon('flame')} 타임특가</span>` : ''}${c.petFriendly ? `<span class="or-pet-badge">🐾 반려견동반</span>` : ''}<span>${esc(ownerCouponLabel(c))}</span></span><button type="button" class="tiny-link danger" data-action="removeCustomCoupon" data-id="${c.id}">삭제</button></div>`).join('')}</div>` : ''}
+      ${registered.length ? `<div class="owner-registered"><b>등록된 쿠폰 ${registered.length}개</b>${registered.map(c => `<div class="or-item"><span class="or-info">${c.timeDeal ? `<span class="or-td-badge">${icon('flame')} 타임특가</span>` : ''}${c.petFriendly ? `<span class="or-pet-badge">🐾 반려견동반</span>` : ''}<span>${esc(ownerCouponLabel(c))}</span></span><button type="button" class="tiny-link danger" data-action="removeCustomCoupon" data-id="${esc(c.id)}">삭제</button></div>`).join('')}</div>` : ''}
     </section>
     <section class="owner-sec">
       <h4>${icon('qr')} 매장 QR 확인</h4>
@@ -2709,7 +2750,7 @@ const PHOTO_ASSET_CLASS = {
   'cafe-burger':          { g:'menu', chip:'버거' }
 };
 const HOTEL_LIKE_CATS = ['호텔','리조트','호텔/리조트','모텔','펜션/풀빌라','캠핑/글램핑'];
-function storePhotos(st){ return ((st && st.photos && st.photos.length) ? st.photos : ['hotel-ocean-room']).map(photoSrc); }
+function storePhotos(st){ return ((st && st.photos && st.photos.length) ? st.photos : ['hotel-ocean-room']).map(id => safeImgSrc(photoSrc(id))); }
 function photoClassOf(pid, hotelLike){
   const id = String(pid || '');
   if(PHOTO_ASSET_CLASS[id]) return PHOTO_ASSET_CLASS[id];
@@ -2728,7 +2769,7 @@ function storePhotoGroups(st){
   const add = (key, label, idx, chip) => {
     if(!buckets.has(key)) buckets.set(key, { key, label, photos: [], chipCounts: new Map() });
     const b = buckets.get(key);
-    b.photos.push({ idx, src: photoSrc(ids[idx]) });
+    b.photos.push({ idx, src: safeImgSrc(photoSrc(ids[idx])) });
     if(chip) b.chipCounts.set(chip, (b.chipCounts.get(chip) || 0) + 1);
   };
   add('cover', '대표사진', coverIdx, '');
@@ -3025,7 +3066,7 @@ function doResetPw(){
   const a = ui.auth; if(!a) return;
   a.error = ''; a.notice = '';
   const pw = String(a.newPw || ''), pw2 = String(a.newPw2 || '');
-  if(pw.length < 4){ a.error = '새 비밀번호는 4자 이상 입력해 주세요.'; renderModal(); return; }
+  if(pw.length < 6){ a.error = '새 비밀번호는 6자 이상 입력해 주세요.'; renderModal(); return; }
   if(pw !== pw2){ a.error = '새 비밀번호 확인이 일치하지 않아요.'; renderModal(); return; }
   const acc = findAccountById(a.foundId);
   if(!acc){ a.error = '계정을 다시 확인해 주세요.'; renderModal(); return; }
@@ -3055,6 +3096,15 @@ function userKeyOf(u){ if(!u) return ''; if(u.provider === 'firebase') return 'f
 function ownerApprovedRegsOf(){
   const key = userKeyOf(S.user); if(!key) return [];
   return (S.bizRegs || []).filter(r => r && r.status === 'approved' && (r.ownerKey === key || (Array.isArray(r.staff) && r.staff.some(x => x && x.memberKey === key))));
+}
+/* [v17k] 사장님 화면 '관리할 매장' 후보 — 관리자는 전체, 일반 사장님은 본인 소유(승인) 매장만 */
+function myApprovedStores(){
+  if(!S.user) return [];
+  if(isAdminUser()) return STORES.slice();
+  const regs = ownerApprovedRegsOf();
+  const regIds = new Set(regs.map(r => r.id));
+  const uid = fbUserUid();
+  return STORES.filter(s => !!s && ((s.fromBizReg && regIds.has(s.fromBizReg)) || (!!uid && s.ownerUid === uid)));
 }
 function approvedRegByBizNo(bizNo){
   const d = String(bizNo || '').replace(/[^0-9]/g, ''); if(d.length !== 10) return null;
@@ -3175,7 +3225,7 @@ function ownerBizFormHTML(){
   const f = ui.ownerBiz || (ui.ownerBiz = defaultOwnerBiz());
   const sigunguAreas = f.sido ? regionTreeFor(f.sido) : [];
   const thumb = f.photo
-    ? `<div class="biz-photo-thumb" id="biz-photo-thumb"><img src="${f.photo}" alt="사업자등록증 썸네일 미리보기"><div class="biz-photo-meta"><b>${esc(f.photoName || '사업자등록증')}</b><span>첨부됨 · 시안용 데모(이 기기 저장)</span><div class="biz-photo-actions"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="form" id="biz-photo-open">${icon('search')} 큰 이미지 보기</button><button type="button" class="btn btn-ghost btn-sm" data-action="removeBizPhoto" id="biz-photo-remove">삭제</button></div></div></div>`
+    ? `<div class="biz-photo-thumb" id="biz-photo-thumb"><img src="${esc(safeImgSrc(f.photo))}" alt="사업자등록증 썸네일 미리보기"><div class="biz-photo-meta"><b>${esc(f.photoName || '사업자등록증')}</b><span>첨부됨 · 시안용 데모(이 기기 저장)</span><div class="biz-photo-actions"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="form" id="biz-photo-open">${icon('search')} 큰 이미지 보기</button><button type="button" class="btn btn-ghost btn-sm" data-action="removeBizPhoto" id="biz-photo-remove">삭제</button></div></div></div>`
     : `<p class="demo-note" id="biz-photo-empty">${icon('image')} <span>사업자등록증 사진(JPG·PNG)을 첨부해 주세요. 썸네일로 미리 보여 드려요.</span></p>`;
   const editing = !!f.editId;
   return `<section class="owner-sec" id="owner-biz-sec" style="border-top:none; margin-top:4px; padding-top:0">
@@ -3221,23 +3271,23 @@ function ownerBizListHTML(){
   if(!regs.length) return `<p class="biz-empty" id="owner-biz-empty">아직 등록 신청한 업체가 없어요. 위에서 업체를 등록하면 승인 현황이 여기에 표시돼요.</p>`;
   const confId = (ui.ownerBiz && ui.ownerBiz.confirmDeleteId) || '';
   const editingId = (ui.ownerBiz && ui.ownerBiz.editId) || '';
-  return `<div class="biz-list" id="owner-biz-list">${regs.map(r => `<div class="biz-item" data-reg-id="${r.id}" id="owner-biz-item-${r.id}">
+  return `<div class="biz-list" id="owner-biz-list">${regs.map(r => `<div class="biz-item" data-reg-id="${esc(r.id)}" id="owner-biz-item-${esc(r.id)}">
     <div class="biz-item-top"><b>${esc(r.name)}</b>${bizStatusBadge(r.status)}</div>
     <dl class="biz-dl"><dt>대표자명</dt><dd>${esc(r.rep)}</dd><dt>대표자 휴대폰</dt><dd>${esc(formatTelInput(r.ownerPhone) || '-')}</dd><dt>사업자번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd><dt>업종</dt><dd>${esc(r.bizType)}</dd><dt>지역</dt><dd>${esc(r.regionLabel || regionLabelOf(r.sido || '', r.sigungu || '') || '-')}</dd><dt>신청일</dt><dd>${dateLabel(r.createdAt)}</dd></dl>
     ${r.status === 'rejected' ? `<div class="biz-reason">반려 사유: ${esc(r.rejectReason || '사유 미입력')}</div>` : ''}
     ${r.status === 'approved' ? `<p class="biz-ok-note">${icon('check-circle')} 승인 완료 — 손님 화면(홈·업종·검색)에 노출 중</p>` : (r.status === 'pending' ? `<p class="biz-wait-note">${icon('clock')} 관리자 확인 중 · 승인 전에는 손님 화면에 보이지 않아요</p>` : '')}
     ${transferHistoryLineHTML(r, 'owner-transfer-history')}
-    <div class="biz-photo-card"><img src="${r.photo}" alt="${esc(r.name)} 사업자등록증"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="reg" data-id="${r.id}">${icon('search')} 사업자등록증 보기</button></div>
-    ${editingId === r.id ? `<p class="biz-edit-badge" id="biz-edit-mark-${r.id}" style="margin-top:7px">${icon('edit')} 위 입력창에서 수정 중이에요</p>` : ''}
+    <div class="biz-photo-card"><img src="${esc(safeImgSrc(r.photo))}" alt="${esc(r.name)} 사업자등록증"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="reg" data-id="${esc(r.id)}">${icon('search')} 사업자등록증 보기</button></div>
+    ${editingId === r.id ? `<p class="biz-edit-badge" id="biz-edit-mark-${esc(r.id)}" style="margin-top:7px">${icon('edit')} 위 입력창에서 수정 중이에요</p>` : ''}
     <div class="biz-actions biz-owner-actions">
-      <button type="button" class="btn btn-line btn-sm" data-action="editBiz" data-id="${r.id}" id="biz-edit-${r.id}">${icon('edit')} 수정</button>
-      <button type="button" class="btn btn-line btn-sm danger" data-action="askDeleteBiz" data-id="${r.id}" id="biz-delete-${r.id}">${icon('trash')} 삭제</button>
+      <button type="button" class="btn btn-line btn-sm" data-action="editBiz" data-id="${esc(r.id)}" id="biz-edit-${esc(r.id)}">${icon('edit')} 수정</button>
+      <button type="button" class="btn btn-line btn-sm danger" data-action="askDeleteBiz" data-id="${esc(r.id)}" id="biz-delete-${esc(r.id)}">${icon('trash')} 삭제</button>
     </div>
-    ${confId === r.id ? `<div class="biz-confirm" id="biz-delete-confirm-${r.id}">
+    ${confId === r.id ? `<div class="biz-confirm" id="biz-delete-confirm-${esc(r.id)}">
       <span>이 업체를 삭제할까요? 삭제하면 손님 화면에서도 바로 사라져요.</span>
       <div class="biz-actions">
-        <button type="button" class="btn btn-coral btn-sm" data-action="deleteBiz" data-id="${r.id}" id="biz-delete-ok-${r.id}">삭제 확인</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="cancelDeleteBiz" id="biz-delete-cancel-${r.id}">취소</button>
+        <button type="button" class="btn btn-coral btn-sm" data-action="deleteBiz" data-id="${esc(r.id)}" id="biz-delete-ok-${esc(r.id)}">삭제 확인</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="cancelDeleteBiz" id="biz-delete-cancel-${esc(r.id)}">취소</button>
       </div>
     </div>` : ''}
   </div>`).join('')}</div>`;
@@ -3295,7 +3345,7 @@ function ownerStaffHTML(){
   return `<section class="owner-sec" id="owner-staff-sec">
     <div class="biz-sec-head"><h4>${icon('users')} 직원 관리</h4><span class="biz-demo-chip">시안용 데모(이 기기 저장)</span></div>
     ${perm}
-    ${regs.length > 1 ? `<label class="field-label" for="staff-reg">대상 업체</label><select id="staff-reg" class="select">${regs.map(r => `<option value="${r.id}" ${r.id === reg.id ? 'selected' : ''}>${esc(r.name)} (${BIZ_STATUS[r.status] || r.status})</option>`).join('')}</select>` : `<p class="staff-reg-line" id="staff-reg-line"><span>대상 업체</span><b>${esc(reg.name)}</b>${bizStatusBadge(reg.status)}</p>`}
+    ${regs.length > 1 ? `<label class="field-label" for="staff-reg">대상 업체</label><select id="staff-reg" class="select">${regs.map(r => `<option value="${esc(r.id)}" ${r.id === reg.id ? 'selected' : ''}>${esc(r.name)} (${BIZ_STATUS[r.status] || r.status})</option>`).join('')}</select>` : `<p class="staff-reg-line" id="staff-reg-line"><span>대상 업체</span><b>${esc(reg.name)}</b>${bizStatusBadge(reg.status)}</p>`}
     <div class="staff-invite" id="staff-invite-box">
       <div class="staff-code-line"><span>초대코드</span><b id="staff-invite-code">${esc(code)}</b></div>
       <div class="staff-invite-actions">
@@ -3312,9 +3362,9 @@ function ownerStaffHTML(){
     ${st.error ? `<p class="auth-error" id="staff-error" role="alert">${icon('info')} <span>${esc(st.error)}</span></p>` : ''}
     ${st.notice ? `<p class="auth-notice" id="staff-notice">${icon('check-circle')} <span>${esc(st.notice)}</span></p>` : ''}
     <div class="biz-sec-head" style="margin-top:12px"><h4 style="font-size:13px">직원 목록</h4><span class="biz-edit-badge">직원 해제는 대표만</span></div>
-    <div class="staff-list" id="staff-list">${staff.length ? staff.map(x => `<div class="staff-row" data-staff-id="${x.id}">
+    <div class="staff-list" id="staff-list">${staff.length ? staff.map(x => `<div class="staff-row" data-staff-id="${esc(x.id)}">
       <div class="staff-who"><b>${esc(x.name)}</b><span>${esc(x.account || '-')} · 직원 · ${dateLabel(x.addedAt)} 합류</span></div>
-      <button type="button" class="btn btn-ghost btn-sm danger" data-action="removeStaff" data-id="${x.id}" id="staff-remove-${x.id}">직원 해제</button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-action="removeStaff" data-id="${esc(x.id)}" id="staff-remove-${esc(x.id)}">직원 해제</button>
     </div>`).join('') : `<p class="biz-empty" id="staff-list-empty">아직 합류한 직원이 없어요. 초대코드를 직원에게 전해 보세요.</p>`}</div>
   </section>`;
 }
@@ -3520,8 +3570,8 @@ function ownerBizSubmit(){
 }
 function openBizPhoto(kind, id){
   let src = '', title = '사업자등록증', sub = '';
-  if(kind === 'form' && ui.ownerBiz){ src = ui.ownerBiz.photo; title = ui.ownerBiz.photoName || '사업자등록증'; sub = (ui.ownerBiz.name ? ui.ownerBiz.name + ' · ' : '') + '승인 신청 전 미리보기'; }
-  else { const r = (S.bizRegs || []).find(x => x.id === id); if(r){ src = r.photo; title = r.name + ' 사업자등록증'; sub = (r.rep || '') + ' · ' + bizNoFormat(r.bizNo) + ' · ' + (BIZ_STATUS[r.status] || r.status); } }
+  if(kind === 'form' && ui.ownerBiz){ src = safeImgSrc(ui.ownerBiz.photo); title = ui.ownerBiz.photoName || '사업자등록증'; sub = (ui.ownerBiz.name ? ui.ownerBiz.name + ' · ' : '') + '승인 신청 전 미리보기'; }
+  else { const r = (S.bizRegs || []).find(x => x.id === id); if(r){ src = safeImgSrc(r.photo); title = r.name + ' 사업자등록증'; sub = (r.rep || '') + ' · ' + bizNoFormat(r.bizNo) + ' · ' + (BIZ_STATUS[r.status] || r.status); } }
   if(!src) return;
   ui.bizPhoto = { src, title, sub };
   renderModalKeepScroll();
@@ -3532,7 +3582,7 @@ function bizPhotoOverlayHTML(){
   return `<div class="overlay bpv-ov" data-overlay="1" role="dialog" aria-modal="true" aria-label="사업자등록증 크게 보기">
     <div class="bpv-box">
       <div class="bpv-head"><div><b>${esc(b.title)}</b><span>${esc(b.sub || '')}</span></div><button type="button" class="bpv-x" data-action="closeBizPhoto" id="biz-photo-close" aria-label="사업자등록증 크게 보기 닫기">${icon('x')}</button></div>
-      <img src="${b.src}" alt="${esc(b.title)} 크게 보기" id="biz-photo-large">
+      <img src="${esc(safeImgSrc(b.src))}" alt="${esc(b.title)} 크게 보기" id="biz-photo-large">
       <p class="bpv-cap">시안용 데모(이 기기 저장) — 첨부한 사업자등록증 사진은 이 브라우저에만 보관돼요.</p>
     </div>
   </div>`;
@@ -3556,7 +3606,7 @@ function transferHistoryLineHTML(r, idPrefix){
   const list = (r && Array.isArray(r.transferHistory)) ? r.transferHistory : [];
   if(!list.length) return '';
   const h = list[list.length - 1];
-  return `<p class="transfer-history" id="${idPrefix}-${r.id}">${icon('refresh')} 이관됨 · ${esc(dateLabel(h.at))} · ${esc(memberKeyLabel(h.fromKey))} → ${esc(h.toName || memberKeyLabel(h.toKey))}${h.keepPrevAsStaff ? ' (기존 대표 직원 유지)' : ' (기존 대표 권한 해제)'}${h.reason ? ' · ' + esc(h.reason) : ''}</p>`;
+  return `<p class="transfer-history" id="${idPrefix}-${esc(r.id)}">${icon('refresh')} 이관됨 · ${esc(dateLabel(h.at))} · ${esc(memberKeyLabel(h.fromKey))} → ${esc(h.toName || memberKeyLabel(h.toKey))}${h.keepPrevAsStaff ? ' (기존 대표 직원 유지)' : ' (기존 대표 권한 해제)'}${h.reason ? ' · ' + esc(h.reason) : ''}</p>`;
 }
 function adminMemberByKey(key){
   const k = String(key || ''); if(!k) return null;
@@ -3595,7 +3645,7 @@ function adminTransferBoxHTML(reg){
   const cands = adminTransferCandidates(reg);
   const manual = adm.transferTarget === '__manual__';
   const opts = cands.map(c => `<option value="${esc(c.key)}" ${adm.transferTarget === c.key ? 'selected' : ''}>${esc(c.name)} — ${esc(c.sub)}</option>`).join('');
-  return `<div class="transfer-box" id="admin-transfer-box" data-reg-id="${reg.id}">
+  return `<div class="transfer-box" id="admin-transfer-box" data-reg-id="${esc(reg.id)}">
       <p class="tf-cur" id="admin-transfer-cur"><span>현재 대표 계정</span><b>${esc(curLabel)}</b><span>· 대표자명 ${esc(reg.rep || '-')}</span></p>
       <label for="admin-transfer-target">새 대표 계정</label>
       <select id="admin-transfer-target" aria-label="새 대표 계정 선택">
@@ -3609,7 +3659,7 @@ function adminTransferBoxHTML(reg){
       <input id="admin-transfer-reason" type="text" maxlength="80" autocomplete="off" placeholder="예: 실제 대표자 확인 완료" value="${esc(adm.transferReason || '')}">
       ${adm.transferError ? `<p class="rv-error" id="admin-transfer-error" role="alert">${esc(adm.transferError)}</p>` : ''}
       <div class="biz-actions">
-        <button type="button" class="btn btn-blue" data-action="adminTransferSubmit" data-id="${reg.id}" id="admin-transfer-submit-${reg.id}">${icon('check')} 이관 확정</button>
+        <button type="button" class="btn btn-blue" data-action="adminTransferSubmit" data-id="${esc(reg.id)}" id="admin-transfer-submit-${esc(reg.id)}">${icon('check')} 이관 확정</button>
         <button type="button" class="btn btn-ghost" data-action="adminTransferCancel" id="admin-transfer-cancel">취소</button>
       </div>
       <p class="tf-note">시안용 데모 · 이 기기 저장</p>
@@ -3678,21 +3728,21 @@ function adminBizCardHTML(r){
   const adm = setAdminState();
   const rejecting = adm.rejectFor === r.id;
   const photo = r.photo
-    ? `<div class="biz-photo-card"><img src="${r.photo}" alt="${esc(r.name)} 사업자등록증 썸네일"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="reg" data-id="${r.id}" id="biz-photo-view-${r.id}">${icon('search')} 사업자등록증 크게 보기</button></div>`
+    ? `<div class="biz-photo-card"><img src="${esc(safeImgSrc(r.photo))}" alt="${esc(r.name)} 사업자등록증 썸네일"><button type="button" class="btn btn-line btn-sm" data-action="viewBizPhoto" data-kind="reg" data-id="${esc(r.id)}" id="biz-photo-view-${esc(r.id)}">${icon('search')} 사업자등록증 크게 보기</button></div>`
     : '';
-  return `<div class="biz-item" data-reg-id="${r.id}" id="admin-biz-${r.id}">
-    <div class="biz-item-top"><b>${esc(r.name)}</b><span id="admin-biz-status-${r.id}">${bizStatusBadge(r.status)}</span></div>
+  return `<div class="biz-item" data-reg-id="${esc(r.id)}" id="admin-biz-${esc(r.id)}">
+    <div class="biz-item-top"><b>${esc(r.name)}</b><span id="admin-biz-status-${esc(r.id)}">${bizStatusBadge(r.status)}</span></div>
     <dl class="biz-dl">
       <dt>대표자명</dt><dd>${esc(r.rep)}</dd>
-      <dt>대표자 휴대폰</dt><dd id="admin-biz-owner-phone-${r.id}">${esc(formatTelInput(r.ownerPhone) || '-')}</dd>
+      <dt>대표자 휴대폰</dt><dd id="admin-biz-owner-phone-${esc(r.id)}">${esc(formatTelInput(r.ownerPhone) || '-')}</dd>
       <dt>사업자등록번호</dt><dd>${esc(bizNoFormat(r.bizNo))}</dd>
       <dt>업종</dt><dd>${esc(r.bizType)}</dd>
       <dt>매장 전화</dt><dd>${esc(formatTelInput(r.tel))}</dd>
-      <dt>지역</dt><dd id="admin-biz-region-${r.id}">${esc(r.regionLabel || regionLabelOf(r.sido || '', r.sigungu || '') || '-')}</dd>
+      <dt>지역</dt><dd id="admin-biz-region-${esc(r.id)}">${esc(r.regionLabel || regionLabelOf(r.sido || '', r.sigungu || '') || '-')}</dd>
       <dt>매장 주소</dt><dd>${esc(r.address)}</dd>
       <dt>신청일</dt><dd>${dateLabel(r.createdAt)} · 시안용 데모(이 기기 저장)</dd>
     </dl>
-    <div class="biz-nts-row"><span class="v15-badge nts" id="admin-biz-nts-${r.id}">${icon('shield')} 국세청 사업자 상태: 연동 예정 · 수동 확인</span></div>
+    <div class="biz-nts-row"><span class="v15-badge nts" id="admin-biz-nts-${esc(r.id)}">${icon('shield')} 국세청 사업자 상태: 연동 예정 · 수동 확인</span></div>
     ${r.status === 'rejected' ? `<div class="biz-reason">반려 사유: ${esc(r.rejectReason || '사유 미입력')}</div>` : ''}
     ${r.status === 'approved' ? `<p class="biz-ok-note">${icon('check-circle')} 승인 완료 — 손님 화면(홈·업종·검색)에 바로 노출 중</p>` : ''}
     ${photo}
@@ -3702,15 +3752,15 @@ function adminBizCardHTML(r){
       <textarea id="admin-reject-reason" maxlength="200" placeholder="예: 사업자등록증 사진이 흐려 확인할 수 없어요">${esc(adm.rejectReason || '')}</textarea>
       ${adm.rejectError ? `<p class="rv-error" id="admin-reject-error">${esc(adm.rejectError)}</p>` : ''}
       <div class="biz-actions">
-        <button type="button" class="btn btn-coral" data-action="adminRejectSubmit" data-id="${r.id}" id="admin-reject-submit-${r.id}">반려 처리</button>
+        <button type="button" class="btn btn-coral" data-action="adminRejectSubmit" data-id="${esc(r.id)}" id="admin-reject-submit-${esc(r.id)}">반려 처리</button>
         <button type="button" class="btn btn-ghost" data-action="adminRejectCancel" id="admin-reject-cancel">취소</button>
       </div>
     </div>` : ''}
     ${adm.transferFor === r.id ? adminTransferBoxHTML(r) : ''}
     <div class="biz-actions">
-      ${r.status !== 'approved' ? `<button type="button" class="btn btn-blue" data-action="adminApprove" data-id="${r.id}" id="admin-approve-${r.id}">${icon('check')} 승인</button>` : ''}
-      ${r.status !== 'rejected' && !rejecting ? `<button type="button" class="btn btn-line" data-action="adminRejectStart" data-id="${r.id}" id="admin-reject-${r.id}">${icon('x')} 반려</button>` : ''}
-      <button type="button" class="btn btn-line" data-action="adminTransferStart" data-id="${r.id}" id="admin-transfer-${r.id}">${icon('refresh')} 대표 이관</button>
+      ${r.status !== 'approved' ? `<button type="button" class="btn btn-blue" data-action="adminApprove" data-id="${esc(r.id)}" id="admin-approve-${esc(r.id)}">${icon('check')} 승인</button>` : ''}
+      ${r.status !== 'rejected' && !rejecting ? `<button type="button" class="btn btn-line" data-action="adminRejectStart" data-id="${esc(r.id)}" id="admin-reject-${esc(r.id)}">${icon('x')} 반려</button>` : ''}
+      <button type="button" class="btn btn-line" data-action="adminTransferStart" data-id="${esc(r.id)}" id="admin-transfer-${esc(r.id)}">${icon('refresh')} 대표 이관</button>
     </div>
   </div>`;
 }
@@ -3856,6 +3906,7 @@ function renderModal(){
     }
   }
   else if(ui.modal === 'login') html = loginModalHTML();
+  else if(ui.modal === 'withdraw') html = withdrawModalHTML();
   else if(ui.modal === 'region') html = regionModalHTML();
   else if(ui.modal === 'use') html = useModalHTML();
   else if(ui.modal === 'wishlist') html = wishlistModalHTML();
@@ -4342,8 +4393,9 @@ function openLogin(){
 }
 function openWishlist(){ openModal('wishlist'); }
 function openOwner(){
-  const defStore = storeById('yeosu-bada-table') || STORES[0];
-  ui.owner = { storeId: defStore.id, value:'', timeDeal:false, sh:14, eh:16, days:ALL_DAYS.slice(), minParty:2, petFriendly:false, error:'' };
+  const mine = myApprovedStores();
+  const defStore = mine[0] || null;
+  ui.owner = { storeId: defStore ? defStore.id : '', value:'', timeDeal:false, sh:14, eh:16, days:ALL_DAYS.slice(), minParty:2, petFriendly:false, error:'' };
   ui.ownerBiz = defaultOwnerBiz();
   ui.ownerStaff = defaultOwnerStaff();
   ui.bizPhoto = null;
@@ -4493,6 +4545,73 @@ function logout(){
   if(wasFb && FB.ready){ try{ FB.auth.signOut().catch(err => fbWarn('auth-signout', err)); }catch(e){ fbWarn('auth-signout', e); } }
   render(); toast('로그아웃했어요');
 }
+/* [v17k] 회원 탈퇴 (Apple·Google Play 필수) — 확인 모달 → users/{uid} 삭제 → Auth 계정 삭제 */
+function withdrawModalHTML(){
+  const u = S.user;
+  if(!u) return '';
+  const demo = u.provider !== 'firebase';
+  const who = u.provider === 'firebase' ? (u.email || '') : (u.provider === 'local' ? (u.id || '') : ((SOCIAL[u.provider] ? SOCIAL[u.provider].label + ' 간편로그인' : u.provider)));
+  return `<div class="overlay" data-overlay="1"><div class="sheet" role="dialog" aria-modal="true" aria-label="회원 탈퇴">
+    <div class="sheet-head"><h3>${icon('user')} 회원 탈퇴</h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
+    <p class="auth-desc">정말 탈퇴하시겠어요? <b>${esc(who)}</b> 계정으로 다시 로그인할 수 없어요.</p>
+    <ul class="wd-list">
+      <li>회원 정보(이름·이메일·휴대폰 번호)와 공용 DB의 회원 프로필이 삭제돼요.</li>
+      <li>이 기기 브라우저에 저장된 로그인 상태가 초기화돼요.</li>
+      <li>탈퇴한 계정은 되돌릴 수 없어요.</li>
+    </ul>
+    ${demo ? `<p class="demo-note">${icon('info')} <span>데모·간편로그인 계정은 서버 계정이 없어 이 기기에서 로그아웃만 처리돼요.</span></p>` : ''}
+    ${ui.withdrawError ? `<p class="auth-error" id="withdraw-error" role="alert">${icon('info')} <span>${esc(ui.withdrawError)}</span></p>` : ''}
+    <div class="wd-actions">
+      <button type="button" class="btn btn-coral btn-block" data-action="confirmWithdraw" id="withdraw-confirm-btn">${ui.withdrawBusy ? '탈퇴 처리 중…' : '회원 탈퇴하기'}</button>
+      <button type="button" class="btn btn-ghost btn-block" data-action="closeModal" id="withdraw-cancel-btn">취소</button>
+    </div>
+  </div></div>`;
+}
+function doWithdraw(){
+  const u = S.user; if(!u) return;
+  if(ui.withdrawBusy) return;
+  ui.withdrawError = '';
+  const finish = (msg) => {
+    S.user = null; resetMyPhone(); ui.myPhone = null;
+    save();
+    fbStopWalletListener();
+    ui.withdrawBusy = false; ui.withdrawError = '';
+    /* history.back() 을 쓰는 dismissModal() 대신 상태를 직접 정리한다 — popstate 가 이전 화면(마이)으로 되돌리는 경쟁을 막는다 */
+    ui.modal = null; ui.use = null; ui.owner = null; ui.fpTab = null; ui.bizPhoto = null; ui.admin = null; ui.ownerBiz = null; ui.ownerStaff = null; ui.detail = null; ui.pendingClaim = null; ui.loginReason = '';
+    switchView('home');
+    toast(msg || '회원 탈퇴가 완료되었어요');
+  };
+  /* 데모·간편로그인 계정: 서버 계정이 없으므로 안내 후 로컬 로그아웃 */
+  if(u.provider !== 'firebase'){ finish('회원 탈퇴가 처리되었어요'); return; }
+  if(!FB.ready || !FB.auth.currentUser){ finish('회원 탈퇴가 완료되었어요'); return; }
+  ui.withdrawBusy = true; renderModal();
+  const cur = FB.auth.currentUser;
+  const uid = cur.uid;
+  const userRef = FB.db.collection(FB_COL.users).doc(uid);
+  /* 1) 본인 쿠폰함 문서 → 2) 회원 프로필 문서 → 3) Firebase Auth 계정 삭제 */
+  let p;
+  try{
+    p = userRef.collection(FB_COL.savedCoupons).get().then(snap => {
+      const jobs = []; snap.forEach(d => jobs.push(d.ref.delete().catch(() => {})));
+      return Promise.all(jobs);
+    }).catch(() => {});
+  }catch(e){ p = Promise.resolve(); }
+  p.then(() => userRef.delete().catch(err => {
+      if(String((err && err.code) || '') !== 'not-found') fbWarn('users-delete', err);
+    }))
+    .then(() => cur.delete())
+    .then(() => { finish('회원 탈퇴가 완료되었어요'); })
+    .catch(err => {
+      ui.withdrawBusy = false;
+      const c = String((err && err.code) || '');
+      if(c.indexOf('auth/requires-recent-login') >= 0) ui.withdrawError = '보안을 위해 다시 로그인한 뒤 탈퇴해 주세요.';
+      else if(c.indexOf('auth/network-request-failed') >= 0) ui.withdrawError = '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+      else if(c.indexOf('auth/too-many-requests') >= 0) ui.withdrawError = '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+      else ui.withdrawError = '회원 탈퇴를 처리하지 못했어요' + (c ? ' (' + c.replace('auth/', '') + ')' : '') + '. 잠시 후 다시 시도해 주세요.';
+      console.warn('[다까까 Firebase] 회원 탈퇴 실패:', c, (err && err.message) || '');
+      renderModal();
+    });
+}
 
 /* ---------- detail review ---------- */
 function syncReviewDraft(){ const el = $('#review-text'); if(el) ui.reviewDraft = el.value; }
@@ -4526,6 +4645,8 @@ function registerCoupon(){
   const o = ui.owner; if(!o) return;
   syncOwnerInputs();
   const st = storeById(o.storeId); if(!st) return;
+  /* [v17k] 관리자가 아니면 본인 소유로 승인된 매장에만 등록 가능 (서버 규칙 R2와 동일한 1차 차단) */
+  if(!isAdminUser() && !myApprovedStores().some(s => s.id === st.id)){ o.error = '본인 소유로 승인된 매장만 쿠폰을 등록할 수 있어요.'; renderModalKeepScroll(); return; }
   const val = Number(o.value) || 0;
   const isTd = !!o.timeDeal;
   if(isTd && val < 10000){ o.error = '타임특가는 10,000원 이상 할인으로 입력해 주세요.'; renderModalKeepScroll(); return; }
@@ -4672,6 +4793,8 @@ document.addEventListener('click', e => {
     case 'openWishlist': openWishlist(); break;
     case 'login': login(t.dataset.provider); break;
     case 'logout': logout(); break;
+    case 'askWithdraw': ui.withdrawError = ''; ui.withdrawBusy = false; openModal('withdraw'); break;
+    case 'confirmWithdraw': doWithdraw(); break;
     case 'myPhoneEdit': if(S.user && ui.myPhone){ ui.myPhone.editing = true; ui.myPhone.value = phoneDigits(myPhoneOf(S.user)); ui.myPhone.error = ''; render(); const inp = document.getElementById('my-phone-input'); if(inp){ try{ inp.focus({ preventScroll:true }); }catch(e){} try{ const n = inp.value.length; inp.setSelectionRange(n, n); }catch(e){} } } break;
     case 'myPhoneSave': saveMyPhone(); break;
     case 'myPhoneCancel': resetMyPhone(); render(); break;
