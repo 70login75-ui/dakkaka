@@ -291,6 +291,29 @@ svg.ic{fill:none}
 .my-phone .auth-error{margin-top:8px}
 .mp-note{font-size:11.5px; color:var(--muted-2); margin-top:8px; display:flex; align-items:flex-start; gap:4px; line-height:1.45}
 .mp-note .ic{width:13px; height:13px; margin-top:2px; flex:0 0 auto}
+/* ---------- 마이: 이메일 인증 안내 (v17m) ---------- */
+.my-verify{margin-top:12px; background:#fff; border:1px solid #BFDBFE; border-radius:18px; box-shadow:var(--shadow); padding:13px 14px}
+.my-verify.is-admin{border-color:#FDE68A; background:linear-gradient(180deg,#FFFDF5,#fff)}
+.mv-head{display:flex; align-items:center; gap:9px}
+.mv-ic{width:34px; height:34px; border-radius:11px; background:var(--sky-soft); color:var(--blue-dark); display:grid; place-items:center; flex:0 0 auto}
+.mv-ic .ic{width:18px; height:18px}
+.my-verify.is-admin .mv-ic{background:var(--gold-soft); color:#B45309}
+.mv-title{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.mv-title b{font-size:14px; font-weight:900; letter-spacing:-.02em}
+.mv-title span{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mv-badge{flex:0 0 auto; font-size:10.5px; font-weight:900; color:#B45309; background:var(--gold-soft); border-radius:99px; padding:3px 8px}
+.my-verify:not(.is-admin) .mv-badge{color:var(--blue-dark); background:var(--sky-soft)}
+.mv-desc{font-size:12.5px; color:var(--ink-2); line-height:1.45; margin-top:9px; font-weight:600}
+.mv-actions{display:flex; gap:7px; margin-top:10px}
+.mv-actions .btn{flex:1 1 0; min-width:0; height:40px; padding:0 8px; font-size:12.5px; border-radius:12px; white-space:nowrap}
+.mv-actions .btn .ic{width:14px; height:14px}
+.mv-actions .btn[disabled]{opacity:.55; cursor:default}
+.mv-msg{margin-top:9px; display:flex; align-items:flex-start; gap:5px; font-size:12px; font-weight:700; border-radius:10px; padding:8px 10px; line-height:1.45}
+.mv-msg .ic{width:14px; height:14px; margin-top:2px; flex:0 0 auto}
+.mv-msg.ok{color:#047857; background:#ECFDF5; border:1px solid #A7F3D0}
+.mv-msg.err{color:#DC2626; background:#FEF2F2; border:1px solid #FECACA}
+.mv-msg.info{color:#1D4ED8; background:var(--sky-soft); border:1px solid #BFDBFE}
+.my-verify-done{margin-top:12px}
 .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
 .stat-btn{display:flex; flex-direction:column; align-items:flex-start; gap:2px; background:#fff; border-radius:18px; border:1px solid var(--line-2); box-shadow:var(--shadow); padding:15px 15px 13px; text-align:left}
 .stat-label{font-size:12.5px; font-weight:800; color:var(--muted)}
@@ -677,6 +700,8 @@ svg.ic{fill:none}
   #toast-root{bottom:32px}
   .coupon-list{max-width:760px}
   .my-top{max-width:760px}
+  .my-verify{max-width:760px}
+  .my-verify-done{max-width:760px}
   .stat-grid{max-width:760px}
   .owner-link{max-width:760px}
   .page-head{max-width:none}
@@ -1068,6 +1093,7 @@ body.intro-on{overflow:hidden}
   <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5 7.5-9.5V6L12 3Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-3-5-.5S9.5 8 12 8Zm0 0c1.5-3 5-3 5-.5S14.5 8 12 8Z"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
@@ -1559,7 +1585,7 @@ function fbAuthStateHandle(user){
   FB.user = user || null;
   if(!user){
     fbStopWalletListener();
-    if(S.user && S.user.provider === 'firebase'){ S.user = null; resetMyPhone(); save(); try{ render(); }catch(e){} }
+    if(S.user && S.user.provider === 'firebase'){ S.user = null; resetMyPhone(); ui.myVerify = null; save(); try{ render(); }catch(e){} }
     return;
   }
   fbStartWalletListener(user.uid);
@@ -1805,7 +1831,7 @@ const ui = {
   nearby:{ coords:null, status:'idle' },
   use:null, reviewStars:5, reviewDraft:'', reviewError:'', owner:null,
   regionPick:null, fpTab:null, lbDir:'', auth:null, pendingClaim:null, loginReason:'',
-  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null, pendingOwnerAfterLogin:false, withdrawError:'', withdrawBusy:false
+  myPhone:null, ownerBiz:null, admin:null, bizPhoto:null, pendingOwnerAfterLogin:false, withdrawError:'', withdrawBusy:false, myVerify:null
 };
 
 /* ---------- toast ---------- */
@@ -2348,6 +2374,112 @@ function myPhoneOf(u){
   if(u.provider === 'local'){ const acc = findAccountById(u.id); if(acc && acc.phone) return String(acc.phone); }
   return String(u.phone || '');
 }
+/* ---------- [v17m] 마이: Firebase 이메일 인증 안내 (미인증 Firebase 로그인일 때만 노출) ---------- */
+function myVerifyKey(fu){ return String((fu && fu.uid) || '') + '|' + String((fu && fu.email) || ''); }
+/* 이메일 인증이 필요한 Firebase 로그인 사용자만 반환 (로컬 데모·간편로그인·인증 완료·비로그인은 null) */
+function myVerifyFbUser(){
+  const u = S.user;
+  if(!u || u.provider !== 'firebase') return null;
+  const fu = (FB.ready && FB.auth && FB.auth.currentUser) || FB.user || null;
+  if(!fu || fu.emailVerified === true) return null;
+  if(u.uid && fu.uid && u.uid !== fu.uid) return null;
+  return fu;
+}
+function myVerifyState(fu){
+  const key = myVerifyKey(fu);
+  const st = ui.myVerify || (ui.myVerify = { key:'', msg:'', kind:'info', busy:'', done:false });
+  if(st.key !== key){ st.key = key; st.msg = ''; st.kind = 'info'; st.busy = ''; st.done = false; }
+  return st;
+}
+function myVerifyBoxHTML(){
+  const fu = myVerifyFbUser(); if(!fu) return '';
+  const email = String(fu.email || S.user.email || '');
+  const admin = isAdminEmail(email);
+  const st = myVerifyState(fu);
+  const busy = st.busy || '';
+  const desc = admin ? '관리자 권한을 열려면 이메일 인증을 완료해 주세요.' : '가입한 이메일 주소로 인증 링크를 보내 드려요.';
+  const msgIcon = st.kind === 'ok' ? 'check-circle' : 'info';
+  return `<section class="my-verify${admin ? ' is-admin' : ''}" id="my-verify-box" aria-label="이메일 인증">
+    <div class="mv-head">
+      <span class="mv-ic">${icon('mail')}</span>
+      <div class="mv-title"><b>이메일 인증이 필요해요</b><span>${esc(email)}</span></div>
+      <span class="mv-badge">미인증</span>
+    </div>
+    <p class="mv-desc" id="my-verify-desc">${esc(desc)}</p>
+    <div class="mv-actions">
+      <button type="button" class="btn btn-blue mv-btn" id="my-send-verify-btn" data-action="mySendVerify"${busy ? ' disabled' : ''}>${icon('mail')} ${busy === 'send' ? '보내는 중…' : '인증 메일 보내기'}</button>
+      <button type="button" class="btn btn-ghost mv-btn" id="my-check-verify-btn" data-action="myCheckVerify"${busy ? ' disabled' : ''}>${icon('refresh')} ${busy === 'check' ? '확인 중…' : '인증 완료 확인'}</button>
+    </div>
+    ${st.msg ? `<p class="mv-msg ${st.kind || 'info'}" id="my-verify-msg" role="status">${icon(msgIcon)} <span>${esc(st.msg)}</span></p>` : ''}
+  </section>`;
+}
+function myVerifyDoneHTML(){
+  const st = ui.myVerify;
+  if(!st || !st.done || !st.msg) return '';
+  if(!S.user || S.user.provider !== 'firebase' || st.key !== myVerifyKey(S.user)) return '';
+  return `<p class="auth-notice my-verify-done" id="my-verify-done" role="status">${icon('check-circle')} <span>${esc(st.msg)}</span></p>`;
+}
+function mySendVerify(){
+  const fu = myVerifyFbUser(); if(!fu){ toast('로그인 정보를 찾을 수 없어요. 다시 로그인해 주세요.'); return; }
+  const st = myVerifyState(fu);
+  if(st.busy) return;
+  st.busy = 'send'; st.msg = ''; st.kind = 'info';
+  render();
+  let p;
+  try{ p = fu.sendEmailVerification(); }catch(err){ p = Promise.reject(err); }
+  Promise.resolve(p).then(() => {
+    const email = String(fu.email || (S.user && S.user.email) || '');
+    st.busy = ''; st.kind = 'ok';
+    st.msg = email + ' 메일함에서 인증 링크를 눌러 주세요. 메일이 보이지 않으면 스팸함도 확인해 주세요.';
+    if(ui.view === 'my') render();
+  }).catch(err => {
+    st.busy = ''; st.kind = 'err';
+    const c = String((err && err.code) || '');
+    console.warn('[다까까 Firebase] 인증 메일 전송 실패:', c, (err && err.message) || '');
+    if(c.indexOf('auth/too-many-requests') >= 0) st.msg = '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    else if(c.indexOf('auth/network-request-failed') >= 0) st.msg = '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+    else if(c.indexOf('auth/requires-recent-login') >= 0 || c.indexOf('auth/user-token-expired') >= 0) st.msg = '로그인 시간이 오래됐어요. 로그아웃 후 다시 로그인해서 시도해 주세요.';
+    else st.msg = '인증 메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요.';
+    if(ui.view === 'my') render();
+  });
+}
+function myCheckVerify(){
+  const fu = myVerifyFbUser(); if(!fu){ toast('이미 이메일 인증이 완료됐어요.'); return; }
+  const st = myVerifyState(fu);
+  if(st.busy) return;
+  st.busy = 'check'; st.msg = ''; st.kind = 'info';
+  render();
+  Promise.resolve().then(() => fu.reload()).then(() => fu.getIdToken(true)).then(() => {
+    st.busy = '';
+    if(fu.emailVerified === true){
+      const email = String(fu.email || (S.user && S.user.email) || '');
+      const admin = isAdminEmail(email);
+      const msg = admin ? '이메일 인증이 완료됐어요! 관리자 권한이 활성화됐어요.' : '이메일 인증이 완료됐어요!';
+      /* 인증 토큰(email_verified) 갱신 → 사용자 문서·관리자 권한(공용 DB) 다시 동기화 → 화면 갱신 */
+      const prevPhone = String((S.user && S.user.phone) || '');
+      FB.user = fu;
+      return Promise.resolve(fbAfterLogin(fu)).catch(() => {}).then(() => {
+        /* 인증 전에는 규칙 때문에 users 문서가 만들어지지 않았을 수 있어, 가입 때 넣은 휴대폰 번호를 이어서 보존한다 */
+        if(prevPhone && S.user && !S.user.phone){ S.user.phone = prevPhone; save(); try{ Promise.resolve(fbSyncUserProfile()).catch(() => {}); }catch(e){} }
+        try{ fbStartAdminListeners(); }catch(e){}
+        ui.myVerify = { key: myVerifyKey(fu), msg: msg, kind: 'ok', busy: '', done: true };
+        render(); toast(msg);
+      });
+    }
+    st.kind = 'info';
+    st.msg = '아직 인증 링크를 누르지 않았어요. 메일함을 확인해 주세요.';
+    render();
+  }).catch(err => {
+    st.busy = ''; st.kind = 'err';
+    const c = String((err && err.code) || '');
+    console.warn('[다까까 Firebase] 이메일 인증 확인 실패:', c, (err && err.message) || '');
+    if(c.indexOf('auth/network-request-failed') >= 0) st.msg = '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+    else if(c.indexOf('auth/too-many-requests') >= 0) st.msg = '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    else if(c.indexOf('auth/user-token-expired') >= 0 || c.indexOf('auth/user-not-found') >= 0 || c.indexOf('auth/user-disabled') >= 0) st.msg = '로그인 정보가 만료됐어요. 로그아웃 후 다시 로그인해 주세요.';
+    else st.msg = '인증 상태를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    render();
+  });
+}
 function viewMy(){
   const u = S.user;
   const pe = ui.myPhone || (ui.myPhone = { editing:false, value:'', error:'' });
@@ -2380,6 +2512,8 @@ function viewMy(){
   <section class="my-top">
     ${head}
   </section>
+  ${myVerifyDoneHTML()}
+  ${myVerifyBoxHTML()}
   <div class="stat-grid">
     <button type="button" class="stat-btn stat-coupon" data-action="tab" data-view="coupons"><span class="stat-label">보유 쿠폰</span><span class="stat-val">${activeWalletCount()}<small>장</small></span><span class="stat-go">쿠폰함 보기 ${icon('chev-r')}</span></button>
     <button type="button" class="stat-btn stat-wish" data-action="openWishlist"><span class="stat-label">찜한 업체</span><span class="stat-val">${S.wishlist.length}<small>곳</small></span><span class="stat-go">찜 목록 보기 ${icon('chev-r')}</span></button>
@@ -4312,7 +4446,7 @@ function switchView(v){
   if(ui.view === v && !ui.detail && !ui.modal){ window.scrollTo(0,0); return; }
   ui.view = v; ui.detail = null; ui.modal = null; ui.use = null; ui.owner = null; ui.query = ''; ui.reviewDraft = ''; ui.reviewError = '';
   ui.fpTab = null; ui.lbDir = ''; ui.pendingClaim = null; ui.loginReason = ''; ui.bizPhoto = null; ui.ownerBiz = null; ui.ownerStaff = null; ui.admin = null; ui.pendingOwnerAfterLogin = false;
-  resetMyPhone();
+  resetMyPhone(); ui.myVerify = null;
   pushState();
   refresh();
   window.scrollTo(0,0);
@@ -4540,7 +4674,7 @@ function login(provider){
 }
 function logout(){
   const wasFb = !!(S.user && S.user.provider === 'firebase');
-  S.user = null; resetMyPhone(); save();
+  S.user = null; resetMyPhone(); ui.myVerify = null; save();
   fbStopWalletListener();
   if(wasFb && FB.ready){ try{ FB.auth.signOut().catch(err => fbWarn('auth-signout', err)); }catch(e){ fbWarn('auth-signout', e); } }
   render(); toast('로그아웃했어요');
@@ -4798,6 +4932,8 @@ document.addEventListener('click', e => {
     case 'myPhoneEdit': if(S.user && ui.myPhone){ ui.myPhone.editing = true; ui.myPhone.value = phoneDigits(myPhoneOf(S.user)); ui.myPhone.error = ''; render(); const inp = document.getElementById('my-phone-input'); if(inp){ try{ inp.focus({ preventScroll:true }); }catch(e){} try{ const n = inp.value.length; inp.setSelectionRange(n, n); }catch(e){} } } break;
     case 'myPhoneSave': saveMyPhone(); break;
     case 'myPhoneCancel': resetMyPhone(); render(); break;
+    case 'mySendVerify': mySendVerify(); break;
+    case 'myCheckVerify': myCheckVerify(); break;
     case 'authTab': {
       if(!ui.auth) ui.auth = defaultAuth();
       ui.auth.tab = t.dataset.tab === 'signup' ? 'signup' : 'login';
