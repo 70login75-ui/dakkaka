@@ -1089,6 +1089,10 @@ body.intro-on{overflow:hidden}
 <div id="modal-root"></div>
 <div id="intro-root" class="intro" hidden></div>
 <div id="toast-root" aria-live="polite"></div>
+<!-- Firebase SDK v10.14.1 (compat) — 프로젝트 dakkaka: Auth(이메일/비밀번호) + Cloud Firestore(asia-northeast3) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 /* =========================================================
    다까까 — 핵심 기능 단순화판 (단일 HTML 미리보기)
@@ -1177,6 +1181,395 @@ const SAMPLE_MEMBERS = [
   { key:'sample:1', name:'여수밤바다', loginId:'yeosu_night@naver.com', provider:'naver', phone:'01022223333', createdAt: new Date(2026, 11, 10, 20, 15).getTime(), sample:true },
   { key:'sample:2', name:'달빛여행자', loginId:'moon_trip@kakao.com', provider:'kakao', phone:'01044445555', createdAt: new Date(2026, 11, 15, 9, 40).getTime(), sample:true }
 ];
+
+/* =========================================================
+   [Firebase] Auth(이메일/비밀번호) + Cloud Firestore 공용 DB
+   - 프로젝트: dakkaka (research/coupon-app-preview/firebase-config.json 값과 동일)
+   - 보안 규칙: research/coupon-app-preview/firestore.rules — 콘솔 게시 전에는 permission-denied
+   - 실패(권한 없음·네트워크 장애·SDK 로드 실패)를 조용히 성공한 척하지 않는다:
+     콘솔 경고 + 안내 토스트, 화면은 깨지지 않고 이 기기(localStorage) 데이터로 계속 동작
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDVsqgYwPXbPQojRv2QQJM1fHc_HW0sX2c',
+  authDomain: 'dakkaka.firebaseapp.com',
+  projectId: 'dakkaka',
+  storageBucket: 'dakkaka.firebasestorage.app',
+  messagingSenderId: '1038038125101',
+  appId: '1:1038038125101:web:c6874a89fdcbd0365406a4'
+};
+const FB_ADMIN_EMAIL = '70login75@gmail.com';
+const FB_COL = { users:'users', bizRegs:'bizRegs', stores:'stores', coupons:'coupons', staffCodes:'staffCodes', savedCoupons:'savedCoupons' };
+const FB_LICENSE_MAX_CHARS = 150 * 1024; /* 사업자등록증 썸네일 상한(문서 1MB 제한 대비) */
+const FB = { ready:false, app:null, auth:null, db:null, error:'', rulesBlocked:false, user:null,
+  _authBusy:0, _walletUid:'', _walletUnsub:null, _storesSig:'', _couponsSig:'', _bizRegsSig:'',
+  _usersUnsub:null, _bizRegsUnsub:null, _storesUnsub:null, _couponsUnsub:null };
+let REMOTE_STORES = [];
+let REMOTE_COUPONS = [];
+let FB_USERS = [];
+let FB_BIZREGS = [];
+let _fbToastAt = {};
+let FB_PENDING_RENDER = false;
+let FB_WALLET_LAST = '';
+(function initDakkakaFirebase(){
+  try{
+    if(!window.firebase || typeof window.firebase.initializeApp !== 'function') throw new Error('Firebase SDK(app)를 불러오지 못했어요.');
+    FB.app = (window.firebase.apps && window.firebase.apps.length) ? window.firebase.app() : window.firebase.initializeApp(FIREBASE_CONFIG);
+    FB.auth = (typeof window.firebase.auth === 'function') ? window.firebase.auth() : null;
+    FB.db = (typeof window.firebase.firestore === 'function') ? window.firebase.firestore() : null;
+    if(!FB.auth) throw new Error('Firebase Auth 모듈을 불러오지 못했어요.');
+    if(!FB.db) throw new Error('Firebase Firestore 모듈을 불러오지 못했어요.');
+    FB.ready = true;
+  }catch(e){
+    FB.ready = false; FB.error = (e && e.message) || String(e);
+    console.warn('[다까까 Firebase] 초기화 실패 — 이 기기(localStorage) 모드로만 동작해요:', FB.error);
+  }
+  window.dakkakaFb = FB;
+})();
+function fbIsEmail(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(String(v == null ? '' : v).trim()); }
+function isAdminEmail(email){ return String(email || '').trim().toLowerCase() === FB_ADMIN_EMAIL; }
+function isAdminUser(){
+  const u = (typeof S !== 'undefined' && S) ? S.user : null;
+  if(!u) return false;
+  if(u.email && isAdminEmail(u.email)) return true;
+  return u.role === 'admin';
+}
+function fbUserUid(){ return (FB.ready && FB.auth && FB.auth.currentUser) ? FB.auth.currentUser.uid : ''; }
+function fbCanWrite(){ return FB.ready && !!(FB.auth && FB.auth.currentUser); }
+function fbWarn(code, err, userMsg){
+  const rawCode = String((err && err.code) || '');
+  const rawMsg = String((err && err.message) || err || '');
+  console.warn('[다까까 Firebase] ' + code + (rawCode ? ' (' + rawCode + ')' : '') + (rawMsg ? ' — ' + rawMsg : ''));
+  if(rawCode.indexOf('permission-denied') >= 0 || rawMsg.toLowerCase().indexOf('insufficient permissions') >= 0) FB.rulesBlocked = true;
+  if(userMsg){
+    const now = Date.now();
+    if(!_fbToastAt[code] || now - _fbToastAt[code] > 5000){ _fbToastAt[code] = now; toast(userMsg); }
+  }
+}
+function fbAuthError(err, ctx){
+  const c = String((err && err.code) || '');
+  const m = String((err && err.message) || '');
+  if(c.indexOf('auth/invalid-email') >= 0) return '올바른 이메일 주소를 입력해 주세요. (예: name@example.com)';
+  if(c.indexOf('auth/missing-email') >= 0) return '이메일 주소를 입력해 주세요.';
+  if(c.indexOf('auth/email-already-in-use') >= 0) return '이미 가입된 이메일이에요. 로그인하거나 비밀번호 찾기를 이용해 주세요.';
+  if(c.indexOf('auth/weak-password') >= 0) return '비밀번호는 6자 이상 입력해 주세요.';
+  if(c.indexOf('auth/invalid-credential') >= 0 || c.indexOf('auth/wrong-password') >= 0 || c.indexOf('auth/user-not-found') >= 0) return '이메일 또는 비밀번호가 일치하지 않아요.';
+  if(c.indexOf('auth/user-disabled') >= 0) return '사용이 중지된 계정이에요.';
+  if(c.indexOf('auth/too-many-requests') >= 0) return '시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+  if(c.indexOf('auth/network-request-failed') >= 0) return '네트워크 연결을 확인해 주세요.';
+  if(c.indexOf('auth/operation-not-allowed') >= 0) return '이메일/비밀번호 로그인이 Firebase 콘솔에서 꺼져 있어요.';
+  if(c.indexOf('auth/unauthorized-domain') >= 0) return '지금 주소는 Firebase 승인 도메인이 아니에요.';
+  if(c.indexOf('permission-denied') >= 0) return '공용 DB 권한이 없어요(Firestore 보안 규칙 미게시).';
+  console.warn('[다까까 Firebase] auth error:', c, m);
+  return (ctx === 'reset' ? '재설정 메일을 보내지 못했어요. ' : '') + 'Firebase 인증 오류가 났어요' + (c ? ' (' + c.replace('auth/', '') + ')' : '');
+}
+function normalizeRole(role, email){
+  const r = String(role || '').toLowerCase();
+  if(r === 'admin') return 'admin';
+  return isAdminEmail(email) ? 'admin' : 'user';
+}
+/* Firestore 문서 → 앱 객체 (1:1 매핑) */
+function firestoreStoreToStore(id, d){
+  d = d || {};
+  const cat = d.cat || d.category || '호텔';
+  const prov = d.prov || d.sido || '';
+  const area = d.area || d.sgg || d.sigungu || '';
+  const sigungu = d.sigungu || d.sgg || area;
+  const regionLabel = d.regionLabel || regionLabelOf(prov, sigungu);
+  const photo = (Array.isArray(d.photos) && d.photos.length) ? d.photos : [BIZ_PHOTO[cat] || 'hotel-city-room'];
+  const tags = (Array.isArray(d.tags) && d.tags.length) ? d.tags : [cat + ' · 공용 DB 업체'];
+  return Object.assign({}, d, {
+    id, name: d.name || '', region: sigungu, prov, area, regionArea: d.regionArea || '', regionLabel,
+    category: cat, rating: Number(d.rating) || 0, reviews: Number(d.reviews) || 0,
+    location: d.location || d.address || '', cover: d.cover || 'g-teal', tags, items: Array.isArray(d.items) ? d.items : [],
+    photos: photo, partyDiscount: d.partyDiscount || null, lodgingDiscount: d.lodgingDiscount || null,
+    allowedDays: (Array.isArray(d.allowedDays) && d.allowedDays.length) ? d.allowedDays : ALL_DAYS.slice(),
+    couponEnabled: !!d.couponEnabled, petFriendly: !!d.petFriendly,
+    lat: Number(d.lat) || DEMO_BASE.lat, lng: Number(d.lng) || DEMO_BASE.lng,
+    dong: d.dong || extractDongFromText(d.address || ''), sgg: d.sgg || sigungu,
+    phone: d.phone || '', address: d.address || '', hours: d.hours || '영업시간 미등록',
+    fromBizReg: d.bizRegId || '', fromFirestore: true
+  });
+}
+function firestoreCouponToDef(id, d){
+  d = d || {};
+  const isTd = d.type === 'timedeal' || d.timeDeal === true;
+  const amt = Number(d.discountAmt != null ? d.discountAmt : (d.amount != null ? d.amount : d.limit)) || 0;
+  let sh = (d.startHour == null) ? null : Number(d.startHour), eh = (d.endHour == null) ? null : Number(d.endHour);
+  if(isTd && (sh == null || eh == null) && typeof d.timeRange === 'string'){
+    const mm = d.timeRange.match(/^(\d{1,2})(?::\d{2})?\s*[-~]\s*(\d{1,2})/);
+    if(mm){ sh = Number(mm[1]); eh = Number(mm[2]); }
+  }
+  const days = Array.isArray(d.days) ? d.days.map(Number).filter(n => n >= 0 && n <= 6)
+    : (Array.isArray(d.allowedDays) ? d.allowedDays.map(Number).filter(n => n >= 0 && n <= 6) : ALL_DAYS.slice());
+  return { id, storeId: d.storeId || '', storeName: d.storeName || '', category: d.cat || d.category || '',
+    type:'amount', rate:0, amount: amt, limit: 0,
+    startHour: sh, endHour: eh,
+    minParty: d.minParty == null ? null : Number(d.minParty), excludeSingle: !!d.excludeSingle, petFriendly: !!d.petFriendly,
+    sido: d.sido || '', sigungu: d.sigungu || '', regionLabel: d.regionLabel || '', validDays: Number(d.validDays) || 14,
+    pack: false, timeDeal: isTd, desc: d.desc || (isTd ? '사장님 등록 타임특가' : '사장님 등록 쿠폰'),
+    allowedDays: days.length ? days : ALL_DAYS.slice(), fromFirestore: true };
+}
+function firestoreBizRegToReg(id, d){
+  d = d || {};
+  return { id, name:d.name || '', rep:d.rep || d.ownerName || '', ownerPhone:d.ownerPhone || '', bizNo:d.bizNo || '', tel:d.tel || d.storePhone || '',
+    address:d.address || '', sido:d.sido || '', sigungu:d.sigungu || '', regionArea:d.regionArea || '', regionLabel:d.regionLabel || regionLabelOf(d.sido || '', d.sigungu || ''),
+    bizType:d.bizType || '', category:d.cat || d.category || '호텔', status:d.status || 'pending', rejectReason:d.rejectReason || '',
+    photo:d.licenseThumb || d.photo || '', photoName:d.photoName || '사업자등록증', createdAt:Number(d.createdAt) || Date.now(), reviewedAt:Number(d.reviewedAt) || 0,
+    autoApproved:!!d.autoApproved, ownerKey:d.ownerKey || (d.ownerUid ? 'fb:' + d.ownerUid : ''), ownerUid:d.ownerUid || '', inviteCode:d.inviteCode || '',
+    staff:Array.isArray(d.staff) ? d.staff : [], transferHistory:Array.isArray(d.transferHistory) ? d.transferHistory : [], fromFirestore:true };
+}
+/* 앱 객체 → Firestore 문서 */
+function bizRegToFirestore(r){
+  const st = bizStoreFromReg(r);
+  const ownerUid = r.ownerUid || (r.ownerKey && r.ownerKey.indexOf('fb:') === 0 ? r.ownerKey.slice(3) : '') || fbUserUid() || '';
+  return { ownerUid, ownerKey: r.ownerKey || userKeyOf(S.user), ownerName: r.rep || '', rep: r.rep || '', ownerPhone: r.ownerPhone || '',
+    bizNo: r.bizNo || '', storePhone: r.tel || '', tel: r.tel || '', cat: r.category || '', category: r.category || '', bizType: r.bizType || '', name: r.name || '',
+    sido: r.sido || st.prov || '', sigungu: r.sigungu || st.area || '', regionArea: r.regionArea || '', regionLabel: r.regionLabel || st.regionLabel || '',
+    address: r.address || '', dong: st.dong || extractDongFromText(r.address || ''),
+    status: r.status || 'pending', rejectReason: r.rejectReason || '',
+    licenseThumb: r.photo || '', photoName: r.photoName || '사업자등록증',
+    inviteCode: r.inviteCode || '', autoApproved: !!r.autoApproved,
+    createdAt: r.createdAt || Date.now(), updatedAt: Date.now(), reviewedAt: r.reviewedAt || 0,
+    staff: Array.isArray(r.staff) ? r.staff.slice(0, 10).map(x => ({ id:x.id, name:x.name, account:x.account, role:x.role || 'staff', memberKey:x.memberKey || '', addedAt:x.addedAt || 0 })) : [],
+    transferHistory: Array.isArray(r.transferHistory) ? r.transferHistory.slice(-20) : [] };
+}
+function storeDocFromReg(r){
+  const st = bizStoreFromReg(r);
+  return { bizRegId: r.id, ownerUid: r.ownerUid || fbUserUid() || '', ownerKey: r.ownerKey || userKeyOf(S.user),
+    name: r.name, cat: r.category, category: r.category, prov: st.prov, area: st.area, sgg: st.sgg || st.area, dong: st.dong || '', regionLabel: st.regionLabel || '', regionArea: r.regionArea || '',
+    location: st.location || st.address || '', address: r.address || '', petFriendly: !!st.petFriendly, active: true,
+    bizType: r.bizType || '', bizNo: r.bizNo || '', tel: r.tel || '', phone: st.phone || '', hours: st.hours || '',
+    rep: r.rep || '', ownerPhone: r.ownerPhone || '', cover: st.cover || 'g-teal', tags: st.tags || [], photos: st.photos || [], items: [],
+    allowedDays: ALL_DAYS.slice(), couponEnabled: false, rating: 0, reviews: 0, createdAt: r.createdAt || Date.now(), updatedAt: Date.now() };
+}
+function fbSet(col, id, data, tag, msg){
+  if(!FB.ready) return Promise.resolve(false);
+  if(!fbCanWrite()) return Promise.resolve(false); /* 로그인 전(로컬 데모)에는 공용 DB에 쓰지 않는다 */
+  return FB.db.collection(col).doc(id).set(data, { merge:true }).then(() => true)
+    .catch(err => { fbWarn(tag + '-write', err, msg || '공용 DB에 저장하지 못했어요(권한 없음/규칙 미게시). 이 기기에만 저장돼요.'); return false; });
+}
+function fbDel(col, id, tag, msg){
+  if(!FB.ready || !fbCanWrite()) return Promise.resolve(false);
+  return FB.db.collection(col).doc(id).delete().then(() => true)
+    .catch(err => { fbWarn(tag + '-delete', err, msg || '공용 DB에서 삭제하지 못했어요(권한 없음/규칙 미게시). 이 기기에서만 지워졌어요.'); return false; });
+}
+function fbSyncUserProfile(){
+  if(!FB.ready || !S.user || S.user.provider !== 'firebase' || !S.user.uid) return Promise.resolve(false);
+  const u = S.user;
+  const role = isAdminEmail(u.email) ? 'admin' : (u.role === 'admin' ? 'admin' : 'user');
+  return fbSet(FB_COL.users, u.uid, { name:u.name || '', email:u.email || '', phone:u.phone || '', role, updatedAt: Date.now() }, 'users', '공용 DB에 회원 정보를 저장하지 못했어요(규칙 미게시). 이 기기에만 저장돼요.');
+}
+function fbSyncBizReg(r){
+  if(!r) return Promise.resolve(false);
+  return fbSet(FB_COL.bizRegs, r.id, bizRegToFirestore(r), 'bizRegs', '업체 등록 정보를 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에만 저장돼요.');
+}
+function fbSyncStoreFromReg(r){
+  if(!r) return Promise.resolve(false);
+  const id = 'biz-' + r.id;
+  if(r.status !== 'approved'){
+    if(!FB.ready || !fbCanWrite()) return Promise.resolve(false);
+    /* 공개 매장에서 내리기 — 문서가 아직 없으면(not-found) 조용히 넘어간다 */
+    return FB.db.collection(FB_COL.stores).doc(id).update({ active:false, updatedAt: Date.now() })
+      .catch(err => { if(String((err && err.code) || '') === 'not-found') return false; fbWarn('stores-write', err, '공개 매장 상태를 공용 DB에 반영하지 못했어요(규칙 미게시).'); return false; });
+  }
+  return fbSet(FB_COL.stores, id, storeDocFromReg(r), 'stores', '승인된 매장을 공용 DB에 반영하지 못했어요(규칙 미게시). 이 기기에만 노출돼요.');
+}
+function fbSyncStaffCode(reg){
+  if(!reg || !reg.inviteCode) return Promise.resolve(false);
+  const uid = reg.ownerUid || fbUserUid() || '';
+  if(!FB.ready || !fbCanWrite()) return Promise.resolve(false);
+  const ref = FB.db.collection(FB_COL.staffCodes).doc(reg.inviteCode);
+  const base = { code: reg.inviteCode, bizRegId: reg.id, ownerUid: uid, storeName: reg.name || '', active: true, updatedAt: Date.now() };
+  /* 합류한 직원(usedBy)은 유지한 채 저장한다 — 승인 시 재저장해도 usedBy가 지워지지 않음 */
+  return ref.get().then(snap => {
+    const prev = (snap && snap.exists && snap.data && snap.data()) || {};
+    const used = Array.isArray(prev.usedBy) ? prev.usedBy : [];
+    return ref.set(Object.assign({}, base, { usedBy: used }), { merge: true });
+  }).then(() => true)
+    .catch(err => { fbWarn('staffCodes-write', err, '직원 초대코드를 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에만 발급돼요.'); return false; });
+}
+function fbDisableStaffCode(code){
+  if(!code || !FB.ready || !fbCanWrite()) return Promise.resolve(false);
+  return FB.db.collection(FB_COL.staffCodes).doc(code).update({ active:false, updatedAt: Date.now() })
+    .catch(err => { if(String((err && err.code) || '') === 'not-found') return false; fbWarn('staffCodes-write', err, '이전 초대코드를 공용 DB에서 끄지 못했어요(규칙 미게시).'); return false; });
+}
+function fbSyncCoupon(c){
+  if(!c) return Promise.resolve(false);
+  const data = {
+    storeId: c.storeId || '', ownerUid: fbUserUid() || '', ownerKey: userKeyOf(S.user), storeName: c.storeName || '', cat: c.category || '', category: c.category || '',
+    type: c.timeDeal ? 'timedeal' : 'normal', discountAmt: couponAmountOf(c), amount: couponAmountOf(c),
+    startHour: c.startHour == null ? null : Number(c.startHour), endHour: c.endHour == null ? null : Number(c.endHour),
+    timeRange: (c.startHour != null && c.endHour != null) ? (String(c.startHour).padStart(2, '0') + ':00-' + String(c.endHour).padStart(2, '0') + ':00') : '상시',
+    minParty: c.minParty == null ? null : Number(c.minParty), excludeSingle: !!c.excludeSingle, petFriendly: !!c.petFriendly,
+    sido: c.sido || '', sigungu: c.sigungu || '', regionLabel: c.regionLabel || '',
+    days: (c.allowedDays || ALL_DAYS).slice(), allowedDays: (c.allowedDays || ALL_DAYS).slice(),
+    validDays: Number(c.validDays) || 14, desc: c.desc || '', pack: false, active: true, createdAt: Date.now(), updatedAt: Date.now()
+  };
+  return fbSet(FB_COL.coupons, c.id, data, 'coupons', '쿠폰을 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에만 등록돼요.');
+}
+/* 공개 컬렉션(stores·coupons) 실시간 구독 — 비로그인 포함 */
+function fbStartPublicListeners(){
+  if(!FB.ready) return;
+  try{
+    FB._storesUnsub = FB.db.collection(FB_COL.stores).onSnapshot(snap => {
+      const docs = []; snap.forEach(d => docs.push({ id:d.id, data:d.data() || {} }));
+      fbApplyRemoteStores(docs);
+    }, err => fbWarn('stores-listen', err, '공용 DB(매장) 권한이 없어 이 기기 목록만 보여요. (Firestore 규칙 미게시)'));
+  }catch(e){ fbWarn('stores-listen', e, '공용 DB(매장) 연결에 실패했어요.'); }
+  try{
+    FB._couponsUnsub = FB.db.collection(FB_COL.coupons).onSnapshot(snap => {
+      const docs = []; snap.forEach(d => docs.push({ id:d.id, data:d.data() || {} }));
+      fbApplyRemoteCoupons(docs);
+    }, err => fbWarn('coupons-listen', err, '공용 DB(쿠폰) 권한이 없어 이 기기 쿠폰만 보여요. (Firestore 규칙 미게시)'));
+  }catch(e){ fbWarn('coupons-listen', e, '공용 DB(쿠폰) 연결에 실패했어요.'); }
+}
+function fbApplyRemoteStores(docs){
+  const sig = JSON.stringify(docs.map(x => [x.id, x.data && x.data.active, x.data && x.data.updatedAt, x.data && x.data.name]));
+  if(sig === FB._storesSig) return;
+  FB._storesSig = sig;
+  REMOTE_STORES = docs;
+  hydrateBizStores();
+  fbSafeRerender();
+}
+function fbApplyRemoteCoupons(docs){
+  const sig = JSON.stringify(docs.map(x => [x.id, x.data && x.data.active, x.data && x.data.updatedAt, x.data && x.data.discountAmt]));
+  if(sig === FB._couponsSig) return;
+  FB._couponsSig = sig;
+  REMOTE_COUPONS = docs.filter(x => x.data && x.data.active !== false).map(x => firestoreCouponToDef(x.id, x.data));
+  fbSafeRerender();
+}
+function fbApplyRemoteBizRegs(docs){
+  const sig = JSON.stringify(docs.map(x => [x.id, x.status, x.updatedAt || x.createdAt]));
+  if(sig === FB._bizRegsSig) return;
+  FB._bizRegsSig = sig;
+  FB_BIZREGS = docs.map(x => firestoreBizRegToReg(x.id, x));
+  const locals = (S.bizRegs || []).filter(r => r && !r.fromFirestore);
+  const localIds = new Set(locals.map(r => r.id));
+  const remote = FB_BIZREGS.filter(r => !localIds.has(r.id));
+  const before = JSON.stringify((S.bizRegs || []).map(r => [r.id, r.status]));
+  S.bizRegs = locals.concat(remote);
+  const after = JSON.stringify(S.bizRegs.map(r => [r.id, r.status]));
+  if(before === after) return;
+  hydrateBizStores();
+  fbSafeRerender();
+}
+function fbStopWalletListener(){
+  if(FB._walletUnsub){ try{ FB._walletUnsub(); }catch(e){} }
+  FB._walletUnsub = null; FB._walletUid = ''; FB_WALLET_LAST = '';
+}
+function fbStartWalletListener(uid){
+  if(!FB.ready || !uid) return;
+  if(FB._walletUid === uid && FB._walletUnsub) return;
+  fbStopWalletListener();
+  FB._walletUid = uid;
+  try{
+    FB._walletUnsub = FB.db.collection(FB_COL.users).doc(uid).collection(FB_COL.savedCoupons).onSnapshot(snap => {
+      const docs = []; snap.forEach(d => docs.push({ id:d.id, data:d.data() || {} }));
+      fbApplyRemoteWallet(uid, docs);
+    }, err => fbWarn('savedCoupons-listen', err, '공용 쿠폰함 권한이 없어 이 기기 쿠폰함만 보여요. (Firestore 규칙 미게시)'));
+  }catch(e){ fbWarn('savedCoupons-listen', e); }
+}
+function fbApplyRemoteWallet(uid, docs){
+  if(!S.user || S.user.provider !== 'firebase' || S.user.uid !== uid) return;
+  const key = userKeyOf(S.user);
+  const remote = docs.map(d => {
+    const x = d.data || {};
+    const defId = x.defId || x.couponId || d.id;
+    return { uid:'fb-' + d.id, defId, storeId: x.storeId || '', claimedAt: Number(x.claimedAt) || Date.now(),
+      expiresAt: Number(x.expiresAt) || (Date.now() + 14 * 86400000), status: x.status === 'used' ? 'used' : 'active',
+      usedAt: Number(x.usedAt) || 0, payAmount: Number(x.payAmount) || 0, discount: Number(x.discount) || 0, finalAmount: Number(x.finalAmount) || 0,
+      by: key, fbUid: uid, docId: d.id };
+  });
+  const rKeys = {};
+  remote.forEach(r => { rKeys[r.defId + '|' + r.storeId] = 1; });
+  const others = (S.wallet || []).filter(w => w.fbUid !== uid && !(w.by === key && rKeys[w.defId + '|' + w.storeId]));
+  const next = others.concat(remote);
+  const sig = JSON.stringify(next.map(w => [w.uid, w.defId, w.status, w.usedAt || 0]));
+  if(sig === FB_WALLET_LAST) return;
+  FB_WALLET_LAST = sig;
+  S.wallet = next; save();
+  fbSafeRerender();
+}
+function fbSafeRerender(){
+  /* 입력 중인 폼(검색창·업체 등록 등)은 건드리지 않고, 입력이 끝나면 반영한다 */
+  const ae = document.activeElement;
+  const typing = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName || '');
+  if(typing){ FB_PENDING_RENDER = true; return; }
+  FB_PENDING_RENDER = false;
+  try{ render(); }catch(e){ return; }
+  try{
+    if(ui.modal === 'admin' || ui.modal === 'use' || ui.modal === 'wishlist' || ui.detail) renderModalKeepScroll();
+  }catch(e){}
+}
+document.addEventListener('focusout', () => {
+  if(FB_PENDING_RENDER) setTimeout(() => { if(FB_PENDING_RENDER) fbSafeRerender(); }, 60);
+});
+function fbStartAdminListeners(){
+  if(!FB.ready || !isAdminUser()) return;
+  if(!FB._usersUnsub){
+    try{
+      FB._usersUnsub = FB.db.collection(FB_COL.users).onSnapshot(snap => {
+        const arr = []; snap.forEach(d => { const x = d.data() || {}; arr.push({ uid:d.id, name:x.name || '', email:x.email || '', phone:x.phone || '', role:x.role || 'user', createdAt: Number(x.createdAt) || 0 }); });
+        FB_USERS = arr;
+        try{ if(ui.modal === 'admin' && ui.admin && ui.admin.tab === 'users') renderModalKeepScroll(); }catch(e){}
+      }, err => fbWarn('users-listen', err, '회원 목록을 공용 DB에서 불러오지 못했어요(규칙 미게시).'));
+    }catch(e){ fbWarn('users-listen', e); }
+  }
+  if(!FB._bizRegsUnsub){
+    try{
+      FB._bizRegsUnsub = FB.db.collection(FB_COL.bizRegs).onSnapshot(snap => {
+        const arr = []; snap.forEach(d => arr.push(Object.assign({ id:d.id }, d.data() || {})));
+        fbApplyRemoteBizRegs(arr);
+      }, err => fbWarn('bizRegs-listen', err, '업체 신청 목록을 공용 DB에서 불러오지 못했어요(규칙 미게시).'));
+    }catch(e){ fbWarn('bizRegs-listen', e); }
+  }
+}
+async function fbAfterLogin(fbUser){
+  FB.user = fbUser;
+  const email = String(fbUser.email || '');
+  let prof = null;
+  try{
+    const snap = await FB.db.collection(FB_COL.users).doc(fbUser.uid).get();
+    if(snap.exists) prof = snap.data() || {};
+  }catch(err){ fbWarn('users-read', err, '공용 DB 회원 정보를 읽지 못했어요(규칙 미게시). 기본 정보로 로그인돼요.'); }
+  const role = normalizeRole(prof && prof.role, email);
+  const createdFromAuth = fbUser.metadata && fbUser.metadata.creationTime ? (Date.parse(fbUser.metadata.creationTime) || Date.now()) : Date.now();
+  const u = { provider:'firebase', uid:fbUser.uid, id:email, email,
+    name:(prof && prof.name) || fbUser.displayName || (email ? email.split('@')[0] : '회원'),
+    phone:(prof && prof.phone) || '', role, createdAt:(prof && prof.createdAt) || createdFromAuth };
+  S.user = u; resetMyPhone(); save();
+  if(!prof){
+    await fbSet(FB_COL.users, fbUser.uid, { name:u.name, email, phone:u.phone, role, createdAt:u.createdAt, updatedAt: Date.now() }, 'users', '공용 DB에 회원 정보를 저장하지 못했어요(규칙 미게시). 이 기기에만 저장돼요.');
+  } else if(isAdminEmail(email) && prof.role !== 'admin'){
+    await fbSet(FB_COL.users, fbUser.uid, { role:'admin', updatedAt: Date.now() }, 'users', '관리자 권한을 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에서만 관리자로 동작해요.');
+    u.role = 'admin'; save();
+  }
+  fbStartWalletListener(fbUser.uid);
+  fbStartAdminListeners();
+}
+function fbAuthStateHandle(user){
+  FB.user = user || null;
+  if(!user){
+    fbStopWalletListener();
+    if(S.user && S.user.provider === 'firebase'){ S.user = null; resetMyPhone(); save(); try{ render(); }catch(e){} }
+    return;
+  }
+  fbStartWalletListener(user.uid);
+  if(S.user && S.user.provider === 'firebase' && S.user.uid === user.uid){ fbStartAdminListeners(); return; }
+  fbAfterLogin(user).then(() => {
+    fbStartAdminListeners();
+    try{ render(); if(ui.modal === 'login') renderModal(); }catch(e){}
+  }).catch(err => fbWarn('auth-restore', err, 'Firebase 로그인 상태를 복원하지 못했어요.'));
+}
+function fbInitAuth(){
+  if(!FB.ready) return;
+  try{
+    FB.auth.onAuthStateChanged(user => {
+      if(FB._authBusy > 0){ setTimeout(() => { if(FB._authBusy <= 0) fbAuthStateHandle(user); }, 700); return; }
+      fbAuthStateHandle(user);
+    });
+  }catch(e){ fbWarn('auth-init', e, 'Firebase 로그인 연결에 실패했어요.'); }
+}
 
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s);
@@ -1341,7 +1734,12 @@ function regionLabelText(prov, area){
 function regionWhereText(prov, area){
   return (!prov || prov === '전체') ? '전국' : regionLabelText(prov, area);
 }
-function allCoupons(){ return SEED_COUPONS.concat(S.customCoupons || []); }
+function mergedCustomCoupons(){
+  const local = S.customCoupons || [];
+  const ids = new Set(local.map(c => c.id));
+  return local.concat((REMOTE_COUPONS || []).filter(c => c && !ids.has(c.id)));
+}
+function allCoupons(){ return SEED_COUPONS.concat(mergedCustomCoupons()); }
 function couponById(id){ return allCoupons().find(c => c.id === id) || null; }
 function hourLabel(h){ if(h == null) return '상시'; if(h === 0 || h === 24) return '자정'; if(h < 12) return '오전 ' + h + '시'; if(h === 12) return '낮 12시'; return '오후 ' + (h - 12) + '시'; }
 function timeRange(s, e){
@@ -1489,7 +1887,7 @@ function dealInfo(def, st, itemIdx){
 function timeDealList(){
   const out = [];
   /* 사장님이 시간대를 지정해 등록한 타임특가(10,000원 이상 · 매장 존재)를 맨 앞에 */
-  (S.customCoupons || [])
+  (mergedCustomCoupons())
     .filter(c => c && c.timeDeal === true && couponAmountOf(c) >= 10000 && storeById(c.storeId))
     .slice()
     .sort((a, b) => (Number(String(b.id).replace(/\D/g, '')) || 0) - (Number(String(a.id).replace(/\D/g, '')) || 0))
@@ -1930,7 +2328,8 @@ function viewMy(){
   const pe = ui.myPhone || (ui.myPhone = { editing:false, value:'', error:'' });
   let head = '';
   if(u){
-    const way = u.provider === 'local' ? (esc(u.id) + ' 아이디 로그인') : ((SOCIAL[u.provider] ? SOCIAL[u.provider].label + ' 간편로그인' : esc(u.provider)));
+    const way = u.provider === 'local' ? (esc(u.id) + ' 아이디 로그인') : (u.provider === 'firebase' ? ('이메일 로그인 · ' + esc(u.email || '')) : ((SOCIAL[u.provider] ? SOCIAL[u.provider].label + ' 간편로그인' : esc(u.provider))));
+    const isDemoAcc = u.provider !== 'firebase';
     const curPhone = myPhoneOf(u);
     const editing = !curPhone || pe.editing;
     const PHONE_IC = `<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-user"></use></svg>`;
@@ -1945,9 +2344,9 @@ function viewMy(){
           </div>
           ${pe.error ? `<p class="auth-error" id="my-phone-error" role="alert">${icon('info')} <span>${esc(pe.error)}</span></p>` : ''}`
         : `<p class="mp-num" id="my-phone-value">${esc(formatPhone(curPhone))}</p>`}
-      <p class="mp-note" id="my-phone-note">${icon('info')} <span>${u.provider === 'local' ? '가입할 때 입력한 번호가 기본으로 표시돼요. 번호를 바꾸면 아이디 찾기·비밀번호 찾기에도 이 번호가 쓰여요.' : '등록한 번호는 이 기기의 브라우저(localStorage)에만 저장돼요.'}</span></p>
+      <p class="mp-note" id="my-phone-note">${icon('info')} <span>${(u.provider === 'local' || u.provider === 'firebase') ? (u.provider === 'firebase' ? '가입할 때 입력한 번호가 표시돼요. 번호를 바꾸면 공용 DB의 회원 정보에도 반영돼요.' : '가입할 때 입력한 번호가 기본으로 표시돼요. 번호를 바꾸면 아이디 찾기·비밀번호 찾기에도 이 번호가 쓰여요.') : '등록한 번호는 이 기기의 브라우저(localStorage)에만 저장돼요.'}</span></p>
     </section>`;
-    head = `<div class="my-user"><div class="my-avatar">${esc(String(u.name || '나').slice(0,1))}</div><div class="my-info"><b>${esc(u.name)}</b><span>${way} · 데모 계정</span></div><button type="button" class="btn btn-ghost btn-sm" data-action="logout">로그아웃</button></div>${phoneBlock}`;
+    head = `<div class="my-user"><div class="my-avatar">${esc(String(u.name || '나').slice(0,1))}</div><div class="my-info"><b>${esc(u.name)}</b><span>${way}${isDemoAcc ? ' · 데모 계정' : ''}</span></div><button type="button" class="btn btn-ghost btn-sm" data-action="logout">로그아웃</button></div>${phoneBlock}`;
   } else {
     head = `<div class="my-guest"><div class="my-avatar guest">${icon('user')}</div><div class="my-info"><b>로그인하고 쿠폰을 받아 보세요</b><span>쿠폰 받기와 찜한 업체 보관은 로그인 후 이용할 수 있어요</span></div></div>
       <button type="button" class="btn btn-blue btn-block my-login-cta" id="my-login-btn" data-action="openLogin">${icon('user')} 로그인/회원가입</button>`;
@@ -1961,7 +2360,7 @@ function viewMy(){
     <button type="button" class="stat-btn stat-wish" data-action="openWishlist"><span class="stat-label">찜한 업체</span><span class="stat-val">${S.wishlist.length}<small>곳</small></span><span class="stat-go">찜 목록 보기 ${icon('chev-r')}</span></button>
   </div>
   <div class="owner-link"><button type="button" class="owner-link-btn" data-action="openOwner">사장님 전용 (쿠폰 등록 · QR) ${icon('chev-r')}</button></div>
-  <div class="admin-link"><button type="button" class="admin-link-btn" id="admin-menu-link" data-action="openAdmin">관리자 메뉴</button></div>
+  ${isAdminUser() ? `<div class="admin-link"><button type="button" class="admin-link-btn" id="admin-menu-link" data-action="openAdmin">관리자 메뉴</button></div>` : ''}
   <div class="intro-replay"><button type="button" class="intro-replay-btn" id="intro-replay-btn" data-action="introReplay">${icon('info')} 서비스 안내 다시 보기</button></div>`;
 }
 
@@ -1993,6 +2392,7 @@ function saveMyPhone(){
   }
   u.phone = d;
   save();
+  if(u.provider === 'firebase') fbSyncUserProfile();
   pe.editing = false; pe.value = ''; pe.error = '';
   render();
   toast(had ? '휴대폰 번호를 수정했어요' : '휴대폰 번호를 등록했어요');
@@ -2006,7 +2406,7 @@ function authSocialHTML(){
   return `<div class="login-grid">${SOCIAL_ORDER.map(k => { const p = SOCIAL[k]; return `<button type="button" class="login-btn ${p.cls}" data-action="login" data-provider="${k}"><span class="soc-mark">${p.mark}</span>${p.label}로 시작하기</button>`; }).join('')}</div>`;
 }
 function authDemoNoteHTML(){
-  return `<p class="demo-note">${icon('info')} <span>시안용 데모예요. 계정은 이 기기의 브라우저(localStorage)에만 저장되고 실제 서버로 전송되지는 않아요.</span></p>`;
+  return `<p class="demo-note">${icon('info')} <span>이메일 회원가입·로그인은 Firebase 인증과 Cloud Firestore(공용 DB)에 저장돼요. 간편로그인 버튼은 시안용 데모예요.</span></p>`;
 }
 function loginModalHTML(){
   const a = ui.auth || defaultAuth();
@@ -2025,7 +2425,7 @@ function loginModalHTML(){
       <p class="auth-example">예시 계정 · 이름 <b>김다까</b> · 휴대폰 <b>010-0000-0000</b> · 아이디 <b>demo</b></p>
       <button type="button" class="btn btn-ghost btn-block auth-back" data-action="authScreen" data-screen="main">${icon('arrow-left')} 로그인으로 돌아가기</button>
     </div>`;
-  } else if(a.screen === 'findPw'){
+    } else if(a.screen === 'findPw'){
     title = '비밀번호 찾기';
     body = a.pwStep === 2 ? `<div class="auth-form" id="auth-form-findpw2">
       <p class="auth-desc"><b>${esc(a.foundId)}</b> 계정 확인 완료! 새로 사용할 비밀번호를 입력해 주세요.</p>
@@ -2038,11 +2438,11 @@ function loginModalHTML(){
       <p class="auth-example">시안용 데모예요. 이 기기 브라우저에 저장된 계정의 비밀번호만 바뀌어요.</p>
       <button type="button" class="btn btn-ghost btn-block auth-back" data-action="authScreen" data-screen="main">${icon('arrow-left')} 로그인으로 돌아가기</button>
     </div>` : `<div class="auth-form" id="auth-form-findpw1">
-      <p class="auth-desc">아이디와 가입할 때 입력한 휴대폰 번호를 확인한 뒤 새 비밀번호로 바꿀 수 있어요.</p>
-      <label class="field-label" for="auth-findpw-id">아이디</label>
-      <input id="auth-findpw-id" class="auth-input" type="text" autocomplete="username" placeholder="아이디를 입력하세요" value="${esc(a.findPwId)}">
-      <label class="field-label" for="auth-findpw-phone">휴대폰 번호</label>
-      <input id="auth-findpw-phone" class="auth-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="${esc(a.findPwPhone)}">
+      <p class="auth-desc">가입한 이메일을 입력하면 비밀번호 재설정 메일을 보내 드려요. 시안 데모 계정은 아이디·휴대폰 번호로 확인해요.</p>
+      <label class="field-label" for="auth-findpw-id">이메일 (또는 데모 아이디)</label>
+      <input id="auth-findpw-id" class="auth-input" type="text" autocomplete="username" placeholder="이메일 (예: name@example.com)" value="${esc(a.findPwId)}">
+      <label class="field-label" for="auth-findpw-phone">휴대폰 번호 <span class="req-pill">데모 계정만</span></label>
+      <input id="auth-findpw-phone" class="auth-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="데모 계정 휴대폰 번호 (010-0000-0000)" value="${esc(a.findPwPhone)}">
       ${authMsgHTML(a)}
       <button type="button" class="btn btn-blue btn-block auth-submit" data-action="authFindPwCheck" id="auth-findpw-btn">${icon('search')} 계정 확인</button>
       <p class="auth-example">예시 계정 · 아이디 <b>demo</b> · 휴대폰 <b>010-0000-0000</b></p>
@@ -2054,17 +2454,19 @@ function loginModalHTML(){
       <button type="button" role="tab" class="auth-tab ${a.tab === 'signup' ? 'on' : ''}" data-action="authTab" data-tab="signup" aria-selected="${a.tab === 'signup'}">회원가입</button>
     </div>`;
     const loginForm = `<div class="auth-form" id="auth-form-login">
-      <label class="field-label" for="auth-login-id">아이디(또는 이메일)</label>
-      <input id="auth-login-id" class="auth-input" type="text" autocomplete="username" placeholder="아이디를 입력하세요" value="${esc(a.loginId)}">
+      <label class="field-label" for="auth-login-id">이메일 (또는 데모 아이디)</label>
+      <input id="auth-login-id" class="auth-input" type="text" autocomplete="username" placeholder="이메일 (예: name@example.com)" value="${esc(a.loginId)}">
       <label class="field-label" for="auth-login-pw">비밀번호</label>
       <div class="auth-pw"><input id="auth-login-pw" class="auth-input" type="${a.showPw ? 'text' : 'password'}" autocomplete="current-password" placeholder="비밀번호를 입력하세요" value="${esc(a.loginPw)}"><button type="button" class="auth-eye" data-action="authTogglePw" aria-label="${a.showPw ? '비밀번호 숨기기' : '비밀번호 표시'}" aria-pressed="${a.showPw}">${icon('eye')}</button></div>
       ${authMsgHTML(a)}
       <button type="button" class="btn btn-blue btn-block auth-submit" data-action="authLogin" id="auth-login-btn">${icon('check-circle')} 로그인</button>
       <div class="auth-links"><button type="button" class="auth-link" data-action="authScreen" data-screen="findId">아이디 찾기</button><span class="auth-dot">·</span><button type="button" class="auth-link" data-action="authScreen" data-screen="findPw">비밀번호 찾기</button></div>
+      <p class="auth-example">이메일 계정은 Firebase 인증으로 로그인해요. 시안 데모 계정 · 아이디 <b>demo</b> · 비밀번호 <b>1234</b></p>
     </div>`;
     const signupForm = `<div class="auth-form" id="auth-form-signup">
-      <label class="field-label" for="auth-su-id">아이디</label>
-      <input id="auth-su-id" class="auth-input" type="text" autocomplete="username" placeholder="영문·숫자 4~20자" value="${esc(a.suId)}">
+      <label class="field-label" for="auth-su-id">이메일 (아이디@도메인)</label>
+      <input id="auth-su-id" class="auth-input" type="email" inputmode="email" autocomplete="email" placeholder="예: name@example.com" value="${esc(a.suId)}">
+      <p class="auth-example">이메일 주소로 가입해요. 아이디만 입력하면 가입할 수 없어요.</p>
       <label class="field-label" for="auth-su-pw">비밀번호</label>
       <input id="auth-su-pw" class="auth-input" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" value="${esc(a.suPw)}">
       <label class="field-label" for="auth-su-pw2">비밀번호 확인</label>
@@ -2081,10 +2483,10 @@ function loginModalHTML(){
           <ul>
             <li><b style="display:inline">수집 항목</b> — 아이디, 비밀번호, 이름(닉네임), 휴대폰 번호</li>
             <li><b style="display:inline">수집·이용 목적</b> — 회원 식별·로그인, 쿠폰 발급·사용 내역 관리, 아이디·비밀번호 찾기</li>
-            <li><b style="display:inline">보유·이용 기간</b> — 회원 탈퇴 시까지 (시안용 데모에서는 이 기기 브라우저에만 저장)</li>
+            <li><b style="display:inline">보유·이용 기간</b> — 회원 탈퇴 시까지 (Firebase 계정·공용 DB에 저장)</li>
             <li><b style="display:inline">동의를 거부할 권리</b> — 동의를 거부할 수 있으며, 이 경우 회원가입이 제한됩니다.</li>
           </ul>
-          <p>시안용 데모예요. 입력한 내용은 이 기기의 브라우저(localStorage)에만 저장되고 실제 서버로 전송되지 않아요. 실서비스에서는 개인정보처리방침에 따라 처리돼요.</p>
+          <p>이메일 회원가입 정보는 Firebase(Google Cloud) 인증·Cloud Firestore에 저장돼요. 간편로그인 데모 정보만 이 기기 브라우저(localStorage)에 저장돼요.</p>
         </div>` : ''}
       </div>
       ${authMsgHTML(a)}
@@ -2508,11 +2910,34 @@ function accounts(){ return S.accounts || (S.accounts = []); }
 function findAccountById(id){ const k = String(id || '').trim().toLowerCase(); return accounts().find(x => String(x.id).toLowerCase() === k) || null; }
 function doLogin(){
   const a = ui.auth; if(!a) return;
+  if(a.busy) return;
   a.error = ''; a.notice = '';
   const id = String(a.loginId || '').trim(), pw = String(a.loginPw || '');
-  if(!id || !pw){ a.error = '아이디와 비밀번호를 입력해 주세요.'; renderModal(); return; }
+  if(!id || !pw){ a.error = '이메일과 비밀번호를 입력해 주세요.'; renderModal(); return; }
+  /* 이메일 주소 → Firebase Auth(이메일/비밀번호) 실제 로그인 */
+  if(fbIsEmail(id)){
+    if(!FB.ready){ a.error = 'Firebase 연결에 실패해 이메일 로그인을 할 수 없어요. (' + (FB.error || 'SDK 로드 실패') + ')'; renderModal(); return; }
+    a.busy = true; FB._authBusy++;
+    FB.auth.signInWithEmailAndPassword(id, pw).then(cred => {
+      FB.user = cred.user; FB._lastLoginUid = cred.user.uid;
+      return fbAfterLogin(cred.user).then(() => {
+        a.busy = false; FB._authBusy = Math.max(0, FB._authBusy - 1);
+        fbStartAdminListeners();
+        ui.loginReason = '';
+        dismissModal(); render();
+        toast(((S.user && S.user.name) || id) + '님, 로그인되었어요');
+        completePendingClaim();
+      });
+    }).catch(err => {
+      a.busy = false; FB._authBusy = Math.max(0, FB._authBusy - 1);
+      console.warn('[다까까 Firebase] 로그인 실패:', (err && err.code) || '', (err && err.message) || '');
+      a.error = fbAuthError(err); renderModal();
+    });
+    return;
+  }
+  /* 기존 시드/로컬 데모 계정(demo/1234) 로그인은 그대로 동작 */
   const acc = findAccountById(id);
-  if(!acc || acc.pw !== pw){ a.error = '아이디 또는 비밀번호가 일치하지 않아요.'; renderModal(); return; }
+  if(!acc || acc.pw !== pw){ a.error = '아이디 또는 비밀번호가 일치하지 않아요. 이메일 가입자는 이메일 주소로 로그인해 주세요.'; renderModal(); return; }
   S.user = { provider:'local', id:acc.id, name:acc.name, phone: acc.phone || '' }; save();
   resetMyPhone();
   ui.loginReason = '';
@@ -2522,23 +2947,43 @@ function doLogin(){
 }
 function doSignup(){
   const a = ui.auth; if(!a) return;
+  if(a.busy) return;
   a.error = ''; a.notice = '';
   if(!a.suPrivacy){ a.error = '[필수] 개인정보 수집·이용에 동의해 주세요.'; renderModalKeepScroll(); return; }
-  const id = String(a.suId || '').trim(), pw = String(a.suPw || ''), pw2 = String(a.suPw2 || '');
+  const email = String(a.suId || '').trim(), pw = String(a.suPw || ''), pw2 = String(a.suPw2 || '');
   const name = String(a.suName || '').trim(), phone = phoneDigits(a.suPhone);
-  if(!/^[A-Za-z0-9_.]{4,20}$/.test(id)){ a.error = '아이디는 영문·숫자 4~20자로 입력해 주세요.'; renderModal(); return; }
-  if(findAccountById(id)){ a.error = '이미 사용 중인 아이디예요.'; renderModal(); return; }
-  if(pw.length < 4){ a.error = '비밀번호는 4자 이상 입력해 주세요.'; renderModal(); return; }
+  if(!email){ a.error = '이메일 주소를 입력해 주세요. (예: name@example.com)'; renderModal(); return; }
+  if(!fbIsEmail(email)){ a.error = '올바른 이메일 주소를 입력해 주세요. 아이디만으로는 가입할 수 없어요. (예: name@example.com)'; renderModal(); return; }
+  if(email.length > 254){ a.error = '이메일 주소가 너무 길어요.'; renderModal(); return; }
+  if(pw.length < 6){ a.error = '비밀번호는 6자 이상 입력해 주세요.'; renderModal(); return; }
   if(pw !== pw2){ a.error = '비밀번호 확인이 일치하지 않아요.'; renderModal(); return; }
   if(!name){ a.error = '이름(닉네임)을 입력해 주세요.'; renderModal(); return; }
   if(phone.length < 10 || phone.length > 11){ a.error = '휴대폰 번호를 정확히 입력해 주세요.'; renderModal(); return; }
-  accounts().push({ id, pw, name, phone, createdAt: Date.now(), privacyAgreedAt: Date.now() });
-  S.user = { provider:'local', id, name, phone }; save();
-  resetMyPhone();
-  ui.loginReason = '';
-  dismissModal(); render();
-  toast(name + '님, 회원가입 완료! 바로 로그인되었어요');
-  completePendingClaim();
+  if(!FB.ready){ a.error = 'Firebase 연결에 실패해 지금은 회원가입할 수 없어요. (' + (FB.error || 'SDK 로드 실패') + ')'; renderModal(); return; }
+  a.busy = true; FB._authBusy++;
+  FB.auth.createUserWithEmailAndPassword(email, pw).then(cred => {
+    const fu = cred.user;
+    FB.user = fu; FB._lastLoginUid = fu.uid;
+    try{ const pr = fu.updateProfile({ displayName: name }); if(pr && pr.catch) pr.catch(() => {}); }catch(e){}
+    const role = isAdminEmail(email) ? 'admin' : 'user';
+    const now = Date.now();
+    return FB.db.collection(FB_COL.users).doc(fu.uid).set({ name, email, phone, role, createdAt: now, updatedAt: now })
+      .then(() => true)
+      .catch(err => { fbWarn('users-write', err, '가입은 됐지만 공용 DB에 프로필을 저장하지 못했어요(규칙 미게시). 이 기기에만 저장돼요.'); return false; })
+      .then(() => {
+        a.busy = false; FB._authBusy = Math.max(0, FB._authBusy - 1);
+        S.user = { provider:'firebase', uid:fu.uid, id:email, email, name, phone, role, createdAt: now };
+        save(); resetMyPhone(); ui.loginReason = '';
+        fbStartWalletListener(fu.uid); fbStartAdminListeners();
+        dismissModal(); render();
+        toast(name + '님, 회원가입 완료! 바로 로그인되었어요');
+        completePendingClaim();
+      });
+  }).catch(err => {
+    a.busy = false; FB._authBusy = Math.max(0, FB._authBusy - 1);
+    console.warn('[다까까 Firebase] 회원가입 실패:', (err && err.code) || '', (err && err.message) || '');
+    a.error = fbAuthError(err); renderModal();
+  });
 }
 function doFindId(){
   const a = ui.auth; if(!a) return;
@@ -2552,11 +2997,27 @@ function doFindId(){
 }
 function doFindPwCheck(){
   const a = ui.auth; if(!a) return;
+  if(a.busy) return;
   a.error = ''; a.notice = ''; a.foundId = '';
   const id = String(a.findPwId || '').trim(), phone = phoneDigits(a.findPwPhone);
-  if(!id || phone.length < 10){ a.error = '아이디와 휴대폰 번호를 입력해 주세요.'; renderModal(); return; }
+  /* 이메일 주소 → Firebase Auth 비밀번호 재설정 메일 전송 */
+  if(fbIsEmail(id)){
+    if(!FB.ready){ a.error = 'Firebase 연결에 실패해 비밀번호 재설정 메일을 보낼 수 없어요. (' + (FB.error || 'SDK 로드 실패') + ')'; renderModal(); return; }
+    a.busy = true;
+    FB.auth.sendPasswordResetEmail(id).then(() => {
+      a.busy = false;
+      a.notice = '비밀번호 재설정 메일을 ' + id + ' 로 보냈어요. 메일함의 링크를 눌러 새 비밀번호를 정해 주세요.';
+      renderModal();
+    }).catch(err => {
+      a.busy = false;
+      console.warn('[다까까 Firebase] 비밀번호 재설정 실패:', (err && err.code) || '', (err && err.message) || '');
+      a.error = fbAuthError(err, 'reset'); renderModal();
+    });
+    return;
+  }
+  if(!id || phone.length < 10){ a.error = '이메일 또는 아이디와 휴대폰 번호를 입력해 주세요.'; renderModal(); return; }
   const acc = accounts().find(x => String(x.id).toLowerCase() === id.toLowerCase() && phoneDigits(x.phone) === phone);
-  if(!acc){ a.error = '아이디와 휴대폰 번호가 일치하는 계정이 없어요.'; renderModal(); return; }
+  if(!acc){ a.error = '아이디와 휴대폰 번호가 일치하는 계정이 없어요. 이메일로 가입했으면 이메일 주소를 입력해 주세요.'; renderModal(); return; }
   a.foundId = acc.id; a.pwStep = 2; a.newPw = ''; a.newPw2 = '';
   renderModal();
 }
@@ -2589,7 +3050,7 @@ function completePendingClaim(){
 /* =========================================================
    [v15] 개인정보 동의 · 업체 등록(증빙·승인 대기) · 관리자 메뉴 (localStorage 데모)
    ========================================================= */
-function userKeyOf(u){ if(!u) return ''; return u.provider === 'local' ? ('local:' + String(u.id || '').toLowerCase()) : ('social:' + String(u.provider || '')); }
+function userKeyOf(u){ if(!u) return ''; if(u.provider === 'firebase') return 'fb:' + String(u.uid || u.email || ''); return u.provider === 'local' ? ('local:' + String(u.id || '').toLowerCase()) : ('social:' + String(u.provider || '')); }
 /* [v15b] 첫 1회 승인 후 자동 승인 — 인증된 업체 회원 판정 (시안 데모) */
 function ownerApprovedRegsOf(){
   const key = userKeyOf(S.user); if(!key) return [];
@@ -2693,8 +3154,22 @@ function bizStoreFromReg(r){
 }
 function hydrateBizStores(){
   if(!Array.isArray(S.bizRegs)) S.bizRegs = [];
-  for(let i = STORES.length - 1; i >= 0; i--){ if(STORES[i] && STORES[i].fromBizReg) STORES.splice(i, 1); }
-  S.bizRegs.filter(r => r && r.status === 'approved').forEach(r => { STORES.push(bizStoreFromReg(r)); });
+  for(let i = STORES.length - 1; i >= 0; i--){ if(STORES[i] && (STORES[i].fromBizReg || STORES[i].fromFirestore)) STORES.splice(i, 1); }
+  const have = new Set(STORES.map(s => s && s.id));
+  /* 1) 이 기기에서 승인된 업체 */
+  S.bizRegs.filter(r => r && r.status === 'approved').forEach(r => {
+    const st = bizStoreFromReg(r);
+    if(have.has(st.id)) return;
+    STORES.push(st); have.add(st.id);
+  });
+  /* 2) 공용 DB(stores) 실시간 공개 매장 — 시드 111곳·로컬 승인분과 id 기준 중복 없이 병합 */
+  (REMOTE_STORES || []).forEach(x => {
+    if(!x || !x.id) return;
+    const d = x.data || {};
+    if(d.active === false) return;
+    if(have.has(x.id)) return;
+    STORES.push(firestoreStoreToStore(x.id, d)); have.add(x.id);
+  });
 }
 function ownerBizFormHTML(){
   const f = ui.ownerBiz || (ui.ownerBiz = defaultOwnerBiz());
@@ -2786,6 +3261,9 @@ function deleteBiz(id){
   const r = (S.bizRegs || []).find(x => x.id === id); if(!r) return;
   S.bizRegs = (S.bizRegs || []).filter(x => x.id !== id);
   save(); hydrateBizStores();
+  fbDel(FB_COL.bizRegs, id, 'bizRegs', '업체를 공용 DB에서 삭제하지 못했어요(규칙 미게시). 이 기기에서만 지워졌어요.');
+  fbDel(FB_COL.stores, 'biz-' + id, 'stores', '공개 매장을 공용 DB에서 내리지 못했어요(규칙 미게시).');
+  if(r.inviteCode) fbDisableStaffCode(r.inviteCode);
   if(ui.ownerBiz && ui.ownerBiz.editId === id) ui.ownerBiz = defaultOwnerBiz();
   else if(ui.ownerBiz){ ui.ownerBiz.confirmDeleteId = ''; ui.ownerBiz.info = ''; }
   if(ui.ownerStaff && ui.ownerStaff.regId === id){ ui.ownerStaff.regId = (S.bizRegs[0] || {}).id || ''; ui.ownerStaff.error = ''; ui.ownerStaff.notice = ''; }
@@ -2849,7 +3327,10 @@ function copyStaffInvite(){
 }
 function reissueStaffInvite(){
   const reg = staffRegOf(); if(!reg) return;
+  const prevCode = reg.inviteCode || '';
   reg.inviteCode = makeInviteCode(); save();
+  if(prevCode) fbDisableStaffCode(prevCode);
+  fbSyncStaffCode(reg);
   const st = ui.ownerStaff || (ui.ownerStaff = defaultOwnerStaff());
   st.error = ''; st.notice = '새 초대코드를 발급했어요. 이전 코드는 바로 쓸 수 없어요.';
   renderModalKeepScroll();
@@ -2869,17 +3350,51 @@ function joinStaffByCode(){
   if(!raw){ st.error = '초대코드를 입력해 주세요.'; renderModalKeepScroll(); return; }
   const norm = normInviteCode(raw);
   const reg = (S.bizRegs || []).find(r => String(r.inviteCode || '').toUpperCase() === norm);
-  if(!reg){ st.error = '일치하는 초대코드가 없어요. 대표에게 코드를 다시 받아 주세요.'; renderModalKeepScroll(); return; }
-  reg.staff = reg.staff || [];
-  const key = userKeyOf(S.user) || 'guest';
-  if(reg.staff.some(x => x.memberKey === key)){ st.error = '이미 이 업체 직원으로 합류되어 있어요.'; renderModalKeepScroll(); return; }
-  const acc = S.user ? (S.user.provider === 'local' ? String(S.user.id) : ((SOCIAL[S.user.provider] ? SOCIAL[S.user.provider].label : S.user.provider) + ' 간편로그인')) : '게스트(로그인 전)';
-  const nm = S.user ? S.user.name : '게스트 직원';
-  reg.staff.push({ id:'st' + Date.now() + Math.floor(Math.random() * 100), name:nm, account:acc, role:'staff', memberKey:key, addedAt: Date.now(), joinedByCode:true });
-  save();
-  st.regId = reg.id; st.joinCode = ''; st.notice = '‘' + reg.name + '’에 직원 권한으로 합류했어요. 글·쿠폰 등록·수정·삭제와 추가 지점 등록이 가능해요. (시안용 데모)';
-  renderModalKeepScroll();
-  toast(reg.name + ' 직원으로 합류했어요');
+  if(reg){
+    reg.staff = reg.staff || [];
+    const key = userKeyOf(S.user) || 'guest';
+    if(reg.staff.some(x => x.memberKey === key)){ st.error = '이미 이 업체 직원으로 합류되어 있어요.'; renderModalKeepScroll(); return; }
+    const acc = S.user ? (S.user.provider === 'local' ? String(S.user.id) : (S.user.provider === 'firebase' ? String(S.user.email || '') : ((SOCIAL[S.user.provider] ? SOCIAL[S.user.provider].label : S.user.provider) + ' 간편로그인'))) : '게스트(로그인 전)';
+    const nm = S.user ? S.user.name : '게스트 직원';
+    reg.staff.push({ id:'st' + Date.now() + Math.floor(Math.random() * 100), name:nm, account:acc, role:'staff', memberKey:key, addedAt: Date.now(), joinedByCode:true });
+    save();
+    fbJoinStaffCode(norm);
+    st.regId = reg.id; st.joinCode = ''; st.notice = '‘' + reg.name + '’에 직원 권한으로 합류했어요. 글·쿠폰 등록·수정·삭제와 추가 지점 등록이 가능해요.';
+    renderModalKeepScroll();
+    toast(reg.name + ' 직원으로 합류했어요');
+    return;
+  }
+  /* 이 기기에 없는 코드 → 공용 DB staffCodes/{code} 확인 */
+  if(!FB.ready){ st.error = '일치하는 초대코드가 없어요. 대표에게 코드를 다시 받아 주세요.'; renderModalKeepScroll(); return; }
+  FB.db.collection(FB_COL.staffCodes).doc(norm).get().then(snap => {
+    if(!snap.exists){ st.error = '일치하는 초대코드가 없어요. 대표에게 코드를 다시 받아 주세요.'; renderModalKeepScroll(); return; }
+    const d = snap.data() || {};
+    if(d.active === false){ st.error = '이 초대코드는 더 이상 쓸 수 없어요. 대표에게 새 코드를 받아 주세요.'; renderModalKeepScroll(); return; }
+    fbJoinStaffCodeDoc(norm, d);
+    st.error = ''; st.joinCode = '';
+    st.notice = '‘' + (d.storeName || '업체') + '’에 직원으로 합류했어요. (공용 DB) 업체 관리 화면은 대표 계정에서 확인할 수 있어요.';
+    renderModalKeepScroll();
+    toast((d.storeName || '업체') + ' 직원으로 합류했어요');
+  }).catch(err => {
+    fbWarn('staffCodes-read', err, '초대코드를 공용 DB에서 확인하지 못했어요(규칙 미게시).');
+    st.error = '일치하는 초대코드가 없어요. 대표에게 코드를 다시 받아 주세요.'; renderModalKeepScroll();
+  });
+}
+function fbJoinStaffCode(code){
+  if(!FB.ready || !fbCanWrite()) return Promise.resolve(false);
+  const docRef = FB.db.collection(FB_COL.staffCodes).doc(code);
+  return docRef.get().then(snap => {
+    if(!snap.exists) return false;
+    return fbJoinStaffCodeDoc(code, snap.data() || {});
+  }).catch(err => { fbWarn('staffCodes-read', err, '직원 초대코드를 공용 DB에서 확인하지 못했어요(규칙 미게시).'); return false; });
+}
+function fbJoinStaffCodeDoc(code, d){
+  if(!FB.ready || !fbCanWrite()) return Promise.resolve(false);
+  const uid = fbUserUid(); if(!uid) return Promise.resolve(false);
+  const used = Array.isArray(d.usedBy) ? d.usedBy.slice() : [];
+  if(used.some(u => u && u.uid === uid)) return Promise.resolve(true);
+  used.push({ uid, name:(S.user && S.user.name) || '', email:(S.user && S.user.email) || '', at: Date.now() });
+  return fbSet(FB_COL.staffCodes, code, { usedBy: used.slice(-50), updatedAt: Date.now() }, 'staffCodes', '직원 합류를 공용 DB에 저장하지 못했어요(규칙 미게시).');
 }
 function removeStaff(id){
   const reg = staffRegOf(); if(!reg || !Array.isArray(reg.staff)) return;
@@ -2900,13 +3415,38 @@ function setBizPhotoFromFile(file){
     const img = new Image();
     img.onload = () => {
       try{
-        const maxW = 1000, scale = Math.min(1, maxW / (img.naturalWidth || maxW));
-        const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale)), h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
-        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-        const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-        const out = cv.toDataURL('image/jpeg', 0.82);
-        f.photo = (out && out.length < dataUrl.length) ? out : dataUrl;
-      }catch(e){ f.photo = dataUrl; }
+        const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+        let out = '', maxW = 1000;
+        /* Firestore 문서 1MB 제한 대비 — 사업자등록증 썸네일을 150KB 이하로 압축/리사이즈한다 */
+        for(let attempt = 0; attempt < 8; attempt++){
+          const scale = Math.min(1, maxW / nw);
+          const w = Math.max(1, Math.round(nw * scale)), h = Math.max(1, Math.round(nh * scale));
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+          let q = 0.82;
+          while(q >= 0.35){
+            out = cv.toDataURL('image/jpeg', q);
+            if(out.length <= FB_LICENSE_MAX_CHARS) break;
+            q = Math.round((q - 0.08) * 100) / 100;
+          }
+          if(out.length <= FB_LICENSE_MAX_CHARS) break;
+          maxW = Math.max(320, Math.round(maxW * 0.72));
+        }
+        if(!out || out.length > FB_LICENSE_MAX_CHARS){
+          f.photo = ''; f.photoName = '';
+          f.error = '사진 용량이 너무 커요(150KB 초과). 더 작은 사업자등록증 사진으로 첨부해 주세요.';
+          renderModalKeepScroll(); toast('사진이 150KB를 넘어 첨부할 수 없어요');
+          return;
+        }
+        f.photo = out;
+      }catch(e){
+        if(String(dataUrl).length > FB_LICENSE_MAX_CHARS){
+          f.photo = ''; f.photoName = '';
+          f.error = '사진을 150KB 이하로 줄이지 못했어요. 다른 사진으로 첨부해 주세요.';
+          renderModalKeepScroll(); return;
+        }
+        f.photo = dataUrl;
+      }
       f.photoName = file.name || '사업자등록증'; f.error = ''; f.info = '';
       renderModalKeepScroll();
       toast('사업자등록증 사진을 첨부했어요');
@@ -2957,6 +3497,7 @@ function ownerBizSubmit(){
     }
     if(autoApproved) reg.autoApproved = true;
     save(); hydrateBizStores();
+    fbSyncBizReg(reg); fbSyncStoreFromReg(reg);
     const msg = switchedToPending ? '사업자등록번호가 변경되어 승인 대기로 전환했어요. 보안상 관리자 재승인 후 손님 화면에 노출돼요.'
       : (autoApproved ? '인증된 업체 · 승인 없이 바로 반영했어요. 수정한 내용이 손님 화면에 즉시 노출돼요.'
       : (wasRejected ? '수정한 내용을 다시 승인 대기로 신청했어요. 관리자 확인 후 손님 화면에 노출돼요.' : '업체 정보를 수정했어요. 승인 대기 중 내용에 반영돼요.'));
@@ -2967,8 +3508,10 @@ function ownerBizSubmit(){
   }
   /* [v15b] 첫 등록은 승인 대기, 첫 승인 뒤 같은 사업자등록번호 추가 등록은 자동 승인 */
   const auto = isAutoApproveBizNo(bizNo);
-  S.bizRegs.unshift({ id:'b' + Date.now(), name, rep, ownerPhone, bizNo, tel, address, sido:f.sido, sigungu:f.sigungu, regionArea:f.regionArea, regionLabel, bizType:bt.key, category:bt.cat, status: auto ? 'approved' : 'pending', rejectReason:'', photo:f.photo, photoName:f.photoName || '사업자등록증', createdAt: Date.now(), reviewedAt: auto ? Date.now() : 0, autoApproved: auto, ownerKey: userKeyOf(S.user), inviteCode: makeInviteCode(), staff: [] });
+  const newReg = { id:'b' + Date.now(), name, rep, ownerPhone, bizNo, tel, address, sido:f.sido, sigungu:f.sigungu, regionArea:f.regionArea, regionLabel, bizType:bt.key, category:bt.cat, status: auto ? 'approved' : 'pending', rejectReason:'', photo:f.photo, photoName:f.photoName || '사업자등록증', createdAt: Date.now(), reviewedAt: auto ? Date.now() : 0, autoApproved: auto, ownerKey: userKeyOf(S.user), ownerUid: fbUserUid() || '', inviteCode: makeInviteCode(), staff: [] };
+  S.bizRegs.unshift(newReg);
   save(); hydrateBizStores();
+  fbSyncBizReg(newReg); fbSyncStoreFromReg(newReg); fbSyncStaffCode(newReg);
   const keepInfo = auto ? '인증된 업체 · 승인 없이 바로 등록됐어요. 지금부터 손님 화면에 노출돼요.'
     : (isVerifiedBizOwner(bizNo) ? '사업자등록번호가 기존 승인 번호와 달라서 관리자 재승인이 필요해요. 승인 전에는 손님 화면에 보이지 않아요.' : '업체 등록을 신청했어요. 지금은 승인 대기 상태라 손님 화면에는 보이지 않아요.');
   ui.ownerBiz = defaultOwnerBiz(); ui.ownerBiz.info = keepInfo;
@@ -2995,12 +3538,17 @@ function bizPhotoOverlayHTML(){
   </div>`;
 }
 function setAdminState(){ if(!ui.admin) ui.admin = defaultAdmin(); return ui.admin; }
-function openAdmin(){ ui.admin = defaultAdmin(); ui.bizPhoto = null; openModal('admin'); }
+function openAdmin(){
+  if(!isAdminUser()){ toast('관리자 계정만 접근할 수 있어요'); return; }
+  ui.admin = defaultAdmin(); ui.bizPhoto = null; openModal('admin');
+  fbStartAdminListeners();
+}
 function bizStatusBadge(st){ return `<span class="v15-badge ${st}">${BIZ_STATUS[st] || st}</span>`; }
 /* [v17e] 대표 권한 이관 (관리자 · localStorage 데모) */
 function memberKeyLabel(key){
   const k = String(key || ''); if(!k) return '-';
   if(k.indexOf('local:') === 0) return k.slice(6);
+  if(k.indexOf('fb:') === 0){ const hit = (FB_USERS || []).find(u => 'fb:' + u.uid === k); return hit && hit.email ? hit.email : '이메일 회원'; }
   if(k.indexOf('social:') === 0){ const pr = k.slice(7); return ((SOCIAL[pr] && SOCIAL[pr].label) || pr) + ' 간편로그인'; }
   return k;
 }
@@ -3111,6 +3659,7 @@ function doTransfer(id){
   r.transferHistory = Array.isArray(r.transferHistory) ? r.transferHistory : [];
   r.transferHistory.push({ at: Date.now(), fromKey: prevKey, toKey: newKey, toName: toInfo.name || newKey, keepPrevAsStaff: keepPrev, reason: reason });
   save(); hydrateBizStores();
+  fbSyncBizReg(r);
   adm.transferFor = null; adm.transferTarget = ''; adm.transferManual = ''; adm.transferKeep = true; adm.transferReason = ''; adm.transferError = '';
   render(); renderModalKeepScroll();
   toast(r.name + ' 대표 권한을 ' + (toInfo.name || newKey) + '님으로 이관했어요');
@@ -3169,6 +3718,7 @@ function approveBiz(id){
   const r = (S.bizRegs || []).find(x => x.id === id); if(!r) return;
   r.status = 'approved'; r.rejectReason = ''; r.reviewedAt = Date.now();
   save(); hydrateBizStores();
+  fbSyncBizReg(r); fbSyncStoreFromReg(r); fbSyncStaffCode(r);
   const adm = ui.admin; if(adm){ adm.rejectFor = null; adm.rejectReason = ''; adm.rejectError = ''; }
   render(); renderModalKeepScroll();
   toast(r.name + ' 승인 완료 · 손님 화면에 바로 노출돼요');
@@ -3189,6 +3739,7 @@ function doReject(id){
   if(!reason){ adm.rejectError = '반려 사유를 입력해 주세요.'; renderModalKeepScroll(); return; }
   r.status = 'rejected'; r.rejectReason = reason; r.reviewedAt = Date.now();
   save(); hydrateBizStores();
+  fbSyncBizReg(r); fbSyncStoreFromReg(r);
   adm.rejectFor = null; adm.rejectReason = ''; adm.rejectError = '';
   render(); renderModalKeepScroll();
   toast(r.name + ' 업체를 반려했어요');
@@ -3205,6 +3756,12 @@ function adminMembers(){
     const key = 'social:' + x.provider;
     const lab = (SOCIAL[x.provider] && SOCIAL[x.provider].label) || x.provider;
     out.push(Object.assign({ key, name:x.name || '', loginId:'간편로그인(' + lab + ')', provider:x.provider, providerLabel:lab, phone:(S.socialPhones || {})[x.provider] || x.phone || '', createdAt:x.createdAt || 0 }, countFor(key)));
+  });
+  /* 이메일 회원(Firebase Auth · users 컬렉션, 관리자만 조회) */
+  (FB_USERS || []).forEach(x => {
+    const key = 'fb:' + x.uid;
+    if(out.some(m => m.key === key)) return;
+    out.push(Object.assign({ key, name:x.name || '', loginId:x.email || '-', provider:'firebase', providerLabel:'이메일', phone:x.phone || '', createdAt:x.createdAt || 0, role:x.role || 'user' }, countFor(key)));
   });
   SAMPLE_MEMBERS.forEach(m => { out.push(Object.assign({}, m, { providerLabel:(SOCIAL[m.provider] && SOCIAL[m.provider].label) || m.provider, held:0, used:0 })); });
   out.sort((a, b) => ((a.sample ? 1 : 0) - (b.sample ? 1 : 0)) || ((b.createdAt || 0) - (a.createdAt || 0)));
@@ -3261,8 +3818,8 @@ function adminModalHTML(){
   </div>`;
   return `<div class="overlay" data-overlay="1"><div class="sheet wide admin-sheet" role="dialog" aria-modal="true" aria-label="관리자 메뉴" id="admin-sheet">
     <div class="sheet-head"><h3>${icon('shield')} 관리자 메뉴</h3><button type="button" class="x-btn" data-action="closeModal" aria-label="닫기">${icon('x')}</button></div>
-    <p class="sheet-sub">시안용 데모 관리자예요. 데이터는 이 기기 브라우저(localStorage)에만 저장돼요.</p>
-    <div class="admin-note">${icon('info')} <span><b>데모 접속: demo</b> — 비밀번호 없이 열려요. 손님 화면 상단에는 관리자 메뉴가 보이지 않고 <b>마이</b> 맨 아래 작은 링크로만 들어올 수 있어요. 실서버에서는 관리자 계정만 접근할 수 있게 잠글 예정이에요.</span></div>
+    <p class="sheet-sub">관리자 전용 메뉴예요. 업체 승인·회원 관리는 공용 DB(Firestore)에 저장되고, 규칙 게시 전에는 이 기기에 함께 저장돼요.</p>
+    <div class="admin-note">${icon('info')} <span><b>관리자</b>(70login75@gmail.com 또는 role admin) 계정만 들어올 수 있어요. 손님 화면 상단에는 관리자 메뉴가 보이지 않고 <b>마이</b> 맨 아래 작은 링크로만 보여요.</span></div>
     ${tabs}
     ${adm.tab === 'users' ? adminUsersTabHTML() : adminBizTabHTML()}
   </div></div>`;
@@ -3795,6 +4352,7 @@ function openOwner(){
   (S.bizRegs || []).forEach(r => { if(!r.inviteCode){ r.inviteCode = makeInviteCode(); ch = true; } });
   if((S.bizRegs || []).length){ ui.ownerStaff.regId = S.bizRegs[0].id; }
   if(ch) save();
+  (S.bizRegs || []).forEach(r => { if(r && r.inviteCode) fbSyncStaffCode(r); });
   openModal('owner');
 }
 function claimCoupon(storeId, defId){
@@ -3809,11 +4367,27 @@ function claimCoupon(storeId, defId){
   }
   if(isOwned(defId, storeId)){ toast('이미 쿠폰함에 있는 쿠폰이에요'); return; }
   const now = Date.now();
-  S.wallet.push({ uid:'w' + now + '-' + Math.floor(Math.random() * 10000), defId, storeId, claimedAt:now, expiresAt: now + (Number(def.validDays) || 14) * 86400000, status:'active', by: userKeyOf(S.user) });
+  const w = { uid:'w' + now + '-' + Math.floor(Math.random() * 10000), defId, storeId, claimedAt:now, expiresAt: now + (Number(def.validDays) || 14) * 86400000, status:'active', by: userKeyOf(S.user) };
+  S.wallet.push(w);
   save();
+  fbSaveSavedCoupon(w);
   render();
   renderModalKeepScroll();
   toast('쿠폰함에 담았어요!');
+}
+function fbSaveSavedCoupon(w){
+  if(!w || !FB.ready) return Promise.resolve(false);
+  const uid = fbUserUid(); if(!uid || !S.user || S.user.provider !== 'firebase' || S.user.uid !== uid) return Promise.resolve(false);
+  const docId = w.defId;
+  w.fbUid = uid; w.docId = docId;
+  return FB.db.collection(FB_COL.users).doc(uid).collection(FB_COL.savedCoupons).doc(docId)
+    .set({ couponId: w.defId, defId: w.defId, storeId: w.storeId, status: w.status, claimedAt: w.claimedAt, expiresAt: w.expiresAt, updatedAt: Date.now() }, { merge:true })
+    .then(() => true)
+    .catch(err => {
+      w.fbUid = ''; w.docId = ''; save();
+      fbWarn('savedCoupons-write', err, '쿠폰을 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에만 담겨 있어요.');
+      return false;
+    });
 }
 function toggleWish(id){
   const st = storeById(id); if(!st) return;
@@ -3871,6 +4445,11 @@ function confirmUse(){
   if(String(u.pin || '') !== DEMO_PIN){ u.error = 'PIN이 일치하지 않아요. 직원에게 확인해 주세요. (데모 PIN: ' + DEMO_PIN + ')'; syncUseError(u.error); return; }
   w.status = 'used'; w.usedAt = Date.now(); w.payAmount = amount; w.discount = disc; w.finalAmount = Math.max(0, amount - disc);
   save();
+  if(w.fbUid && FB.ready){
+    FB.db.collection(FB_COL.users).doc(w.fbUid).collection(FB_COL.savedCoupons).doc(w.docId || w.defId)
+      .set({ status:'used', usedAt:w.usedAt, payAmount:w.payAmount, discount:w.discount, finalAmount:w.finalAmount, updatedAt: Date.now() }, { merge:true })
+      .catch(err => fbWarn('savedCoupons-write', err, '쿠폰 사용 상태를 공용 DB에 저장하지 못했어요(규칙 미게시). 이 기기에만 기록돼요.'));
+  }
   ui.use = null; ui.modal = null; ui.view = 'coupons'; ui.couponTab = 'used';
   try{ history.replaceState({ dk:1, view:'coupons' }, ''); }catch(e){}
   refresh(); window.scrollTo(0,0);
@@ -3879,11 +4458,19 @@ function confirmUse(){
 function deleteCoupon(uid){
   const w = walletByUid(uid); if(!w) return;
   S.wallet = S.wallet.filter(x => x.uid !== uid);
-  save(); render();
+  save();
+  if(w.fbUid && FB.ready){
+    FB.db.collection(FB_COL.users).doc(w.fbUid).collection(FB_COL.savedCoupons).doc(w.docId || w.defId).delete()
+      .catch(err => fbWarn('savedCoupons-delete', err, '쿠폰을 공용 DB에서 지우지 못했어요(규칙 미게시). 이 기기에서만 지워졌어요.'));
+  }
+  render();
   toast('쿠폰을 삭제했어요');
 }
 function login(provider){
   const p = SOCIAL[provider]; if(!p) return;
+  /* Firebase 이메일 세션이 있으면 간편로그인(시안 데모)으로 전환할 때 로그아웃시킨다 */
+  if(FB.ready && FB.auth.currentUser){ try{ FB.auth.signOut().catch(() => {}); }catch(e){} }
+  fbStopWalletListener();
   const ph = (S.socialPhones || {})[provider] || '';
   S.user = { provider, name:p.name, phone: ph };
   /* [v15] 간편로그인 기록(관리자 회원 관리용) */
@@ -3899,7 +4486,13 @@ function login(provider){
   toast(p.label + ' 간편로그인 완료 (데모)');
   completePendingClaim();
 }
-function logout(){ S.user = null; resetMyPhone(); save(); render(); toast('로그아웃했어요'); }
+function logout(){
+  const wasFb = !!(S.user && S.user.provider === 'firebase');
+  S.user = null; resetMyPhone(); save();
+  fbStopWalletListener();
+  if(wasFb && FB.ready){ try{ FB.auth.signOut().catch(err => fbWarn('auth-signout', err)); }catch(e){ fbWarn('auth-signout', e); } }
+  render(); toast('로그아웃했어요');
+}
 
 /* ---------- detail review ---------- */
 function syncReviewDraft(){ const el = $('#review-text'); if(el) ui.reviewDraft = el.value; }
@@ -3954,6 +4547,7 @@ function registerCoupon(){
   S.customCoupons = S.customCoupons || [];
   S.customCoupons.push(c);
   save();
+  fbSyncCoupon(c);
   o.error = ''; o.value = ''; o.petFriendly = false;
   render(); renderModalKeepScroll();
   toast(isTd ? '타임특가가 등록되었어요. 홈 오늘의 타임특가에 바로 보여요.' : '쿠폰이 등록되었어요. 손님 화면에 바로 보여요.');
@@ -3962,7 +4556,9 @@ function removeCustomCoupon(id){
   const c = (S.customCoupons || []).find(x => x.id === id); if(!c) return;
   S.customCoupons = S.customCoupons.filter(x => x.id !== id);
   S.wallet = S.wallet.filter(w => w.defId !== id);
-  save(); renderModalKeepScroll(); render();
+  save();
+  fbDel(FB_COL.coupons, id, 'coupons', '등록한 쿠폰을 공용 DB에서 삭제하지 못했어요(규칙 미게시). 이 기기에서만 지워졌어요.');
+  renderModalKeepScroll(); render();
   toast('등록한 쿠폰을 삭제했어요');
 }
 
@@ -4293,6 +4889,9 @@ refresh();
 introBuild();
 bootIntro();
 if(ui.view === 'nearby' && ui.nearby.status === 'idle') setTimeout(tryLocate, 30);
+/* Firebase Auth 세션 복원 + 공개 컬렉션(stores·coupons) 실시간 구독(비로그인 포함) */
+fbInitAuth();
+fbStartPublicListeners();
 </script>
 </body>
 </html>
